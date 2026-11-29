@@ -396,8 +396,8 @@ export const DICT: Dict = {
   "v.cta.line1": { ko: "다음 장면은,", en: "Your next scene." },
   "v.cta.line2": { ko: "직접 만들어보세요.", en: "Make it yours." },
   "v.cta.desc": {
-    ko: "가이드를 옆에 두고, 지금 바로 첫 스토리보드를 만들어 보세요. 가입 즉시 크레딧이 지급됩니다.",
-    en: "Keep a guide open and make your first storyboard right now. Credits land in your account as soon as you sign up.",
+    ko: "가이드를 옆에 두고, 지금 바로 첫 스토리보드를 만들어 보세요.",
+    en: "Keep a guide open and make your first storyboard right now.",
   },
   "v.cta.start": { ko: "Xconda 시작하기", en: "Start with Xconda" },
   "v.cta.again": { ko: "가이드 다시 보기", en: "Back to guides" },

@@ -1,3 +1,5 @@
+import { STUDIO_SLOGAN } from "../content/cta";
+import { RichText } from "./common";
 import { STUDIO_URL, TOOLS } from "../content/tools";
 import { socialChannelsFor } from "../content/channels";
 import { useLang } from "../i18n";
@@ -29,7 +31,9 @@ export default function Closing() {
               <h2 className="text-2xl font-bold tracking-[-0.03em] text-neutral-950 sm:text-[30px]">
                 {t("v.cta.line1")} {t("v.cta.line2")}
               </h2>
-              <p className="mt-3 max-w-lg text-sm leading-relaxed text-neutral-600">{t("v.cta.desc")}</p>
+              <p className="mt-3 max-w-lg text-sm leading-relaxed text-neutral-600">
+                {t("v.cta.desc")} <RichText value={STUDIO_SLOGAN} />
+              </p>
             </div>
             <VoltButton href={STUDIO_URL} icon className="shrink-0 bg-volt-500 text-neutral-950 hover:bg-volt-200">
               {t("v.cta.start")}

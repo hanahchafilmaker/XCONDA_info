@@ -1,5 +1,6 @@
 import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { Entry } from "../content/types";
+import { RichText } from "./common";
 import { useContent } from "../content/ContentContext";
 import { buildChatIndex, searchChat, SCORE_GOOD, SCORE_MAYBE } from "../content/chatSearch";
 import { useLang } from "../i18n";
@@ -280,7 +281,7 @@ export default function ChatBot() {
                       {/* 사람이 번역한 글은 구글 자동 번역이 다시 건드리지 않게 notranslate */}
                       <div className={m.doc.translated ? "notranslate" : undefined} lang={m.doc.translated ? target : undefined}>
                         <h3 className="mt-2 text-[15px] font-semibold leading-relaxed text-neutral-950">{m.doc.title}</h3>
-                        <p className="mt-1.5 line-clamp-[12] whitespace-pre-line text-pretty text-sm leading-[1.8] text-neutral-600">{m.doc.summary}</p>
+                        <p className="mt-1.5 line-clamp-[12] whitespace-pre-line text-pretty text-sm leading-[1.8] text-neutral-600"><RichText value={m.doc.summary} /></p>
                       </div>
                       <button
                         type="button"

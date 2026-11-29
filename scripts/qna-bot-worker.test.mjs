@@ -208,6 +208,9 @@ test("단독 프로토타입 HTML 은 BM25 검색과 API 실패 시 자동 폴�
   const hits = search(ix, "환불은 어떻게 받나요?");
   assert.ok(hits.length > 0 && hits[0].s >= 6);
   assert.match(kbJson[hits[0].i].u, /refund/);
+  const trial = kbJson[search(ix, "무료로 써볼 수 있나요")[0].i];
+  assert.match(trial.u, /\/notice\/welcome-credit-pause\/$/);
+  assert.match(trial.a, /일시 중단/);
 
   // API 가 429 를 반환하면 에러를 던지지 않고 null 을 반환해 BM25 폴백을 유도
   const fallbackResult = await askBotApi(

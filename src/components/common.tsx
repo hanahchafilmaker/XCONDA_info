@@ -1,6 +1,7 @@
-import { useEffect, useState, type ReactNode, type SyntheticEvent } from "react";
+import { Fragment, useEffect, useState, type ReactNode, type SyntheticEvent } from "react";
 import { Check, Copy, ExternalLink, ImageOff, PenLine } from "lucide-react";
 import type { Block, EntryType, Rich } from "../content/types";
+import { STUDIO_SLOGAN } from "../content/cta";
 import { useContent } from "../content/ContentContext";
 import { useLang, typeLabel } from "../i18n";
 import { formatDate, isPublicEndpoint, timeAgo } from "../notion";
@@ -226,12 +227,20 @@ export function SmartImage({
 
 /* --------------------------- Rich text --------------------------- */
 
+// Keep the approved English line intact in the translation widget, not the whole paragraph.
+function protectSlogan(text: string): ReactNode {
+  if (!text?.includes(STUDIO_SLOGAN)) return text;
+  return text.split(STUDIO_SLOGAN).map((part, i) => (
+    <Fragment key={i}>{i > 0 && <span lang="en" translate="no" className="notranslate">{STUDIO_SLOGAN}</span>}{part}</Fragment>
+  ));
+}
+
 export function RichText({ value }: { value: Rich }) {
-  if (typeof value === "string") return <>{value}</>;
+  if (typeof value === "string") return <>{protectSlogan(value)}</>;
   return (
     <>
       {value.map((s, i) => {
-        let node: ReactNode = s.text;
+        let node: ReactNode = protectSlogan(s.text);
         if (s.code) node = <code className="rounded bg-black/10 px-1.5 py-0.5 font-mono text-[0.85em] text-volt-300">{node}</code>;
         if (s.bold) node = <strong className="font-medium text-black">{node}</strong>;
         if (s.italic) node = <em>{node}</em>;

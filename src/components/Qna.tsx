@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { cn } from "../utils/cn";
 import type { Entry } from "../content/types";
+import { RichText } from "./common";
 import { useContent } from "../content/ContentContext";
 import { useLang } from "../i18n";
 import { IconArrow, IconPlus, Reveal, SectionHeader } from "./volt";
@@ -48,7 +49,7 @@ function QnaItem({ f, defaultOpen, onOpen }: { f: Entry; defaultOpen: boolean; o
         <div className="overflow-hidden">
           <div className="pb-6 pr-9">
             {/* 답변은 문단·목록이 여러 줄일 수 있어 줄바꿈을 그대로 살립니다. */}
-            <p className="whitespace-pre-line text-pretty text-sm leading-[1.8] text-neutral-600">{f.summary}</p>
+            <p className="whitespace-pre-line text-pretty text-sm leading-[1.8] text-neutral-600"><RichText value={f.summary} /></p>
             <button
               onClick={onOpen}
               className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-medium text-neutral-500 transition-colors hover:text-volt-400"

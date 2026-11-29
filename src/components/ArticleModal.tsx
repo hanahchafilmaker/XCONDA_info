@@ -5,7 +5,7 @@ import { categoryLabel, changeLabel, useLang } from "../i18n";
 import type { Block } from "../content/types";
 import { cleanFaqBlocks } from "../content/body";
 import { fetchBlocks, formatDate } from "../notion";
-import { Blocks, Byline, CategoryBadge, NewBadge, SmartImage, TypeLabel, youTubeEmbed } from "./common";
+import { Blocks, Byline, CategoryBadge, NewBadge, RichText, SmartImage, TypeLabel, youTubeEmbed } from "./common";
 import { isNew } from "../notion";
 import { cn } from "../utils/cn";
 import { toast } from "sonner";
@@ -18,7 +18,7 @@ import { isEndedTitle } from "../content/seo";
 import { DRIVE_GUIDE_UPDATED } from "../content/driveGuides";
 
 /**
- * 제품 사이트 링크(관련 툴 · 무료 시작 · 요금). 정적 페이지(scripts/build-seo.mjs)와 같은
+ * 제품 사이트 링크(관련 툴 · 시작 · 요금). 정적 페이지(scripts/build-seo.mjs)와 같은
  * 함수(src/content/cta.js)로 주소를 만들어 UTM 이 어긋나지 않게 합니다.
  */
 function ProductLinks({ lang, tool, title, placement }: { lang: string; tool?: string; title: string; placement: "top" | "bottom" }) {
@@ -35,7 +35,7 @@ function ProductLinks({ lang, tool, title, placement }: { lang: string; tool?: s
             i === 0 ? "border-black bg-black text-white hover:opacity-80" : "border-black/20 text-neutral-800 hover:border-black"
           )}
         >
-          {link.label}
+          <RichText value={link.label} />
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden />
         </a>
       ))}
@@ -266,7 +266,7 @@ export default function ArticleModal() {
             >
               {active.title}
             </h2>
-            {active.summary && <p className="mt-3 text-pretty text-base leading-relaxed text-neutral-500">{active.summary}</p>}
+            {active.summary && <p className="mt-3 text-pretty text-base leading-relaxed text-neutral-500"><RichText value={active.summary} /></p>}
             <ProductLinks lang={String(target).slice(0, 2)} tool={active.tool} title={active.title} placement="top" />
 
             {active.changes && active.changes.length > 0 && (
