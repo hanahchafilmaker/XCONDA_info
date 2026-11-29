@@ -240,7 +240,7 @@ export function buildMessages(question, docs, lang = "ko") {
 }
 
 export function configuredProviders(env) {
-  const order = (env?.PROVIDER_ORDER || "claude")
+  const order = (env?.PROVIDER_ORDER || "claude,workers-ai")
     .split(",")
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean);
