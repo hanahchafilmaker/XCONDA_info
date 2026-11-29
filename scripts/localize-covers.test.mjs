@@ -38,3 +38,19 @@ test("HTML 오류 응답이나 외부 호스트는 이미지로 저장하지 않
   assert.equal(calls, 1);
   assert.ok(rows.every((row) => !row.__coverLocal));
 });
+
+test("Notion Cover 가 없는 행도 로컬 en-<slug> 커버가 있으면 __coverLocal 로 연결한다", async (t) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "covers-slug-"));
+  t.after(() => fs.rmSync(root, { recursive: true, force: true }));
+  const coversDir = path.join(root, "assets/img/covers");
+  fs.mkdirSync(coversDir, { recursive: true });
+  fs.writeFileSync(path.join(coversDir, "en-kbs-documentary-seongmul-xconda.png"), Buffer.from("english-cover"));
+  const rows = [
+    { id: "row-with-en", Slug: "kbs-documentary-seongmul-xconda" },
+    { id: "row-no-cover", Slug: "unknown-qna-row" },
+  ];
+  const result = await localizeCovers({ rows }, { root, log() {}, fetcher: async () => { throw new Error("should not fetch"); } });
+  assert.equal(result.cached, 1);
+  assert.equal(rows[0].__coverLocal, "assets/img/covers/en-kbs-documentary-seongmul-xconda.png");
+  assert.equal(rows[1].__coverLocal, undefined);
+});

@@ -6,13 +6,27 @@ import path from "node:path";
 import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { COVER_KEYS, signNotionImage } from "../src/content/fields.js";
-import { fileUrlOf, pickProp } from "../src/content/seo.js";
+import { fileUrlOf, pickProp, textOf } from "../src/content/seo.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIR = "assets/img/covers";
 const MANIFEST = `${DIR}/manifest.json`;
 const TYPES = { "image/jpeg": "jpg", "image/png": "png", "image/webp": "webp", "image/gif": "gif" };
+const SLUG_EXTS = ["png", "jpg", "webp", "gif"];
 const MAX_BYTES = 8 * 1024 * 1024;
+
+function findSlugCover(dir, row) {
+  const slug = textOf(pickProp(row, ["Slug"])).trim().toLowerCase();
+  if (!slug || !/^[a-z0-9-]+$/.test(slug)) return "";
+  for (const ext of SLUG_EXTS) {
+    const candidate = `en-${slug}.${ext}`;
+    const full = path.join(dir, candidate);
+    try {
+      if (fs.statSync(full).size > 0) return candidate;
+    } catch { /* missing */ }
+  }
+  return "";
+}
 
 export async function localizeCovers(snapshot, { root = ROOT, fetcher = fetch, log = console.log } = {}) {
   const dir = path.join(root, DIR);
@@ -26,7 +40,14 @@ export async function localizeCovers(snapshot, { root = ROOT, fetcher = fetch, l
     delete row.__coverLocal;
     const property = pickProp(row, COVER_KEYS);
     const original = fileUrlOf(property);
-    if (!original || !row.id) return;
+    if (!original || !row.id) {
+      const slugCover = findSlugCover(dir, row);
+      if (slugCover) {
+        row.__coverLocal = `${DIR}/${slugCover}`;
+        cached++;
+      }
+      return;
+    }
     const url = signNotionImage(original, row.id);
     let host;
     try { host = new URL(url).hostname.toLowerCase(); } catch { return; }
