@@ -30,7 +30,8 @@ const SAME_WORDS = [
 const EXPAND = [
   [/^\s*(엑스콘다|xconda)\s*(가|는|이|란|이란)?\s*(뭐|무엇|어떤|뭔)/i, " 서비스 소개 플랫폼 "],
   [/가격|요금|비용|얼마(?!나)|가격표|price|pricing|cost|how\s*much|결제\s*금액|価格|料金|値段|いくら|价格|價格|多少钱|费用/i, " 크레딧 팩 가격 credit pack price "],
-  [/무료|공짜|체험|웰컴|free|無料|免费/i, " 웰컴 크레딧 무료 welcome credits free "],
+  [/무료|공짜|체험|\bfree\b|無料|免费/i, " 무료 체험 "],
+  [/웰컴|가입.{0,16}크레딧|welcome\s+credits?|ウェルカム|欢迎点数/i, " 웰컴 크레딧 신규 지급 일시 중단 "],
   [/연락|전화|이메일|메일|고객\s*센터|상담|문의|contact|email|問い合わせ|联系|客服/i, " 문의 고객센터 contact "],
   [/해지|구독\s*취소|그만|cancel|unsubscribe|解約|退订|取消订阅/i, " 구독 해지 cancel subscription "],
   [/환불|refund|返金|退款/i, " 환불 refund "],
@@ -60,7 +61,7 @@ export const HINTS = {
   "contact-inquiry": "연락처 전화번호 이메일 고객센터 상담",
   "what-is-xconda": "서비스 소개 플랫폼",
   "how-to-sign-up": "가입 계정 만들기 로그인",
-  "welcome-credits-500": "무료 공짜 체험 신규 가입 혜택",
+  "welcome-credit-pause": "무료 공짜 체험 신규 가입 혜택 welcome credits free trial 無料で試す 免费试用",
   "seedance-credit-pricing": "시댄스 가격 크레딧 단가 초당 해상도 몇 크레딧",
   "what-is-turn": "턴 뜻 정의 turn",
   "commercial-use": "유튜브 광고 판매 수익 상업 사용",
@@ -105,6 +106,10 @@ function grams(s) {
  * @param {{ title: string, text: string, slug?: string, kind: string }[]} docs
  */
 export function buildChatIndex(docs) {
+  // 동기화 중 두 공지가 함께 보이더라도 지난 지급 공지를 답변·AI 참고 문서에 섞지 않습니다.
+  if (docs.some((d) => d.slug === "welcome-credit-pause")) {
+    docs = docs.filter((d) => d.slug !== "welcome-credits-500");
+  }
   const df = {};
   const items = docs.map((d) => {
     const hint = (d.slug && HINTS[d.slug]) || "";

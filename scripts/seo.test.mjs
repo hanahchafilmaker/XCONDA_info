@@ -1679,6 +1679,23 @@ function tempSite() {
   return fs.mkdtempSync(path.join(os.tmpdir(), "xconda-seo-cleanup-"));
 }
 
+test("비공개 지급 공지 주소는 각 언어의 중단 공지로 이동하며 목록·사이트맵에는 남지 않는다", () => {
+  const slug = "welcome-credit-pause";
+  const key = `notice/${slug}`;
+  const old = "notice/welcome-credits-500";
+  const row = { ...fixtureRows[0], __type: "notice", Slug: slug, Title: "웰컴 크레딧 지급 일시 중단" };
+  const translations = Object.fromEntries(["en", "ja", "zh"].map((code) => [code, { entries: { [key]: { title: slug, summary: slug } } }]));
+  const { files } = renderSeoSite({ rows: [row], template: TEMPLATE, siteUrl: SITE, translations, localeBases: { en: "https://www.xconda.ai/hub/" } });
+  for (const [prefix, base] of [["", SITE], ["en/", "https://www.xconda.ai/hub/"], ["ja/", `${SITE}ja/`], ["zh/", `${SITE}zh/`]]) {
+    const redirect = files.get(`${prefix}${old}/index.html`);
+    assert.ok(files.has(`${prefix}${key}/index.html`), prefix);
+    assert.ok(redirect?.includes(`<meta http-equiv="refresh" content="0; url=${base}${key}/">`), prefix);
+    assert.match(redirect, /name="robots" content="noindex"/);
+    assert.doesNotMatch(files.get(`${prefix}notice/index.html`), /welcome-credits-500/);
+  }
+  for (const sitemap of ["sitemap.xml", "en/sitemap.xml"]) assert.doesNotMatch(files.get(sitemap), /welcome-credits-500/);
+});
+
 test("빌드 결과에 없는 언어 폴더 페이지만 낡은 페이지로 잡는다", () => {
   const root = tempSite();
   const write = (rel) => {
@@ -2085,7 +2102,7 @@ test("홈·목록 페이지에도 제품 사이트 링크가 붙는다 (글 페�
     assert.match(html, /data-cta="bottom" data-cta-scope="listing"/, `${file} 에 목록용 제품 링크가 없습니다`);
     assert.match(
       html,
-      /<a href="https:\/\/www\.xconda\.ai\/ko\?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_bottom" data-cta-kind="start">/,
+      /<a href="https:\/\/www\.xconda\.ai\/ko\?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_bottom" data-cta-kind="start" lang="en" translate="no">Direct first, then generate\.</,
       `${file} 의 시작 링크가 규칙(§6-1)과 다릅니다`,
     );
   }
@@ -2093,7 +2110,7 @@ test("홈·목록 페이지에도 제품 사이트 링크가 붙는다 (글 페�
   // 언어별 홈·목록에도 그 언어 문구로 붙는다
   const enList = out.files.get("en/index.html");
   assert.match(enList, /data-cta-scope="listing"/);
-  assert.match(enList, />Start free</);
+  assert.match(enList, />Direct first, then generate\.</);
   // 글 페이지는 기존 상단·하단 링크 그대로 (목록용이 섞이면 두 번 붙습니다)
   const enArticle = out.files.get("en/qna/refund-policy/index.html") ?? "";
   assert.doesNotMatch(enArticle, /data-cta-scope="listing"/);

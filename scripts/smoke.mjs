@@ -105,12 +105,21 @@ const koBtn = qa("header button").find((b) => b.textContent?.trim().toLowerCase(
 click(koBtn);
 await new Promise((r) => setTimeout(r, 400));
 const h1AfterKo = q("h1")?.textContent?.trim().slice(0, 60) ?? null;
+const checkClosingCopy = () => {
+  const cta = q("footer")?.previousElementSibling;
+  if (cta?.querySelector('[lang="en"][translate="no"]')?.textContent !== "Direct first, then generate." ||
+      /가입 즉시 크레딧|credits land in your account/i.test(cta.textContent)) {
+    throw new Error("Closing CTA must show the untranslated slogan, not a sign-up credit offer");
+  }
+};
+checkClosingCopy();
 
 // 4b) 글로벌(EN) 화면의 문의처는 cubeberry.ai 창구를 안내한다 — 도메인·메일 분리(2026-11-27).
 //     확인 후 다시 한국어로 돌려 이후 검사(한국어 화면 기준)를 그대로 이어 갑니다.
 const enBtn = qa("header button").find((b) => b.textContent?.trim().toLowerCase() === "en");
 click(enBtn);
 await new Promise((r) => setTimeout(r, 400));
+checkClosingCopy();
 const contactEmailsEn = qa('#faq a[href^="mailto:"], footer a[href^="mailto:"]').map((a) => a.getAttribute("href"));
 click(koBtn);
 await new Promise((r) => setTimeout(r, 400));

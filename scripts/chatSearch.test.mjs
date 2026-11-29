@@ -19,12 +19,12 @@ const docs = snap.rows
     kind: r.__type,
     slug: r.Slug,
     title: String(r.Title || "").trim(),
-    text: [r.Summary, r["SEO 제목"], r["SEO 설명"], ...(r.Tags || [])].filter(Boolean).join(" "),
+    text: [r.Summary, r["SEO 제목"], r["SEO 설명"], r.Category, ...(r.Tags || [])].filter(Boolean).join(" "),
   }));
 const ix = buildChatIndex(docs);
 const top = (q) => {
   const [hit] = searchChat(ix, q);
-  return hit ? { slug: docs[hit.index].slug, score: hit.score } : null;
+  return hit ? { slug: ix.docs[hit.index].slug, score: hit.score } : null;
 };
 
 const CASES = [
@@ -34,7 +34,10 @@ const CASES = [
   // 자동 갱신 답변에도 "해지 방법" 이 들어 있어 둘 다 맞는 답으로 봅니다.
   ["구독 해지 방법", ["cancel-subscription", "subscription-auto-renewal"]],
   ["고객센터 전화번호", "contact-inquiry"],
-  ["무료로 써볼 수 있나요", "welcome-credits-500"],
+  ["무료로 써볼 수 있나요", "welcome-credit-pause"],
+  ["신규 가입하면 웰컴 크레딧을 받을 수 있나요?", "welcome-credit-pause"],
+  ["가입하면 500크레딧 주나요?", "welcome-credit-pause"],
+  ["블로킹 보드 무료 베타", "blocking-board-beta-free-open"],
   ["시댄스 1080p 몇 크레딧?", "seedance-credit-pricing"],
   ["연예인 얼굴 써도 돼?", "real-person-celebrity-reference"],
   ["한국어로 프롬프트 써도 돼?", "seedance-prompt-language"],
@@ -58,6 +61,14 @@ for (const [q, want] of CASES) {
   });
 }
 
+// Even a transitional snapshot with both notices must not feed the old offer to the AI as a secondary source.
+test("a superseded grant is never offered as a source alongside the pause notice", () => {
+  const old = { kind: "notice", slug: "welcome-credits-500", title: "웰컴 크레딧 500 지급", text: "가입 시 무료 지급" };
+  const pause = { kind: "notice", slug: "welcome-credit-pause", title: "웰컴 크레딧 지급 일시 중단", text: "신규 지급 중단" };
+  const index = buildChatIndex([old, pause]);
+  assert.deepEqual(searchChat(index, "무료 가입 크레딧").map((hit) => index.docs[hit.index].slug), [pause.slug]);
+});
+
 test("unrelated question is not answered confidently", () => {
   const hit = top("오늘 날씨 어때");
   assert.ok(!hit || hit.score < SCORE_GOOD);
@@ -76,7 +87,7 @@ const localIndex = (file) => {
       ? { ...d, title: tr.title, text: `${tr.summary} ${d.title} ${d.text}`, translated: true }
       : { ...d, translated: false };
   });
-  return { ldocs, lix: buildChatIndex(ldocs) };
+  return buildChatIndex(ldocs);
 };
 
 const LOCALE_CASES = {
@@ -85,20 +96,26 @@ const LOCALE_CASES = {
     ["How do I get a refund?", "how-to-request-refund"],
     ["How do I cancel my subscription?", ["cancel-subscription", "subscription-auto-renewal"]],
     ["Is there a contact email?", "contact-inquiry"],
+    ["Can I try it for free?", "welcome-credit-pause"],
+    ["Do new accounts get welcome credits?", "welcome-credit-pause"],
+    ["Is the Blocking Board beta free?", "blocking-board-beta-free-open"],
     ["What is a credit pack?", "credit-packs-and-price"],
   ],
   ja: [
     ["クレジットパックの価格は?", "credit-packs-and-price"],
+    ["無料で試せますか？", "welcome-credit-pause"],
     ["返金を申請したい", "how-to-request-refund"],
   ],
   zh: [
     ["积分包多少钱?", "credit-packs-and-price"],
+    ["可以免费试用吗？", "welcome-credit-pause"],
     ["怎么申请退款", "how-to-request-refund"],
   ],
 };
 
 for (const [file, cases] of Object.entries(LOCALE_CASES)) {
-  const { ldocs, lix } = localIndex(file);
+  const lix = localIndex(file);
+  const ldocs = lix.docs;
   test(`${file}: most Q&A have a human translation`, () => {
     assert.ok(ldocs.filter((d) => d.kind === "faq" && d.translated).length > 50);
   });

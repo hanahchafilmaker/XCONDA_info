@@ -132,6 +132,7 @@ export function skipInSitemap(loc, siteUrl = DEFAULT_SITE_URL, code = "") {
  * 번역 주소(/en/ 등)도 같은 규칙으로 함께 만들어집니다.
  */
 export const REDIRECTS = {
+  "notice/welcome-credits-500/": "notice/welcome-credit-pause/", // 지급 공지 비공개 후에는 현재 정책으로 안내
   "post/xconda-production-map/": "post/scenario-to-final-video/", // 2026-11-02 중복 글 통합
   "post/flexboard-storyboard-7-steps/": "guide/flexboard-storyboard-guide/", // 2026-11-02 가이드로 통합 (SNS 배포 글)
 };
@@ -626,12 +627,17 @@ function localizedCardHtml(it, href, code) {
   return `<li class="seo-card"><a href="${escapeHtml(href)}">${thumb}<span class="seo-card-text"><span class="seo-card-title">${title}</span>${meta}</span></a></li>`;
 }
 
+const productAnchorHtml = ({ href, kind, label }) => {
+  const lang = kind === "start" ? ' lang="en" translate="no"' : "";
+  return `<a href="${escapeHtml(href)}" data-cta-kind="${escapeHtml(kind)}"${lang}>${escapeHtml(label)}</a>`;
+};
+
 /** 제품 사이트 링크 묶음(글 상단·하단) — 주소·문구는 src/content/cta.js 한 곳에서 만듭니다. */
 export function productLinksHtml({ lang = "ko", tool = "", title = "", placement = "bottom", utm = true } = {}) {
   const { label, links } = productLinks({ lang, tool, title, placement, utm });
   return [
     `<nav class="seo-cta" data-cta="${escapeHtml(placement)}" aria-label="${escapeHtml(label)}">`,
-    ...links.map((l) => `<a href="${escapeHtml(l.href)}" data-cta-kind="${escapeHtml(l.kind)}">${escapeHtml(l.label)}</a>`),
+    ...links.map(productAnchorHtml),
     `</nav>`,
   ].join("");
 }
@@ -645,7 +651,7 @@ export function listingLinksHtml({ lang = "ko", placement = "bottom", utm = true
   const { label, links } = listingLinks({ lang, placement, utm });
   return [
     `<nav class="seo-cta" data-cta="${escapeHtml(placement)}" data-cta-scope="listing" aria-label="${escapeHtml(label)}">`,
-    ...links.map((l) => `<a href="${escapeHtml(l.href)}" data-cta-kind="${escapeHtml(l.kind)}">${escapeHtml(l.label)}</a>`),
+    ...links.map(productAnchorHtml),
     `</nav>`,
   ].join("");
 }
@@ -1153,7 +1159,7 @@ export function articleBodyHtml({ prefix, type, title, date, modified, author, s
     `<article>`,
     `<h1>${escapeHtml(title)}</h1>`,
     byline ? `<p class="seo-meta">${byline}</p>` : "",
-    // 제품 사이트로 가는 길(관련 툴 · 무료 시작 · 요금) — 글 위·아래에 한 번씩.
+    // 제품 사이트로 가는 길(관련 툴 · 시작 · 요금) — 글 위·아래에 한 번씩.
     productLinksHtml({ lang: "ko", tool, title, placement: "top" }),
     coverHtml,
     showSummary ? paragraphsHtml(summary) : "",

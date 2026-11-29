@@ -7,7 +7,7 @@
     "summary 는 그 글의 답변 전문입니다(Q&A 는 Summary 가 곧 답변). 블로그·가이드는 본문 번역(bodies)이 아직 없어 영어 주소를 만들지 않습니다."
   ],
   "lang": "en",
-  "updated": "2026-11-28",
+  "updated": "2026-11-29",
   "site": {
     "title": "XCONDA Hub — Q&A, Guides and Notices",
     "description": "English answers about XCONDA: pricing and refunds, privacy and payments, and the FLEXBOARD, Turn and Blocking Board tools. Published by Cubeberry."
@@ -375,15 +375,7 @@
         },
         {
           "type": "p",
-          "text": "The FLEXBOARD launch promotion is running a Seedance 2.5 discount."
-        },
-        {
-          "type": "ul",
-          "items": [
-            "Korea: 30% usage discount + 10% price discount, up to 40%",
-            "United States: up to 30% usage discount (in USD)",
-            "Period: until 11:00 on 6 November (Korea time)"
-          ]
+          "text": "The Seedance 2.5 discount for the FLEXBOARD launch ran from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). In Korea it combined 30% off usage and 10% off price, up to 40% in total. In the US it offered up to 30% off usage in USD.\n\nDirect first, then generate. See XCONDA News for current promotions."
         },
         {
           "type": "p",
@@ -1044,7 +1036,7 @@
         },
         {
           "type": "p",
-          "text": "XCONDA is currently running a Seedance discount to mark the FLEXBOARD launch. In Korea it is 30% off usage plus 10% off price, up to 40%, until 11:00 on 6 November (Korea time). The XCONDA prompt skill from step 5 is also being prepared for download from the XCONDA Hub."
+          "text": "Direct first, then generate. See XCONDA News for current promotions. The FLEXBOARD launch discount on Seedance ended at 11:00 on 6 November (KST). In Korea it offered 30% off usage plus 10% off price, up to 40%. The XCONDA prompt skill from step 5 is also being prepared for download from the XCONDA Hub."
         },
         {
           "type": "p",
@@ -1754,7 +1746,7 @@
           "type": "ul",
           "items": [
             "🔗 Go to xconda.ai",
-            "🎁 **100 welcome credits** on sign-up"
+            "**Direct first, then generate.**"
           ]
         },
         {
@@ -1787,7 +1779,7 @@
         },
         {
           "type": "quote",
-          "text": "🎁 100 welcome credits"
+          "text": "[Sign-up offer omitted from this excerpt.]"
         },
         {
           "type": "p",
@@ -2094,15 +2086,7 @@
         },
         {
           "type": "p",
-          "text": "XCONDA is running a Seedance 2.5 discount alongside the FLEXBOARD launch promotion."
-        },
-        {
-          "type": "ul",
-          "items": [
-            "Korea: 30% off usage + 10% off price, up to 40%",
-            "US: up to 30% off usage",
-            "Period: 7 October, 11:00 to 6 November, 11:00 (Korea time)"
-          ]
+          "text": "The Seedance 2.5 discount for the FLEXBOARD launch ran from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). In Korea it combined 30% off usage and 10% off price, up to 40% in total. In the US it offered up to 30% off usage in USD.\n\nDirect first, then generate. See XCONDA News for current promotions."
         },
         {
           "type": "p",
@@ -2457,15 +2441,7 @@
         },
         {
           "type": "p",
-          "text": "XCONDA is running a Seedance 2.5 discount alongside the FLEXBOARD launch promotion."
-        },
-        {
-          "type": "ul",
-          "items": [
-            "Korea: 30% off usage + 10% off price, up to 40%",
-            "US: up to 30% off usage",
-            "Period: 7 October, 11:00 to 6 November, 11:00 (Korea time)"
-          ]
+          "text": "The Seedance 2.5 discount for the FLEXBOARD launch ran from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). In Korea it combined 30% off usage and 10% off price, up to 40% in total. In the US it offered up to 30% off usage in USD.\n\nDirect first, then generate. See XCONDA News for current promotions."
         },
         {
           "type": "p",
@@ -2939,15 +2915,7 @@
         },
         {
           "type": "p",
-          "text": "XCONDA is running a Seedance 2.5 discount as part of the FLEXBOARD launch promotion."
-        },
-        {
-          "type": "ul",
-          "items": [
-            "Korea: 30% usage discount + 10% price discount, up to 40%",
-            "United States: up to 30% usage discount",
-            "Period: until 11:00 on 6 November (Korea time)"
-          ]
+          "text": "The Seedance 2.5 discount for the FLEXBOARD launch ran from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). In Korea it combined 30% off usage and 10% off price, up to 40% in total. In the US it offered up to 30% off usage in USD.\n\nDirect first, then generate. See XCONDA News for current promotions."
         },
         {
           "type": "p",
@@ -3314,15 +3282,7 @@
         },
         {
           "type": "p",
-          "text": "XCONDA is running a Seedance 2.5 discount together with the FLEXBOARD launch promotion."
-        },
-        {
-          "type": "ul",
-          "items": [
-            "Korea: 30% usage discount + 10% price discount, up to 40%",
-            "United States: up to 30% usage discount",
-            "Period: 11:00 on 7 October to 11:00 on 6 November (Korea time)"
-          ]
+          "text": "The Seedance 2.5 discount for the FLEXBOARD launch ran from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). In Korea it combined 30% off usage and 10% off price, up to 40% in total. In the US it offered up to 30% off usage in USD.\n\nDirect first, then generate. See XCONDA News for current promotions."
         },
         {
           "type": "p",
@@ -3496,16 +3456,16 @@
       ]
     },
     "post/xconda-open-100-credits": {
-      "title": "XCONDA launch offer: 100 free credits for every new sign-up",
-      "summary": "To mark the launch of its all-in-one AI video platform XCONDA, Cubeberry is giving every new user 100 free credits. The 9-cut auto storyboard 'Art Director Pro', the first to implement basic causality, also ships officially.",
+      "title": "XCONDA’s March 2026 launch offer included 100 credits for new users",
+      "summary": "At the launch of its all-in-one AI video platform XCONDA, Cubeberry offered new users 100 free credits. The 9-cut auto storyboard 'Art Director Pro', the first to implement basic causality, also shipped officially.",
       "blocks": [
         {
           "type": "p",
-          "text": "To mark the launch of **XCONDA**, its all-in-one AI video production platform, AI content company **Cubeberry (CEO Jinseo Lee)** is running an opening promotion that gives every new sign-up 100 credits free."
+          "text": "At the launch of **XCONDA**, its all-in-one AI video production platform, AI content company **Cubeberry (CEO Jinseo Lee)** offered 100 free credits to new users."
         },
         {
           "type": "h2",
-          "text": "Opening promotion — 100 free credits"
+          "text": "Terms of the March 2026 launch offer (no longer current)"
         },
         {
           "type": "table",
@@ -3538,7 +3498,7 @@
         },
         {
           "type": "p",
-          "text": "Sign up and you can try every core XCONDA feature right away."
+          "text": "Direct first, then generate."
         },
         {
           "type": "h2",
@@ -4281,7 +4241,7 @@
     },
     "qna/current-discount-events": {
       "title": "Are there any discounts running now?",
-      "summary": "No promotion is running right now. The Seedance 2.5 promotion for the Flex Board launch ended at 11:00 on 6 November 2026 (KST). New members currently receive 500 free credits at sign-up, and credit packs bought in Korean won are sold 5–10% below list price. New promotions are announced in Xconda News.",
+      "summary": "There is no current Seedance promotion. The Seedance 2.5 promotion for the Flex Board launch ended at 11:00 on 6 November 2026 (KST). Welcome credits for new sign-ups are temporarily suspended. Credit packs bought in Korean won are 5–10% below list price. New promotions are announced in XCONDA News.\n\nDirect first, then generate.",
       "blocks": [
         {
           "type": "h2",
@@ -5090,6 +5050,50 @@
         {
           "type": "p",
           "text": "Source: Xconda News, “Seedance 2.5 Draft Mode update: draft retention extended to 14 days” (2026-11-02)"
+        }
+      ]
+    },
+    "notice/welcome-credit-pause": {
+      "title": "Welcome credits for new sign-ups are temporarily suspended",
+      "summary": "Following a surge in abnormal bulk sign-ups, XCONDA has temporarily suspended new welcome credits. Credits are being recovered and the affected accounts blocked. Existing members who signed up normally are not affected.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Following a surge in abnormal bulk sign-ups, XCONDA has temporarily suspended new welcome credits. Credits are being recovered and the affected accounts blocked."
+        },
+        {
+          "type": "callout",
+          "icon": "📌",
+          "text": "Existing members who signed up normally are not affected.\nWe will notify you again when distribution resumes."
+        },
+        {
+          "type": "p",
+          "text": "For questions, please contact Customer Support."
+        },
+        {
+          "type": "p",
+          "text": "Go to XCONDA: https://www.xconda.ai/"
+        },
+        {
+          "type": "h3",
+          "text": "Original English notice"
+        },
+        {
+          "type": "p",
+          "text": "Due to a recent surge in abnormal bulk sign-ups, we have temporarily suspended new Welcome Credit distribution and are proceeding with credit recovery and account blocking for the affected accounts."
+        },
+        {
+          "type": "callout",
+          "icon": "📌",
+          "text": "Existing members who signed up normally will not be affected.\nWe will notify you again when distribution resumes."
+        },
+        {
+          "type": "p",
+          "text": "Inquiries: Please contact Customer Support."
+        },
+        {
+          "type": "p",
+          "text": "Go to XCONDA: https://www.xconda.ai/"
         }
       ]
     }
