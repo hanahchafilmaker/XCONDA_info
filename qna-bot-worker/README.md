@@ -2,7 +2,7 @@
 
 정적 사이트(`hub.xconda.ai`)에서 API 키 노출 없이 **Claude API**를 연결하기 위한 Cloudflare Worker입니다.
 
-브라우저의 **BM25 검색으로 관련 허브 문서 상위 3~4건만 먼저 추려 전달**하고, Worker가 Claude(`claude-haiku-5-5`)로 그 문서만을 근거로 답변을 만들어 돌려줍니다. 허브 문서에 없는 내용은 지어내지 않고 고객센터로 안내하도록 시스템 프롬프트에 못 박혀 있습니다. 한도 초과(`429`/`503`)나 네트워크 장애가 나면 프런트엔드가 기존 **BM25 원문 카드 답변**으로 즉시 폴백합니다.
+브라우저의 **BM25 검색으로 관련 허브 문서 상위 3~4건만 먼저 추려 전달**하고, Worker가 Claude(`claude-haiku-5-5`)로 그 문서만을 근거로 답변을 만들어 돌려줍니다. Claude가 한도 초과(`429`)나 오류로 실패하면 Workers AI 백업으로 답하고, 둘 다 안 되면 프런트엔드가 기존 **BM25 원문 카드 답변**으로 즉시 폴백합니다. 허브 문서에 없는 내용은 지어내지 않고 고객센터로 안내하도록 시스템 프롬프트에 못 박혀 있습니다.
 
 ---
 
@@ -31,10 +31,10 @@ npx wrangler deploy
 
 ```bash
 curl https://xconda-qna-bot.<회사계정>.workers.dev/health
-# {"ok":true,"service":"xconda-qna-bot-worker","providers":["claude"]}
+# {"ok":true,"service":"xconda-qna-bot-worker","providers":["claude","workers-ai"]}
 ```
 
-`providers`가 비어 있으면 Secret(`ANTHROPIC_API_KEY`)이 등록되지 않은 겁니다. 키 값은 `/health`에 노출되지 않습니다.
+Secret(`ANTHROPIC_API_KEY`)을 등록하면 `providers`에 `claude`가 뜨고, 등록 전에는 Workers AI 백업만 뜹니다(`["workers-ai"]`). 둘 다 비어 있으면 `[ai]` 바인딩이 안 된 겁니다. 키 값은 `/health`에 노출되지 않습니다.
 
 허브 챗봇과 연결: `src/content/qnaAi.ts` 의 `QNA_AI_ENDPOINT` 에 위 주소를 적고 main 에 합치면 끝입니다. **위젯 주소 교체는 Worker 배포·검증이 끝난 뒤 별도로 진행합니다.**
 합치기 전에 내 브라우저에서만 먼저 시험하려면 허브를 열고 개발자 도구 Console 에
@@ -58,11 +58,11 @@ curl https://xconda-qna-bot.<회사계정>.workers.dev/health
 
 ---
 
-## 2. 공급자 구조 (백업용 코드 유지)
+## 2. 공급자 구조 (Claude + Workers AI 백업)
 
-`PROVIDER_ORDER` 기본값은 `"claude"` 하나입니다. `callClaude`가 429·401·오류로 실패하면 다음 공급자가 없고, Worker는 503 + BM25 폴백을 돌려줍니다.
+`PROVIDER_ORDER` 기본값은 `"claude,workers-ai"`입니다. `callClaude`가 429·401·오류로 실패하면 Workers AI(`@cf/meta/llama-3.3-70b-instruct-fp8-fast`, 계정 무료 한도 하루 10,000 Neurons)로 답하고, 둘 다 실패해야 Worker가 503 + BM25 폴백을 돌려줍니다. Secret이 없어도 Workers AI 백업은 동작합니다.
 
-백업이 필요하면 `wrangler.toml`의 `PROVIDER_ORDER`에 `gemini,groq,workers-ai`를 추가하고 해당 키·바인딩을 등록하세요. 코드는 그대로 남아 있습니다.
+추가 백업이 필요하면 `wrangler.toml`의 `PROVIDER_ORDER`에 `gemini,groq`를 추가하고 해당 키를 등록하세요.
 
 - **Gemini:** `npx wrangler secret put GEMINI_API_KEY` (Google AI Studio 무료 티어)
 - **Groq:** `npx wrangler secret put GROQ_API_KEY` (Groq Console 무료 티어)
@@ -139,7 +139,7 @@ export async function askXcondaBot(
 
 ## 5. 검증 방법 (배포 후)
 
-1. `curl <운영 주소>/health` → `providers: ["claude"]` 확인
+1. `curl <운영 주소>/health` → `providers: ["claude","workers-ai"]` 확인 (Secret 등록 전에는 `["workers-ai"]`)
 2. 허브에 있는 내용으로 질문 (예: 크레딧·환불·가격 관련) → 허브 문서 근거로 답하고 출처 카드가 뜨는지 확인
 3. 허브에 없는 내용으로 질문 → 지어내지 않고 "허브 문서에서 확인되지 않으니 고객센터(cubeberry@cuberry.kr)로 문의" 안내가 나오는지 확인
 4. 같은 IP로 분당 20회 초과 호출 → 429 + BM25 폴백 확인 (필요 시)
