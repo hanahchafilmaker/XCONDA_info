@@ -279,6 +279,8 @@ async function callClaude({ system, user }, env, fetchImpl) {
       body: JSON.stringify({
         model,
         max_tokens: 1600,
+        // Haiku 4.5 등 effort를 지원하지 않는 모델로 교체하면 이 필드를 보내지 않는다.
+        ...(model === "claude-haiku-5-5" ? { output_config: { effort: "low" } } : {}),
         system,
         messages: [{ role: "user", content: user }],
       }),
