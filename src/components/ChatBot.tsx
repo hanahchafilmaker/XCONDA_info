@@ -1,4 +1,4 @@
-import { useEffect, useId, useMemo, useRef, useState, type FormEvent } from "react";
+import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from "react";
 import type { Entry } from "../content/types";
 import { useContent } from "../content/ContentContext";
 import { buildChatIndex, searchChat, SCORE_GOOD, SCORE_MAYBE } from "../content/chatSearch";
@@ -62,6 +62,7 @@ export default function ChatBot() {
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [q, setQ] = useState("");
   const nextId = useRef(1);
+  const panelRef = useRef<HTMLElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const panelId = useId();
@@ -127,9 +128,28 @@ export default function ChatBot() {
     }
   };
 
+  // iOS는 키보드를 열 때 레이아웃 뷰포트는 그대로 두고 보이는 영역만 줄이거나 이동합니다.
+  useLayoutEffect(() => {
+    const panel = panelRef.current;
+    const viewport = window.visualViewport;
+    if (!open || !panel || !viewport) return;
+    const syncPanel = () => {
+      const { offsetTop, height } = viewport;
+      panel.style.setProperty("--chat-view-top", `${offsetTop}px`);
+      panel.style.setProperty("--chat-view-height", `${height}px`);
+    };
+    syncPanel();
+    viewport.addEventListener("resize", syncPanel);
+    viewport.addEventListener("scroll", syncPanel);
+    return () => {
+      viewport.removeEventListener("resize", syncPanel);
+      viewport.removeEventListener("scroll", syncPanel);
+    };
+  }, [open]);
+
   useEffect(() => {
     if (open && msgs.length === 0) push({ who: "bot", text: t("chat.hello") });
-    if (open) inputRef.current?.focus();
+    if (open) inputRef.current?.focus({ preventScroll: true });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open]);
 
@@ -197,12 +217,13 @@ export default function ChatBot() {
       {open && (
         // 통합검색 창(SearchOverlay)과 같은 흰 패널 · 테두리 · 모서리 · 그림자
         <section
+          ref={panelRef}
           id={panelId}
           role="dialog"
           aria-label={t("chat.title")}
           data-testid="chat-panel"
           data-chat-lang={trMap && trMap.size ? target : "ko"}
-          className="fixed inset-0 z-[70] flex flex-col overflow-hidden bg-white text-neutral-950 sm:inset-auto sm:right-5 sm:bottom-5 sm:h-[min(620px,calc(100dvh-6rem))] sm:w-[400px] sm:rounded-2xl sm:border sm:border-black/10 sm:shadow-2xl"
+          className="chat-panel fixed z-[70] flex flex-col overflow-hidden bg-white text-neutral-950 sm:w-[400px] sm:rounded-2xl sm:border sm:border-black/10 sm:shadow-2xl"
         >
           <header className="flex items-start justify-between gap-3 border-b border-black/[0.06] px-5 pt-4 pb-3">
             <div className="min-w-0">
@@ -214,73 +235,77 @@ export default function ChatBot() {
             </Button>
           </header>
 
-          <div ref={logRef} aria-live="polite" className="relative flex flex-1 flex-col gap-4 overflow-y-auto bg-ink-950 px-4 py-4">
-            {msgs.map((m) =>
-              m.who === "user" ? (
-                <p key={m.id} data-msg={m.id} className="max-w-[85%] self-end whitespace-pre-line rounded-xl bg-neutral-950 px-3.5 py-2.5 text-sm text-white">
-                  {m.text}
-                </p>
-              ) : m.who === "ai" ? (
-                <div key={m.id} data-msg={m.id} data-testid="chat-ai" className="rounded-xl border border-neutral-200 bg-white px-4 py-3.5">
-                  <Pill tone="amber">{t("chat.ai")}</Pill>
-                  {m.text === null ? (
-                    <p className="mt-2 text-sm text-neutral-600" aria-busy="true">{t("chat.aiPending")}</p>
-                  ) : (
-                    <>
-                      <p className={`mt-2 whitespace-pre-line text-pretty text-sm leading-[1.8] text-neutral-800${target === "ko" ? "" : " notranslate"}`}>{m.text}</p>
-                      <p className="mt-2 text-xs text-neutral-600">{t("chat.aiNote")}</p>
-                    </>
-                  )}
-                </div>
-              ) : m.who === "bot" ? (
-                <div key={m.id} data-msg={m.id} className="flex flex-col gap-2">
-                  <p className="whitespace-pre-line rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm leading-[1.8] text-neutral-700">
+          <div ref={logRef} aria-live="polite" className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-y-contain">
+            <div className="flex grow flex-col gap-4 border-b border-black/[0.07] bg-ink-950 px-4 py-4">
+              {msgs.map((m) =>
+                m.who === "user" ? (
+                  <p key={m.id} data-msg={m.id} className="max-w-[85%] self-end whitespace-pre-line rounded-xl bg-neutral-950 px-3.5 py-2.5 text-sm text-white">
                     {m.text}
-                    {m.text === t("chat.notFound") && (
+                  </p>
+                ) : m.who === "ai" ? (
+                  <div key={m.id} data-msg={m.id} data-testid="chat-ai" className="rounded-xl border border-neutral-200 bg-white px-4 py-3.5">
+                    <Pill tone="amber">{t("chat.ai")}</Pill>
+                    {m.text === null ? (
+                      <p className="mt-2 text-sm text-neutral-600" aria-busy="true">{t("chat.aiPending")}</p>
+                    ) : (
                       <>
-                        {"\n"}
-                        <span className="select-all font-medium text-neutral-950">{supportEmail}</span>
+                        <p className={`mt-2 whitespace-pre-line text-pretty text-sm leading-[1.8] text-neutral-800${target === "ko" ? "" : " notranslate"}`}>{m.text}</p>
+                        <p className="mt-2 text-xs text-neutral-600">{t("chat.aiNote")}</p>
                       </>
                     )}
-                  </p>
-                  {m.options && m.options.length > 0 && (
-                    <>
-                      <p className="text-xs font-medium text-neutral-600">{t("chat.maybe")}</p>
-                      <Chips items={m.options} />
-                    </>
-                  )}
-                </div>
-              ) : (
-                <div key={m.id} data-msg={m.id} className="flex flex-col gap-2">
-                  {/* 통합검색 결과 · Q&A 섹션과 같은 구성: Pill 분류 + 제목 + 답변 + "전체 보기" */}
-                  <article data-testid="chat-answer" className="rounded-xl border border-neutral-200 bg-white px-4 py-3.5">
-                    <Pill tone="zinc">{kindLabel[m.doc.kind]}</Pill>
-                    {/* 사람이 번역한 글은 구글 자동 번역이 다시 건드리지 않게 notranslate */}
-                    <div className={m.doc.translated ? "notranslate" : undefined} lang={m.doc.translated ? target : undefined}>
-                      <h3 className="mt-2 text-[15px] font-semibold leading-relaxed text-neutral-950">{m.doc.title}</h3>
-                      <p className="mt-1.5 line-clamp-[12] whitespace-pre-line text-pretty text-sm leading-[1.8] text-neutral-600">{m.doc.summary}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => openEntry(m.doc.entry)}
-                      className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-medium text-neutral-500 transition-colors hover:text-volt-400"
-                    >
-                      {t("chat.full")} <IconArrow className="h-4 w-4" />
-                    </button>
-                  </article>
-                  {m.related.length > 0 && (
-                    <>
-                      <p className="text-xs font-medium text-neutral-600">{t("chat.related")}</p>
-                      <Chips items={m.related} />
-                    </>
-                  )}
-                </div>
-              ),
+                  </div>
+                ) : m.who === "bot" ? (
+                  <div key={m.id} data-msg={m.id} className="flex flex-col gap-2">
+                    <p className="whitespace-pre-line rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm leading-[1.8] text-neutral-700">
+                      {m.text}
+                      {m.text === t("chat.notFound") && (
+                        <>
+                          {"\n"}
+                          <span className="select-all font-medium text-neutral-950">{supportEmail}</span>
+                        </>
+                      )}
+                    </p>
+                    {m.options && m.options.length > 0 && (
+                      <>
+                        <p className="text-xs font-medium text-neutral-600">{t("chat.maybe")}</p>
+                        <Chips items={m.options} />
+                      </>
+                    )}
+                  </div>
+                ) : (
+                  <div key={m.id} data-msg={m.id} className="flex flex-col gap-2">
+                    {/* 통합검색 결과 · Q&A 섹션과 같은 구성: Pill 분류 + 제목 + 답변 + "전체 보기" */}
+                    <article data-testid="chat-answer" className="rounded-xl border border-neutral-200 bg-white px-4 py-3.5">
+                      <Pill tone="zinc">{kindLabel[m.doc.kind]}</Pill>
+                      {/* 사람이 번역한 글은 구글 자동 번역이 다시 건드리지 않게 notranslate */}
+                      <div className={m.doc.translated ? "notranslate" : undefined} lang={m.doc.translated ? target : undefined}>
+                        <h3 className="mt-2 text-[15px] font-semibold leading-relaxed text-neutral-950">{m.doc.title}</h3>
+                        <p className="mt-1.5 line-clamp-[12] whitespace-pre-line text-pretty text-sm leading-[1.8] text-neutral-600">{m.doc.summary}</p>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() => openEntry(m.doc.entry)}
+                        className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-medium text-neutral-500 transition-colors hover:text-volt-400"
+                      >
+                        {t("chat.full")} <IconArrow className="h-4 w-4" />
+                      </button>
+                    </article>
+                    {m.related.length > 0 && (
+                      <>
+                        <p className="text-xs font-medium text-neutral-600">{t("chat.related")}</p>
+                        <Chips items={m.related} />
+                      </>
+                    )}
+                  </div>
+                ),
+              )}
+            </div>
+            {msgs.length <= 1 && (
+              <div className="px-4 pt-3"><Chips items={EXAMPLE_KEYS.map((k) => t(k))} /></div>
             )}
           </div>
 
-          <div className="flex flex-col gap-3 border-t border-black/[0.07] bg-white px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))] sm:pb-3">
-            {msgs.length <= 1 && <Chips items={EXAMPLE_KEYS.map((k) => t(k))} />}
+          <div className="chat-composer flex shrink-0 flex-col gap-3 bg-white px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))] sm:pb-3">
             {/* 허브 첫 화면 검색창과 같은 입력칸 + 노란 화살표 버튼 */}
             <form onSubmit={submit} className="flex items-stretch gap-2">
               <div className="flex min-w-0 flex-1 items-center rounded-lg border border-neutral-200 bg-white px-3.5 shadow-sm transition focus-within:border-neutral-600 focus-within:ring-2 focus-within:ring-neutral-200">
@@ -291,7 +316,7 @@ export default function ChatBot() {
                   aria-label={t("chat.input")}
                   placeholder={t("chat.placeholder")}
                   data-testid="chat-input"
-                  className="min-w-0 flex-1 bg-transparent py-3 text-[16px] text-neutral-950 outline-none placeholder:text-neutral-500 focus-visible:outline-none sm:text-sm"
+                  className="min-w-0 flex-1 bg-transparent py-3 text-[16px] text-neutral-950 outline-none placeholder:text-neutral-500 focus-visible:outline-none sm:pointer-fine:text-sm"
                 />
               </div>
               <button

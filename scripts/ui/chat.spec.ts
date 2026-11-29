@@ -44,6 +44,62 @@ test("Q&A chatbot answers from hub content and opens the full article", async ({
   expect(errors).toEqual([]);
 });
 
+test("mobile chat follows keyboard resize and pan independently of the layout viewport", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  const panel = page.getByTestId("chat-panel");
+  // A headless browser has no software keyboard. Leave the page at 844px and
+  // change only the metrics/events iOS exposes when the keyboard moves.
+  const setView = (event: "resize" | "scroll", height: number, offsetTop: number) =>
+    page.evaluate(({ event, height, offsetTop }) => {
+      const viewport = window.visualViewport!;
+      Object.defineProperties(viewport, {
+        height: { configurable: true, value: height },
+        offsetTop: { configurable: true, value: offsetTop },
+      });
+      viewport.dispatchEvent(new Event(event));
+    }, { event, height, offsetTop });
+  const expectPanel = (height: number, top: number) =>
+    expect.poll(() => panel.boundingBox()).toMatchObject({ height, y: top });
+
+  await setView("resize", 780, 0);
+  await page.getByTestId("chat-open").click();
+  await expectPanel(780, 0); // read the current size before any subsequent event
+  await setView("resize", 420, 0);
+  await expectPanel(420, 0);
+  await setView("scroll", 420, 90);
+  await expectPanel(420, 90);
+  const expectInputInsidePanel = async () => {
+    const frame = (await panel.boundingBox())!;
+    const input = (await page.getByTestId("chat-input").boundingBox())!;
+    expect(input.y).toBeGreaterThanOrEqual(frame.y);
+    expect(input.y + input.height).toBeLessThanOrEqual(frame.y + frame.height);
+  };
+  await expectInputInsidePanel();
+  await setView("resize", 844, 0); // keyboard dismissed
+  await expectPanel(844, 0);
+
+  // A phone in landscape uses the floating card. Its initial question chips
+  // must scroll with the conversation, not push the input out of the card.
+  await page.setViewportSize({ width: 844, height: 390 });
+  await setView("resize", 200, 80);
+  const card = (await panel.boundingBox())!;
+  expect(card.y).toBeGreaterThanOrEqual(80);
+  expect(card.y + card.height).toBeLessThanOrEqual(280);
+  await expectInputInsidePanel();
+});
+
+test("chat falls back to the dynamic viewport and keeps its desktop card layout", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.evaluate(() => Object.defineProperty(window, "visualViewport", { configurable: true, value: null }));
+  await page.getByTestId("chat-open").click();
+  const panel = page.getByTestId("chat-panel");
+  await expect.poll(() => panel.boundingBox()).toMatchObject({ y: 0, height: 844 });
+  await page.setViewportSize({ width: 390, height: 500 });
+  await expect.poll(() => panel.boundingBox()).toMatchObject({ y: 0, height: 500 });
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await expect.poll(() => panel.boundingBox()).toEqual({ x: 860, y: 260, width: 400, height: 620 });
+});
+
 test("Q&A chatbot panel has no WCAG A/AA violations @a11y", async ({ page }) => {
   await page.getByTestId("chat-open").click();
   await page.getByTestId("chat-input").fill("환불 받고 싶어요");

@@ -205,6 +205,31 @@ button:not(:disabled), a { cursor: pointer; }
 html:lang(ja), html:lang(zh-CN) { line-break: strict; }
 html:lang(ja) body, html:lang(zh-CN) body { word-break: normal; }
 
+/* ChatBot replaces these defaults with the visible viewport while the panel is open. */
+.chat-panel {
+  --chat-view-top: 0px;
+  --chat-view-height: 100dvh;
+  container: chat / size;
+  inset: var(--chat-view-top) 0 auto;
+  height: var(--chat-view-height);
+}
+@media (min-width: 40rem) {
+  .chat-panel {
+    /* Keep the floating card's margin above the visible bottom, not behind the keyboard. */
+    inset: auto 1.25rem calc(100% - var(--chat-view-top) - var(--chat-view-height) + 1.25rem) auto;
+    height: min(620px, calc(var(--chat-view-height) - 6rem));
+    /* In landscape with a keyboard, reclaim the top margin for the header and composer. */
+    min-height: min(18rem, calc(var(--chat-view-height) - 1.25rem));
+  }
+}
+@container chat (max-height: 16rem) {
+  .chat-panel > header { padding-block: 0.25rem; }
+  .chat-composer {
+    gap: 0.25rem;
+    padding-block: 0.25rem calc(0.25rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 /* One connected navigation surface, with responsive internal dividers. */
 .hub-destinations > a:nth-child(even) { border-left: 1px solid #e5e3df; }
 .hub-destinations > a:nth-child(n+3) { border-top: 1px solid #e5e3df; }
