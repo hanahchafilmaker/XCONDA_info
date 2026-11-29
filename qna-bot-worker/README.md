@@ -144,3 +144,25 @@ export async function askXcondaBot(
 3. 허브에 없는 내용으로 질문 → 지어내지 않고 "허브 문서에서 확인되지 않으니 고객센터(cubeberry@cuberry.kr)로 문의" 안내가 나오는지 확인
 4. 같은 IP로 분당 20회 초과 호출 → 429 + BM25 폴백 확인 (필요 시)
 
+### `/ask`는 200인데 `provider`가 `workers-ai`일 때
+
+1. 운영 허브의 **질문하기**에 `무료로 써볼 수 있나요?`를 직접 보냅니다. 개발자 도구 → Network에서 **`POST /ask`**의 Response → `provider`와 응답 헤더 `cf-ray`를 확인합니다. `/health`를 열기만 하면 추론 요청이 나가지 않습니다. 위젯은 관련 글이 충분히 일치할 때만 `/ask`를 보냅니다.
+2. Cloudflare **Workers & Pages → xconda-qna-bot → Observability → Logs**에서 같은 시각의 `qna_provider_failure`를 찾습니다. 브라우저 `cf-ray` 뒤의 `-ICN` 같은 위치 접미사를 뺀 값이 로그의 `rayId`입니다. 실시간으로는 로그인된 계정에서 `cd qna-bot-worker && npx wrangler tail --format pretty`를 먼저 열고 질문을 한 번 보낼 수 있습니다.
+3. 다음은 **예시**입니다. 이 경고는 다음 공급자를 시도하기 전, 실패한 호출마다 한 번씩 남습니다.
+
+   ```json
+   {"event":"qna_provider_failure","rayId":"0123456789abcdef","provider":"claude","errorType":"http_error","upstreamStatus":429}
+   ```
+
+   `upstreamStatus`는 **공급자가 돌려준 HTTP 상태**, `errorType`은 Worker의 고정 분류입니다. HTTP 응답 전에 중단되면 `timeout_or_abort` 또는 `fetch_error`와 `null`이 기록됩니다. 200이어도 JSON을 읽지 못하면 `invalid_json`/`response_read_error`, 답변 텍스트가 없으면 `empty_response`가 될 수 있습니다. 바인딩이 던진 미분류 오류는 `provider_error`이며 HTTP 상태를 추정하지 않습니다. `rayId`가 없다면 실시간 로그를 열고 한 번만 재현해 시각을 맞추세요.
+
+위젯에서 `/ask`를 찾을 수 없으면 아래처럼 공개 문서로 운영 Worker를 **한 번** 직접 호출해 응답 헤더 `cf-ray`와 JSON `provider`를 확인할 수 있습니다. 실제 모델을 호출하며 API 키는 필요 없습니다.
+
+```sh
+curl -siS --max-time 30 'https://xconda-qna-bot.wjwn93.workers.dev/ask' \
+  -H 'Content-Type: application/json' \
+  --data '{"lang":"ko","question":"가입 시 웰컴 크레딧이 지급되나요?","docs":[{"title":"웰컴 크레딧 지급 일시 중단 안내","answer":"신규 가입 웰컴 크레딧 지급을 일시 중단했습니다.","url":"https://hub.xconda.ai/notice/welcome-credit-pause/"}]}'
+```
+
+`httpRequestsAdaptive`의 `edgeResponseStatus: 200`은 백업이 답해도 나옵니다. `originResponseStatus: 0`은 Anthropic 상태 코드가 아닙니다. `/health`에 Claude가 없다면 Claude는 시도하지 않으므로 실패 경고도 없습니다. 이 경고는 배포 **이후**의 요청부터 볼 수 있습니다. 질문·문서·IP·키·원본 오류 본문은 애플리케이션 경고에 넣지 않으며 공개 `/ask` 응답에도 진단 필드를 추가하지 않습니다.
+

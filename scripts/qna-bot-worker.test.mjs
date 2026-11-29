@@ -36,7 +36,16 @@ const SAMPLE_DOCS = [
   },
 ];
 
-test("GET /health 는 설정된 공급자 이름만 노출하고 API 키 값은 절대 포함하지 않는다", async () => {
+function sampleAsk(extraHeaders = {}) {
+  return new Request("https://xconda-qna-bot.example.workers.dev/ask", {
+    method: "POST",
+    headers: { Origin: "https://hub.xconda.ai", "Content-Type": "application/json", ...extraHeaders },
+    body: JSON.stringify({ question: "환불은 어떻게 받나요?", docs: SAMPLE_DOCS, lang: "ko" }),
+  });
+}
+
+test("GET /health 는 설정된 공급자 이름만 노출하고 API 키 값은 절대 포함하지 않는다", async (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
   const secretGemini = "AIzaSy-DO-NOT-LEAK";
   const secretGroq = "gsk_DO_NOT_LEAK";
   const res = await worker.fetch(
@@ -52,6 +61,7 @@ test("GET /health 는 설정된 공급자 이름만 노출하고 API 키 값은 
   const data = JSON.parse(text);
   assert.equal(data.ok, true);
   assert.deepEqual(data.providers, ["gemini", "groq"]);
+  assert.equal(warn.mock.callCount(), 0);
 });
 
 test("허용되지 않은 외부 Origin 의 POST 호출은 403 으로 차단한다", async () => {
@@ -86,8 +96,9 @@ test("참고 문서 URL 은 hub.xconda.ai / xconda.ai 외 외부 주소를 제�
   assert.equal(checked.docs[0].url, "");
 });
 
-test("Gemini 가 429 한도 초과를 반환하면 Groq → Workers AI 순서로 자동 폴백한다", async () => {
+test("Gemini 가 429 한도 초과를 반환하면 Groq → Workers AI 순서로 자동 폴백한다", async (t) => {
   resetRateLimitsForTest();
+  const warn = t.mock.method(console, "warn", () => {});
   const calls = [];
   const fakeFetch = async (url, init) => {
     calls.push({ url: String(url), headers: init?.headers });
@@ -136,24 +147,62 @@ test("Gemini 가 429 한도 초과를 반환하면 Groq → Workers AI 순서로
   assert.match(body.answer, /7일 이내/);
   assert.equal(body.sources.length, 1);
   assert.equal(calls.length, 3, "Gemini → Groq → Workers AI 순으로 호출되어야 합니다");
+  assert.deepEqual(warn.mock.calls.map(c => c.arguments), [
+    [{ event: "qna_provider_failure", rayId: null, provider: "gemini", errorType: "http_error", upstreamStatus: 429 }],
+    [{ event: "qna_provider_failure", rayId: null, provider: "groq", errorType: "http_error", upstreamStatus: 503 }],
+  ]);
 });
 
-test("모든 공급자가 실패하면 프런트엔드가 즉시 BM25 로 폴백하도록 503 을 돌려준다", async () => {
-  resetRateLimitsForTest();
-  const fakeFetch = async () => new Response("Rate limit", { status: 429 });
-  const res = await worker.fetch(
-    new Request("https://xconda-qna-bot.example.workers.dev/ask", {
-      method: "POST",
-      headers: { Origin: "https://hub.xconda.ai", "Content-Type": "application/json" },
-      body: JSON.stringify({ question: "환불 방법", docs: SAMPLE_DOCS }),
-    }),
-    { GROQ_API_KEY: "groq-secret" },
-    undefined,
-    fakeFetch,
-  );
+test("모든 공급자가 실패하면 시도별 안전한 경고를 남기고 기존 503 + bm25 응답만 반환한다", async (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  const res = await worker.fetch(sampleAsk({ "CF-Ray": "private header value" }), {
+    ANTHROPIC_API_KEY: "fake-secret",
+    AI: { run: async () => { throw new Error("private binding error with input and key"); } },
+  }, undefined, async () => new Response("private error body", { status: 429 }));
   assert.equal(res.status, 503);
-  const body = await res.json();
-  assert.equal(body.fallback, "bm25");
+  assert.deepEqual(await res.json(), { error: "llm_unavailable", fallback: "bm25", reason: "all_providers_failed" });
+  assert.deepEqual(warn.mock.calls.map(c => c.arguments), [
+    [{ event: "qna_provider_failure", rayId: null, provider: "claude", errorType: "http_error", upstreamStatus: 429 }],
+    [{ event: "qna_provider_failure", rayId: null, provider: "workers-ai", errorType: "provider_error", upstreamStatus: null }],
+  ]);
+});
+
+test("Claude → Workers AI: 실제 실패 유형·HTTP 상태를 경고에만 남긴다", async (t) => {
+  const cases = [
+    ["http_error", 401, () => new Response("private upstream error", { status: 401 })],
+    ["timeout_or_abort", null, () => { throw new DOMException("private details", "AbortError"); }],
+    ["fetch_error", null, () => { throw new TypeError("private URL or key"); }],
+    ["invalid_json", 200, () => new Response("private invalid JSON")],
+    ["response_read_error", 200, () => new Response(new ReadableStream({
+      start(stream) { stream.error(new Error("private stream error")); },
+    }))],
+    ["empty_response", 200, () => Response.json({ content: [] })],
+  ];
+  for (const [errorType, upstreamStatus, upstream] of cases) {
+    await t.test(errorType, async (t) => {
+      const warn = t.mock.method(console, "warn", () => {});
+      const res = await worker.fetch(sampleAsk({ "CF-Ray": "0123456789ABCDEF-ICN", "CF-Connecting-IP": "192.0.2.25" }), {
+        ANTHROPIC_API_KEY: "fake-secret",
+        AI: { run: async () => ({ response: "백업 답변" }) },
+      }, undefined, upstream);
+      assert.equal(res.status, 200);
+      const body = await res.json();
+      assert.equal(body.provider, "workers-ai");
+      assert.deepEqual(Object.keys(body).sort(), ["answer", "model", "provider", "sources"]);
+      assert.deepEqual(warn.mock.calls.map(c => c.arguments), [[{
+        event: "qna_provider_failure", provider: "claude", rayId: "0123456789abcdef", errorType, upstreamStatus,
+      }]]);
+    });
+  }
+});
+
+test("Claude가 직접 답하면 공급자 실패 경고를 남기지 않는다", async (t) => {
+  const warn = t.mock.method(console, "warn", () => {});
+  const res = await worker.fetch(sampleAsk(), { ANTHROPIC_API_KEY: "fake-secret" }, undefined,
+    async () => Response.json({ content: [{ type: "text", text: "문서에 근거한 답변" }] }));
+  assert.equal(res.status, 200);
+  assert.equal((await res.json()).provider, "claude");
+  assert.equal(warn.mock.callCount(), 0);
 });
 
 test("분당 요청 한도를 넘긴 IP 는 429 와 Retry-After 헤더를 받는다", async () => {
@@ -239,8 +288,16 @@ test("wrangler.toml: Claude가 첫 공급자이고 Workers AI 백업 바인딩�
   assert.equal(order.split(",")[0], "claude");
 });
 
-test("키 없이 Workers AI 만 있어도 답하고, 하루 한도를 넘기면 503 + bm25 폴백을 알린다", async () => {
+test("Wrangler는 경고를 저장하되 요청마다 호출 로그를 수집하지 않는다", () => {
+  const toml = fs.readFileSync(path.join(ROOT, "qna-bot-worker/wrangler.toml"), "utf8");
+  const logs = toml.split("[observability.logs]")[1]?.split(/^\[/m)[0] ?? "";
+  assert.match(logs, /^enabled = true$/m);
+  assert.match(logs, /^invocation_logs = false$/m);
+});
+
+test("키 없이 Workers AI 만 있어도 답하고, 하루 한도를 넘기면 503 + bm25 폴백을 알린다", async (t) => {
   resetRateLimitsForTest();
+  const warn = t.mock.method(console, "warn", () => {});
   const req = () =>
     new Request("https://xconda-qna-bot.example.workers.dev/ask", {
       method: "POST",
@@ -252,6 +309,7 @@ test("키 없이 Workers AI 만 있어도 답하고, 하루 한도를 넘기면 
   const ok = await worker.fetch(req(), { ...order, AI: { run: async () => ({ response: "7일 이내 미사용이면 환불됩니다." }) } });
   assert.equal(ok.status, 200);
   assert.equal((await ok.json()).provider, "workers-ai");
+  assert.equal(warn.mock.callCount(), 0); // 설정하지 않아 시도조차 안 한 공급자는 실패가 아니다.
 
   const quota = await worker.fetch(req(), {
     ...order,

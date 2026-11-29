@@ -19,6 +19,11 @@ workers_dev = true
 [ai]
 binding = "AI"
 
+# 공급자 실패 시의 구조화된 경고를 Workers Logs에 보관한다. 요청별 자동 호출 로그는 끈다.
+[observability.logs]
+enabled = true
+invocation_logs = false
+
 [vars]
 # 브라우저 호출을 허용할 출처 (쉼표 구분)
 ALLOW_ORIGINS = "https://hub.xconda.ai,https://www.xconda.ai,http://localhost:5173,http://127.0.0.1:5173"

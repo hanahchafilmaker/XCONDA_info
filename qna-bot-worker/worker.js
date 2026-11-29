@@ -255,13 +255,39 @@ export function configuredProviders(env) {
   return available;
 }
 
+// 고정된 분류와 실제 HTTP 상태만 전달한다. 공급자 오류 메시지에는 입력이나 키가 섞일 수 있다.
+class ProviderFailure extends Error {
+  constructor(errorType, upstreamStatus = null) {
+    super(errorType);
+    this.errorType = errorType;
+    this.upstreamStatus = Number.isInteger(upstreamStatus) && upstreamStatus >= 100 && upstreamStatus <= 599 ? upstreamStatus : null;
+  }
+}
+
+function wasAborted(err) {
+  return err?.name === "AbortError" || err?.name === "TimeoutError";
+}
+
 async function fetchWithTimeout(url, init, timeoutMs, fetchImpl = fetch) {
   const ctrl = new AbortController();
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   try {
     return await fetchImpl(url, { ...init, signal: ctrl.signal });
+  } catch (err) {
+    throw new ProviderFailure(ctrl.signal.aborted || wasAborted(err) ? "timeout_or_abort" : "fetch_error");
   } finally {
     clearTimeout(timer);
+  }
+}
+
+async function readProviderJson(res) {
+  // HTTP 오류 본문을 읽거나 기다리지 않고 바로 백업으로 넘어간다.
+  if (!res.ok) throw new ProviderFailure("http_error", res.status);
+  try {
+    return await res.json();
+  } catch (err) {
+    if (wasAborted(err)) throw new ProviderFailure("timeout_or_abort", res.status);
+    throw new ProviderFailure(err instanceof SyntaxError ? "invalid_json" : "response_read_error", res.status);
   }
 }
 
@@ -288,10 +314,7 @@ async function callClaude({ system, user }, env, fetchImpl) {
     PROVIDER_TIMEOUT_MS,
     fetchImpl,
   );
-  if (!res.ok) {
-    throw new Error(`claude_${res.status}`);
-  }
-  const data = await res.json();
+  const data = await readProviderJson(res);
   const blocks = data?.content;
   const text = Array.isArray(blocks)
     ? blocks
@@ -300,7 +323,7 @@ async function callClaude({ system, user }, env, fetchImpl) {
         .join("")
         .trim()
     : "";
-  if (!text) throw new Error("claude_empty");
+  if (!text) throw new ProviderFailure("empty_response", res.status);
   return { answer: text, provider: "claude", model };
 }
 
@@ -327,13 +350,10 @@ async function callGemini({ system, user }, env, fetchImpl) {
     PROVIDER_TIMEOUT_MS,
     fetchImpl,
   );
-  if (!res.ok) {
-    throw new Error(`gemini_${res.status}`);
-  }
-  const data = await res.json();
+  const data = await readProviderJson(res);
   const parts = data?.candidates?.[0]?.content?.parts;
   const text = Array.isArray(parts) ? parts.map((p) => p?.text || "").join("").trim() : "";
-  if (!text) throw new Error("gemini_empty");
+  if (!text) throw new ProviderFailure("empty_response", res.status);
   return { answer: text, provider: "gemini", model };
 }
 
@@ -360,12 +380,9 @@ async function callGroq({ system, user }, env, fetchImpl) {
     PROVIDER_TIMEOUT_MS,
     fetchImpl,
   );
-  if (!res.ok) {
-    throw new Error(`groq_${res.status}`);
-  }
-  const data = await res.json();
+  const data = await readProviderJson(res);
   const text = String(data?.choices?.[0]?.message?.content ?? "").trim();
-  if (!text) throw new Error("groq_empty");
+  if (!text) throw new ProviderFailure("empty_response", res.status);
   return { answer: text, provider: "groq", model };
 }
 
@@ -382,11 +399,11 @@ async function callWorkersAi({ system, user }, env) {
   const text = String(
     result?.response ?? result?.choices?.[0]?.message?.content ?? "",
   ).trim();
-  if (!text) throw new Error("workers_ai_empty");
+  if (!text) throw new ProviderFailure("empty_response");
   return { answer: text, provider: "workers-ai", model };
 }
 
-export async function generateAnswer(messages, env, fetchImpl = fetch) {
+export async function generateAnswer(messages, env, fetchImpl = fetch, cfRay = null) {
   const providers = configuredProviders(env);
   if (providers.length === 0) {
     return { ok: false, reason: "no_provider_configured", tried: [] };
@@ -408,7 +425,15 @@ export async function generateAnswer(messages, env, fetchImpl = fetch) {
         return { ok: true, ...(await callWorkersAi(messages, env)), tried };
       }
     } catch (err) {
-      tried.push({ provider, error: err instanceof Error ? err.message : String(err) });
+      const failure = {
+        provider,
+        errorType: err instanceof ProviderFailure ? err.errorType : "provider_error",
+        upstreamStatus: err instanceof ProviderFailure ? err.upstreamStatus : null,
+      };
+      tried.push(failure);
+      // Edge 로그의 rayName과 연결할 16자리 ID만 허용한다 (브라우저 CF-Ray의 -ICN 등은 제외).
+      const rayId = /^([0-9a-f]{16})(?:-[a-z]{3})?$/i.exec(cfRay ?? "")?.[1].toLowerCase() ?? null;
+      console.warn({ event: "qna_provider_failure", rayId, ...failure });
     }
   }
   return { ok: false, reason: "all_providers_failed", tried };
@@ -477,7 +502,7 @@ export default {
     }
 
     const messages = buildMessages(parsed.question, parsed.docs, parsed.lang);
-    const result = await generateAnswer(messages, env, fetchImpl);
+    const result = await generateAnswer(messages, env, fetchImpl, request.headers.get("CF-Ray"));
     if (!result.ok) {
       return jsonResponse(
         {
