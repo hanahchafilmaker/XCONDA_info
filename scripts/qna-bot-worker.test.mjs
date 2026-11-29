@@ -43,7 +43,7 @@ test("GET /health 는 설정된 공급자 이름만 노출하고 API 키 값은 
     new Request("https://xconda-qna-bot.example.workers.dev/health", {
       headers: { Origin: "https://hub.xconda.ai" },
     }),
-    { GEMINI_API_KEY: secretGemini, GROQ_API_KEY: secretGroq },
+    { PROVIDER_ORDER: "gemini,groq", GEMINI_API_KEY: secretGemini, GROQ_API_KEY: secretGroq },
   );
   assert.equal(res.status, 200);
   const text = await res.text();
@@ -104,6 +104,7 @@ test("Gemini 가 429 한도 초과를 반환하면 Groq → Workers AI 순서로
   };
 
   const env = {
+    PROVIDER_ORDER: "gemini,groq,workers-ai",
     GEMINI_API_KEY: "gemini-secret",
     GROQ_API_KEY: "groq-secret",
     AI: {
@@ -226,13 +227,13 @@ test("단독 프로토타입 HTML 은 BM25 검색과 API 실패 시 자동 폴�
   dom.window.close();
 });
 
-/* ---------------- Workers AI 를 기본 공급자로 쓰는 배포 설정 (2026-11-27) ---------------- */
+/* ---------------- Claude 우선 · Workers AI 백업 배포 설정 ---------------- */
 
-test("wrangler.toml: Workers AI 바인딩이 켜져 있고 가장 먼저 호출된다", () => {
+test("wrangler.toml: Claude가 첫 공급자이고 Workers AI 백업 바인딩이 켜져 있다", () => {
   const toml = fs.readFileSync(path.join(ROOT, "qna-bot-worker/wrangler.toml"), "utf8");
   assert.match(toml, /^\[ai\]\s*\nbinding = "AI"/m, "[ai] binding 이 주석 처리되어 있으면 Workers AI 를 쓸 수 없습니다");
   const order = /^PROVIDER_ORDER = "([^"]+)"/m.exec(toml)?.[1] ?? "";
-  assert.equal(order.split(",")[0], "workers-ai");
+  assert.equal(order.split(",")[0], "claude");
 });
 
 test("키 없이 Workers AI 만 있어도 답하고, 하루 한도를 넘기면 503 + bm25 폴백을 알린다", async () => {
