@@ -153,7 +153,7 @@ function addCurrentBanner(doc, lang, slug) {
   link.target = "_blank";
   link.rel = "noopener noreferrer";
   link.setAttribute("style", "color:#2456b8;font-weight:600");
-  link.textContent = "2026-11-18 현재판을 이 사이트에서 열기 ↗";
+  link.textContent = `${DRIVE.updated} 현재판을 이 사이트에서 열기 ↗`;
   banner.append(link);
   const nav = doc.querySelector(".xconda-manual-nav");
   if (nav) nav.after(banner);

@@ -1,4 +1,4 @@
-/* Exercise the built app: the 2026-11-18 current guides are inline same-origin assets. */
+/* Exercise the built app: the current guides are inline same-origin assets. */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -76,7 +76,7 @@ const noLegacyGuideControls = (doc, where) => {
 };
 
 expect(slugs.length === 19, `expected 19 tools, got ${slugs.length}`);
-expect(CURRENT_COUNT.docs === 96 && CURRENT_COUNT.videos === 65, `unexpected catalogue counts: ${JSON.stringify(CURRENT_COUNT)}`);
+expect(CURRENT_COUNT.docs === 96 && CURRENT_COUNT.videos === 63, `unexpected catalogue counts: ${JSON.stringify(CURRENT_COUNT)}`);
 const cases = [
   { target: "ko", key: "ko" },
   { target: "en", key: "en" },
@@ -91,7 +91,7 @@ for (const { target } of cases) {
   const buttons = [...doc.querySelectorAll("#guides nav ul li button")];
   expect(buttons.length === slugs.length, `${target}: tool list mismatch (${buttons.length})`);
   expect(q("#guides")?.getAttribute("data-current-guide-count") === "96", `${target}: expected 96 current docs`);
-  expect(q("#guides")?.getAttribute("data-current-video-count") === "65", `${target}: expected 65 current videos`);
+  expect(q("#guides")?.getAttribute("data-current-video-count") === "63", `${target}: expected 63 current videos`);
   noLegacyGuideControls(doc, target);
   noDrive(doc, target);
 
@@ -115,6 +115,21 @@ for (const { target } of cases) {
     expect(article.querySelectorAll("button[aria-haspopup='dialog']").length === 1, `${target}: ${slug} detail area contains unexpected dialog controls`);
   }
   expect(popups.length === 0, `${target}: a guide unexpectedly opened a new window`);
+
+  // Updated 17_Turn (1080p) video opens cleanly in the in-page popup.
+  click(window, buttons[slugs.indexOf("turn")]);
+  await wait(20);
+  const turnTrigger = q("#guides article[data-current-guide-slug='turn'] button[data-guide-video-button='turn']");
+  expect(!!turnTrigger, `${target}: turn video popup button is missing`);
+  click(window, turnTrigger);
+  await wait(150);
+  const turnVideoDialog = q("[data-guide-video-dialog]");
+  expect(!!turnVideoDialog, `${target}: turn video popup did not open`);
+  const turnPopupVideo = turnVideoDialog.querySelector("video[data-guide-video='turn']");
+  expect(!!turnPopupVideo, `${target}: turn popup video is missing`);
+  expect(turnPopupVideo.getAttribute("src") === videoUrl(base, target, "turn"), `${target}: turn popup video URL is wrong: ${turnPopupVideo.getAttribute("src")}`);
+  click(window, turnVideoDialog.querySelector("[data-guide-video-close]"));
+  await eventually(() => !q("[data-guide-video-dialog]"), `${target}: turn video popup did not close`);
 
   // Guide video opens as an in-page popup (same-origin MP4, no new window) and closes cleanly.
   click(window, buttons[slugs.indexOf("flexboard")]);
@@ -166,7 +181,7 @@ for (const { target } of cases) {
   expect(sharedModal?.querySelector("video[data-tool-video='directors-cut']")?.getAttribute("src") === videoUrl(base, target, "directors-cut"), `${target}: shared/reloaded video does not reopen`);
   expect(reopened.errors.length === 0, `${target}: shared guide runtime error: ${reopened.errors.join("; ")}`);
   reopened.window.close();
-  console.log(`✔ ${target}: 19 inline current guides, 96 docs / 65 videos, inline video and reload`);
+  console.log(`✔ ${target}: 19 inline current guides, 96 docs / 63 videos, inline video and reload`);
 }
 
 // A direct Notion article stays an article; a shared tool dialog adds the current

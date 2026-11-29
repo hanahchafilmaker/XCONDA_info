@@ -211,7 +211,7 @@ test("neutral editorial home: search form, five destinations and featured guide 
   await page.keyboard.press("Escape");
   const featured = page.locator("[data-featured-guide]");
   await featured.click();
-  // 2026-11-18 현재판은 같은 출처 정적 자산이라 모달 안에서 바로 읽고 재생합니다.
+  // 현재판은 같은 출처 정적 자산이라 모달 안에서 바로 읽고 재생합니다.
   const dialog = page.locator('[role="dialog"][aria-modal="true"]');
   await expect(dialog.locator('iframe[data-html-guide="flexboard"]')).toHaveAttribute(
     "src",

@@ -671,7 +671,7 @@ Slack `#all-cuberry-mhw`(2026-11-26~27)에서 **이진서 대표가 도메인·�
 |---|---|---|
 | 1 | **GitHub `schedule`이 정시 실행을 보장하지 않음** (실측 2~8시간 간격) | 외부 스케줄러 → `workflow_dispatch` 5~10분 호출로 우회 중. 스케줄러/토큰 만료 시 수 시간 지연으로 **되돌아감** |
 | 2 | **무료 공개 프록시 `notion-api.splitbee.io`의 `/table` 경로가 500** | 서버 스냅샷 방식으로 전환 완료. 프록시는 보조 수단(8초 타임아웃)으로만 사용 |
-| 3 | ~~**Google Drive 영상의 CSP 차단** (`frame-ancestors`) — 서버에서 우회 불가~~ | **2026-11-18 해결**: 현재판 HTML 96개·MP4 65편을 `assets/guides/current/` 로 sanitize해 같은 출처에서 제공합니다. 앱·모달은 `<iframe>`/`<video>`로 페이지 안에서 열고, Drive `/view`·`/preview` 링크는 쓰지 않습니다 |
+| 3 | ~~**Google Drive 영상의 CSP 차단** (`frame-ancestors`) — 서버에서 우회 불가~~ | **2026-11-18 해결 · 2026-11-29 영상 재매핑**: 현재판 HTML 96개·활성 MP4 63편을 `assets/guides/current/` 로 sanitize해 같은 출처에서 제공합니다(`17_Turn` 1080p KO/EN 교체, `25_Workspace_EN` 실파일 ID 갱신, `20_Turn_Video` 구본 제거·재제작 대기). 앱·모달은 `<iframe>`/`<video>`로 페이지 안에서 열고, Drive `/view`·`/preview` 링크는 쓰지 않습니다 |
 | 4 | `scripts/notion-snapshot.mjs`가 **Notion 비공개 API**(`www.notion.so/api/v3`)에 의존 | 공식 지원 API가 아님 → 노션이 바꾸면 동기화가 깨질 수 있는 **단일 취약점**. 증상: 스냅샷 실패, Summary에 HTTP 오류 |
 | 5 | 표(데이터베이스)를 **2개까지만** 읽음 (메인 표 + 허브 Q&A 표) | 그 밖의 표는 무시됨 → `NOTION_DATABASE_ID` · `NOTION_FAQ_DATABASE_ID`(뷰) · `NOTION_FAQ_DATA_SOURCE_ID`(데이터 소스)로 지정하거나 표를 합치기 |
 | 6 | 노션에 직접 업로드한 이미지의 서명 URL은 약 1시간 후 만료 | 만료되지 않는 notion.so 프록시 주소로 변환(`fields.js` `signNotionImage`) + `coverFallback`. 장기 노출 커버는 외부 URL 권장 |

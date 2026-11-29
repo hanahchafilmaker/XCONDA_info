@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-18",
+  "updated": "2026-11-29",
   "docs": [
     {
       "no": "01",
@@ -768,16 +768,6 @@
       "no": "19",
       "lang": "en",
       "path": "assets/guides/current/video/19_en.mp4"
-    },
-    {
-      "no": "20",
-      "lang": "ko",
-      "path": "assets/guides/current/video/20_ko.mp4"
-    },
-    {
-      "no": "20",
-      "lang": "en",
-      "path": "assets/guides/current/video/20_en.mp4"
     },
     {
       "no": "21",

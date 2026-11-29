@@ -2,6 +2,11 @@ import { useMemo, useState } from "react";
 import { Play } from "lucide-react";
 import { cn } from "../utils/cn";
 import { TOOLS, TOOL_GROUPS } from "../content/tools";
+import {
+  CURRENT_GUIDE_DOCUMENT_COUNT,
+  CURRENT_GUIDE_VIDEO_COUNT,
+  DRIVE_GUIDE_UPDATED,
+} from "../content/driveGuides";
 import { htmlGuideUrl } from "../content/htmlGuides";
 import { getToolVideo } from "../content/toolVideos";
 import { groupLabel, localizeTool, useLang } from "../i18n";
@@ -39,8 +44,8 @@ export default function Guides() {
   return (
     <section
       id="guides"
-      data-current-guide-count="96"
-      data-current-video-count="65"
+      data-current-guide-count={CURRENT_GUIDE_DOCUMENT_COUNT}
+      data-current-video-count={CURRENT_GUIDE_VIDEO_COUNT}
       className="scroll-mt-20 border-t border-black/[0.06] py-14 sm:py-20"
     >
       <div className="shell">
@@ -98,7 +103,7 @@ export default function Guides() {
             ))}
           </div>
 
-          {/* The whole tool detail is the sanitized 2026-11-18 current HTML. */}
+          {/* The whole tool detail is the sanitized current HTML. */}
           <article
             key={active.slug}
             data-current-guide-slug={active.slug}
@@ -128,7 +133,7 @@ export default function Guides() {
                 key={guideUrl}
                 data-html-guide={active.slug}
                 src={guideUrl}
-                title={`${active.name} — 2026-11-18 current guide`}
+                title={`${active.name} — ${DRIVE_GUIDE_UPDATED} current guide`}
                 aria-label={`${active.name} 현재 가이드`}
                 loading="lazy"
                 referrerPolicy="no-referrer"

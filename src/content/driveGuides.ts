@@ -2,7 +2,7 @@ import raw from "./driveGuides.json";
 import type { Lang } from "../i18n/dict";
 
 /**
- * Single catalogue for the 2026-11-18 current Drive set.
+ * Single catalogue for the current Drive set (`driveGuides.json`).
  *
  * The JSON keeps the source file IDs for provenance. Public pages use the
  * sanitized HTML and playable MP4s in `assets/guides/current/` instead of
@@ -30,7 +30,7 @@ type Catalog = {
   updated: string;
   sourceFolder: string;
   note: string;
-  indexes: Record<string, string>;
+  indexes: Record<string, string | null>;
   docs: DriveDoc[];
   videos: DriveVideo[];
   extraVideos: DriveVideo[];
