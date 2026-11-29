@@ -1,13 +1,17 @@
 /**
- * XCONDA허브 · Q&A 도우미 무료 LLM 프록시 (Cloudflare Worker)
+ * XCONDA허브 · Q&A 도우미 Claude LLM 프록시 (Cloudflare Worker)
  * ---------------------------------------------------------------
- * 정적 사이트(hub.xconda.ai)에 API 키를 노출하지 않고 무료 LLM 티어를 연결합니다.
+ * 정적 사이트(hub.xconda.ai)에 API 키를 노출하지 않고 Claude API를 연결합니다.
+ * 브라우저가 BM25로 고른 허브 문서만 근거로 Claude가 답합니다.
  * 설정된 공급자 순서대로 호출하며, 한도 초과(429)·장애 시 다음 공급자로 자동 전환합니다.
  *
- * 지원 공급자 (하나만 설정해도 동작, 여러 개 설정 시 자동 폴백)
- *   1) Google Gemini (AI Studio 무료 티어) : secret `GEMINI_API_KEY`
- *   2) Groq (무료 티어, 초고속 응답)        : secret `GROQ_API_KEY`
- *   3) Cloudflare Workers AI (일 10k Neurons): `wrangler.toml` 의 `[ai] binding = "AI"`
+ * 기본 공급자
+ *   Claude (Anthropic 유료 API) : secret `ANTHROPIC_API_KEY` — `wrangler secret put` 으로 등록
+ *   (백업용으로 기존 Gemini·Groq·Workers AI 함수도 남아 있습니다. PROVIDER_ORDER만 바꾸면 씁니다.)
+ *
+ * 사용량 제한
+ *   - IP 당 분당 최대 질문 수 (RATE_LIMIT_RPM, 기본 20)
+ *   - 일일 총량 상한 (KV 바인딩 QNA_QUOTA가 있을 때만 적용: DAILY_LIMIT 기본 500, DAILY_LIMIT_PER_IP 기본 50)
  *
  * 라우트
  *   GET  /health  → 연결된 공급자 이름 목록 확인 (키 값은 노출하지 않음)
@@ -26,6 +30,7 @@ const DEFAULT_ALLOW_ORIGINS = [
 ];
 
 const DEFAULT_MODELS = {
+  claude: "claude-haiku-5-5",
   gemini: "gemini-2.5-flash",
   groq: "openai/gpt-oss-120b",
   "workers-ai": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
@@ -65,6 +70,56 @@ export function checkRateLimit(ip, rpmLimit = 20, now = Date.now()) {
 
 export function resetRateLimitsForTest() {
   ipBuckets.clear();
+}
+
+/** 일일 총량 상한 (Cloudflare KV 바인딩 QNA_QUOTA가 있을 때만 적용) */
+export function quotaDayString(now = new Date()) {
+  return now.toISOString().slice(0, 10); // UTC 기준 YYYY-MM-DD — 한국 오전 9시(UTC 0시)에 초기화
+}
+
+function quotaLimit(env, name, fallback) {
+  const v = Number(env?.[name]);
+  return Number.isFinite(v) && v > 0 ? v : fallback;
+}
+
+export async function checkDailyQuota(env, ip, now = new Date()) {
+  const kv = env?.QNA_QUOTA;
+  if (!kv || typeof kv.get !== "function") return { allowed: true, skipped: true };
+  try {
+    const day = quotaDayString(now);
+    const total = Number((await kv.get(`usage:${day}`)) ?? 0) || 0;
+    if (total >= quotaLimit(env, "DAILY_LIMIT", 500)) {
+      return { allowed: false, reason: "daily_limit" };
+    }
+    if (ip) {
+      const perIp = Number((await kv.get(`usage:${day}:ip:${ip}`)) ?? 0) || 0;
+      if (perIp >= quotaLimit(env, "DAILY_LIMIT_PER_IP", 50)) {
+        return { allowed: false, reason: "daily_limit_per_ip" };
+      }
+    }
+    return { allowed: true };
+  } catch {
+    return { allowed: true, skipped: true }; // KV 오류 시 상한 검사를 건너뛰고 진행
+  }
+}
+
+export async function recordDailyQuota(env, ip, now = new Date()) {
+  const kv = env?.QNA_QUOTA;
+  if (!kv || typeof kv.get !== "function" || typeof kv.put !== "function") return;
+  try {
+    const day = quotaDayString(now);
+    const ttl = 2 * 24 * 60 * 60; // 키는 이틀 뒤 만료
+    const totalKey = `usage:${day}`;
+    const total = (Number((await kv.get(totalKey)) ?? 0) || 0) + 1;
+    await kv.put(totalKey, String(total), { expirationTtl: ttl });
+    if (ip) {
+      const ipKey = `usage:${day}:ip:${ip}`;
+      const perIp = (Number((await kv.get(ipKey)) ?? 0) || 0) + 1;
+      await kv.put(ipKey, String(perIp), { expirationTtl: ttl });
+    }
+  } catch {
+    /* KV 기록 실패는 무시 — 상한 검사가 챗봇을 막지 않음 */
+  }
 }
 
 export function resolveCors(request, env) {
@@ -185,14 +240,15 @@ export function buildMessages(question, docs, lang = "ko") {
 }
 
 export function configuredProviders(env) {
-  const order = (env?.PROVIDER_ORDER || "gemini,groq,workers-ai")
+  const order = (env?.PROVIDER_ORDER || "claude")
     .split(",")
     .map((s) => s.trim().toLowerCase())
     .filter(Boolean);
 
   const available = [];
   for (const name of order) {
-    if (name === "gemini" && env?.GEMINI_API_KEY) available.push("gemini");
+    if (name === "claude" && env?.ANTHROPIC_API_KEY) available.push("claude");
+    else if (name === "gemini" && env?.GEMINI_API_KEY) available.push("gemini");
     else if (name === "groq" && env?.GROQ_API_KEY) available.push("groq");
     else if (name === "workers-ai" && env?.AI && typeof env.AI.run === "function") available.push("workers-ai");
   }
@@ -207,6 +263,44 @@ async function fetchWithTimeout(url, init, timeoutMs, fetchImpl = fetch) {
   } finally {
     clearTimeout(timer);
   }
+}
+
+async function callClaude({ system, user }, env, fetchImpl) {
+  const model = env.CLAUDE_MODEL || DEFAULT_MODELS.claude;
+  const res = await fetchWithTimeout(
+    "https://api.anthropic.com/v1/messages",
+    {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        "x-api-key": env.ANTHROPIC_API_KEY,
+        "anthropic-version": "2023-06-01",
+      },
+      body: JSON.stringify({
+        model,
+        max_tokens: 700,
+        temperature: 0.2,
+        system,
+        messages: [{ role: "user", content: user }],
+      }),
+    },
+    PROVIDER_TIMEOUT_MS,
+    fetchImpl,
+  );
+  if (!res.ok) {
+    throw new Error(`claude_${res.status}`);
+  }
+  const data = await res.json();
+  const blocks = data?.content;
+  const text = Array.isArray(blocks)
+    ? blocks
+        .filter((b) => b?.type === "text")
+        .map((b) => b?.text || "")
+        .join("")
+        .trim()
+    : "";
+  if (!text) throw new Error("claude_empty");
+  return { answer: text, provider: "claude", model };
 }
 
 async function callGemini({ system, user }, env, fetchImpl) {
@@ -300,6 +394,9 @@ export async function generateAnswer(messages, env, fetchImpl = fetch) {
   const tried = [];
   for (const provider of providers) {
     try {
+      if (provider === "claude") {
+        return { ok: true, ...(await callClaude(messages, env, fetchImpl)), tried };
+      }
       if (provider === "gemini") {
         return { ok: true, ...(await callGemini(messages, env, fetchImpl)), tried };
       }
@@ -368,6 +465,16 @@ export default {
       return jsonResponse({ error: parsed.error, message: parsed.message }, 400, cors.headers);
     }
 
+    // 일일 총량 상한 (KV 바인딩이 없으면 건너뜀)
+    const quota = await checkDailyQuota(env, clientIp);
+    if (!quota.allowed) {
+      return jsonResponse(
+        { error: "daily_limit", fallback: "bm25", reason: quota.reason },
+        503,
+        cors.headers,
+      );
+    }
+
     const messages = buildMessages(parsed.question, parsed.docs, parsed.lang);
     const result = await generateAnswer(messages, env, fetchImpl);
     if (!result.ok) {
@@ -381,6 +488,8 @@ export default {
         cors.headers,
       );
     }
+
+    await recordDailyQuota(env, clientIp);
 
     return jsonResponse(
       {

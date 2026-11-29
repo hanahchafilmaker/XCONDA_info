@@ -1,63 +1,72 @@
-# XCONDA Q&A 도우미 · 무료 LLM 프록시 Worker (`qna-bot-worker`)
+# XCONDA Q&A 도우미 · Claude LLM 프록시 Worker (`qna-bot-worker`)
 
-정적 사이트(`hub.xconda.ai`)에서 API 키 노출 없이 **무료 LLM 티어**를 연결하기 위한 Cloudflare Worker입니다.
+정적 사이트(`hub.xconda.ai`)에서 API 키 노출 없이 **Claude API**를 연결하기 위한 Cloudflare Worker입니다.
 
-브라우저의 **BM25 검색으로 관련 허브 문서 상위 3~4건만 먼저 추려 전달**하고, Worker가 무료 LLM으로 자연스러운 답변을 요약해 돌려줍니다. 일일 한도 초과(`429`)나 네트워크 장애가 나면 다음 무료 공급자로 자동 전환하며, 모든 공급자가 막히더라도 프런트엔드가 기존 **BM25 원문 카드 답변**으로 즉시 폴백합니다.
-
----
-
-## 0. Cloudflare Workers AI 만으로 켜기 (2026-11-27 기본 설정 · API 키 필요 없음)
-
-`wrangler.toml` 에 `[ai] binding = "AI"` 가 켜져 있고 `PROVIDER_ORDER` 첫 번째가 `workers-ai` 입니다. 외부 키 없이 Cloudflare 계정의 무료 한도(하루 10,000 Neurons, 매일 UTC 0시 = 한국 오전 9시 초기화)로 답합니다.
-
-```bash
-cd qna-bot-worker
-npx wrangler login     # 처음 한 번: 브라우저가 열리면 Cloudflare 계정으로 로그인 → Allow
-npx wrangler deploy    # 끝에 https://xconda-qna-bot.<내계정>.workers.dev 주소가 나옵니다
-curl https://xconda-qna-bot.<내계정>.workers.dev/health   # {"ok":true,...,"providers":["workers-ai"]}
-```
-
-허브 챗봇과 연결: `src/content/qnaAi.ts` 의 `QNA_AI_ENDPOINT` 에 위 주소를 적고 main 에 합치면 끝입니다.
-합치기 전에 내 브라우저에서만 먼저 시험하려면 허브를 열고 개발자 도구 Console 에
-`localStorage.setItem("xconda-qna-ai-endpoint", "https://xconda-qna-bot.<내계정>.workers.dev")` 를 입력한 뒤 새로고침하세요 (지우기: `localStorage.removeItem("xconda-qna-ai-endpoint")`).
-
-- **하루 몇 번 답할 수 있나요?** 답 하나에 쓰는 Neurons 는 모델·글 길이에 따라 다릅니다. 기본 모델(`@cf/meta/llama-3.3-70b-instruct-fp8-fast`)은 한국어 품질이 좋지만 무거워서 대략 하루 수십~백 건 안팎입니다. 더 많이 쓰려면 `CF_AI_MODEL` 을 더 가벼운 모델로 바꾸세요(한국어 품질은 낮아질 수 있음). 실제 사용량은 Cloudflare 대시보드 → AI → Workers AI 에서 확인합니다.
-- **한도를 다 쓰면?** Worker 가 503 을 돌려주고, 챗봇은 AI 칸을 지운 채 지금처럼 허브 글 검색 답변만 보여 줍니다. 다음 날 오전 9시(한국)에 다시 켜집니다.
-- **비용** 무료(Free) 플랜이면 한도를 넘어도 과금되지 않고 멈추기만 합니다. Workers **유료** 플랜 계정이면 넘은 만큼 과금됩니다(1,000 Neurons 당 약 $0.011).
-- 이 Worker 는 허브(`hub.xconda.ai`) 화면에서 온 요청만 받도록 CORS 를 제한하지만, 브라우저 밖에서 흉내 낸 요청까지 완전히 막지는 못합니다. 그래서 IP 당 분당 20회 제한(`RATE_LIMIT_RPM`)이 걸려 있습니다.
+브라우저의 **BM25 검색으로 관련 허브 문서 상위 3~4건만 먼저 추려 전달**하고, Worker가 Claude(`claude-haiku-5-5`)로 그 문서만을 근거로 답변을 만들어 돌려줍니다. 허브 문서에 없는 내용은 지어내지 않고 고객센터로 안내하도록 시스템 프롬프트에 못 박혀 있습니다. 한도 초과(`429`/`503`)나 네트워크 장애가 나면 프런트엔드가 기존 **BM25 원문 카드 답변**으로 즉시 폴백합니다.
 
 ---
 
-## 1. 무료 API 키 발급 (하나만 있어도 동작, 둘 다 넣으면 자동 백업)
-
-1. **Google Gemini API (1순위 추천 · 한국어/다국어 품질 우수)**
-   - [Google AI Studio](https://aistudio.google.com/apikey) 접속 → 구글 계정 로그인 → **Create API key** (카드 등록 불필요)
-2. **Groq API (2순위 추천 · 초고속 응답 & 입력 데이터 비학습)**
-   - [Groq Console](https://console.groq.com/keys) 접속 → 이메일 가입 → **Create API Key** (`gsk_...`, 카드 등록 불필요)
-3. **Cloudflare Workers AI (3순위 · 외부 키 발급 불필요)**
-   - `wrangler.toml`에서 `[ai]` / `binding = "AI"` 주석만 해제하면 매일 10,000 Neurons 무료 제공
-
----
-
-## 2. 배포 방법 (3분)
+## 0. 배포 순서 (회사 Cloudflare 계정 기준)
 
 ```bash
 cd qna-bot-worker
 
-# 발급받은 무료 키 등록 (사용할 공급자만 등록해도 됩니다)
-npx wrangler secret put GEMINI_API_KEY
-npx wrangler secret put GROQ_API_KEY
+# 1) 회사 Cloudflare 계정으로 로그인 (처음 한 번)
+npx wrangler login
 
-# Cloudflare 배포
+# 2) Claude 키를 Secret으로 등록 — 키 값은 직접 입력하고, 파일·저장소·채팅에 적지 않습니다
+npx wrangler secret put ANTHROPIC_API_KEY
+
+# 3) 일일 상한용 KV 네임스페이스 생성 (처음 한 번, 선택이지만 권장)
+npx wrangler kv namespace create QNA_QUOTA
+# 나온 id를 wrangler.toml의 [[kv_namespaces]] 블록에 넣고 주석을 해제하세요.
+# KV를 안 묶으면 일일 상한 검사는 건너뛰고 분당 제한만 적용됩니다.
+
+# 4) 배포
 npx wrangler deploy
+# 끝에 https://xconda-qna-bot.<회사계정>.workers.dev 주소가 나옵니다
 ```
 
-배포가 끝나면 출력되는 주소(`https://xconda-qna-bot.<계정>.workers.dev`)로 상태를 확인할 수 있습니다:
+배포 확인:
 
 ```bash
-curl https://xconda-qna-bot.<계정>.workers.dev/health
-# {"ok":true,"service":"xconda-qna-bot-worker","providers":["gemini","groq"]}
+curl https://xconda-qna-bot.<회사계정>.workers.dev/health
+# {"ok":true,"service":"xconda-qna-bot-worker","providers":["claude"]}
 ```
+
+`providers`가 비어 있으면 Secret(`ANTHROPIC_API_KEY`)이 등록되지 않은 겁니다. 키 값은 `/health`에 노출되지 않습니다.
+
+허브 챗봇과 연결: `src/content/qnaAi.ts` 의 `QNA_AI_ENDPOINT` 에 위 주소를 적고 main 에 합치면 끝입니다. **위젯 주소 교체는 Worker 배포·검증이 끝난 뒤 별도로 진행합니다.**
+합치기 전에 내 브라우저에서만 먼저 시험하려면 허브를 열고 개발자 도구 Console 에
+`localStorage.setItem("xconda-qna-ai-endpoint", "https://xconda-qna-bot.<회사계정>.workers.dev")` 를 입력한 뒤 새로고침하세요 (지우기: `localStorage.removeItem("xconda-qna-ai-endpoint")`).
+
+---
+
+## 1. 사용량 제한
+
+| 제한 | 기본값 | 설정 위치 | 비고 |
+| --- | --- | --- | --- |
+| IP당 분당 최대 질문 수 | 20회 | `RATE_LIMIT_RPM` | 초과 시 429 + BM25 폴백 |
+| 하루 전체 최대 질문 수 | 500건 | `DAILY_LIMIT` | KV 바인딩이 있을 때만 적용 |
+| IP 하나당 하루 최대 질문 수 | 50건 | `DAILY_LIMIT_PER_IP` | KV 바인딩이 있을 때만 적용 |
+| 답변 최대 토큰 | 700 | 코드 고정 (`max_tokens`) | 비용 상한용 |
+
+- **초과 시 동작:** Worker가 503(`daily_limit` / `rate_limited`)을 돌려주고, 챗봇은 AI 칸을 지운 채 지금처럼 허브 글 검색 답변만 보여 줍니다.
+- **초기화:** 일일 상한은 UTC 날짜 기준이라 매일 UTC 0시 = 한국 오전 9시에 초기화됩니다.
+- **KV 주의:** KV 증감은 원자적 연산이 아니라 읽고-쓰기라서, 동시 요청이 몰리면 상한을 조금 넘겨서 셀 수 있습니다. 근사치로 동작합니다. KV 읽기·쓰기에 실패하면 상한 검사를 건너뛰고 요청을 진행합니다 (상한 검사가 챗봇을 막지 않습니다).
+- **비용:** Claude는 Anthropic 유료 API입니다. 실제 사용량·비용은 [Anthropic 콘솔](https://console.anthropic.com/)의 Usage·Billing에서 확인하고, 필요하면 콘솔에서 월 예산 알림을 따로 설정하세요. 이 Worker는 API 키를 밖으로 내보내지 않지만, 브라우저 밖에서 흉내 낸 요청까지 완전히 막지는 못합니다. 그래서 위 제한이 걸려 있습니다.
+
+---
+
+## 2. 공급자 구조 (백업용 코드 유지)
+
+`PROVIDER_ORDER` 기본값은 `"claude"` 하나입니다. `callClaude`가 429·401·오류로 실패하면 다음 공급자가 없고, Worker는 503 + BM25 폴백을 돌려줍니다.
+
+백업이 필요하면 `wrangler.toml`의 `PROVIDER_ORDER`에 `gemini,groq,workers-ai`를 추가하고 해당 키·바인딩을 등록하세요. 코드는 그대로 남아 있습니다.
+
+- **Gemini:** `npx wrangler secret put GEMINI_API_KEY` (Google AI Studio 무료 티어)
+- **Groq:** `npx wrangler secret put GROQ_API_KEY` (Groq Console 무료 티어)
+- **Workers AI:** `wrangler.toml`의 `[ai] binding = "AI"` (계정 무료 한도 하루 10,000 Neurons)
 
 ---
 
@@ -125,3 +134,12 @@ export async function askXcondaBot(
 ## 4. 단독 프로토타입에서 바로 시험하기
 
 [`prototypes/xconda-qna-bot.html`](../prototypes/xconda-qna-bot.html)은 기본 상태에서는 내장 BM25로 동작하고, 주소 뒤에 `?api=https://xconda-qna-bot.<계정>.workers.dev`를 붙이거나 파일 상단 `<meta name="xconda:qna-api" content="...">`에 배포한 Worker 주소를 적으면 즉시 AI 요약 + 원문 근거 모드로 전환됩니다.
+
+---
+
+## 5. 검증 방법 (배포 후)
+
+1. `curl <운영 주소>/health` → `providers: ["claude"]` 확인
+2. 허브에 있는 내용으로 질문 (예: 크레딧·환불·가격 관련) → 허브 문서 근거로 답하고 출처 카드가 뜨는지 확인
+3. 허브에 없는 내용으로 질문 → 지어내지 않고 "허브 문서에서 확인되지 않으니 고객센터(cubeberry@cuberry.kr)로 문의" 안내가 나오는지 확인
+4. 같은 IP로 분당 20회 초과 호출 → 429 + BM25 폴백 확인 (필요 시)
