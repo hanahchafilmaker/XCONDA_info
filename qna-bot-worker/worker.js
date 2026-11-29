@@ -278,8 +278,7 @@ async function callClaude({ system, user }, env, fetchImpl) {
       },
       body: JSON.stringify({
         model,
-        max_tokens: 700,
-        temperature: 0.2,
+        max_tokens: 1600,
         system,
         messages: [{ role: "user", content: user }],
       }),
