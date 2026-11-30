@@ -22,6 +22,24 @@
 - [FLEXBOARD 스토리보드 만들기 7단계 - AI 영상제작 과정](https://hub.xconda.ai/guide/flexboard-storyboard-guide/): 시나리오를 컷별 스토리보드로 만들고, 문제 있는 컷만 골라 고친 뒤 시댄스(Seedance) 2.5로 넘기는 FLEXBOARD 사용법을 7단계로 정리했습니다.
 - [XCONDA Image Generator 입력 조건 안내](https://hub.xconda.ai/guide/xconda-image-generator-input-guide/): Image Generator에서 모델마다 다른 프롬프트 글자 수·해상도·결과 비율·참조 한도와 참조 파일 규격을 정리했습니다. 입력 조건 안내 시리즈 1편입니다.
 - [XCONDA Video Generator 입력 조건 안내](https://hub.xconda.ai/guide/xconda-video-generator-input-guide/): Video Generator의 생성 모드, 모델별 기본 옵션과 입력 개수, 함께 쓸 수 없는 조합, Video edit·extend 조건, 모델별 파일 규격을 정리했습니다. 입력 조건 안내 시리즈 2편입니다.
+- [이미지 제너레이터 — 사용자 가이드](https://hub.xconda.ai/assets/guides/current/ko/image.html): 7가지 AI 모델로 텍스트 프롬프트와 레퍼런스 이미지를 활용한 이미지 생성 워크플로우.
+- [Video Generator (Seedance 2.5) — 사용자 가이드](https://hub.xconda.ai/assets/guides/current/ko/video.html): Seedance 2.5를 기반으로 텍스트·이미지·영상·오디오 레퍼런스에서 고화질 영상을 만드는 워크플로우 가이드. 레퍼런스 생성, 기존 영상 편집, 영상 연장, 시작·끝 프레임 제어 및 Draft 초안 기능을 한 화면에서 다룹니다.
+- [Upscale — 사용자 가이드](https://hub.xconda.ai/assets/guides/current/ko/upscale.html): 저해상도이거나 흐릿한 이미지를 더 큰 해상도와 선명한 디테일로 정리하는 기능입니다. 사진, AI 생성 이미지, 제품 컷, 인물 컷처럼 최종 납품에 필요한 이미지 품질을 끌어올릴 때 사용합니다. Face Enhancement 를 함께 사용하면 얼굴이 포함된 이미지의 눈·피부·윤곽…
+- [Face Swap — 사용자 가이드](https://hub.xconda.ai/assets/guides/current/ko/face-swap.html): 재촬영 없이 같은 컷에서 캐스팅 후보, 모델 인상, 캐릭터 얼굴을 비교할 때.
+- [Auto Angle Generator — 사용자 가이드](https://hub.xconda.ai/assets/guides/current/ko/auto-angle.html): 정면 1장만 촬영한 상품을 탑뷰, 로우앵글, 사이드뷰 등 다양한 구도로 확장할 때.
+- [Cinematic Image Blender — 사용자 가이드](https://hub.xconda.ai/assets/guides/current/ko/background-blend.html): 모델을 특정 배경에 배치한 광고 이미지가 필요할 때 사용합니다.
+- [Expression Transformer — 사용자 가이드](https://hub.xconda.ai/assets/guides/current/ko/expression.html): 촬영 없이 같은 인물의 미소·놀람·진지함 등 표정 후보를 빠르게 비교할 때.
+- [디렉터스 컷 — 사용자 매뉴얼](https://hub.xconda.ai/assets/guides/current/ko/directors-cut.html): 사용자 매뉴얼 — 이미지 엔진 선택부터 9컷 그리드 다운로드까지.
+- [아트 디렉터 프로 — 사용자 매뉴얼](https://hub.xconda.ai/assets/guides/current/ko/art-director-pro.html): 시네마틱 컷 생성 워크플로우 — 진입부터 업스케일·다운로드까지.
+- [SceneSnap — 사용자 가이드](https://hub.xconda.ai/assets/guides/current/ko/scene-snap.html): 한 장의 분위기 컷을 영상 콘티 흐름으로 빠르게 확장해야 할 때.
+- [Cloth Swap — 사용자 가이드](https://hub.xconda.ai/assets/guides/current/ko/cloth-swap.html): 같은 모델에 시즌 의상 라인업을 입혀 일관된 톤의 룩북 시안을 빠르게 구성합니다.
+- [YouTube Ref — 사용자 가이드](https://hub.xconda.ai/assets/guides/current/ko/youtube-ref.html): 클라이언트가 보낸 레퍼런스 영상의 시각적 톤, 구도, 색감을 빠르게 파악할 때
+- [Spin Angle — 사용자 가이드](https://hub.xconda.ai/assets/guides/current/ko/spin-angle.html): 한 장면을 로우·하이·측면 앵글로 빠르게 변환해 콘티 검토 라운드를 단축합니다.
+- [CineGrade AI — 사용자 가이드](https://hub.xconda.ai/assets/guides/current/ko/cine-grade.html): 영화 스틸 한 장으로 사진에 영화 같은 컬러 그레이딩과 대비를 부여합니다.
+- [Arrow View — 사용자 가이드](https://hub.xconda.ai/assets/guides/current/ko/arw-view.html): 하나의 이미지에서 다양한 카메라 앵글의 뷰 를 생성하는 데 사용합니다. 이미지 위에 화살표를 그리면, AI가 해당 방향에서 바라본 시점을 생성합니다. 기존 방식 은 3D 소프트웨어에서 카메라 앵글을 조정하거나 3D 공간 이해가 필요했습니다. Arrow View 방식 은 이미지 위에…
+- [Directors Sequence — 사용자 가이드](https://hub.xconda.ai/assets/guides/current/ko/drct-seq.html): 결과 영역 오른쪽 상단의 Download All 버튼을 클릭하면 생성된 전체 장면을 다운로드할 수 있습니다.
+- [Turn — 사용자 가이드](https://hub.xconda.ai/assets/guides/current/ko/turn.html): 360도 배경 생성부터 3D 시점 선택, 부분 수정, 인물 연출, 최종 스틸까지 한 흐름으로 이어지는 작업 환경.
+- … 외 7건은 https://hub.xconda.ai/sitemap.xml 참고
 
 ## 공지사항
 

@@ -7,6 +7,12 @@ import { spawnSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { JSDOM } from "jsdom";
+import {
+  CURRENT_GUIDE_LANGS,
+  currentGuideAlternates,
+  currentGuideSitemapEntries,
+  currentGuideUrl,
+} from "../src/content/currentGuides.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CATALOG = JSON.parse(fs.readFileSync(path.join(ROOT, "src/content/htmlGuides.json"), "utf8"));
@@ -35,7 +41,23 @@ function assertNoExecutableSource(doc, page) {
   assert.match(csp, /default-src 'none'/, page);
   assert.match(csp, /script-src 'self'/, page);
   assert.match(csp, /frame-src 'none'/, page);
+  // manuals/ 는 **날짜별 사본(보관)** 입니다. 2026-11-30 점검에서 noindex 는 "의도" 판정 —
+  // 색인 대상은 현재판(assets/guides/current/) 하나뿐이라 canonical·hreflang 도 두지 않습니다.
   assert.match(doc.querySelector('meta[name="robots"]')?.content ?? "", /noindex/i, page);
+  assert.equal(doc.querySelector('link[rel="canonical"], link[rel="alternate"]'), null, `${page}: archive pages must not claim canonical/hreflang`);
+}
+
+/**
+ * 자기 참조 canonical + hreflang ko · en · ja · zh-Hans · x-default(ko).
+ * 주소는 허브 자산 경로입니다 — `localizedUrl()` 은 영어를 www 프록시로 보내는데,
+ * 그 프록시는 아직 `/hub/assets/*` 를 서빙하지 않습니다(2026-11-30).
+ */
+function assertCanonicalAndAlternates(doc, page, { folder, slug, folders }) {
+  const site = "https://hub.xconda.ai/";
+  const canonical = doc.querySelector('link[rel="canonical"]')?.getAttribute("href");
+  assert.equal(canonical, currentGuideUrl(site, folder, slug), `${page}: canonical`);
+  const actual = [...doc.querySelectorAll('link[rel="alternate"]')].map((a) => [a.getAttribute("hreflang"), a.getAttribute("href")]);
+  assert.deepEqual(actual, currentGuideAlternates(site, slug, folders).map((a) => [a.hreflang, a.href]), `${page}: hreflang`);
 }
 
 function assertSanitizedCurrentGuide(html, page, { lang, slug }) {
@@ -47,7 +69,11 @@ function assertSanitizedCurrentGuide(html, page, { lang, slug }) {
   assert.ok(doc.title.trim(), page);
   assert.ok(doc.body.textContent.trim().length > 200, page);
   assert.equal(doc.querySelectorAll("iframe, object, embed, base, form, video, source, audio, noscript, template").length, 0, page);
-  assert.equal(doc.querySelectorAll("script:not([src])").length, 0, page);
+  // 인라인 스크립트는 JSON-LD 명찰 하나만 허용합니다(2026-11-30 — Article/HowTo 구조화 데이터).
+  for (const script of doc.querySelectorAll("script:not([src])")) {
+    assert.equal(script.getAttribute("type"), "application/ld+json", `${page}: inline script is not JSON-LD`);
+    assert.doesNotThrow(() => JSON.parse(script.textContent), `${page}: JSON-LD 가 깨졌습니다`);
+  }
   for (const script of doc.querySelectorAll("script[src]")) {
     assert.ok(["../embed.js", "../zoom.js"].includes(script.getAttribute("src")), `${page}: ${script.getAttribute("src")}`);
   }
@@ -56,7 +82,12 @@ function assertSanitizedCurrentGuide(html, page, { lang, slug }) {
       assert.ok(!/^on/i.test(name) && name !== "srcdoc", `${page}: ${name}`);
       if (/^(href|src|action|formaction)$/i.test(name)) {
         assert.doesNotMatch(value, /^\s*(?:javascript|vbscript|data:text\/html):/i, page);
-        assert.doesNotMatch(value, /^(?:https?:)?\/\//i, `${page}: ${name}=${value}`);
+        // 허용하는 절대 주소는 **자기 자신을 가리키는 canonical/hreflang** 뿐입니다(2026-11-30).
+        // 본문의 외부 링크·이미지는 여전히 모두 제거되어 있어야 합니다.
+        const rel = element.getAttribute("rel") ?? "";
+        const selfRef = /canonical|alternate/.test(rel);
+        if (!selfRef) assert.doesNotMatch(value, /^(?:https?:)?\/\//i, `${page}: ${name}=${value}`);
+        else assert.match(value, /^https:\/\/hub\.xconda\.ai\//, `${page}: ${name}=${value}`);
       }
     }
   }
@@ -74,7 +105,18 @@ function assertSanitizedCurrentGuide(html, page, { lang, slug }) {
   assert.match(csp, /script-src 'self'/, page);
   assert.match(csp, /frame-src 'none'/, page);
   assert.doesNotMatch(csp, /fonts\.googleapis|cdn\.jsdelivr|drive\.google/i, page);
-  assert.match(doc.querySelector('meta[name="robots"]')?.content ?? "", /noindex/i, page);
+  // 2026-11-30: 현재판은 색인 대상입니다(PR #150 의 noindex 를 되돌림). CSP 는 그대로.
+  assert.equal(doc.querySelector('meta[name="robots"]'), null, `${page}: current guides must be indexable`);
+  assertCanonicalAndAlternates(doc, page, {
+    folder: lang, // 가이드 폴더 이름 = ko · en · ja · zh (zh-CN 아님)
+    slug,
+    // 24주제 중 일부는 4개 언어가 모두 있습니다 — 실제 파일이 있는 언어만 hreflang 으로 묶습니다.
+    folders: CURRENT_GUIDE_LANGS.filter((l) => fs.existsSync(path.join(CURRENT, l.folder, `${slug}.html`))).map((l) => l.folder),
+  });
+  // 설명은 표지 부제나 본문 첫 문단에서 만듭니다. 중국어·일본어 문서는 20자 안팎이면 충분히
+  // 구체적이라(한 문장에 "무엇을 할 때" 가 다 들어 있음) 최소 길이를 12자로 봅니다.
+  assert.ok((doc.querySelector('meta[name="description"]')?.content ?? "").length >= 12, `${page}: description too short`);
+  assert.match(html, /<script type="application\/ld\+json">/, `${page}: JSON-LD missing`);
   assert.doesNotMatch(html, /<!--/, `${page}: comment remains`);
   assert.doesNotMatch(html, /data:image\/|data:font\/|@import|drive\.google\.com|localhost:8010|cdn\.jsdelivr\.net|fonts\.googleapis\.com|fonts\.gstatic\.com/i, page);
   dom.window.close();
@@ -134,6 +176,21 @@ test("the 2026-11-30 current guides are sanitized same-origin HTML with deduplic
   for (const lang of Object.keys(LANGS)) {
     const dom = docOf("assets/guides/current", lang, "index.html");
     const doc = dom.window.document;
+    // 언어별 색인도 색인 대상 — 자기 참조 canonical + 4개 언어 색인 hreflang + x-default(ko)
+    assert.equal(doc.querySelector('meta[name="robots"]'), null, `${lang}/index.html: must be indexable`);
+    const site = "https://hub.xconda.ai/";
+    const folder = lang; // 가이드 폴더 이름 = ko · en · ja · zh
+    assert.equal(
+      doc.querySelector('link[rel="canonical"]')?.getAttribute("href"),
+      currentGuideUrl(site, folder, ""),
+      `${lang}/index.html: canonical`,
+    );
+    assert.deepEqual(
+      [...doc.querySelectorAll('link[rel="alternate"]')].map((a) => [a.getAttribute("hreflang"), a.getAttribute("href")]),
+      currentGuideAlternates(site, "", CURRENT_GUIDE_LANGS.map((l) => l.folder)).map((a) => [a.hreflang, a.href]),
+      `${lang}/index.html: hreflang`,
+    );
+    assert.ok((doc.querySelector('meta[name="description"]')?.content ?? "").length >= 20, `${lang}/index.html: description`);
     assert.equal(doc.documentElement.lang, LANGS[lang]);
     assert.equal(doc.querySelector("main")?.getAttribute("data-current-guide-count"), "96");
     assert.equal(doc.querySelector("main")?.getAttribute("data-current-video-count"), String(expectedVideos));
@@ -147,6 +204,18 @@ test("the 2026-11-30 current guides are sanitized same-origin HTML with deduplic
   assert.equal(root.querySelectorAll("main li a").length, 4);
   assert.equal(root.querySelector("main")?.getAttribute("data-current-guide-count"), "96");
   assert.equal(root.querySelector("main")?.getAttribute("data-current-video-count"), String(expectedVideos));
+  // 2026-11-30: 인트로에 손으로 적힌 "영상 63편" 이 데이터 속성(65)과 어긋나 있었습니다.
+  const intro = root.querySelector("main .intro")?.textContent ?? "";
+  assert.match(intro, new RegExp(`영상 ${expectedVideos}편`), `root index intro count: ${intro}`);
+  assert.match(intro, /문서 96개/);
+  assert.equal(root.querySelector('meta[name="robots"]'), null);
+  assert.equal(
+    root.querySelector('link[rel="canonical"]')?.getAttribute("href"),
+    "https://hub.xconda.ai/assets/guides/current/index.html",
+  );
+  // 언어 **선택** 페이지는 번역본 묶음이 아니므로 hreflang 을 두지 않습니다(언어별 색인끼리 묶는 건
+  // 같은 목록이 아니라 다른 목록이라 잘못된 신호가 됩니다).
+  assert.equal(root.querySelectorAll('link[rel="alternate"]').length, 0);
 });
 
 test("every archived guide and index links locally and has safe scripts and intact screenshots", () => {
@@ -292,4 +361,61 @@ test("import stages all languages, deduplicates images and removes source script
   const missing = spawnSync(process.execPath, command, { encoding: "utf8", timeout: 60000 });
   assert.notEqual(missing.status, 0, "an incomplete import must fail");
   assert.equal(fs.readFileSync(sentinel, "utf8"), before, "an incomplete import must not replace served files");
+});
+
+/* ---------------------------------------------------------------------------
+ * 현재 가이드 색인 정책 (2026-11-30)
+ *   PR #150 의 `noindex, follow` 를 되돌리고, canonical · hreflang · description ·
+ *   JSON-LD · 사이트맵까지 **한 곳(currentGuides.js)** 규칙으로 묶었습니다.
+ * ------------------------------------------------------------------------ */
+
+test("현재 가이드 주소는 허브 자산 경로 하나이고, hreflang 은 ko · en · ja · zh-Hans · x-default(ko) 이다", () => {
+  const site = "https://hub.xconda.ai/";
+  // 언어 접두사를 붙이지 않습니다 — /en/assets/... 도, www 프록시(/hub/assets/*)도
+  // 가이드를 서빙하지 않습니다(2026-11-30 실측). 앱이 여는 주소와 같은지도 확인합니다.
+  assert.equal(currentGuideUrl(site, "ko", "image"), "https://hub.xconda.ai/assets/guides/current/ko/image.html");
+  assert.equal(currentGuideUrl(site, "en", "image"), "https://hub.xconda.ai/assets/guides/current/en/image.html");
+  assert.equal(currentGuideUrl(site, "zh", ""), "https://hub.xconda.ai/assets/guides/current/zh/index.html");
+  assert.equal(currentGuideUrl(site, "", ""), "https://hub.xconda.ai/assets/guides/current/index.html");
+  const alternate = currentGuideAlternates(site, "image");
+  assert.deepEqual(alternate.map((a) => a.hreflang), ["ko", "en", "ja", "zh-Hans", "x-default"]);
+  assert.equal(alternate.at(-1).href, "https://hub.xconda.ai/assets/guides/current/ko/image.html");
+  // 없는 언어는 빼고, ko 가 없으면 x-default 도 없습니다(대표 언어 원칙).
+  assert.deepEqual(currentGuideAlternates(site, "image", ["en", "ja"]).map((a) => a.hreflang), ["en", "ja"]);
+});
+
+test("현재 가이드 101개가 사이트맵 목록에 들어가고 lastmod 는 현재판 기준일이다", () => {
+  const entries = currentGuideSitemapEntries("https://hub.xconda.ai/", MANIFEST);
+  assert.equal(entries.length, 101); // 96 문서 + 언어별 색인 4 + 루트 색인 1
+  assert.ok(entries.every((e) => e.lastmod === MANIFEST.updated));
+  assert.equal(new Set(entries.map((e) => e.loc)).size, entries.length, "중복 주소가 있습니다");
+  // manifest 가 없으면 아무것도 넣지 않습니다 — 없는 주소를 사이트맵에 넣지 않는 규칙.
+  assert.deepEqual(currentGuideSitemapEntries("https://hub.xconda.ai/", null), []);
+});
+
+test("refresh 스크립트는 이미 커밋된 자산을 다시 쓰지 않고 head 만 갱신하며, 두 번 돌려도 같은 결과다 (--check)", () => {
+  const check = spawnSync(process.execPath, [path.join(ROOT, "scripts/refresh-current-guides.mjs"), "--check"], {
+    encoding: "utf8",
+    timeout: 120000,
+  });
+  assert.equal(check.status, 0, `--check 가 갱신 필요를 보고했습니다:\n${check.stdout}${check.stderr}`);
+  // 다시 쓰지 않고 돌리면 0개 — 본문·이미지·CSP 는 건드리지 않는다는 뜻입니다.
+  const run = spawnSync(process.execPath, [path.join(ROOT, "scripts/refresh-current-guides.mjs")], { encoding: "utf8", timeout: 120000 });
+  assert.equal(run.status, 0, run.stderr);
+  assert.match(run.stdout, /갱신 0개/);
+});
+
+test("현재 가이드는 색인 대상이고, 보관용 manuals/ 는 계속 noindex 다", () => {
+  // 화면에 보이는 문서(96개) 전부: noindex 없음 + robots.json 사이트맵 대상
+  const docs = MANIFEST.docs.map((doc) => path.join(CURRENT, doc.lang, `${doc.slug}.html`));
+  for (const file of docs) {
+    const html = fs.readFileSync(file, "utf8");
+    assert.doesNotMatch(html, /<meta name="robots"/, path.relative(ROOT, file));
+    assert.match(html, /<link rel="canonical" href="https:\/\/hub\.xconda\.ai\/assets\/guides\/current\//, path.relative(ROOT, file));
+  }
+  for (const lang of ["ko", "en", "ja", "zh"]) {
+    const html = fs.readFileSync(path.join(ROOT, "manuals", lang, "flexboard.html"), "utf8");
+    assert.match(html, /<meta name="robots" content="noindex, follow">/, `manuals/${lang} 은 보관용이라 noindex 입니다`);
+    assert.doesNotMatch(html, /rel="canonical"/, `manuals/${lang} 은 자기 canonical 을 주장하지 않습니다`);
+  }
 });

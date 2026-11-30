@@ -18,6 +18,7 @@
     "i18n:progress": "node scripts/i18n-progress.mjs",
     "content:audit": "node scripts/content-audit.mjs",
     "content:audit:md": "node scripts/content-audit.mjs --md",
+    "guide:refresh": "node scripts/refresh-current-guides.mjs",
     "utm:check": "node scripts/utm-check.mjs",
     "proxy:check": "node scripts/check-en-proxy.mjs",
     "redirect:check": "node scripts/check-en-301.mjs",

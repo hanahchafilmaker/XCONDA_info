@@ -21,6 +21,12 @@ on:
       - "vite.config.ts"
       - "tsconfig.json"
       - "scripts/build-seo.mjs"
+      # 2026-11-30 — 현재 가이드의 색인 정책·메타(cur Canonical · hreflang · JSON-LD)는
+      # src/content/currentGuides.js + scripts/ 두 곳에서 만들어집니다. scripts/** 가 빠져 있으면
+      # 그 수정이 사이트맵에 반영되지 않아, 빌드 결과(sitemap.xml·llms.txt)가 코드와 어긋납니다.
+      - "scripts/**"
+      - "src/content/currentGuides.js"
+      - "assets/guides/current/**"
       - "content/i18n/**"
       - "www/**"
       - "scripts/www/**"

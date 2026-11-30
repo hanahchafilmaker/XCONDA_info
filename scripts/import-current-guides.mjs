@@ -13,6 +13,14 @@
  *
  * Legacy manual pages and the standalone user guide are relinked to those local
  * copies in the same transactional run, so no public page points at Drive /view.
+ *
+ * Indexing (2026-11-30): the current guides are the latest published version, so
+ * every page is indexable — `setPolicy()` no longer writes `noindex`, and
+ * `addIndexMeta()` adds a self-canonical, ko/en/ja/zh-Hans/x-default hreflang set,
+ * a description taken from the document's own first paragraph, language share
+ * cards and Article/HowTo JSON-LD. The same rules live in
+ * `src/content/currentGuides.js` so `scripts/refresh-current-guides.mjs` can
+ * upgrade the committed pages without re-importing from Drive.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -20,8 +28,17 @@ import os from "node:os";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
+import { DEFAULT_SITE_URL, guideDescription } from "../src/content/seo.js";
+import {
+  CURRENT_GUIDE_LANGS,
+  currentGuideHeadTags,
+  currentGuideJsonLd,
+  currentGuideUrl,
+} from "../src/content/currentGuides.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+/** Public hub origin for canonical/hreflang/OG tags (GitHub Pages serves this repo). */
+const SITE_URL = (process.env.SITE_URL || "").trim() || DEFAULT_SITE_URL;
 const CATALOG = JSON.parse(fs.readFileSync(path.join(ROOT, "src/content/driveGuides.json"), "utf8"));
 const DOCS = CATALOG.docs;
 const VIDEOS = [...CATALOG.videos, ...CATALOG.extraVideos];
@@ -35,6 +52,8 @@ const LANGS = [
   { code: "zh", file: "ZH", html: "zh-CN", title: "当前用户指南", intro: `可在本站直接打开 ${UPDATED} 当前版文档和 KO/EN 视频指南。` },
 ];
 const DOC_LANGS = ["ko", "en", "ja", "zh"];
+/** 한 문서가 실제로 있는 언어 폴더 (hreflang 은 이 목록만 묶습니다). */
+const foldersOf = (slug) => CURRENT_GUIDE_LANGS.filter((l) => DOCS.some((d) => d.slug === slug && d.files?.[l.folder])).map((l) => l.folder);
 const VIDEO_LANGS = ["ko", "en"];
 const EXPECTED_DOCS = DOCS.length * DOC_LANGS.length;
 const EXPECTED_VIDEOS = VIDEOS.reduce(
@@ -102,12 +121,71 @@ function addStylesheet(doc, href) {
   doc.head.append(link);
 }
 function setPolicy(doc) {
-  for (const node of doc.querySelectorAll('meta[http-equiv], meta[name="robots"]')) node.remove();
+  for (const node of doc.querySelectorAll('meta[http-equiv], meta[name="robots"], link[rel="canonical"], link[rel="alternate"]')) node.remove();
   const policy = doc.createElement("meta");
   policy.httpEquiv = "Content-Security-Policy";
   policy.content = CSP;
   doc.head.prepend(policy);
-  addMeta(doc, { name: "robots", content: "noindex, follow" });
+  // 2026-11-30: noindex removed — the current guides are the latest published version and
+  // are the pages linked from user-guide.html and the hub. See src/content/currentGuides.js.
+}
+/** The paragraph search engines see as the page summary (cover subtitle or standalone header). */
+function descriptionOf(doc) {
+  const node =
+    doc.querySelector(".cover-subtitle") ??
+    doc.querySelector("header p") ??
+    doc.querySelector("main > p") ??
+    doc.querySelector("h2 + p");
+  const text = guideDescription(node?.textContent ?? "");
+  if (text) return text;
+  // Standalone docs without a leading paragraph: first meaningful sentence of the body.
+  const body = guideDescription(doc.body?.textContent ?? "");
+  return body.length > 40 ? body : "";
+}
+/** Steps for HowTo JSON-LD — the document's own h2 outline (2+ only). */
+function stepsOf(doc) {
+  return [...doc.querySelectorAll("h2")]
+    .map((h) => ({ name: guideDescription(h.textContent, 90) }))
+    .filter((s) => s.name && s.name.length > 1)
+    .slice(0, 20);
+}
+/**
+ * Canonical · hreflang · description · share cards · JSON-LD.
+ * Built by the shared helpers so a re-import and the in-place refresh cannot drift apart.
+ */
+function addIndexMeta(doc, lang, slug, summary = "") {
+  const title = String(doc.title ?? "").trim();
+  const description = guideDescription(summary) || descriptionOf(doc) || guideDescription(title);
+  const folders = slug ? foldersOf(slug) : CURRENT_GUIDE_LANGS.map((l) => l.folder);
+  const tags = currentGuideHeadTags({
+    siteUrl: SITE_URL,
+    folder: slug ? lang.code : "",
+    slug,
+    title,
+    description,
+    updated: CATALOG.updated,
+    folders,
+  });
+  const head = doc.head;
+  const at = head.querySelector("style, link[rel=stylesheet], script") ?? null;
+  for (const el of new JSDOM(`<head>${tags}</head>`).window.document.head.children) {
+    head.insertBefore(doc.importNode(el, true), at);
+  }
+  const canonical = currentGuideUrl(SITE_URL, slug ? lang.code : "", slug);
+  const jsonLd = currentGuideJsonLd({
+    siteUrl: SITE_URL,
+    folder: lang.code,
+    url: canonical,
+    name: title,
+    description,
+    image: `${SITE_URL.replace(/\/+$/, "")}/assets/img/og/lang/${slug ? lang.code : "ko"}-guide.png`,
+    updated: CATALOG.updated,
+    steps: stepsOf(doc),
+  });
+  const script = doc.createElement("script");
+  script.type = "application/ld+json";
+  script.textContent = JSON.stringify(jsonLd);
+  head.append(script);
 }
 function addNav(doc, lang, slug) {
   const nav = doc.createElement("nav");
@@ -236,6 +314,7 @@ function sanitize(doc, lang, docMeta) {
   doc.body.setAttribute("data-current-guide-lang", lang.code);
   doc.body.setAttribute("data-current-guide-updated", CATALOG.updated);
   setPolicy(doc);
+  addIndexMeta(doc, lang, docMeta.slug);
   addStylesheet(doc, "../navigation.css");
   addNav(doc, lang, docMeta.slug);
   addScripts(doc, Boolean(doc.querySelector('.zoom[role="dialog"]')));
@@ -298,6 +377,7 @@ function createIndex(lang) {
   videos.append(videoHeading, videoList);
   main.append(videos);
   doc.body.append(main);
+  addIndexMeta(doc, lang, "", intro.textContent);
   addNav(doc, lang, null);
   const html = dom.serialize();
   dom.window.close();
@@ -318,6 +398,8 @@ function createRootIndex() {
   h1.textContent = `${UPDATED} 현재 가이드`;
   const intro = doc.createElement("p");
   intro.className = "intro";
+  // 2026-11-30: 인트로 문구의 영상 편수를 **실제 값(EXPECTED_VIDEOS)** 으로 맞췄습니다.
+  // 전에는 손으로 적은 63 이 남아 있어 데이터 속성(65)과 어긋났습니다.
   intro.textContent = `24주제 × 4개 언어 문서 ${EXPECTED_DOCS}개와 KO/EN 영상 ${EXPECTED_VIDEOS}편. 언어를 선택하세요.`;
   const list = doc.createElement("ul");
   for (const lang of LANGS) {
@@ -331,6 +413,7 @@ function createRootIndex() {
   }
   main.append(h1, intro, list);
   doc.body.append(main);
+  addIndexMeta(doc, LANGS[0], "", intro.textContent);
   const html = dom.serialize();
   dom.window.close();
   return html;
