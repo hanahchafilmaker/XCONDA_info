@@ -23,7 +23,21 @@ const dom = new JSDOM(
   `<!doctype html><html lang="ko" class="scroll-smooth"><head><meta charset="utf-8">
    <title>t</title><meta name="description" content=""><meta property="og:title" content="">
    <meta property="og:description" content=""></head><body><div id="root"></div></body></html>`,
-  { runScripts: "dangerously", pretendToBeVisual: true, url: "http://localhost/dev.html", virtualConsole: vc },
+  {
+    runScripts: "dangerously",
+    pretendToBeVisual: true,
+    url: "http://localhost/dev.html",
+    virtualConsole: vc,
+    // jsdom 기본 UA 에는 `jsdom/` 이 들어가 앱이 **크롤러**로 판정하고 한국어 원문·정적 셸만
+    // 그립니다(`isCrawlerUA`). 그러면 "사람에게 보이는 화면" 을 검사할 수 없으므로,
+    // 실제 Chrome UA 로 고정합니다(2026-11-30).
+    beforeParse(window) {
+      Object.defineProperty(window.navigator, "userAgent", {
+        value: "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/153.0.0.0 Safari/537.36",
+        configurable: true,
+      });
+    },
+  },
 );
 
 const { window } = dom;
@@ -39,6 +53,15 @@ window.IntersectionObserver = IO;
 window.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
 window.matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
 window.scrollTo = () => {};
+// jsdom 은 HTMLMediaElement 재생을 구현하지 않습니다. 그대로 두면 `video.play()` 가
+// **undefined 를 돌려주고** `play().catch(...)` 가 TypeError 로 터져 앱이 마운트되지 않습니다
+// (2026-11-30 main 빌드 실패의 원인 — 배지 아바타의 WebM 이 첫 렌더에 붙습니다).
+// 실제 브라우저와 같이 Promise 를 돌려주도록 채웁니다.
+window.HTMLMediaElement.prototype.play = function play() {
+  return Promise.resolve();
+};
+window.HTMLMediaElement.prototype.pause = function pause() {};
+window.HTMLMediaElement.prototype.load = function load() {};
 Object.defineProperty(window.HTMLElement.prototype, "scrollIntoView", { value() {}, writable: true });
 // jsdom has no Element.prototype.scrollTo — the article modal scrolls its body to the top on open.
 Object.defineProperty(window.HTMLElement.prototype, "scrollTo", { value() {}, writable: true });

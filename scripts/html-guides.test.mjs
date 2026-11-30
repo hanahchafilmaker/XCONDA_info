@@ -425,3 +425,29 @@ test("현재 가이드는 색인 대상이고, 보관용 manuals/ 는 계속 noi
     assert.doesNotMatch(html, /rel="canonical"/, `manuals/${lang} 은 자기 canonical 을 주장하지 않습니다`);
   }
 });
+
+/* ---------------------------------------------------------------------------
+ * 스모크 하네스 회귀 방지 (2026-11-30 main 빌드 실패)
+ *   jsdom 은 HTMLMediaElement 재생을 구현하지 않아 `video.play()` 가 undefined 를 돌려줍니다.
+ *   배지 아바타가 `play().catch(...)` 로 그대로 받으면 TypeError 가 React 루트까지 올라가
+ *   **앱이 마운트되지 않고** 사이트 빌드의 스모크 단계가 실패했습니다.
+ *   앱 쪽은 방어하고(volt.tsx), 하네스는 실제 브라우저처럼 Promise 를 돌려주게 채웁니다.
+ * ------------------------------------------------------------------------ */
+test("jsdom 스모크 하네스는 미디어 재생을 채우고, 배지 아바타는 play() 반환값을 확인한 뒤에만 .catch 를 붙인다", () => {
+  const harnesses = [
+    "scripts/smoke.mjs",
+    "scripts/smoke-html-guides.mjs",
+    "scripts/smoke-sync.mjs",
+    "scripts/smoke-lang.mjs",
+    "scripts/smoke-seo.mjs",
+    "scripts/smoke-social.mjs",
+  ];
+  for (const file of harnesses) {
+    const source = read(file);
+    assert.match(source, /HTMLMediaElement\.prototype\.play\s*=\s*function play\(\)\s*\{\s*return Promise\.resolve\(\)/, `${file}: play() 폴리필이 없습니다`);
+  }
+  const volt = read("src/components/volt.tsx");
+  // `void v.play().catch(...)` 로 되돌아가면 이 테스트가 잡습니다.
+  assert.doesNotMatch(volt, /\.play\(\)\.catch\(/, "volt.tsx: play() 반환값을 확인하지 않고 .catch 를 붙였습니다");
+  assert.match(volt, /typeof started\?\.catch === "function"/, "volt.tsx: play() 가 Promise 를 안 돌려주는 환경을 방어해야 합니다");
+});

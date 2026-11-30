@@ -92,6 +92,11 @@ async function openPage(urlPath, language = "ko-KR") {
   window.scrollTo = () => {};
   Object.defineProperty(window.HTMLElement.prototype, "scrollIntoView", { value() {}, writable: true });
   Object.defineProperty(window.HTMLElement.prototype, "scrollTo", { value() {}, writable: true });
+  // jsdom 은 미디어 재생을 구현하지 않습니다 — `play()` 가 undefined 를 돌려주면
+  // `play().catch(...)` 가 TypeError 로 터져 런타임 오류로 잡힙니다(2026-11-30 main 빌드 실패).
+  // 실제 브라우저처럼 Promise 를 돌려주도록 채웁니다.
+  window.HTMLMediaElement.prototype.play = function play() { return Promise.resolve(); };
+  window.HTMLMediaElement.prototype.pause = function pause() {};
   const copied = [];
   Object.defineProperty(window.navigator, "clipboard", {
     value: { writeText: async (text) => void copied.push(text) },
