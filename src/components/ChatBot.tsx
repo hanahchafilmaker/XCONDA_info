@@ -1040,7 +1040,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
           className="chat-launcher group fixed z-[60] inline-flex items-center gap-2 rounded-lg bg-neutral-950 px-4 py-3 text-left text-[13px] font-medium text-white shadow-[0_8px_28px_-12px_rgba(28,28,26,0.45)] transition-all hover:bg-neutral-800 active:scale-[0.98] sm:gap-3 sm:rounded-full sm:border sm:border-black/[0.09] sm:bg-white/90 sm:py-2 sm:pl-2.5 sm:pr-3.5 sm:text-neutral-950 sm:shadow-[0_14px_38px_-10px_rgba(20,20,18,0.22),0_1px_2px_rgba(20,20,18,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] sm:backdrop-blur-2xl sm:hover:-translate-y-0.5 sm:hover:border-neutral-900/25 sm:hover:bg-white sm:hover:shadow-[0_18px_44px_-12px_rgba(20,20,18,0.28)]"
         >
           <MessageCircle className="size-4 shrink-0 sm:hidden" aria-hidden />
-          <XcondaAiAvatar size="lg" online className="hidden sm:grid" />
+          <XcondaAiAvatar size="lg" className="hidden sm:grid" />
           <span className="flex flex-col">
             <span className="sm:text-[13.5px] sm:font-semibold sm:leading-tight sm:tracking-[-0.015em] sm:text-neutral-950">{t("chat.open")}</span>
             <span className="mt-0.5 hidden text-[11px] font-medium leading-tight text-neutral-600 sm:block">
@@ -1072,7 +1072,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
           {/* 미니멀 반투명 라이트 글래스 헤더 — XCONDA 공식 X 로고 적용 */}
           <header className="relative flex shrink-0 items-center justify-between gap-2 border-b border-black/[0.06] bg-white/88 px-4 py-3 backdrop-blur-xl [background-image:radial-gradient(65%_140%_at_0%_0%,rgba(243,201,40,0.12),transparent_68%)]">
             <div className="flex min-w-0 items-center gap-2.5">
-              <XcondaAiAvatar size="sm" online />
+              <XcondaAiAvatar size="sm" />
               <p className="truncate text-[13.5px] font-semibold tracking-[-0.02em] text-neutral-950">{t("chat.title")}</p>
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
