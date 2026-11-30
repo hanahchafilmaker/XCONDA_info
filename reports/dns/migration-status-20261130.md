@@ -1,6 +1,8 @@
 # `xconda.ai` → Cloudflare 이전 — 진행 현황 · 2026-11-30
 
 - 기준: 2026-11-30 12:17 (슬랙 `#…` 태윤 님 ↔ 차하나 님 대화) · 오늘 날짜 2026-11-30
+- **2026-11-30 갱신(태윤 님 회신 2건)**: ① Web Analytics 는 "사용 안 함" 인데도 수집 흔적이 있어
+  **Cloudflare 규칙으로 강제 차단**, ② 프록시 쪽 `x-hub-origin-key` 출력 확인 → §4-1 · §6-2 참고
 - 이 문서는 **현황 기록 + 남은 순서 + 답변 문안**입니다. 레코드 값 원본은
   [`xconda-ai-dns-inventory-20261126.md`](xconda-ai-dns-inventory-20261126.md), 한 장 지시서는
   [`taeyun-dns-migration-instructions-20261126.md`](taeyun-dns-migration-instructions-20261126.md) 입니다.
@@ -35,7 +37,7 @@
 | 4 | 이전 후 검증: `npm run hub:headers`(실패 0) · `npm run proxy:check`(`www.xconda.ai/hub/` 200) · `dns-before/after.txt` diff(빠진 레코드 0) | 저희 | **전파 끝난 뒤** 실행. 여기서는 실측 불가(아웃바운드 제한) |
 | 5 | **`hub` 를 주황 구름 + SSL/TLS `Full`** 로 전환 | 태윤 (저희 확인 후) | §4-2 참고. 301 이 아니라 "관찰 점검이 가능한 상태" 만들기 |
 | 6 | Worker를 **`MODE = "observe"`** 로 배포 (첨부 `hub-redirect-worker/`) + `ORIGIN_KEY` 를 Worker 시크릿으로(`npx wrangler secret put ORIGIN_KEY`) | 태윤 | 값은 저희가 DM 으로 생성·전달(§5) |
-| 6' | 제품 사이트 프록시(`www`)가 `/hub/*` 요청에 **`x-hub-origin-key: <ORIGIN_KEY>` 헤더** 붙이도록 설정 | 태윤(제품 사이트 측) | 없으면 켜는 순간 `/hub/` 무한 반복 |
+| 6' | 제품 사이트 프록시(`www`)가 `/hub/*` 요청에 **`x-hub-origin-key: <ORIGIN_KEY>` 헤더** 붙이도록 설정 | 태윤(제품 사이트 측) | **2026-11-30 확인 완료 — 출력됨**(태윤 님 회신). 켜면 이 헤더로 무한 반복을 막습니다 |
 | 7 | `npm run redirect:check` → 관찰 단계에서 **"켜도 안전합니다"** 확인 | 저희 | observe 에서는 301이 안 나갑니다 |
 | 8 | `MODE = "on"` 배포 → 재점검 전부 ✅ | 태윤 (저희 확인 후) | **이 순서를 건너뛰면 안 됨** |
 | 9 | `_github-pages-challenge-hanahchafilmaker.hub` TXT 추가 (GitHub 도메인 인증) | 저희 | 미설정 — `hub` 가 사실상 아무 GitHub 계정에게나 열려 있는 상태. §6 |
@@ -79,6 +81,12 @@
 
 1. **Cloudflare Web Analytics 를 켜지 마세요.** 허브는 GA4만 씁니다. 이중 집계를 만들지 않습니다.
    (대시보드에서 `hub` 존 추가 시 "automatic Web Analytics" 토글이 켜져 있으면 꺼 주세요.)
+   - **2026-11-30 — 토글은 "사용 안 함" 인데도 수집 흔적이 남아 있어(존 추가 시 자동 주입된 것)**
+     태윤 님이 **Cloudflare 규칙으로 강제 차단**했습니다. 이제 Web Analytics 는 꺼진 상태입니다.
+   - 확인 방법: 브라우저 개발자도구 Network 에서 `cloudflareinsights.com/cdn-cgi/rum` · `beacon.min.js`
+     요청이 **0건**이어야 합니다(허브 HTML 에는 이 스크립트가 없습니다 — 저장소 전체 검색 0건).
+   - ⚠️ 이 차단은 **`hub` 존(그리고 존 전체 규칙)** 에만 적용됩니다. 나중에 제품 사이트(`www`)의
+     Web Analytics 를 따로 켜 두었다면 그건 별개이니, GA4 와 이중 집계가 나지 않는지 www 쪽도 확인하세요.
 2. **주황 구름은 `hub` 하나만.** 다른 레코드 주황 전환 금지:
    - `_acme-challenge_*` 4건 · `_3bcc…` · `_d5f4…` (인증서 검증) → 주황이면 **60~90일 뒤 조용히 갱신 실패**
    - `s1`/`s2._domainkey` · `em3890` (SendGrid 3종) → 메일 인증 깨짐
@@ -114,6 +122,24 @@ openssl rand -base64 48
   `_github-pages-challenge-…` TXT 값을 Cloudflare DNS 에 추가하면 닫힙니다(이전 전후 언제든).
 - **제가(저희 쪽) 발급·입력해야 하는 값**입니다. 아직 미완 — 이전 안정화 후 바로 처리 권장.
 
+## 6-2. 태윤 님 회신 반영 (2026-11-30) — 그다음 할 일
+
+| 회신 | 뜻 | 다음 동작 |
+|---|---|---|
+| "Web Analytics는 사용 안 함인데 어디서 새는 것 같아 **규칙으로 강제로 끔**" | 존에 자동 주입된 RUM 비컨을 차단. 허브는 이제 수집 0 | 정상입니다. GA4 만 씁니다. www 쪽도 이중 집계 없는지만 확인(§4-1) |
+| "**`x-hub-origin-key` 로 출력 확인**했습니다" | 프록시가 `/hub/*` 요청에 키 헤더를 붙입니다 | **Worker 배포(§2-6) → `observe` → 관찰 점검(§2-7)으로 넘어갈 수 있습니다** |
+
+Worker 는 아직 `MODE = "observe"` · `wrangler.toml` 의 `MODE` 기본값도 `observe` 라,
+배포만 하면 301 은 나가지 않습니다. 저희가 `npm run redirect:check` 로 "켜도 안전합니다" 를
+확인하기 전에는 `MODE = "on"` 으로 바꾸지 마세요(§2-8).
+
+```bash
+# 태윤 님 쪽 (한 번)
+cd hub-redirect-worker
+npx wrangler secret put ORIGIN_KEY     # DM 으로 받은 값
+npx wrangler deploy                     # MODE = observe
+```
+
 ## 7. 슬랙 회신 문안 (복사용, 2026-11-30)
 
 ```text
@@ -132,6 +158,10 @@ openssl rand -base64 48
 (observe는 301을 안 내보내니 이 순서에서는 무한 반복이 생기지 않습니다. 301 on은 저희가 점검으로 "켜도 안전합니다" 확인한 뒤에 부탁드릴게요)
 
 *Cloudflare Web Analytics는 켜지 말아 주세요* — 허브는 GA4만 씁니다.
+(규칙으로 강제로 꺼 주셔서 감사합니다! 이제 허브는 GA4만 집계합니다.)
+
+*`x-hub-origin-key` 헤더 확인해 주셔서 감사합니다* — 이제 Worker를 observe로 배포하시면 됩니다.
+배포만 하시면 301은 안 나가고, 저희가 redirect:check로 "켜도 안전합니다" 확인한 뒤에만 on으로 부탁드릴게요.
 
 배포 끝나면 알려 주세요! 그리고 Route 53 존은 2주만 그대로 두시면 됩니다(롤백 대비).
 감사합니다!
