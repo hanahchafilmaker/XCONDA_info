@@ -72,7 +72,9 @@
 ### 3-3. "Worker 폴더 보내주시면 관찰 모드로 올릴게요"
 
 - 보내드릴 폴더: `hub-redirect-worker/` (`worker.js` · `wrangler.toml` · `README-태윤용.md`)
-  — 전송용: `deliveries/hub-redirect-worker-20261130.zip`
+  — 전송용 zip: `deliveries/hub-redirect-worker-20261130.zip`
+  (저장소에는 올리지 않습니다 · `.gitignore` 처리. 다시 만들 때:
+  `zip -qr deliveries/hub-redirect-worker-20261130.zip hub-redirect-worker` — 안에 시크릿 없음)
 - **시크릿은 이 폴더에 없습니다.** `ORIGIN_KEY` 는 저희가 만들어 **DM으로** 따로 보내드립니다.
 - 배포는 `npx wrangler deploy` 한 번이면 됩니다(`MODE = "observe"` 그대로). **on 은 저희 확인 후에.**
 - 자세한 배포 순서·하지 말 것·롤백은 폴더 안의 `README-태윤용.md` 한 장에 적어 두었습니다.
