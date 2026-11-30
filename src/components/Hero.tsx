@@ -1,4 +1,4 @@
-import { ArrowRight, BookOpen, FileText, Megaphone, MessageCircle, Newspaper, Search, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, FileText, Megaphone, MessageCircle, Newspaper, Search, Sparkles } from "lucide-react";
 import { useLang } from "../i18n";
 import { useContent } from "../content/ContentContext";
 import { SmartImage } from "./common";
@@ -48,15 +48,20 @@ export default function Hero({
               <button type="submit" aria-label={t("v.nav.search")} className="grid w-12 shrink-0 place-items-center rounded-lg bg-volt-500 text-neutral-950 shadow-sm transition hover:bg-volt-200 sm:w-14"><ArrowRight className="size-5" aria-hidden /></button>
             </form>
 
-            {/* 검색창 아래 · 빠른 검색 위 — XCONDA AI 가이드 전용 진입 행 */}
-            <div data-testid="hero-ai-row" className="mt-3.5 flex flex-wrap items-center gap-2">
+            {/* 검색창 아래 · 빠른 검색 위 — XCONDA AI 어시스턴트 전용 프롬프트 바 */}
+            <div
+              data-testid="hero-ai-row"
+              className="mt-3.5 flex flex-wrap items-center gap-1.5 rounded-xl border border-neutral-900/12 bg-white p-1.5 shadow-[0_6px_24px_-14px_rgba(20,20,18,0.22)] sm:flex-nowrap"
+            >
               <button
                 type="button"
                 data-testid="hero-ai-open"
                 onClick={(event) => onOpenAi?.({ entryPoint: "hero_button", opener: event.currentTarget })}
-                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-neutral-950 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-neutral-800 active:scale-[0.98]"
+                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-neutral-950 px-3 py-2 text-xs font-semibold text-white transition hover:bg-neutral-800 active:scale-[0.98]"
               >
-                <Sparkles className="size-3.5 shrink-0" aria-hidden />
+                <span className="grid size-4 shrink-0 place-items-center rounded-full bg-volt-500 text-neutral-950" aria-hidden>
+                  <Sparkles className="size-2.5" />
+                </span>
                 {t("chat.open")}
               </button>
               <button
@@ -69,9 +74,10 @@ export default function Hero({
                     opener: event.currentTarget,
                   })
                 }
-                className="min-w-0 max-w-full rounded-full border border-neutral-300 bg-white px-3 py-1.5 text-left text-xs font-medium leading-snug text-neutral-800 transition hover:border-neutral-500 hover:bg-neutral-50"
+                className="group flex min-w-0 flex-1 items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium leading-snug text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-950"
               >
-                {t("chat.heroExample")}
+                <span className="min-w-0 flex-1 break-words">{t("chat.heroExample")}</span>
+                <ArrowUpRight className="size-3.5 shrink-0 text-neutral-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-neutral-950" aria-hidden />
               </button>
             </div>
 
