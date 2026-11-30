@@ -185,6 +185,8 @@ export const LOCALE_BASE_URLS = { en: "https://www.xconda.ai/hub/" };    // 켬
 > 앞단을 어디에 둘지는 **미정**입니다 — A) AWS CloudFront(태윤 님 운영) · B) Cloudflare Pages 로 허브 호스팅 이전 · C) 지금처럼 canonical + 스크립트 이동 유지.
 > 정해지면 이 절의 순서와 `wrangler.toml` 을 그에 맞게 다시 씁니다. 301 판정(`decide`)과 검사는 A·B 어느 쪽에도 옮겨 쓸 수 있습니다.
 > 참고: `www.xconda.ai` 서버 IP 는 Google Cloud 대역으로 조회됩니다(프록시가 도는 곳은 태윤 님 확인 필요).
+>
+> **업데이트 2026-11-30** — 앞단은 **Cloudflare(호스팅은 GitHub Pages 그대로, DNS만 연결하는 수정안)** 로 확정됐고, 태윤 님이 1~2단계(존 생성 · 전 레코드 회색 구름 입력 · 후이즈 NS 교체)를 완료했습니다. 이제 순서 1(hub 주황 구름 + SSL Full)부터 실행 가능하지만, **`hub` 가 회색 구름인 동안 Worker 는 요청을 하나도 받지 못합니다.** 최신 상태·남은 순서는 [`reports/dns/migration-status-20261130.md`](dns/migration-status-20261130.md).
 
 아래는 **도메인이 Cloudflare 에 있을 때**의 순서입니다.
 

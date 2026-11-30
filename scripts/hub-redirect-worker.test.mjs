@@ -264,11 +264,12 @@ test("점검에 쓰는 표본은 저장소에 실제로 있는 영어 글·자�
 
 /* ------------------------------ 6) 지금 배포 가능한가 ------------------------------ */
 
-test("301 Worker 는 아직 배포할 수 없다 — DNS 가 Route 53 이고, 그동안은 canonical + 브라우저 이동만 돈다", () => {
-  // 이 값이 false 인 동안에는 배포 절차를 안내하지 않습니다(안내하면 실행 불가한 순서를 따르게 됩니다).
-  // 앞단이 정해져(CloudFront · Cloudflare Pages 이전) DNS 를 옮길 수 있게 되면
-  // check-en-301.mjs 의 WORKER_DEPLOYABLE 을 true 로 바꾸고 이 테스트도 함께 고칩니다.
-  assert.equal(WORKER_DEPLOYABLE, false);
+test("301 Worker 는 배포 가능 — DNS 가 Cloudflare 로 이전됐다 (2026-11-30). 단 301 켜기는 관찰 점검 통과 후", () => {
+  // DNS 가 Cloudflare 존이라 wrangler.toml 의 zone_name = "xconda.ai" 라우트를 걸 수 있습니다.
+  // 2026-11-23 에는 Route 53 이라 false 였습니다. 존 이전(존 생성 + 전 레코드 회색 구름 입력 + 후이즈 NS 교체)이
+  // 끝난 2026-11-30 에 true 로 바꿨고, 이 테스트도 함께 고쳤습니다.
+  // 배포 가능 ≠ 운영 중: hub 레코드가 회색 구름인 동안은 Worker 가 요청을 받지 못합니다.
+  assert.equal(WORKER_DEPLOYABLE, true);
   // 서버 301 이 없다는 사실을 코드가 말해 줍니다 — 크롤러는 200 을 받고 JS 는 돌지 않습니다.
   assert.deepEqual(CURRENT_FALLBACK, {
     serverRedirect: false,
