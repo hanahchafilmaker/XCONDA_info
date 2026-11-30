@@ -205,6 +205,18 @@ button:not(:disabled), a { cursor: pointer; }
 html:lang(ja), html:lang(zh-CN) { line-break: strict; }
 html:lang(ja) body, html:lang(zh-CN) body { word-break: normal; }
 
+/* Floating AI launcher: compact corner button on mobile, elevated content-aligned CTA on desktop. */
+.chat-launcher {
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+}
+@media (min-width: 40rem) {
+  .chat-launcher {
+    right: max(1.75rem, calc((100vw - 80rem) / 2 + 1.75rem));
+    bottom: 1.75rem;
+  }
+}
+
 /* ChatBot replaces these defaults with the visible viewport while the panel is open. */
 .chat-panel {
   --chat-view-top: 0px;
@@ -215,8 +227,8 @@ html:lang(ja) body, html:lang(zh-CN) body { word-break: normal; }
 }
 @media (min-width: 40rem) {
   .chat-panel {
-    /* Keep the floating card's margin above the visible bottom, not behind the keyboard. */
-    inset: auto 1.25rem calc(100% - var(--chat-view-top) - var(--chat-view-height) + 1.25rem) auto;
+    /* Keep the floating card's margin above the visible bottom, aligned with the content grid on wide screens. */
+    inset: auto max(1.25rem, calc((100vw - 80rem) / 2 + 1.25rem)) calc(100% - var(--chat-view-top) - var(--chat-view-height) + 1.25rem) auto;
     height: min(620px, calc(var(--chat-view-height) - 6rem));
     /* In landscape with a keyboard, reclaim the top margin for the header and composer. */
     min-height: min(18rem, calc(var(--chat-view-height) - 1.25rem));

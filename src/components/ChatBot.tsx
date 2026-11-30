@@ -798,14 +798,18 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
           aria-expanded={false}
           aria-controls={panelId}
           data-testid="chat-open"
-          className="fixed z-[60] inline-flex items-center gap-2 rounded-lg bg-neutral-950 px-4 py-3 text-[13px] font-medium text-white shadow-[0_8px_28px_-12px_rgba(28,28,26,0.45)] transition-colors hover:bg-neutral-800 active:scale-[0.98]"
-          style={{
-            right: "calc(16px + env(safe-area-inset-right, 0px))",
-            bottom: "calc(16px + env(safe-area-inset-bottom, 0px))",
-          }}
+          className="chat-launcher fixed z-[60] inline-flex items-center gap-2 rounded-lg bg-neutral-950 px-4 py-3 text-left text-[13px] font-medium text-white shadow-[0_8px_28px_-12px_rgba(28,28,26,0.45)] transition-all hover:bg-neutral-800 active:scale-[0.98] sm:gap-3 sm:rounded-full sm:border sm:border-neutral-950/15 sm:bg-volt-500 sm:py-2.5 sm:pl-2.5 sm:pr-5 sm:text-neutral-950 sm:shadow-[0_14px_34px_-10px_rgba(20,20,18,0.45)] sm:hover:-translate-y-0.5 sm:hover:bg-volt-200 sm:hover:shadow-[0_18px_40px_-10px_rgba(20,20,18,0.55)]"
         >
-          <MessageCircle className="size-4 shrink-0" aria-hidden />
-          {t("chat.open")}
+          <MessageCircle className="size-4 shrink-0 sm:hidden" aria-hidden />
+          <span className="relative hidden size-9 shrink-0 place-items-center rounded-full bg-neutral-950 text-volt-500 sm:grid" aria-hidden>
+            <Sparkles className="size-4" />
+          </span>
+          <span className="flex flex-col">
+            <span className="sm:text-[14px] sm:font-bold sm:leading-tight">{t("chat.open")}</span>
+            <span className="mt-0.5 hidden text-[11px] font-medium leading-tight text-neutral-800 sm:block">
+              {t("chat.launcherHint")}
+            </span>
+          </span>
         </button>
       )}
 
