@@ -179,10 +179,10 @@ export function LogoMark({
 }
 
 const AI_AVATAR_SIZES = {
-  xs: { box: "size-6 rounded-[7px]", mark: "h-3.5 w-auto", dot: "size-2 -bottom-0.5 -right-0.5" },
-  sm: { box: "size-7 rounded-[8px]", mark: "h-4 w-auto", dot: "size-2 -bottom-0.5 -right-0.5" },
-  md: { box: "size-8 rounded-[10px]", mark: "h-[18px] w-auto", dot: "size-2.5 -bottom-0.5 -right-0.5" },
-  lg: { box: "size-9 rounded-[11px]", mark: "h-5 w-auto", dot: "size-2.5 -top-0.5 -right-0.5" },
+  xs: { box: "size-6 rounded-[7px]", mark: "h-3.5 w-auto" },
+  sm: { box: "size-7 rounded-[8px]", mark: "h-4 w-auto" },
+  md: { box: "size-8 rounded-[10px]", mark: "h-[18px] w-auto" },
+  lg: { box: "size-9 rounded-[11px]", mark: "h-5 w-auto" },
 } as const;
 
 /**
@@ -216,12 +216,10 @@ function usePrefersReducedMotion(): boolean {
 export function XcondaAiAvatar({
   size = "xs",
   speaking = false,
-  online = false,
   className,
 }: {
   size?: keyof typeof AI_AVATAR_SIZES;
   speaking?: boolean;
-  online?: boolean;
   className?: string;
 }) {
   const s = AI_AVATAR_SIZES[size];
@@ -263,7 +261,6 @@ export function XcondaAiAvatar({
       ) : (
         <LogoMark variant="brand" className={s.mark} />
       )}
-      {online && <span className={cn("absolute rounded-full bg-emerald-500 ring-2 ring-white", s.dot)} />}
     </span>
   );
 }

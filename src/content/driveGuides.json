@@ -1,9 +1,9 @@
 {
-  "updated": "2026-11-29",
+  "updated": "2026-11-30",
   "sourceFolder": "https://drive.google.com/drive/folders/1g9CyTfpCtPE7jPHSVdvv_kK18QNZ5WIN",
-  "note": "공유 Drive 폴더의 2026-11-29 최신본. 00_XCONDA_가이드_통합관리.html 현재판 기준(문서 96개, 활성 KO/EN 영상 63편). 17_Turn 1080p KO/EN 교체, 25_Workspace_EN 실파일 ID 갱신, 20_Turn_Video는 구본 휴지통 이동(1080p 재제작 대기)으로 비어 있음. 이전 버전 링크는 포함하지 않습니다.",
+  "note": "공유 Drive 폴더의 2026-11-30 1080p 갱신판. 00_XCONDA_가이드_통합관리.html(1080p 마스터 트래커) 기준. 문서 96개·활성 KO/EN 영상 65편: 20_Turn_Video KO/EN 1080p 신규, 22개 주제 1080p 교체(17_Turn은 11-29에 선반영), 23_01~23_10은 기존 720p 유지(갱신 제외). 17_Turn은 변경 없음. 이전 버전 링크는 포함하지 않습니다.",
   "indexes": {
-    "master": "1983tIrUFQ-9Gkh107VGrd1zZL9UtrcTW",
+    "master": "1ON9M0YLlQSLTEbEnzh3Rya9ARgVTwNxh",
     "textIndex": "1SHjJyljrNbfS9ohptIu_eNGzl1xeA40Y",
     "textFolder": "15BYUYRJQJ8Sah6iOdpZ3sm3RSv2xBjbB",
     "videoFolder": "1zjUR-T6J0BE1jfTrw7YWWazO7huHKDQD",
@@ -306,8 +306,8 @@
       "name": "Image Generator",
       "group": "image",
       "files": {
-        "ko": "13nSS3uNFb40xYloR6agZdPAZYyPXyyZF",
-        "en": "1IdFoKPimhe6IGHIrZTLFmcsn_VBWZBO9"
+        "ko": "16oeinmopTX6ynhPrxjXRGyF4QrP1lAh8",
+        "en": "12LoH6qGcyX9cLeuXzG1Ue7g5t_rhoJwl"
       }
     },
     {
@@ -316,8 +316,8 @@
       "name": "Video Generator",
       "group": "video",
       "files": {
-        "ko": "141OVbDzeI7U82GNuCjDYbBzqqwxO3YVQ",
-        "en": "1sQvofsK3DNBJS8I_8b8uoNBFIH9skh-Z"
+        "ko": "1TjyKbBqA2UbRvvzHQeDPg1pf9Axg_xiw",
+        "en": "1pgpekxfRcMFRarWYGDTLZSVn0-2s_LwG"
       }
     },
     {
@@ -326,8 +326,8 @@
       "name": "Upscale",
       "group": "image",
       "files": {
-        "ko": "1hRc5NwzrRHitX_lsIcfv-wToanolVlS3",
-        "en": "1pupvEaTkvl0OtFyaxej0BZU1c44KNtHS"
+        "ko": "1wyd-4Q0nOzARBNGsbNMDNCviwkydbJTg",
+        "en": "10XjEFlIkiar3wB21w4GMRNAHC3J8_KCZ"
       }
     },
     {
@@ -336,8 +336,8 @@
       "name": "Face Swap",
       "group": "image",
       "files": {
-        "ko": "1qhMz2DzC6n2rjrv_YMdm70wZ8jse_5G5",
-        "en": "1XXv5oIECHFA0kXJb0cxSoj2xBXFno5gz"
+        "ko": "1-8bNUTUj6L5cZhQUgjJzRi9USoWmMnd3",
+        "en": "1v5yT1wncWkN1ZQ9HgN-7_Jb_K4Sx2IP4"
       }
     },
     {
@@ -346,8 +346,8 @@
       "name": "Auto Angle Generator",
       "group": "image",
       "files": {
-        "ko": "1r4Sk4ydMV4yTBBqxtlK7EJw66qF7oj29",
-        "en": "1zmiFwWyhzkdVw-KvSZexFkSIB0iOsR2y"
+        "ko": "1sgyNXlSfavE7E59MtQJxgMWNIgAE7Z6B",
+        "en": "14rvSzZByk_DtPRxlaw29tV9zKGaqq5FX"
       }
     },
     {
@@ -356,8 +356,8 @@
       "name": "Cinematic Image Blender",
       "group": "image",
       "files": {
-        "ko": "1eFmmgOopuOZdt_UL-hHIQjgxfOW4pf-X",
-        "en": "1gv21LbyvCJdcGRLzPeKmN4usm3RWkdru"
+        "ko": "1Di4mTEdwgdvs44oQ0z84hr7OwAN7sc2V",
+        "en": "1p-8pj6H3yfwT9MwAsXygoxcq9-q338Tq"
       }
     },
     {
@@ -366,8 +366,8 @@
       "name": "Expression Transformer",
       "group": "image",
       "files": {
-        "ko": "11SnlTxFpcufQB4-YKwHTY7__7kgvhtJj",
-        "en": "13LDd2yGsK3ol6T-veBCRbRCt-79HJSY5"
+        "ko": "1WztDV88J7Wto7NNtke_9vqic_cvD-Diy",
+        "en": "1pabtTKx5ANvitKVDJjwZtVM1VZWED-io"
       }
     },
     {
@@ -376,8 +376,8 @@
       "name": "Director's Cut",
       "group": "storyboard",
       "files": {
-        "ko": "1klhDJrRdqiMzAxADgycNGFn8ole1semu",
-        "en": "11XOhsJuFZACvoKgvTDSj3bNex2MOQb2P"
+        "ko": "1lLQklAMtxKetq6EW5Rds8RxalvaLTLzy",
+        "en": "13bN4naBdGu2QR_ETpGyslOWHAPTYI_rP"
       }
     },
     {
@@ -386,8 +386,8 @@
       "name": "Art Director Pro",
       "group": "storyboard",
       "files": {
-        "ko": "1E9Hm6vUjqXRgl0gXiNtqd67IfLy3Y3V_",
-        "en": "1YpBw-6hWZLQjJMXHxcg9lvB45yPtcJCG"
+        "ko": "1rx54VXi2awQZ-CFEXQM5U0EHUFdDNHK8",
+        "en": "1lzACXzj3qo5-6EkybFr7SvXU4oXxvwdK"
       }
     },
     {
@@ -396,8 +396,8 @@
       "name": "Scene Snap",
       "group": "storyboard",
       "files": {
-        "ko": "1CxZSRZhv0Y--p0rKUrcBUcSHNwrgwvTu",
-        "en": "1kqYL0VaIe-ZtRZ6H9F0whlblp_ZEZCMz"
+        "ko": "1tdWXwIwR1PHbnb9QOJxm6E9-UBrwqpB1",
+        "en": "1bMtgxu1W38kY3fxGZ1PufYV6ubW_1ZBl"
       }
     },
     {
@@ -406,8 +406,8 @@
       "name": "Cloth Swap",
       "group": "image",
       "files": {
-        "ko": "1Aa0kkwaZddo2UH8RczIldBChxhc5-bWY",
-        "en": "1F6rzAKptJcY9cTfuI9BqJ_yg1wnL_Ko-"
+        "ko": "1ETft-XWWSDnJBC-Gmp9vsoc-uPfKmmgv",
+        "en": "14Pi4w6zCGo29bPfPUmLk8v8C8M00Tqtu"
       }
     },
     {
@@ -416,8 +416,8 @@
       "name": "YouTube Ref",
       "group": "storyboard",
       "files": {
-        "ko": "1Y2n45uRnWNAXcQ5PgdXBXNhJ9QuhGhCS",
-        "en": "1YNFig4fCNBA1vJfxdjufROuggpiGCQRh"
+        "ko": "1wNzTHzWMU50X92Wtvj0LXqaQmG1Ll67l",
+        "en": "1AeKiTowpWiizVeXyP0TWGh2PW50XXmeC"
       }
     },
     {
@@ -426,8 +426,8 @@
       "name": "SpinAngle",
       "group": "image",
       "files": {
-        "ko": "1AuBOxSpwfEphr73XdNtwl0BN9To_U1q6",
-        "en": "1IAEdKzRKYt6omzIHmw9M5RsfYq6_x997"
+        "ko": "1VoMloNjwSA6ZcMepU774Ls5Dzx4jSoov",
+        "en": "12Pb2VH57uC9q7dR52QIhtwpB7JoWBJSA"
       }
     },
     {
@@ -436,8 +436,8 @@
       "name": "CineGrade AI",
       "group": "image",
       "files": {
-        "ko": "1eQiAbxvd__tIEUeLK1BtjzcUp6A6xKeG",
-        "en": "1b7irUPZ1Yp31b59pqlp_kLsO-IXv4uaQ"
+        "ko": "1x_yW0wrAqEJXINiiLok4q1tLu7kNdNlE",
+        "en": "1P3rdMuqI-VvWUamxqOAF9R75B6I-r_Cm"
       }
     },
     {
@@ -446,8 +446,8 @@
       "name": "Arrow View",
       "group": "image",
       "files": {
-        "ko": "1EeiLrUCYClU_np8AcDlPp2alX-4u1KK2",
-        "en": "1BNwS2aOOe6lkjPnYTwcIRvPbIcuTmtRw"
+        "ko": "1flHKbcLwZd88LT9Od3dd-5WGzjZyE0lF",
+        "en": "1Mo9QgaGY9nPH92GhQPrHsdweZBl_sc0M"
       }
     },
     {
@@ -456,8 +456,8 @@
       "name": "Director's Sequence",
       "group": "storyboard",
       "files": {
-        "ko": "1I2JkiOCbaRjDTt_ua28PBeYJH2R1jQtF",
-        "en": "1tMhZtlJOzt35XQyGG89cdG6NMJRnmw-O"
+        "ko": "1gn9ugH2NKutAB6OfM1QBiAFQ-lC0ZflV",
+        "en": "1BxHM9CdRMTLONomxBZCRSyCICnxoBh0H"
       }
     },
     {
@@ -476,8 +476,8 @@
       "name": "Blocking Board",
       "group": "storyboard",
       "files": {
-        "ko": "1AXAsqqNARkG_t3lTixQc_agPsU4IDSIO",
-        "en": "1IGSz6-GSLUK_XE6296Zb-sWjGIyWQHqO"
+        "ko": "1S3LaSChpqRvSzPZjgsIr_PdvYFk9p9X9",
+        "en": "1THhU-TkoOIxhxzvat-wYmUSyaUGM1FzP"
       }
     },
     {
@@ -486,8 +486,8 @@
       "name": "FlexBoard",
       "group": "storyboard",
       "files": {
-        "ko": "1oGs0ry53d5ZdHpeo-pvKLGdM9xiZt46T",
-        "en": "1k736l-_nnXsRau1hUJm2ajB3vGloXRg_"
+        "ko": "1mMlNlwj4ahIezPiZM3HLfdzxHyQZZm58",
+        "en": "151-W2_1cRHR-3U83x-JLpso0VE3Faubc"
       }
     },
     {
@@ -496,8 +496,8 @@
       "name": "Turn Video",
       "group": "video",
       "files": {
-        "ko": null,
-        "en": null
+        "ko": "1ZENRpmBNcQpKqTk2zfIMaG9htkVyOqwp",
+        "en": "1F3ISo-GrHnWAmrYHi7nbuhve7iBCKHDI"
       }
     },
     {
@@ -506,8 +506,8 @@
       "name": "Asset Library",
       "group": "assets",
       "files": {
-        "ko": "1XcxENzhDn7ZfKdhjbeVR06icKnzyMD5k",
-        "en": "1MaliNW6Mg7EtXvqR3OvP0eLmVxx4qTNY"
+        "ko": "1le6TTi7YIRMqs_9tev85w76Z-1lt-xd-",
+        "en": "1LbvWi5P4oXomLOlFDIGzXjQ3mYQwd3S1"
       }
     }
   ],
@@ -596,16 +596,16 @@
       "no": "24",
       "name": "AI Web Drama for Beginners",
       "files": {
-        "ko": "1McKwYbQ8EkCar_oXeKyO8X1kRBx_-FTd",
-        "en": "1PspM43XcclTPS3KdIC7L4pI5KpdblCoS"
+        "ko": "1mtEtcF2l5BrK1NUoEwhxClrZvFSwYXxb",
+        "en": "1d4uX86eOLh3euRlqGYIdIzj5KSRHkc_O"
       }
     },
     {
       "no": "25",
       "name": "XCONDA Workspace Guide",
       "files": {
-        "ko": "1VM01cVRsjWLLX82VAr-xBk5fV8KRQkct",
-        "en": "1epo-1SWxXK_IhT10WkOOhhzlzpSdZzhp"
+        "ko": "1AOsJQMoAn2qDajQWZGPbjktC8_5ApA_x",
+        "en": "1aVTiAyjIb_KdJ1f7l6dfud0n-bqLXB95"
       }
     }
   ]

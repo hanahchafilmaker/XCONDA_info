@@ -76,7 +76,7 @@ const noLegacyGuideControls = (doc, where) => {
 };
 
 expect(slugs.length === 19, `expected 19 tools, got ${slugs.length}`);
-expect(CURRENT_COUNT.docs === 96 && CURRENT_COUNT.videos === 63, `unexpected catalogue counts: ${JSON.stringify(CURRENT_COUNT)}`);
+expect(CURRENT_COUNT.docs === 96 && CURRENT_COUNT.videos === 65, `unexpected catalogue counts: ${JSON.stringify(CURRENT_COUNT)}`);
 const cases = [
   { target: "ko", key: "ko" },
   { target: "en", key: "en" },
@@ -91,7 +91,7 @@ for (const { target } of cases) {
   const buttons = [...doc.querySelectorAll("#guides nav ul li button")];
   expect(buttons.length === slugs.length, `${target}: tool list mismatch (${buttons.length})`);
   expect(q("#guides")?.getAttribute("data-current-guide-count") === "96", `${target}: expected 96 current docs`);
-  expect(q("#guides")?.getAttribute("data-current-video-count") === "63", `${target}: expected 63 current videos`);
+  expect(q("#guides")?.getAttribute("data-current-video-count") === "65", `${target}: expected 65 current videos`);
   noLegacyGuideControls(doc, target);
   noDrive(doc, target);
 
@@ -181,7 +181,7 @@ for (const { target } of cases) {
   expect(sharedModal?.querySelector("video[data-tool-video='directors-cut']")?.getAttribute("src") === videoUrl(base, target, "directors-cut"), `${target}: shared/reloaded video does not reopen`);
   expect(reopened.errors.length === 0, `${target}: shared guide runtime error: ${reopened.errors.join("; ")}`);
   reopened.window.close();
-  console.log(`✔ ${target}: 19 inline current guides, 96 docs / 63 videos, inline video and reload`);
+  console.log(`✔ ${target}: 19 inline current guides, 96 docs / 65 videos, inline video and reload`);
 }
 
 // A direct Notion article stays an article; a shared tool dialog adds the current

@@ -92,13 +92,13 @@ test("catalogue covers the 19 hub tools plus separate Turn Video and Asset Libra
   assert.ok(CATALOG.some((guide) => guide.slug === "asset-library"));
 });
 
-test("the 2026-11-29 current guides are sanitized same-origin HTML with deduplicated screenshots", () => {
+test("the 2026-11-30 current guides are sanitized same-origin HTML with deduplicated screenshots", () => {
   const expectedVideos = [...DRIVE.videos, ...DRIVE.extraVideos].reduce(
     (count, video) => count + (video.files.ko ? 1 : 0) + (video.files.en ? 1 : 0),
     0,
   );
-  assert.equal(DRIVE.updated, "2026-11-29");
-  assert.equal(expectedVideos, 63);
+  assert.equal(DRIVE.updated, "2026-11-30");
+  assert.equal(expectedVideos, 65);
   assert.equal(MANIFEST.updated, DRIVE.updated);
   assert.equal(MANIFEST.docs.length, 96);
   assert.equal(MANIFEST.videos.length, expectedVideos);
@@ -128,9 +128,9 @@ test("the 2026-11-29 current guides are sanitized same-origin HTML with deduplic
     assert.equal(bytes.subarray(4, 8).toString("ascii"), "ftyp", entry.path);
   }
   assert.equal(fs.readdirSync(path.join(CURRENT, "video")).length, expectedVideos);
-  // 20_Turn_Video active MP4s were trashed on Drive on 2026-11-29; stale clips must not linger.
-  assert.equal(fs.existsSync(path.join(CURRENT, "video/20_ko.mp4")), false);
-  assert.equal(fs.existsSync(path.join(CURRENT, "video/20_en.mp4")), false);
+  // 20_Turn_Video was re-created in 1080p on Drive on 2026-11-30; the clips must ship now.
+  assert.equal(fs.existsSync(path.join(CURRENT, "video/20_ko.mp4")), true);
+  assert.equal(fs.existsSync(path.join(CURRENT, "video/20_en.mp4")), true);
   for (const lang of Object.keys(LANGS)) {
     const dom = docOf("assets/guides/current", lang, "index.html");
     const doc = dom.window.document;
@@ -226,7 +226,7 @@ test("the local screenshot viewer supports keyboard opening, focus and Escape", 
   dom.window.close();
 });
 
-test("the standalone user guide links 19 tools and the full 96-document / 63-video local library", () => {
+test("the standalone user guide links 19 tools and the full 96-document / 65-video local library", () => {
   const html = read("user-guide.html");
   const dom = new JSDOM(html);
   const doc = dom.window.document;
@@ -243,7 +243,7 @@ test("the standalone user guide links 19 tools and the full 96-document / 63-vid
   assert.ok(doc.querySelector('a[href="assets/guides/current/ko/index.html"]'));
   const library = doc.querySelector("#latest-guides");
   assert.equal(library?.querySelectorAll('a[href^="assets/guides/current/"][href$=".html"]').length >= 96, true);
-  assert.equal(library?.querySelectorAll('a[href^="assets/guides/current/video/"][href$=".mp4"]').length, 63);
+  assert.equal(library?.querySelectorAll('a[href^="assets/guides/current/video/"][href$=".mp4"]').length, 65);
   assert.doesNotMatch(html, /drive\.google\.com|Google Drive/i);
   dom.window.close();
 });
