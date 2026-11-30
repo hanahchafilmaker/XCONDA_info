@@ -1,74 +1,229 @@
-import { useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type FormEvent } from "react";
+import {
+  useCallback,
+  useEffect,
+  useId,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type FormEvent,
+  type KeyboardEvent as ReactKeyboardEvent,
+} from "react";
 import type { Entry } from "../content/types";
 import { RichText } from "./common";
 import { useContent } from "../content/ContentContext";
 import { buildChatIndex, searchChat, SCORE_GOOD, SCORE_MAYBE } from "../content/chatSearch";
+import { localizeChatContact } from "../content/chatContact";
+import { BEGINNER_STEP_COUNT, getBeginnerGuide, matchBeginnerGuideIntent } from "../content/beginnerGuide";
+import { parseChatDeepLink } from "../content/chatDeepLink";
+import {
+  trackChatFirstQuestion,
+  trackChatOpen,
+  trackChatSourceClick,
+  type ChatEntryPoint,
+  type ChatInputSource,
+  type ChatSourceKind,
+} from "../content/chatAnalytics";
+import { TOOLS } from "../content/tools";
+import { localizeTool } from "../i18n/content";
 import { useLang } from "../i18n";
 import { routePathFor, routePrefixFor } from "../content/seo";
 import { aiLangOf, loadChatTranslations, type ChatTranslations } from "../content/chatI18n";
-import { askQnaAi, resolveQnaAiEndpoint, type AiDoc } from "../content/qnaAi";
+import { askQnaAiDetailed, resolveQnaAiEndpoint, type AiDoc, type AiHistoryTurn } from "../content/qnaAi";
+import { wwwUrl } from "../content/cta";
+import { currentGuidePath, siteAssetUrl } from "../content/siteAssets";
 import { supportEmailFor } from "./Qna";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowRight,
+  ArrowUpRight,
+  BookOpen,
+  MessageCircle,
+  RefreshCw,
+  RotateCcw,
+  Sparkles,
+} from "lucide-react";
 import { IconArrow, IconClose, Pill } from "./volt";
 import { Button } from "./ui/button";
 
 /**
- * 허브 Q&A 챗봇 — 화면 오른쪽 아래에 떠 있는 "질문하기" 버튼과 대화 창.
+ * XCONDA AI 가이드 패널 (ChatBot.tsx).
  *
- * - AI·API 키 없이 동작합니다. 사이트가 이미 읽어 온 Q&A · 공지 · 툴 사용법 글에서
- *   질문과 가장 비슷한 글을 찾아(`src/content/chatSearch.js`) 그 답변(요약)을 그대로 보여 줍니다.
- * - 노션에서 글을 고치면 사이트와 함께 챗봇 답변도 자동으로 바뀝니다(따로 데이터 파일 없음).
- * - "전체 보기"는 기존 글 상세 창(ArticleModal)을 엽니다.
- * - 허브가 EN/JA/ZH 화면이면 사람이 검수한 번역(`src/content/chatI18n.ts`)으로 제목·답변을 보여 주고,
- *   검색도 번역문과 한국어 원문을 함께 찾습니다. 번역이 없는 글만 한국어로 보입니다.
+ * - 홈 검색창 아래 AI 진입 행, 우측 하단 버튼, 공유용 바로 체험 링크(?ai=1 / ?ask=...)로
+ *   같은 채팅 패널을 엽니다.
+ * - 예시 질문 클릭은 입력칸만 채우며 자동 전송하지 않습니다.
+ * - 생성 중에는 상태 문구만 보여 주고(FAQ 카드 혼재 방지), 완료 시 AI 답변 아래에
+ *   공식 가이드·공지 출처와 관련 FAQ를 순서대로 배치합니다.
+ * - 실패 시에는 '다시 시도'(중복 질문 없이 같은 턴 재시도)와 '관련 가이드 보기',
+ *   그리고 조회된 공식 가이드 출처 링크를 제공합니다.
+ * - 처음 쓰는 방문자를 위한 5단계 이미지 중심 초보자 가이드와 국제 고객센터 연락처
+ *   분리 규칙(product@cubeberry.ai)을 유지합니다.
  */
 
-type Kind = "faq" | "notice" | "guide";
-/** title·summary 는 화면 언어로 보여 줄 글자, translated 는 사람이 번역한 글인지 여부 */
-type Doc = { kind: Kind; slug?: string; title: string; summary: string; translated: boolean; text: string; entry: Entry };
+export interface ChatOpenRequest {
+  seq: number;
+  entryPoint: ChatEntryPoint;
+  prefill?: string;
+  opener?: HTMLElement | null;
+}
+
+type Kind = "faq" | "notice" | "guide" | "tool";
+
+/** title·summary 는 화면 언어로 보여 줄 글자, translated 는 해당 화면 언어 번역이 있는지 여부 */
+type Doc = {
+  id: string;
+  kind: Kind;
+  slug: string;
+  toolSlug?: string;
+  title: string;
+  summary: string;
+  translated: boolean;
+  text: string;
+  docUrl: string;
+  date?: string;
+  entry?: Entry;
+};
+
+type SourceLink = {
+  id: string;
+  kind: ChatSourceKind;
+  slug: string;
+  title: string;
+  url: string;
+  translated: boolean;
+  toolSlug?: string;
+  entry?: Entry;
+};
+
 type Msg =
   | { id: number; who: "user"; text: string }
   | { id: number; who: "bot"; text: string; options?: string[] }
-  | { id: number; who: "answer"; doc: Doc; related: string[] }
-  /** AI 요약 — text 가 null 이면 아직 답을 기다리는 중 */
-  | { id: number; who: "ai"; text: string | null };
+  /** 이미지 생성부터 시작하는 단계별 초보자 가이드 카드 */
+  | { id: number; who: "guide"; stepIndex: number }
+  /** AI 답변 턴 — 생성 중 → 완료(AI 답변 + 공식 출처 + 관련 FAQ) / 실패(복구 버튼 + 공식 출처) */
+  | {
+      id: number;
+      who: "turn";
+      status: "pending" | "success" | "error" | "offline_doc";
+      question: string;
+      aiText?: string;
+      sources: SourceLink[];
+      faqDoc?: Doc;
+      followUps: string[];
+      showGuides: boolean;
+      aiDocs: AiDoc[];
+      historySnapshot: AiHistoryTurn[];
+    };
 
-/** id 를 뺀 새 메시지 (유니언 각각에 Omit 적용) */
+/** id 를 뺀 새 메시지 */
 type NewMsg = Msg extends infer M ? (M extends Msg ? Omit<M, "id"> : never) : never;
 
 const EXAMPLE_KEYS = ["chat.ex1", "chat.ex2", "chat.ex3", "chat.ex4"] as const;
+const CORE_TOOL_SLUGS = new Set(["flexboard", "blocking-board", "turn", "image", "video", "upscale"]);
 
-const toDoc = (entry: Entry, kind: Kind, tr: ChatTranslations): Doc => {
+function hubUrlFor(entry: Entry, slug: string, translated: boolean, target: string): string {
+  const path = routePathFor(entry.type, slug);
+  if (!path) return "";
+  if (target === "en" && translated) return `https://hub.xconda.ai/en/${path}`;
+  return `https://hub.xconda.ai/${path}`;
+}
+
+const toEntryDoc = (entry: Entry, kind: "faq" | "notice" | "guide", tr: ChatTranslations, target: string): Doc => {
   const prefix = routePrefixFor(entry.type);
   const local = prefix && entry.slug ? tr.get(`${prefix}/${entry.slug}`) : undefined;
   const ko = [entry.summary, entry.seoTitle, entry.seoDescription, entry.category, ...entry.tags].filter(Boolean).join(" ");
+  const rawSummary = local?.summary ?? entry.summary;
+  const translated = target === "ko" ? true : Boolean(local);
   return {
+    id: entry.id,
     kind,
-    slug: entry.slug,
+    slug: entry.slug ?? entry.id,
     title: local?.title ?? entry.title,
-    summary: local?.summary ?? entry.summary,
-    translated: Boolean(local),
+    summary: localizeChatContact(rawSummary, target, entry.slug ?? ""),
+    translated,
     // 번역문과 한국어 원문을 함께 넣어, 어느 언어로 물어도 찾을 수 있게 합니다.
     text: local ? `${local.summary} ${entry.title} ${ko}` : ko,
+    docUrl: entry.slug ? hubUrlFor(entry, entry.slug, translated, target) : "",
+    date: entry.modified ?? entry.date,
     entry,
   };
 };
 
-export default function ChatBot() {
-  const { t, target } = useLang();
+function isMobileViewport(): boolean {
+  if (typeof window === "undefined") return false;
+  return window.innerWidth < 640;
+}
+
+function isCoarsePointer(): boolean {
+  if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
+  return window.matchMedia("(pointer: coarse)").matches;
+}
+
+function buildFollowUpsFor(question: string, docs: Doc[], lang: "ko" | "en"): string[] {
+  const joined = `${question} ${docs.map((d) => `${d.slug} ${d.title}`).join(" ")}`.toLowerCase();
+  if (/blocking|블로킹|flexboard|플렉스|대화|dialogue|카메라|camera|배우|actor/.test(joined)) {
+    return lang === "en"
+      ? [
+          "What if both actors stay seated and only the camera moves?",
+          "How do I turn the storyboard into a video?",
+        ]
+      : [
+          "배우는 앉아 있고 카메라만 움직이면요?",
+          "스토리보드를 만든 다음 영상으로 어떻게 연결하나요?",
+        ];
+  }
+  if (/turn|턴|360|공간|앵글|angle|photo/.test(joined)) {
+    return lang === "en"
+      ? [
+          "How do I use the 360° background inside FlexBoard?",
+          "Can I use Turn if I only have one photo?",
+        ]
+      : [
+          "Turn으로 만든 공간을 FlexBoard에서 어떻게 쓰나요?",
+          "사진이 딱 한 장뿐이어도 Turn을 쓸 수 있나요?",
+        ];
+  }
+  if (/credit|크레딧|price|가격|요금|refund|환불|welcome|웰컴/.test(joined)) {
+    return lang === "en"
+      ? ["How do I request a refund?", "Where can I check Seedance credit usage?"]
+      : ["환불은 어떻게 신청하나요?", "시댄스 영상 생성 시 크레딧은 얼마나 드나요?"];
+  }
+  return docs
+    .slice(1, 3)
+    .map((d) => d.title)
+    .filter(Boolean);
+}
+
+export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest | null }) {
+  const { t, lang, target } = useLang();
   // 답을 못 찾았을 때 안내하는 문의 메일도 화면 언어(시장)를 따릅니다 — ko=cuberry.kr, 그 밖=cubeberry.ai.
   const supportEmail = supportEmailFor(target);
-  const { faqs, notices, guides, openEntry, active } = useContent();
+  const { faqs, notices, guides, openEntry, openTool, active } = useContent();
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [q, setQ] = useState("");
+  const [statusAnnouncement, setStatusAnnouncement] = useState("");
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [mobileSheet, setMobileSheet] = useState(isMobileViewport);
+
   const nextId = useRef(1);
   const panelRef = useRef<HTMLElement>(null);
   const logRef = useRef<HTMLDivElement>(null);
-  const inputRef = useRef<HTMLInputElement>(null);
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const openBtnRef = useRef<HTMLButtonElement>(null);
+  const openerRef = useRef<HTMLElement | null>(null);
+  const entryPointRef = useRef<ChatEntryPoint>("floating_button");
+  const draftSourceRef = useRef<ChatInputSource>("typed");
+  const composingRef = useRef(false);
+  const busyRef = useRef(false);
+  const wasOpenRef = useRef(false);
+  const handledReqSeqRef = useRef(0);
+  const deepLinkCheckedRef = useRef(false);
   const panelId = useId();
-  // 화면 언어의 번역(한국어면 빈 표). 챗봇을 처음 열 때 그 언어 파일만 불러옵니다.
+
+  // 화면 언어의 번역(한국어면 빈 표). 챗봇을 열 때 해당 언어 번역 파일을 불러옵니다.
   const [tr, setTr] = useState<{ target: string; map: ChatTranslations }>({ target: "ko", map: new Map() });
+  const beginnerGuide = useMemo(() => getBeginnerGuide(target), [target]);
 
   useEffect(() => {
     if (!open || tr.target === target) return;
@@ -79,57 +234,183 @@ export default function ChatBot() {
     };
   }, [open, target, tr.target]);
 
+  // 반응형 모바일 시트 감지 (< 640px)
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onResize = () => setMobileSheet(isMobileViewport());
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  // 모바일(< 640px) 전체 화면 열림 시 배경 스크롤 잠금 · 데스크톱에서는 배경 스크롤 유지
+  useEffect(() => {
+    if (!open || !mobileSheet || typeof document === "undefined") return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = prevOverflow;
+    };
+  }, [open, mobileSheet]);
+
   const trMap = tr.target === target ? tr.map : null;
+
+  const toolDocs = useMemo<Doc[]>(() => {
+    return TOOLS.filter((tool) => CORE_TOOL_SLUGS.has(tool.slug)).map((tool) => {
+      const loc = localizeTool(tool, lang);
+      const koText = [tool.name, tool.tagline, tool.desc, ...tool.steps, ...(tool.tips ?? [])].join(" ");
+      const locText = [loc.name, loc.tagline, loc.desc, ...loc.steps, ...(loc.tips ?? [])].join(" ");
+      const summary = [loc.desc, ...loc.steps.slice(0, 3).map((s, idx) => `${idx + 1}. ${s}`)].join("\n");
+      const url = siteAssetUrl(currentGuidePath(tool.slug, target));
+      return {
+        id: `tool-${tool.slug}`,
+        kind: "tool",
+        slug: `tool:${tool.slug}`,
+        toolSlug: tool.slug,
+        title: `${loc.name} — ${loc.tagline}`,
+        summary,
+        translated: target === "ko" || (target === "en" && Boolean(tool.translations?.en)),
+        text: `${locText} ${koText}`,
+        docUrl: url,
+      };
+    });
+  }, [lang, target]);
+
   const index = useMemo(() => {
     const m = trMap ?? new Map();
-    return buildChatIndex([...faqs.map((e) => toDoc(e, "faq", m)), ...notices.map((e) => toDoc(e, "notice", m)), ...guides.map((e) => toDoc(e, "guide", m))]);
-  }, [faqs, notices, guides, trMap]);
+    return buildChatIndex([
+      ...faqs.map((e) => toEntryDoc(e, "faq", m, target)),
+      ...notices.map((e) => toEntryDoc(e, "notice", m, target)),
+      ...guides.map((e) => toEntryDoc(e, "guide", m, target)),
+      ...toolDocs,
+    ]);
+  }, [faqs, notices, guides, toolDocs, trMap, target]);
 
-  const kindLabel: Record<Kind, string> = { faq: t("nav.qna"), notice: t("nav.notices"), guide: t("nav.tools") };
+  const kindLabel: Record<Kind, string> = {
+    faq: t("nav.qna"),
+    notice: t("nav.notices"),
+    guide: t("nav.tools"),
+    tool: t("nav.tools"),
+  };
 
-  /** 메시지를 추가하고 각 메시지에 붙은 id 를 돌려줍니다. (id 는 상태 갱신 함수 밖에서 정해야 개발 모드의 두 번 실행에도 안전합니다) */
-  const push = (...add: NewMsg[]) => {
+  /** 메시지를 추가하고 새 id 목록을 돌려줍니다. */
+  const push = useCallback((...add: NewMsg[]) => {
     const withIds = add.map((m) => ({ ...m, id: nextId.current++ }) as Msg);
     setMsgs((prev) => [...prev, ...withIds]);
     return withIds.map((m) => m.id);
-  };
+  }, []);
 
-  const ask = (raw: string) => {
-    const question = raw.trim();
-    if (!question) return;
-    // 같은 글이 여러 번 나오지 않게 묶은 뒤 점수 순으로
-    const seen = new Set<string>();
-    const hits = searchChat(index, question)
-      .map((h) => ({ doc: index.docs[h.index], score: h.score }))
-      .filter(({ doc }) => (seen.has(doc.entry.id) ? false : (seen.add(doc.entry.id), true)));
-    const user = { who: "user" as const, text: question };
-    if (hits[0] && hits[0].score >= SCORE_GOOD) {
-      const related = hits.slice(1, 4).filter((h) => h.score >= SCORE_MAYBE).map((h) => h.doc.title);
-      if (!resolveQnaAiEndpoint()) {
-        push(user, { who: "answer", doc: hits[0].doc, related });
-        return;
+  const focusPanelAfterOpen = useCallback((preferInput = true) => {
+    window.requestAnimationFrame(() => {
+      // 모바일/터치 기기에서는 열자마자 키보드가 자동으로 올라오지 않게 패널 자체에 포커스합니다.
+      if (isMobileViewport() || isCoarsePointer() || !preferInput) {
+        panelRef.current?.focus({ preventScroll: true });
+      } else {
+        inputRef.current?.focus({ preventScroll: true });
       }
-      // AI 요약을 먼저 "정리하는 중"으로 보여 주고, 근거 글 카드는 바로 아래에 둡니다.
-      const [, aiId] = push(user, { who: "ai", text: null }, { who: "answer", doc: hits[0].doc, related });
-      const docs: AiDoc[] = hits
-        .slice(0, 4)
-        .filter((h, i) => i === 0 || h.score >= SCORE_MAYBE)
-        .map(({ doc }) => {
-          const path = doc.slug ? routePathFor(doc.entry.type, doc.slug) : null;
-          return { title: doc.title, answer: doc.summary, url: path ? `https://hub.xconda.ai/${path}` : "", kind: doc.kind, date: doc.entry.modified ?? doc.entry.date };
-        });
-      void askQnaAi(question, docs, aiLangOf(target)).then((text) =>
-        setMsgs((prev) =>
-          text ? prev.map((m) => (m.id === aiId && m.who === "ai" ? { ...m, text } : m)) : prev.filter((m) => m.id !== aiId),
-        ),
-      );
-    } else {
-      const options = hits.slice(0, 3).filter((h) => h.score >= SCORE_MAYBE).map((h) => h.doc.title);
-      push(user, { who: "bot", text: t("chat.notFound"), options });
-    }
-  };
+    });
+  }, []);
 
-  // iOS는 키보드를 열 때 레이아웃 뷰포트는 그대로 두고 보이는 영역만 줄이거나 이동합니다.
+  const openPanel = useCallback(
+    ({
+      entryPoint,
+      prefill,
+      opener,
+    }: {
+      entryPoint: ChatEntryPoint;
+      prefill?: string;
+      opener?: HTMLElement | null;
+    }) => {
+      if (opener) {
+        openerRef.current = opener;
+      } else if (!open && typeof document !== "undefined" && document.activeElement instanceof HTMLElement) {
+        openerRef.current = document.activeElement;
+      }
+      entryPointRef.current = entryPoint;
+
+      if (typeof prefill === "string" && prefill.trim()) {
+        setQ(prefill);
+        draftSourceRef.current =
+          entryPoint === "hero_example"
+            ? "hero_example"
+            : entryPoint === "direct_link"
+              ? "direct_link_prefill"
+              : "example_chip";
+      }
+
+      if (!open) {
+        trackChatOpen({ entryPoint, lang: target });
+        setOpen(true);
+      } else {
+        focusPanelAfterOpen(Boolean(prefill));
+      }
+    },
+    [open, target, focusPanelAfterOpen],
+  );
+
+  const closePanel = useCallback(() => {
+    setOpen(false);
+    const returnTarget = openerRef.current;
+    window.requestAnimationFrame(() => {
+      if (returnTarget && returnTarget.isConnected) {
+        returnTarget.focus({ preventScroll: true });
+      } else {
+        openBtnRef.current?.focus({ preventScroll: true });
+      }
+    });
+  }, []);
+
+  // 첫 로드 시 공유용 '바로 체험' 링크(?ai=1 / ?ai=1&q=... / ?ask=... / #ai) 해석
+  useEffect(() => {
+    if (deepLinkCheckedRef.current || typeof window === "undefined") return;
+    deepLinkCheckedRef.current = true;
+    const parsed = parseChatDeepLink(window.location.search, window.location.hash);
+    if (parsed.open) {
+      openPanel({
+        entryPoint: "direct_link",
+        prefill: parsed.prefill || undefined,
+      });
+    }
+  }, [openPanel]);
+
+  // 홈 히어로 등 외부 버튼에서 열기 요청 수신
+  useEffect(() => {
+    if (!openRequest || openRequest.seq === handledReqSeqRef.current) return;
+    handledReqSeqRef.current = openRequest.seq;
+    openPanel({
+      entryPoint: openRequest.entryPoint,
+      prefill: openRequest.prefill,
+      opener: openRequest.opener,
+    });
+  }, [openRequest, openPanel]);
+
+  // 닫힘 → 열림 시 첫 인사 메시지 준비 및 포커스 진입
+  useEffect(() => {
+    if (open && !wasOpenRef.current) {
+      if (msgs.length === 0) push({ who: "bot", text: t("chat.hello") });
+      focusPanelAfterOpen(true);
+    }
+    wasOpenRef.current = open;
+  }, [open, msgs.length, push, t, focusPanelAfterOpen]);
+
+  // 언어 전환 시 초기 인사말이 아직 대화 시작 상태라면 새 언어로 동기화
+  useEffect(() => {
+    setMsgs((prev) => {
+      if (prev.length === 1 && prev[0].who === "bot" && !prev[0].options?.length) {
+        return [{ ...prev[0], text: t("chat.hello") }];
+      }
+      return prev;
+    });
+  }, [t]);
+
+  // textarea 내용에 맞춰 높이 자동 조절 (최대 약 4줄)
+  useLayoutEffect(() => {
+    const el = inputRef.current;
+    if (!el) return;
+    el.style.height = "auto";
+    el.style.height = `${Math.min(el.scrollHeight, 96)}px`;
+  }, [q, open]);
+
+  // iOS·모바일 키보드 열림 시 보이는 뷰포트(visualViewport)에 패널 높이와 위치 맞춤
   useLayoutEffect(() => {
     const panel = panelRef.current;
     const viewport = window.visualViewport;
@@ -148,45 +429,283 @@ export default function ChatBot() {
     };
   }, [open]);
 
-  useEffect(() => {
-    if (open && msgs.length === 0) push({ who: "bot", text: t("chat.hello") });
-    if (open) inputRef.current?.focus({ preventScroll: true });
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [open]);
-
-  // 새 질문을 하면 그 질문이 창 맨 위에 오도록 스크롤 → 바로 아래의 AI 요약·답변을 위에서부터 읽을 수 있음
+  // 새 질문이 추가되면 그 질문이 보이도록 스크롤
   useEffect(() => {
     const el = logRef.current;
     if (!el) return;
     const lastUser = [...msgs].reverse().find((m) => m.who === "user");
-    const target = lastUser ? el.querySelector<HTMLElement>(`[data-msg="${lastUser.id}"]`) : null;
-    el.scrollTop = target ? target.offsetTop - el.offsetTop - 12 : el.scrollHeight;
+    const node = lastUser ? el.querySelector<HTMLElement>(`[data-msg="${lastUser.id}"]`) : null;
+    el.scrollTop = node ? node.offsetTop - el.offsetTop - 12 : el.scrollHeight;
   }, [msgs.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
+  // Esc 로 닫기 (글 상세 모달이 위에 열려 있지 않을 때만)
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !active) setOpen(false);
+      if (e.key === "Escape" && !active) {
+        e.preventDefault();
+        closePanel();
+      }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [open, active]);
+  }, [open, active, closePanel]);
+
+  /** 최근 대화 이력을 워커 history 형식으로 추출합니다 (최대 6개 메시지 = 3왕복). */
+  const collectHistory = useCallback((): AiHistoryTurn[] => {
+    const turns: AiHistoryTurn[] = [];
+    for (const m of msgs) {
+      if (m.who === "user") {
+        turns.push({ role: "user", content: m.text });
+      } else if (m.who === "turn" && m.status === "success" && m.aiText) {
+        turns.push({ role: "assistant", content: m.aiText });
+      }
+    }
+    return turns.slice(-6);
+  }, [msgs]);
+
+  /** 예시·후속 질문 클릭 → 입력칸에만 채우고 자동 전송하지 않습니다 (§02 · QA 02). */
+  const fillInputOnly = useCallback((text: string, source: ChatInputSource = "example_chip") => {
+    setQ(text);
+    draftSourceRef.current = source;
+    if (!isMobileViewport() && !isCoarsePointer()) {
+      window.requestAnimationFrame(() => {
+        const el = inputRef.current;
+        if (!el) return;
+        el.focus({ preventScroll: true });
+        el.setSelectionRange(text.length, text.length);
+      });
+    }
+  }, []);
+
+  /** 공식 출처 클릭 시 이용 지표(원문 제외)를 기록하고 허브 상세 창을 엽니다. */
+  const openSource = useCallback(
+    (src: SourceLink) => {
+      trackChatSourceClick({
+        sourceKind: src.kind,
+        sourceSlug: src.slug,
+        sourceLang: src.translated ? target : "ko",
+        lang: target,
+      });
+      if (src.toolSlug) {
+        openTool(src.toolSlug);
+      } else if (src.entry) {
+        openEntry(src.entry);
+      }
+    },
+    [openEntry, openTool, target],
+  );
+
+  /** 이미지 생성부터 시작하는 단계별 초보자 가이드 카드 표시 */
+  const showGuideStep = useCallback(
+    (stepIndex: number, customUserText?: string, inputSource: ChatInputSource = "beginner_guide") => {
+      const clamped = Math.max(0, Math.min(BEGINNER_STEP_COUNT - 1, stepIndex));
+      const step = beginnerGuide.steps[clamped];
+      const promptText = customUserText ?? beginnerGuide.ui.userPrompt(step.number, step.shortTitle);
+      trackChatFirstQuestion({ inputSource, lang: target, entryPoint: entryPointRef.current });
+      push({ who: "user", text: promptText }, { who: "guide", stepIndex: clamped });
+    },
+    [beginnerGuide, push, target],
+  );
+
+  /** 특정 턴 ID에 대해 AI 요청을 실행하고 결과를 해당 턴에 반영합니다 (최초 전송·다시 시도 공용). */
+  const runAiForTurn = useCallback(
+    async (turnId: number, question: string, aiDocs: AiDoc[], historySnapshot: AiHistoryTurn[]) => {
+      busyRef.current = true;
+      setIsGenerating(true);
+      setStatusAnnouncement(t("chat.aiPending"));
+
+      const result = await askQnaAiDetailed(question, aiDocs, aiLangOf(target), {
+        history: historySnapshot,
+      });
+
+      busyRef.current = false;
+      setIsGenerating(false);
+
+      if (result.ok) {
+        const cleanAnswer = localizeChatContact(result.answer, target);
+        setMsgs((prev) =>
+          prev.map((m) =>
+            m.id === turnId && m.who === "turn"
+              ? { ...m, status: "success", aiText: cleanAnswer }
+              : m,
+          ),
+        );
+        setStatusAnnouncement(t("chat.aiDone"));
+      } else {
+        setMsgs((prev) =>
+          prev.map((m) =>
+            m.id === turnId && m.who === "turn"
+              ? { ...m, status: "error" }
+              : m,
+          ),
+        );
+        setStatusAnnouncement(t("chat.aiError"));
+      }
+    },
+    [t, target],
+  );
+
+  const ask = useCallback(
+    (raw: string, explicitSource?: ChatInputSource) => {
+      const question = raw.trim();
+      if (!question || busyRef.current) return;
+
+      const inputSource = explicitSource ?? draftSourceRef.current;
+      draftSourceRef.current = "typed";
+
+      const beginnerIntent = matchBeginnerGuideIntent(question);
+      if (beginnerIntent.matched) {
+        showGuideStep(beginnerIntent.stepIndex, question, inputSource);
+        return;
+      }
+
+      trackChatFirstQuestion({ inputSource, lang: target, entryPoint: entryPointRef.current });
+
+      // 이전 대화 맥락이 있으면 후속 질문 검색 시 직전 사용자 질문을 함께 참고해 도구 가이드를 유지합니다.
+      const historySnapshot = collectHistory();
+      const priorUser = [...historySnapshot].reverse().find((h) => h.role === "user")?.content ?? "";
+
+      const primaryHits = searchChat(index, question).map((h) => ({ doc: index.docs[h.index], score: h.score }));
+      const combinedHits = priorUser
+        ? searchChat(index, `${priorUser} ${question}`).map((h) => ({ doc: index.docs[h.index], score: h.score * 0.85 }))
+        : [];
+
+      const seen = new Set<string>();
+      const hits: { doc: Doc; score: number }[] = [];
+      for (const h of [...primaryHits, ...combinedHits]) {
+        if (seen.has(h.doc.id)) continue;
+        seen.add(h.doc.id);
+        hits.push(h);
+      }
+
+      const bestScore = hits[0]?.score ?? 0;
+      const isContextualFollowUp = Boolean(priorUser) && hits.length > 0 && bestScore >= SCORE_MAYBE * 0.7;
+
+      if (bestScore >= SCORE_GOOD || isContextualFollowUp) {
+        const pickedDocs = hits
+          .slice(0, 5)
+          .filter((h, i) => i < 2 || h.score >= SCORE_MAYBE)
+          .map((h) => h.doc);
+
+        const sources: SourceLink[] = pickedDocs.slice(0, 4).map((d) => ({
+          id: d.id,
+          kind: d.kind === "tool" ? "tool" : d.kind,
+          slug: d.toolSlug ?? d.slug,
+          title: d.title,
+          url: d.docUrl,
+          translated: d.translated,
+          toolSlug: d.toolSlug,
+          entry: d.entry,
+        }));
+
+        const faqDoc = pickedDocs.find((d) => d.entry) ?? pickedDocs[0];
+        const followUps = buildFollowUpsFor(question, pickedDocs, lang);
+        const aiDocs: AiDoc[] = pickedDocs.map((d) => ({
+          title: d.title,
+          answer: d.summary,
+          url: d.docUrl,
+          kind: d.kind === "tool" ? "guide" : d.kind,
+          date: d.date,
+        }));
+
+        // AI 워커 엔드포인트가 명시적으로 꺼져 있을 때만 즉시 허브 원문 카드를 표시합니다.
+        if (!resolveQnaAiEndpoint()) {
+          push(
+            { who: "user", text: question },
+            {
+              who: "turn",
+              status: "offline_doc",
+              question,
+              sources,
+              faqDoc,
+              followUps,
+              showGuides: true,
+              aiDocs,
+              historySnapshot,
+            },
+          );
+          return;
+        }
+
+        const [, turnId] = push(
+          { who: "user", text: question },
+          {
+            who: "turn",
+            status: "pending",
+            question,
+            sources,
+            faqDoc,
+            followUps,
+            showGuides: false,
+            aiDocs,
+            historySnapshot,
+          },
+        );
+
+        void runAiForTurn(turnId, question, aiDocs, historySnapshot);
+      } else {
+        const options = hits
+          .slice(0, 3)
+          .filter((h) => h.score >= SCORE_MAYBE)
+          .map((h) => h.doc.title);
+        push({ who: "user", text: question }, { who: "bot", text: t("chat.notFound"), options });
+      }
+    },
+    [collectHistory, index, lang, push, runAiForTurn, showGuideStep, t, target],
+  );
+
+  /** 실패한 턴을 중복 질문 없이 그 자리에서 다시 시도합니다 (§04 · QA 06). */
+  const retryTurn = useCallback(
+    (turnId: number) => {
+      if (busyRef.current) return;
+      const targetMsg = msgs.find((m) => m.id === turnId && m.who === "turn");
+      if (!targetMsg || targetMsg.who !== "turn") return;
+      setMsgs((prev) =>
+        prev.map((m) => (m.id === turnId && m.who === "turn" ? { ...m, status: "pending" } : m)),
+      );
+      void runAiForTurn(turnId, targetMsg.question, targetMsg.aiDocs, targetMsg.historySnapshot);
+    },
+    [msgs, runAiForTurn],
+  );
+
+  /** 실패한 턴에서 '관련 가이드 보기'를 누르면 허브 근거 카드를 펼쳐 보여 줍니다. */
+  const revealGuidesForTurn = useCallback((turnId: number) => {
+    setMsgs((prev) =>
+      prev.map((m) => (m.id === turnId && m.who === "turn" ? { ...m, showGuides: true } : m)),
+    );
+  }, []);
+
+  const submitQuestion = useCallback(() => {
+    if (busyRef.current || !q.trim()) return;
+    const text = q;
+    setQ("");
+    ask(text);
+  }, [ask, q]);
 
   const submit = (e: FormEvent) => {
     e.preventDefault();
-    ask(q);
-    setQ("");
+    submitQuestion();
   };
 
-  // 허브 첫 화면의 "빠른 검색" 칩과 같은 모양
-  const Chips = ({ items }: { items: string[] }) => (
+  // Enter=전송, Shift+Enter=줄바꿈, 한글·일본어·중국어 IME 조합 중 Enter 무시 (QA 08)
+  const onInputKeyDown = (e: ReactKeyboardEvent<HTMLTextAreaElement>) => {
+    if (e.key !== "Enter") return;
+    if (e.shiftKey) return;
+    if (e.nativeEvent.isComposing || e.keyCode === 229 || composingRef.current) return;
+    e.preventDefault();
+    submitQuestion();
+  };
+
+  // 예시 질문·후속 질문 칩: 클릭 시 입력칸만 채웁니다 (자동 전송 안 함)
+  const FillChips = ({ items, source }: { items: string[]; source: ChatInputSource }) => (
     <div className="flex flex-wrap gap-1.5">
       {items.map((s) => (
         <button
           key={s}
           type="button"
-          onClick={() => ask(s)}
-          className="rounded-full bg-ink-850 px-3 py-1.5 text-left text-xs font-medium text-neutral-700 transition hover:bg-neutral-200"
+          onClick={() => fillInputOnly(s, source)}
+          className="max-w-full rounded-full bg-ink-850 px-3 py-1.5 text-left text-xs font-medium leading-snug text-neutral-700 transition hover:bg-neutral-200"
         >
           {s}
         </button>
@@ -194,13 +713,88 @@ export default function ChatBot() {
     </div>
   );
 
+  /** 공식 가이드·공지 출처 목록 (영문 화면에서 한국어 전용 자료는 언어 배지 표시) */
+  const SourcesList = ({ sources }: { sources: SourceLink[] }) => {
+    if (sources.length === 0) return null;
+    return (
+      <div data-testid="chat-sources" className="rounded-xl border border-neutral-200 bg-white px-3.5 py-3">
+        <p className="text-xs font-semibold text-neutral-700">{t("chat.sources")}</p>
+        <ul className="mt-2 flex flex-col gap-1.5">
+          {sources.map((src) => {
+            const koOnlyOnEn = target === "en" && !src.translated;
+            return (
+              <li key={src.id}>
+                <button
+                  type="button"
+                  data-testid="chat-source-link"
+                  data-source-slug={src.slug}
+                  onClick={() => openSource(src)}
+                  className="group flex w-full items-start justify-between gap-2 rounded-lg border border-neutral-200/80 bg-neutral-50/70 px-2.5 py-2 text-left text-xs transition hover:border-neutral-400 hover:bg-white"
+                >
+                  <span
+                    className={`min-w-0 flex-1 font-medium leading-snug text-neutral-900 group-hover:text-neutral-950${
+                      src.translated && target !== "ko" ? " notranslate" : ""
+                    }`}
+                    lang={src.translated && target !== "ko" ? target : undefined}
+                  >
+                    {src.title}
+                    {koOnlyOnEn && (
+                      <span
+                        data-testid="chat-source-lang-badge"
+                        className="ml-1.5 inline-block rounded bg-neutral-200 px-1.5 py-0.5 text-[10px] font-semibold text-neutral-700"
+                      >
+                        {t("chat.koOnlyBadge")}
+                      </span>
+                    )}
+                  </span>
+                  <ArrowUpRight className="mt-0.5 size-3.5 shrink-0 text-neutral-500 group-hover:text-neutral-900" aria-hidden />
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
+    );
+  };
+
+  /** 허브 근거 FAQ/가이드 카드 */
+  const FaqCard = ({ doc }: { doc: Doc }) => (
+    <article data-testid="chat-answer" className="rounded-xl border border-neutral-200 bg-white px-4 py-3.5">
+      <Pill tone="zinc">{kindLabel[doc.kind]}</Pill>
+      <div className={doc.translated && target !== "ko" ? "notranslate" : undefined} lang={doc.translated && target !== "ko" ? target : undefined}>
+        <h3 className="mt-2 text-[15px] font-semibold leading-relaxed text-neutral-950">{doc.title}</h3>
+        <p className="mt-1.5 line-clamp-[12] whitespace-pre-line text-pretty text-sm leading-[1.8] text-neutral-600">
+          <RichText value={doc.summary} />
+        </p>
+      </div>
+      <button
+        type="button"
+        onClick={() =>
+          openSource({
+            id: doc.id,
+            kind: doc.kind === "tool" ? "tool" : doc.kind,
+            slug: doc.toolSlug ?? doc.slug,
+            title: doc.title,
+            url: doc.docUrl,
+            translated: doc.translated,
+            toolSlug: doc.toolSlug,
+            entry: doc.entry,
+          })
+        }
+        className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-medium text-neutral-700 transition-colors hover:text-neutral-950"
+      >
+        {t("chat.full")} <IconArrow className="h-4 w-4" />
+      </button>
+    </article>
+  );
+
   return (
     <>
       {!open && (
-        // 허브의 기본 검은 버튼(VoltButton · "XCONDA 열기")과 같은 모양
         <button
+          ref={openBtnRef}
           type="button"
-          onClick={() => setOpen(true)}
+          onClick={(e) => openPanel({ entryPoint: "floating_button", opener: e.currentTarget })}
           aria-expanded={false}
           aria-controls={panelId}
           data-testid="chat-open"
@@ -210,51 +804,56 @@ export default function ChatBot() {
             bottom: "calc(16px + env(safe-area-inset-bottom, 0px))",
           }}
         >
-          <MessageCircle className="size-4" aria-hidden />
+          <MessageCircle className="size-4 shrink-0" aria-hidden />
           {t("chat.open")}
         </button>
       )}
 
       {open && (
-        // 통합검색 창(SearchOverlay)과 같은 흰 패널 · 테두리 · 모서리 · 그림자
         <section
           ref={panelRef}
           id={panelId}
+          tabIndex={-1}
           role="dialog"
           aria-label={t("chat.title")}
           data-testid="chat-panel"
           data-chat-lang={trMap && trMap.size ? target : "ko"}
-          className="chat-panel fixed z-[70] flex flex-col overflow-hidden bg-white text-neutral-950 sm:w-[400px] sm:rounded-2xl sm:border sm:border-black/10 sm:shadow-2xl"
+          className="chat-panel fixed z-[70] flex flex-col overflow-hidden bg-white text-neutral-950 outline-none sm:w-[400px] sm:rounded-2xl sm:border sm:border-black/10 sm:shadow-2xl"
         >
-          <header className="flex items-start justify-between gap-3 border-b border-black/[0.06] px-5 pt-4 pb-3">
+          {/* 스크린 리더 상태 안내 (생성 중 · 완료 · 오류) */}
+          <div role="status" aria-live="polite" aria-atomic="true" className="sr-only" data-testid="chat-live-status">
+            {statusAnnouncement}
+          </div>
+
+          <header className="flex shrink-0 items-start justify-between gap-2 border-b border-black/[0.06] px-5 pt-4 pb-3">
             <div className="min-w-0">
               <p className="text-sm font-semibold">{t("chat.title")}</p>
               <p className="mt-1 text-xs text-neutral-600">{t("chat.sub")}</p>
             </div>
-            <Button variant="ghost" size="icon" onClick={() => setOpen(false)} aria-label={t("chat.close")} className="-mr-2 -mt-1">
-              <IconClose className="size-4" />
-            </Button>
+            <div className="flex shrink-0 items-center gap-1">
+              <button
+                type="button"
+                onClick={() => showGuideStep(0, undefined, "beginner_guide")}
+                data-testid="chat-header-guide"
+                className={`inline-flex items-center gap-1 rounded-full border border-neutral-300 bg-white px-2.5 py-1 text-xs font-medium text-neutral-800 transition hover:bg-neutral-100${target === "ko" ? "" : " notranslate"}`}
+                lang={target === "ko" ? undefined : target}
+              >
+                <Sparkles className="size-3.5" aria-hidden />
+                {beginnerGuide.ui.headerBtn}
+              </button>
+              <Button variant="ghost" size="icon" onClick={closePanel} aria-label={t("chat.close")} data-testid="chat-close" className="-mr-2 -mt-1">
+                <IconClose className="size-4" />
+              </Button>
+            </div>
           </header>
 
-          <div ref={logRef} aria-live="polite" className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-y-contain">
+          <div ref={logRef} className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden overscroll-y-contain">
             <div className="flex grow flex-col gap-4 border-b border-black/[0.07] bg-ink-950 px-4 py-4">
               {msgs.map((m) =>
                 m.who === "user" ? (
-                  <p key={m.id} data-msg={m.id} className="max-w-[85%] self-end whitespace-pre-line rounded-xl bg-neutral-950 px-3.5 py-2.5 text-sm text-white">
+                  <p key={m.id} data-msg={m.id} data-testid="chat-user-msg" className="max-w-[85%] self-end break-words whitespace-pre-line rounded-xl bg-neutral-950 px-3.5 py-2.5 text-sm text-white">
                     {m.text}
                   </p>
-                ) : m.who === "ai" ? (
-                  <div key={m.id} data-msg={m.id} data-testid="chat-ai" className="rounded-xl border border-neutral-200 bg-white px-4 py-3.5">
-                    <Pill tone="amber">{t("chat.ai")}</Pill>
-                    {m.text === null ? (
-                      <p className="mt-2 text-sm text-neutral-600" aria-busy="true">{t("chat.aiPending")}</p>
-                    ) : (
-                      <>
-                        <p className={`mt-2 whitespace-pre-line text-pretty text-sm leading-[1.8] text-neutral-800${target === "ko" ? "" : " notranslate"}`}>{m.text}</p>
-                        <p className="mt-2 text-xs text-neutral-600">{t("chat.aiNote")}</p>
-                      </>
-                    )}
-                  </div>
                 ) : m.who === "bot" ? (
                   <div key={m.id} data-msg={m.id} className="flex flex-col gap-2">
                     <p className="whitespace-pre-line rounded-xl border border-neutral-200 bg-white px-4 py-3 text-sm leading-[1.8] text-neutral-700">
@@ -269,61 +868,327 @@ export default function ChatBot() {
                     {m.options && m.options.length > 0 && (
                       <>
                         <p className="text-xs font-medium text-neutral-600">{t("chat.maybe")}</p>
-                        <Chips items={m.options} />
+                        <FillChips items={m.options} source="follow_up_chip" />
                       </>
                     )}
                   </div>
-                ) : (
-                  <div key={m.id} data-msg={m.id} className="flex flex-col gap-2">
-                    {/* 통합검색 결과 · Q&A 섹션과 같은 구성: Pill 분류 + 제목 + 답변 + "전체 보기" */}
-                    <article data-testid="chat-answer" className="rounded-xl border border-neutral-200 bg-white px-4 py-3.5">
-                      <Pill tone="zinc">{kindLabel[m.doc.kind]}</Pill>
-                      {/* 사람이 번역한 글은 구글 자동 번역이 다시 건드리지 않게 notranslate */}
-                      <div className={m.doc.translated ? "notranslate" : undefined} lang={m.doc.translated ? target : undefined}>
-                        <h3 className="mt-2 text-[15px] font-semibold leading-relaxed text-neutral-950">{m.doc.title}</h3>
-                        <p className="mt-1.5 line-clamp-[12] whitespace-pre-line text-pretty text-sm leading-[1.8] text-neutral-600"><RichText value={m.doc.summary} /></p>
-                      </div>
-                      <button
-                        type="button"
-                        onClick={() => openEntry(m.doc.entry)}
-                        className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-medium text-neutral-500 transition-colors hover:text-volt-400"
+                ) : m.who === "turn" ? (
+                  <div key={m.id} data-msg={m.id} data-testid="chat-turn" data-turn-status={m.status} className="flex flex-col gap-2.5">
+                    {m.status === "pending" && (
+                      <div
+                        data-testid="chat-pending"
+                        role="status"
+                        aria-busy="true"
+                        className="rounded-xl border border-neutral-200 bg-white px-4 py-3.5"
                       >
-                        {t("chat.full")} <IconArrow className="h-4 w-4" />
-                      </button>
-                    </article>
-                    {m.related.length > 0 && (
+                        <Pill tone="amber">{t("chat.ai")}</Pill>
+                        <p className="mt-2 text-sm text-neutral-700">{t("chat.aiPending")}</p>
+                      </div>
+                    )}
+
+                    {m.status === "success" && (
                       <>
-                        <p className="text-xs font-medium text-neutral-600">{t("chat.related")}</p>
-                        <Chips items={m.related} />
+                        <div data-testid="chat-ai" className="rounded-xl border border-neutral-200 bg-white px-4 py-3.5">
+                          <Pill tone="amber">{t("chat.ai")}</Pill>
+                          <p className={`mt-2 whitespace-pre-line text-pretty text-sm leading-[1.8] text-neutral-900${target === "ko" ? "" : " notranslate"}`}>
+                            {m.aiText}
+                          </p>
+                          <p className="mt-2 text-xs text-neutral-600">{t("chat.aiNote")}</p>
+                        </div>
+                        <SourcesList sources={m.sources} />
+                        {m.faqDoc && <FaqCard doc={m.faqDoc} />}
+                        {m.followUps.length > 0 && (
+                          <div data-testid="chat-followups" className="flex flex-col gap-1.5">
+                            <p className="text-xs font-medium text-neutral-600">{t("chat.followUp")}</p>
+                            <FillChips items={m.followUps} source="follow_up_chip" />
+                          </div>
+                        )}
+                      </>
+                    )}
+
+                    {m.status === "offline_doc" && (
+                      <>
+                        {m.faqDoc && <FaqCard doc={m.faqDoc} />}
+                        <SourcesList sources={m.sources} />
+                        {m.followUps.length > 0 && (
+                          <div data-testid="chat-followups" className="flex flex-col gap-1.5">
+                            <p className="text-xs font-medium text-neutral-600">{t("chat.followUp")}</p>
+                            <FillChips items={m.followUps} source="follow_up_chip" />
+                          </div>
+                        )}
+                      </>
+                    )}
+
+                    {m.status === "error" && (
+                      <>
+                        <div data-testid="chat-error" className="rounded-xl border border-neutral-300 bg-white px-4 py-3.5">
+                          <p className="text-sm leading-relaxed text-neutral-800">{t("chat.aiError")}</p>
+                          <div className="mt-3 flex flex-wrap gap-2">
+                            <button
+                              type="button"
+                              data-testid="chat-retry"
+                              disabled={isGenerating}
+                              onClick={() => retryTurn(m.id)}
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-950 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-neutral-800 disabled:opacity-50"
+                            >
+                              <RefreshCw className="size-3.5" aria-hidden />
+                              {t("chat.retry")}
+                            </button>
+                            {m.faqDoc && !m.showGuides && (
+                              <button
+                                type="button"
+                                data-testid="chat-view-guides"
+                                onClick={() => revealGuidesForTurn(m.id)}
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-medium text-neutral-900 transition hover:bg-neutral-100"
+                              >
+                                <BookOpen className="size-3.5" aria-hidden />
+                                {t("chat.viewGuides")}
+                              </button>
+                            )}
+                          </div>
+                        </div>
+                        {/* 공식 가이드가 조회된 경우 실패 상태에서도 별도 출처 링크로 제공합니다 (§04) */}
+                        <SourcesList sources={m.sources} />
+                        {m.showGuides && m.faqDoc && <FaqCard doc={m.faqDoc} />}
                       </>
                     )}
                   </div>
-                ),
+                ) : (() => {
+                  const step = beginnerGuide.steps[m.stepIndex] ?? beginnerGuide.steps[0];
+                  const nextStep = beginnerGuide.steps[m.stepIndex + 1];
+                  const isIntl = target !== "ko";
+                  return (
+                    <div
+                      key={m.id}
+                      data-msg={m.id}
+                      className={`flex flex-col gap-2${isIntl ? " notranslate" : ""}`}
+                      lang={isIntl ? target : undefined}
+                    >
+                      <article
+                        data-testid="chat-guide"
+                        data-step={step.number}
+                        className="rounded-xl border border-neutral-200 bg-white px-4 py-3.5"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <Pill tone="amber">{beginnerGuide.ui.badge}</Pill>
+                          <span className="text-xs font-semibold text-neutral-700">
+                            {beginnerGuide.ui.stepLabel(step.number, BEGINNER_STEP_COUNT)}
+                          </span>
+                        </div>
+
+                        <div
+                          role="group"
+                          aria-label={beginnerGuide.ui.stepNavAria}
+                          className="mt-2.5 flex flex-wrap gap-1"
+                        >
+                          {beginnerGuide.steps.map((s, idx) => {
+                            const activeStep = idx === m.stepIndex;
+                            return (
+                              <button
+                                key={s.id}
+                                type="button"
+                                aria-current={activeStep ? "step" : undefined}
+                                onClick={() => !activeStep && showGuideStep(idx)}
+                                className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
+                                  activeStep
+                                    ? "bg-neutral-950 text-white"
+                                    : "bg-neutral-100 text-neutral-800 hover:bg-neutral-200"
+                                }`}
+                              >
+                                {s.number}. {s.shortTitle}
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        <h3 className="mt-3 text-[15px] font-semibold leading-snug text-neutral-950">
+                          {step.title}
+                        </h3>
+                        <p className="mt-1.5 text-pretty text-sm leading-relaxed text-neutral-700">
+                          {step.intro}
+                        </p>
+
+                        <ol className="mt-3 space-y-2 text-sm leading-relaxed text-neutral-800">
+                          {step.actions.map((action, idx) => (
+                            <li key={idx} className="flex gap-2">
+                              <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-neutral-100 text-[11px] font-semibold text-neutral-900">
+                                {idx + 1}
+                              </span>
+                              <span className="min-w-0 flex-1 text-pretty">{action}</span>
+                            </li>
+                          ))}
+                        </ol>
+
+                        <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-950">
+                          <strong className="font-semibold">{beginnerGuide.ui.tipLabel}: </strong>
+                          {step.tip}
+                        </p>
+
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {step.toolSlug && step.toolName && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                trackChatSourceClick({ sourceKind: "tool", sourceSlug: step.toolSlug!, sourceLang: target, lang: target });
+                                openTool(step.toolSlug!);
+                              }}
+                              className="inline-flex items-center gap-1 rounded-lg border border-neutral-300 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-900 transition hover:bg-neutral-100"
+                            >
+                              <BookOpen className="size-3.5" aria-hidden />
+                              {beginnerGuide.ui.openToolGuide(step.toolName)}
+                            </button>
+                          )}
+                          {step.secondaryToolSlug && step.secondaryToolName && (
+                            <button
+                              type="button"
+                              onClick={() => {
+                                trackChatSourceClick({ sourceKind: "tool", sourceSlug: step.secondaryToolSlug!, sourceLang: target, lang: target });
+                                openTool(step.secondaryToolSlug!);
+                              }}
+                              className="inline-flex items-center gap-1 rounded-lg border border-neutral-300 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-900 transition hover:bg-neutral-100"
+                            >
+                              <BookOpen className="size-3.5" aria-hidden />
+                              {beginnerGuide.ui.openToolGuide(step.secondaryToolName)}
+                            </button>
+                          )}
+                          {step.guideDocSlug && step.guideDocName && (
+                            <a
+                              href={siteAssetUrl(currentGuidePath(step.guideDocSlug, target))}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() =>
+                                trackChatSourceClick({ sourceKind: "manual", sourceSlug: step.guideDocSlug!, sourceLang: target, lang: target })
+                              }
+                              className="inline-flex items-center gap-1 rounded-lg border border-neutral-300 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-900 transition hover:bg-neutral-100"
+                            >
+                              <BookOpen className="size-3.5" aria-hidden />
+                              {beginnerGuide.ui.openDocGuide(step.guideDocName)}
+                            </a>
+                          )}
+                          {step.secondaryGuideDocSlug && step.secondaryGuideDocName && (
+                            <a
+                              href={siteAssetUrl(currentGuidePath(step.secondaryGuideDocSlug, target))}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() =>
+                                trackChatSourceClick({ sourceKind: "manual", sourceSlug: step.secondaryGuideDocSlug!, sourceLang: target, lang: target })
+                              }
+                              className="inline-flex items-center gap-1 rounded-lg border border-neutral-300 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-900 transition hover:bg-neutral-100"
+                            >
+                              <BookOpen className="size-3.5" aria-hidden />
+                              {beginnerGuide.ui.openDocGuide(step.secondaryGuideDocName)}
+                            </a>
+                          )}
+                          <a
+                            href={wwwUrl(step.studioPath, "bottom")}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 rounded-lg border border-neutral-300 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-900 transition hover:bg-neutral-100"
+                          >
+                            {beginnerGuide.ui.tryStudio(step.studioLabel)}
+                            <ArrowUpRight className="size-3.5" aria-hidden />
+                          </a>
+                        </div>
+
+                        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-neutral-100 pt-3">
+                          {m.stepIndex > 0 ? (
+                            <button
+                              type="button"
+                              onClick={() => showGuideStep(m.stepIndex - 1)}
+                              data-testid="chat-guide-prev"
+                              className="inline-flex items-center gap-1 rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-medium text-neutral-800 transition hover:bg-neutral-100"
+                            >
+                              <ArrowLeft className="size-3.5" aria-hidden />
+                              {beginnerGuide.ui.prev}
+                            </button>
+                          ) : (
+                            <span />
+                          )}
+                          {nextStep ? (
+                            <button
+                              type="button"
+                              onClick={() => showGuideStep(m.stepIndex + 1)}
+                              data-testid="chat-guide-next"
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-950 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-neutral-800"
+                            >
+                              {beginnerGuide.ui.next(nextStep.shortTitle)}
+                              <ArrowRight className="size-3.5" aria-hidden />
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => showGuideStep(0)}
+                              data-testid="chat-guide-restart"
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-950 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-neutral-800"
+                            >
+                              <RotateCcw className="size-3.5" aria-hidden />
+                              {beginnerGuide.ui.restart}
+                            </button>
+                          )}
+                        </div>
+                      </article>
+
+                      {!nextStep && (
+                        <>
+                          <p className="text-xs font-medium text-neutral-600">{beginnerGuide.ui.followUpTitle}</p>
+                          <FillChips items={beginnerGuide.ui.followUps} source="follow_up_chip" />
+                        </>
+                      )}
+                    </div>
+                  );
+                })(),
               )}
             </div>
+
             {msgs.length <= 1 && (
-              <div className="px-4 pt-3"><Chips items={EXAMPLE_KEYS.map((k) => t(k))} /></div>
+              <div data-testid="chat-examples" className="flex flex-col gap-2 px-4 pt-3">
+                <FillChips items={EXAMPLE_KEYS.map((k) => t(k))} source="example_chip" />
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => showGuideStep(0, undefined, "beginner_guide")}
+                    data-testid="chat-beginner-start"
+                    className={`inline-flex items-center gap-1.5 rounded-full bg-neutral-950 px-3.5 py-2 text-left text-xs font-medium text-white transition hover:bg-neutral-800${target === "ko" ? "" : " notranslate"}`}
+                    lang={target === "ko" ? undefined : target}
+                  >
+                    <Sparkles className="size-3.5 shrink-0" aria-hidden />
+                    {beginnerGuide.ui.chip}
+                  </button>
+                </div>
+              </div>
             )}
           </div>
 
-          <div className="chat-composer flex shrink-0 flex-col gap-3 bg-white px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))] sm:pb-3">
-            {/* 허브 첫 화면 검색창과 같은 입력칸 + 노란 화살표 버튼 */}
-            <form onSubmit={submit} className="flex items-stretch gap-2">
-              <div className="flex min-w-0 flex-1 items-center rounded-lg border border-neutral-200 bg-white px-3.5 shadow-sm transition focus-within:border-neutral-600 focus-within:ring-2 focus-within:ring-neutral-200">
-                <input
+          <div className="chat-composer flex shrink-0 flex-col gap-2.5 bg-white px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))] sm:pb-3">
+            <form onSubmit={submit} className="flex items-end gap-2">
+              <div className="flex min-w-0 flex-1 items-center rounded-lg border border-neutral-200 bg-white px-3.5 py-1 shadow-sm transition focus-within:border-neutral-600 focus-within:ring-2 focus-within:ring-neutral-200">
+                <textarea
                   ref={inputRef}
+                  rows={1}
                   value={q}
-                  onChange={(e) => setQ(e.target.value)}
+                  onChange={(e) => {
+                    setQ(e.target.value);
+                    if (!e.target.value.trim()) draftSourceRef.current = "typed";
+                  }}
+                  onKeyDown={onInputKeyDown}
+                  onCompositionStart={() => {
+                    composingRef.current = true;
+                  }}
+                  onCompositionEnd={() => {
+                    composingRef.current = false;
+                  }}
                   aria-label={t("chat.input")}
                   placeholder={t("chat.placeholder")}
                   data-testid="chat-input"
-                  className="min-w-0 flex-1 bg-transparent py-3 text-[16px] text-neutral-950 outline-none placeholder:text-neutral-500 focus-visible:outline-none sm:pointer-fine:text-sm"
+                  className="max-h-24 min-w-0 flex-1 resize-none bg-transparent py-2 text-[16px] leading-snug text-neutral-950 outline-none placeholder:text-neutral-500 focus-visible:outline-none sm:pointer-fine:text-sm"
                 />
               </div>
               <button
                 type="submit"
+                disabled={isGenerating || !q.trim()}
                 aria-label={t("chat.send")}
-                className="grid w-12 shrink-0 place-items-center rounded-lg bg-volt-500 text-neutral-950 shadow-sm transition hover:bg-volt-200"
+                data-testid="chat-send"
+                className="grid h-11 w-12 shrink-0 place-items-center rounded-lg bg-volt-500 text-neutral-950 shadow-sm transition hover:bg-volt-200 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <ArrowRight className="size-5" aria-hidden />
               </button>

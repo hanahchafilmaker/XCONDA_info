@@ -1,11 +1,23 @@
-import { ArrowRight, BookOpen, FileText, Megaphone, MessageCircle, Newspaper, Search } from "lucide-react";
+import { ArrowRight, BookOpen, FileText, Megaphone, MessageCircle, Newspaper, Search, Sparkles } from "lucide-react";
 import { useLang } from "../i18n";
 import { useContent } from "../content/ContentContext";
 import { SmartImage } from "./common";
 import { hubBase } from "../seo";
 
+export interface HeroAiOpenOptions {
+  entryPoint: "hero_button" | "hero_example";
+  prefill?: string;
+  opener?: HTMLElement | null;
+}
+
 /** Neutral editorial homepage: real search and guide actions, no decorative backdrop. */
-export default function Hero({ onSearch }: { onSearch: (query?: string) => void }) {
+export default function Hero({
+  onSearch,
+  onOpenAi,
+}: {
+  onSearch: (query?: string) => void;
+  onOpenAi?: (opts: HeroAiOpenOptions) => void;
+}) {
   const { t } = useLang();
   const { openTool } = useContent();
   const sections = [
@@ -35,7 +47,35 @@ export default function Hero({ onSearch }: { onSearch: (query?: string) => void 
               </div>
               <button type="submit" aria-label={t("v.nav.search")} className="grid w-12 shrink-0 place-items-center rounded-lg bg-volt-500 text-neutral-950 shadow-sm transition hover:bg-volt-200 sm:w-14"><ArrowRight className="size-5" aria-hidden /></button>
             </form>
-            <div className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
+
+            {/* 검색창 아래 · 빠른 검색 위 — XCONDA AI 가이드 전용 진입 행 */}
+            <div data-testid="hero-ai-row" className="mt-3.5 flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                data-testid="hero-ai-open"
+                onClick={(event) => onOpenAi?.({ entryPoint: "hero_button", opener: event.currentTarget })}
+                className="inline-flex shrink-0 items-center gap-1.5 rounded-lg bg-neutral-950 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-neutral-800 active:scale-[0.98]"
+              >
+                <Sparkles className="size-3.5 shrink-0" aria-hidden />
+                {t("chat.open")}
+              </button>
+              <button
+                type="button"
+                data-testid="hero-ai-example"
+                onClick={(event) =>
+                  onOpenAi?.({
+                    entryPoint: "hero_example",
+                    prefill: t("chat.heroExample"),
+                    opener: event.currentTarget,
+                  })
+                }
+                className="min-w-0 max-w-full rounded-full border border-neutral-300 bg-white px-3 py-1.5 text-left text-xs font-medium leading-snug text-neutral-800 transition hover:border-neutral-500 hover:bg-neutral-50"
+              >
+                {t("chat.heroExample")}
+              </button>
+            </div>
+
+            <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
               <span className="font-medium text-neutral-600">{t("home.quickSearch")}</span>
               {["Flex Board", "Seedance 2.5", "Turn"].map((keyword) => <button type="button" key={keyword} onClick={() => onSearch(keyword)} className="rounded-full bg-ink-850 px-3 py-1.5 font-medium text-neutral-700 transition hover:bg-neutral-200">{keyword}</button>)}
             </div>

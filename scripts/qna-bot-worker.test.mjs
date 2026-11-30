@@ -19,6 +19,7 @@ import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
 
 import worker, {
+  buildMessages,
   resetRateLimitsForTest,
   sanitizeDocUrl,
   validatePayload,
@@ -318,3 +319,86 @@ test("키 없이 Workers AI 만 있어도 답하고, 하루 한도를 넘기면 
   assert.equal(quota.status, 503);
   assert.equal((await quota.json()).fallback, "bm25");
 });
+
+test("buildMessages: 한국어(ko)는 한국 창구, 국제 언어(en·ja·zh-CN)는 글로벌 이메일을 안내하고 한국 전화번호를 정리한다", () => {
+  const koMsg = buildMessages("환불은 어떻게 받나요?", SAMPLE_DOCS, "ko");
+  assert.match(koMsg.system, /cubeberry@cuberry\.kr/);
+  assert.match(koMsg.system, /\+82-70-8095-2302/);
+
+  const rawIntlDocs = [
+    {
+      title: "How do I request a refund?",
+      answer: "Contact support (cubeberry@cuberry.kr or +82-70-8095-2302, weekdays 10:00–17:00 KST) with your order number.",
+      url: "https://hub.xconda.ai/qna/how-to-request-refund/",
+      kind: "qna",
+      date: "2026-10-11",
+    },
+  ];
+  for (const lang of ["en", "ja", "zh-CN"]) {
+    const msg = buildMessages("How do I get a refund?", rawIntlDocs, lang);
+    assert.match(msg.system, /product@cubeberry\.ai/, `${lang}: 글로벌 이메일 안내 규칙이 없습니다`);
+    assert.match(msg.system, /안내하지 마세요/, `${lang}: 한국 내수 전화번호 금지 지침이 없습니다`);
+    assert.ok(!msg.user.includes("+82-70-8095-2302"), `${lang}: 참고 문서에 한국 전화번호가 남았습니다`);
+    assert.ok(!msg.user.includes("cubeberry@cuberry.kr"), `${lang}: 참고 문서에 한국 이메일이 남았습니다`);
+    assert.ok(msg.user.includes("product@cubeberry.ai"), `${lang}: 참고 문서가 글로벌 이메일로 정리되지 않았습니다`);
+  }
+});
+
+test("validatePayload·buildMessages·/ask: 후속 대화 history를 유지하고 제작 조건부 추천 규칙을 포함한다 (QA 03·04)", async () => {
+  const valid = validatePayload({
+    question: "배우는 앉아 있고 카메라만 움직이면요?",
+    docs: SAMPLE_DOCS,
+    lang: "ko",
+    history: [
+      { role: "user", content: "15초 실내 대화 장면, 어떤 도구부터 써야 하나요?" },
+      { role: "assistant", content: "컷 구성이 아직 없으면 FlexBoard부터 시작하고, 동선이 핵심이면 Blocking Board부터 시작하세요." },
+      { role: "system", content: "ignored invalid role" },
+    ],
+  });
+  assert.equal(valid.ok, true);
+  assert.equal(valid.history.length, 2);
+  assert.equal(valid.history[0].role, "user");
+
+  const msgs = buildMessages(valid.question, valid.docs, "ko", valid.history);
+  assert.match(msgs.system, /FlexBoard/);
+  assert.match(msgs.system, /Blocking Board/);
+  assert.match(msgs.system, /\[이전 대화\]/);
+  assert.match(msgs.user, /\[이전 대화\]/);
+  assert.match(msgs.user, /15초 실내 대화 장면/);
+  assert.match(msgs.user, /배우는 앉아 있고 카메라만 움직이면요\?/);
+
+  // 국제 언어에서는 history 안에 남은 한국 연락처도 함께 정리합니다.
+  const enMsgs = buildMessages("What if only the camera moves?", SAMPLE_DOCS, "en", [
+    { role: "assistant", content: "You can email cubeberry@cuberry.kr or call +82-70-8095-2302." },
+  ]);
+  assert.ok(!enMsgs.user.includes("+82-70-8095-2302"));
+  assert.ok(!enMsgs.user.includes("cubeberry@cuberry.kr"));
+  assert.ok(enMsgs.user.includes("product@cubeberry.ai"));
+
+  // /ask 엔드포인트가 history를 실제 LLM 호출까지 전달하는지 검증
+  resetRateLimitsForTest();
+  let capturedPrompt = "";
+  const req = new Request("https://xconda-qna-bot.example.workers.dev/ask", {
+    method: "POST",
+    headers: { Origin: "https://hub.xconda.ai", "CF-Connecting-IP": "203.0.113.88", "Content-Type": "application/json" },
+    body: JSON.stringify({
+      question: "배우는 앉아 있고 카메라만 움직이면요?",
+      docs: SAMPLE_DOCS,
+      lang: "ko",
+      history: [{ role: "user", content: "15초 실내 대화 장면, 어떤 도구부터 써야 하나요?" }],
+    }),
+  });
+  const res = await worker.fetch(req, {
+    PROVIDER_ORDER: "workers-ai",
+    AI: {
+      run: async (_model, input) => {
+        capturedPrompt = input.messages.map((m) => m.content).join("\n");
+        return { response: "카메라 동선이 핵심이면 Blocking Board부터 시작하세요." };
+      },
+    },
+  });
+  assert.equal(res.status, 200);
+  assert.match(capturedPrompt, /15초 실내 대화 장면/);
+  assert.match(capturedPrompt, /배우는 앉아 있고 카메라만 움직이면요\?/);
+});
+

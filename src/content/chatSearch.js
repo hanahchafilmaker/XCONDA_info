@@ -31,7 +31,7 @@ const EXPAND = [
   [/^\s*(엑스콘다|xconda)\s*(가|는|이|란|이란)?\s*(뭐|무엇|어떤|뭔)/i, " 서비스 소개 플랫폼 "],
   [/가격|요금|비용|얼마(?!나)|가격표|price|pricing|cost|how\s*much|결제\s*금액|価格|料金|値段|いくら|价格|價格|多少钱|费用/i, " 크레딧 팩 가격 credit pack price "],
   [/무료|공짜|체험|\bfree\b|無料|免费/i, " 무료 체험 "],
-  [/웰컴|가입.{0,16}크레딧|welcome\s+credits?|ウェルカム|欢迎点数/i, " 웰컴 크레딧 신규 지급 일시 중단 "],
+  [/웰컴|가입.{0,16}크레딧|500\s*(?:크레딧|credits?)|sign\s*up.{0,24}(?:500|credits?)|welcome\s+credits?|ウェルカム|欢迎点数/i, " 웰컴 크레딧 신규 지급 일시 중단 welcome credit pause "],
   [/연락|전화|이메일|메일|고객\s*센터|상담|문의|contact|email|問い合わせ|联系|客服/i, " 문의 고객센터 contact "],
   [/해지|구독\s*취소|그만|cancel|unsubscribe|解約|退订|取消订阅/i, " 구독 해지 cancel subscription "],
   [/환불|refund|返金|退款/i, " 환불 refund "],
@@ -41,6 +41,10 @@ const EXPAND = [
   [/팀|동료|멤버|여럿이|같이\s*쓰|함께\s*쓰|team/i, " 워크스페이스 구성원 조직 "],
   [/가입|계정\s*만들|sign\s*up/i, " 회원가입 "],
   [/뭐야|뭐예요|뭐에요|무엇|뭔가요|뭔데|소개/, " 어떤 도구 "],
+  // 제작 장면·도구 선택 질문 — 관련 공식 도구 가이드를 정확히 끌어옵니다.
+  [/대화\s*장면|실내\s*대화|dialogue\s+scene|15초|15[\s-]*second|어떤\s*도구부터|which\s+tool\s+should\s+i\s+start/i, " flexboard 블로킹보드 스토리보드 컷 동선 카메라 "],
+  [/한\s*장의?\s*사진|사진\s*(?:한|1)\s*장|같은\s*공간|여러\s*앵글|one\s+photo|single\s+photo|several\s+angles|same\s+space|360/i, " turn 360 가상 공간 앵글 cube map "],
+  [/배우\s*(?:위치|동선|앉아)|카메라\s*(?:이동|무브|동선|만\s*움직)|actor\s+positions?|actors?\s+(?:are\s+)?seated|camera\s+movement|only\s+the\s+camera\s+moves|top\s*view/i, " 블로킹보드 flexboard 카메라 동선 위치 "],
 ];
 
 /** 영어 질문에서 뜻이 없는 낱말 (검색에서 뺌) */
@@ -61,10 +65,22 @@ export const HINTS = {
   "contact-inquiry": "연락처 전화번호 이메일 고객센터 상담",
   "what-is-xconda": "서비스 소개 플랫폼",
   "how-to-sign-up": "가입 계정 만들기 로그인",
-  "welcome-credit-pause": "무료 공짜 체험 신규 가입 혜택 welcome credits free trial 無料で試す 免费试用",
+  "welcome-credit-pause": "무료 공짜 체험 신규 가입 혜택 500 크레딧 500 credits welcome credits sign up today free trial 無料で試す 免费试用",
   "seedance-credit-pricing": "시댄스 가격 크레딧 단가 초당 해상도 몇 크레딧",
-  "what-is-turn": "턴 뜻 정의 turn",
+  "what-is-turn": "턴 뜻 정의 turn 한 장의 사진 같은 공간 여러 앵글 360 one photo several angles same space",
+  "photo-to-360-virtual-set-ai": "한 장의 사진 같은 공간 여러 앵글 360 가상 세트 one photo several angles same space turn",
+  "flexboard-storyboard-guide": "대화 장면 실내 대화 컷 순서 9컷 스토리보드 flexboard dialogue scene storyboard",
+  "what-is-flexboard": "대화 장면 실내 대화 컷 순서 9컷 스토리보드 flexboard dialogue scene storyboard cut order",
+  "what-is-blocking-board": "배우 위치 카메라 이동 동선 top view 블로킹보드 actor positions camera movement",
+  "blocking-board-getting-started": "배우 위치 카메라 이동 동선 top view 시작 블로킹보드 actor positions camera movement",
   "commercial-use": "유튜브 광고 판매 수익 상업 사용",
+  // 공식 스튜디오 툴 가이드 (tool:<slug>) 검색 힌트
+  "tool:flexboard": "flexboard 플렉스보드 9컷 스토리보드 대화 장면 컷 순서 카메라 지시 dialogue scene storyboard cut order",
+  "tool:blocking-board": "블로킹보드 blocking board top view 배우 위치 카메라 이동 동선 시선 actor positions camera movement",
+  "tool:turn": "turn 턴 사진 한 장 1장 4장 360 가상 공간 여러 앵글 큐브맵 one photo several angles same space",
+  "tool:image": "image generator 이미지 생성 첫 이미지 nano banana seedream 프롬프트",
+  "tool:video": "video generator 영상 생성 seedance kling veo i2v t2v draft",
+  "tool:upscale": "upscale upscaler 업스케일 2x 4x 해상도 선명도 topaz",
 };
 
 /** 이 점수 이상이면 "찾았다", MAYBE 이상이면 "혹시 이 질문인가요?" 후보로만 보여 줍니다. */
