@@ -19,12 +19,15 @@ const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const STATE_HEADER = "x-hub-redirect";
 
 /**
- * **지금 이 저장소 구성에서 Worker 를 배포할 수 있는가** — 2026-11-23 확인 기준 `false`.
- * Cause: xconda.ai DNS 가 Cloudflare 가 아니라 AWS Route 53 이라 `wrangler.toml` 의
- * `zone_name = "xconda.ai"` 라우트를 걸 수 없습니다. 코드·점검은 A(CloudFront) · B(Cloudflare
- * Pages 이전) 어느 쪽으로 옮겨도 그대로 쓸 수 있습니다.
+ * **지금 이 저장소 구성에서 Worker 를 배포할 수 있는가** — 2026-11-30 확인 기준 `true`.
+ * Cause: `xconda.ai` 존이 Cloudflare 로 이전됐다(2026-11-30 — 존 생성 + 전 레코드 회색 구름 입력
+ * + 후이즈 NS 교체 완료. 근거: `reports/dns/migration-status-20261130.md`).
+ * `wrangler.toml` 의 `zone_name = "xconda.ai"` 라우트를 걸 수 있다.
+ * ⚠️ 아직 운영 중은 아닙니다. `hub` 레코드가 회색 구름인 동안은 Worker 가 요청을 하나도 받지
+ * 못하므로, 관찰 점검(`npm run redirect:check`)은 `hub` 를 주황 구름 + SSL Full 로 바꾼 **뒤에만**
+ * 의미가 있습니다. MODE = "on" 은 관찰 단계에서 "켜도 안전합니다" 가 나온 뒤에만.
  */
-export const WORKER_DEPLOYABLE = false;
+export const WORKER_DEPLOYABLE = true;
 
 /**
  * **서버 301 없이 지금 실제로 도는 것** — 답을 물을 때 먼저 보여 줄 사실.

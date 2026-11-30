@@ -4,9 +4,9 @@
 #   npx wrangler secret put ORIGIN_KEY     # 제품 사이트 프록시가 붙여 보내는 값 (저장소에 적지 않습니다)
 #   npx wrangler deploy
 #
-# 전제: xconda.ai 가 Cloudflare 에 있고, DNS 의 `hub` 레코드가 프록시(주황 구름)여야 합니다.
-# ⚠️ 2026-11-23 현재 xconda.ai DNS 는 AWS Route 53 이라 **이대로는 배포할 수 없습니다**.
-#    (reports/en-hub-subdirectory-handoff-20261114.md › 5-2 머리말)
+# 전제: xconda.ai 가 Cloudflare 에 있다 (2026-11-30 — 존 이전 완료: 존 생성 · 전 레코드 회색 구름 입력 · 후이즈 NS 교체).
+#       `hub` 레코드가 프록시(주황 구름)여야 Worker 가 요청을 받는다 — 회색 구름인 동안은
+#       배포돼 있어도 트래픽이 한 건도 거치지 않는다. (reports/dns/migration-status-20261130.md)
 name = "xconda-hub-en-redirect"
 main = "worker.js"
 compatibility_date = "2025-01-01"
