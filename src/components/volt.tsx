@@ -216,16 +216,19 @@ function usePrefersReducedMotion(): boolean {
 export function XcondaAiAvatar({
   size = "xs",
   speaking = false,
+  animated = true,
   className,
 }: {
   size?: keyof typeof AI_AVATAR_SIZES;
   speaking?: boolean;
+  /** false 이면 루프 영상 대신 정적 SVG 마크만 표시합니다 (같은 화면에 아바타가 2개 이상일 때 하나만 움직이게 하는 용도). */
+  animated?: boolean;
   className?: string;
 }) {
   const s = AI_AVATAR_SIZES[size];
   const [videoFailed, setVideoFailed] = useState(false);
   const reduceMotion = usePrefersReducedMotion();
-  const useVideo = !videoFailed && !reduceMotion;
+  const useVideo = animated && !videoFailed && !reduceMotion;
   const videoRef = useRef<HTMLVideoElement>(null);
   // React 는 muted 를 프로퍼티로 확실히 설정하지 않아 Chrome 자동재생이 막힐 수 있어 ref 로 직접 맞춥니다.
   useEffect(() => {
