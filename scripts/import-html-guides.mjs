@@ -102,8 +102,11 @@ function setPolicy(doc) {
   policy.httpEquiv = "Content-Security-Policy";
   policy.content = CSP;
   doc.head.prepend(policy);
-  // The existing site already has an indexed guide. These copies are for
-  // visitors until the supplied content/translations have been reviewed for SEO.
+  // **Keep noindex.** These `manuals/` pages are dated archive copies, not the published
+  // version (2026-11-30 색인 점검: manuals 82건 noindex 는 "의도" 판정). The published
+  // version is `assets/guides/current/` — indexable, with its own canonical + hreflang
+  // (see src/content/currentGuides.js). Every archive page carries a `data-drive-current`
+  // banner link to that current copy, so visitors and crawlers can reach the real one.
   const robots = doc.createElement("meta");
   robots.name = "robots";
   robots.content = "noindex, follow";

@@ -453,7 +453,12 @@ test("사이트맵은 조건을 통과한 글과 홈만 담고, robots.txt 는 �
   assert.doesNotMatch(sitemap, /maintenance/);
   assert.doesNotMatch(sitemap, /slug-없는|슬러그/);
   // 홈 + 섹션 목록 2개(글 있는 섹션만) + 글 3개 + 정적 공개 페이지 1개(user-guide.html)
-  assert.equal((sitemap.match(/<url>/g) ?? []).length, 7);
+  // + 현재 가이드 101개(96문서 + 언어별 색인 4 + 루트 색인) — 2026-11-30 부터 색인 대상입니다.
+  const guideLocs = [...sitemap.matchAll(/<loc>([^<]*assets\/guides\/current[^<]*)<\/loc>/g)].map((m) => m[1]);
+  assert.equal(guideLocs.length, 101);
+  assert.ok(guideLocs.some((u) => u.endsWith("/ko/image.html")));
+  assert.ok(guideLocs.some((u) => u.endsWith("/assets/guides/current/en/image.html")));
+  assert.equal((sitemap.match(/<url>/g) ?? []).length, 7 + 101);
   // 표준 네임스페이스(복수형 sitemaps.org) — 단수형은 도구에 따라 사이트맵을 통째로 무시합니다
   assert.match(sitemap, /<urlset xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/);
   assert.doesNotMatch(sitemap, /www\.sitemap\.org\//);
@@ -2079,7 +2084,13 @@ test("공개 주소 스위치 — 영어 주소는 허브 사이트맵에서 빠
   });
   const hubMap = out.files.get("sitemap.xml");
   assert.doesNotMatch(hubMap, /www\.xconda\.ai/);
-  assert.doesNotMatch(hubMap, new RegExp(`${SITE}en/`));
+  // 영어 **콘텐츠**(글·목록)는 허브 사이트맵에서 빠집니다. 영어 가이드는 예외인데, 주소가
+  // `/en/...` 이 아니라 허브 자산 경로(`/assets/guides/current/en/…`)이기 때문입니다
+  // — www 프록시는 `/hub/assets/*` 를 아직 서빙하지 않습니다(2026-11-30).
+  const nonGuideEn = [...hubMap.matchAll(new RegExp(`<loc>(${SITE}en/[^<]*)</loc>`, "g"))]
+    .map((m) => m[1])
+    .filter((u) => !u.includes("assets/guides/current/"));
+  assert.deepEqual(nonGuideEn, []);
   const enMap = out.files.get("en/sitemap.xml");
   assert.ok(enMap, "en/sitemap.xml 이 만들어져야 합니다");
   assert.match(enMap, /<loc>https:\/\/www\.xconda\.ai\/hub\/<\/loc>/);
@@ -2281,4 +2292,40 @@ test("영어 글 본문은 시장별 창구를 지킨다 (다른 글에 미국 �
       assert.equal(JSON.stringify(e).includes("info@cubeberry.ai"), false, `${lang} ${slug}: 미국 법인 메일이 들어갔습니다`);
     }
   }
+});
+
+/* ------------------------------------------------------------------------------------------
+ * 현재 가이드 색인 (2026-11-30)
+ *   PR #150 의 noindex 를 되돌리고 캐노니컬·hreflang·사이트맵을 붙인 변경의 회귀 방지.
+ *   가이드 자체(96개 파일의 head)는 scripts/html-guides.test.mjs 가 검사합니다.
+ * ------------------------------------------------------------------------------------------ */
+test("사이트맵에 현재 가이드 101개가 들어가고 lastmod 는 현재판 기준일이며, 영어 가이드는 허브 자산 주소다", () => {
+  const sitemap = pageOf("sitemap.xml");
+  const guideLocs = [...sitemap.matchAll(/<loc>([^<]*assets\/guides\/current[^<]*)<\/loc>/g)].map((m) => m[1]);
+  assert.equal(guideLocs.length, 101);
+  assert.equal(new Set(guideLocs).size, 101, "중복된 가이드 주소가 있습니다");
+  // 96 문서 + 언어별 색인 4 + 루트 색인 1
+  assert.equal(guideLocs.filter((u) => u.endsWith("/index.html")).length, 5);
+  // 언어 접두사(/en/assets/…)를 쓰지 않습니다 — 그 주소는 저장소에 없습니다(2026-11-30).
+  assert.deepEqual(guideLocs.filter((u) => /\/(?:en|ja|zh)\/assets\//.test(u)), []);
+  assert.ok(guideLocs.includes(`${SITE}assets/guides/current/en/image.html`));
+  // lastmod 는 그 문서의 수정일(data-current-guide-updated) — 체크아웃 시각이 아니라 내용 기준입니다.
+  const block = sitemap.split("<url>").find((b) => b.includes("guides/current/ko/image.html"));
+  assert.match(block, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+  // 색인 페이지 5개는 현재판 기준일(manifest.updated)을 씁니다.
+  const indexBlocks = sitemap.split("<url>").filter((b) => /guides\/current\/(?:[a-z]{2}\/)?index\.html/.test(b));
+  assert.equal(indexBlocks.length, 5);
+  const updated = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "assets/guides/current/manifest.json"), "utf8")).updated;
+  assert.ok(indexBlocks.every((b) => b.includes(`<lastmod>${updated}</lastmod>`)), "색인 5개는 현재판 기준일을 씁니다");
+});
+
+test("llms.txt 툴 사용법 섹션에 현재 가이드(한국어)가 함께 실린다", () => {
+  const txt = pageOf("llms.txt");
+  assert.match(txt, /\[이미지 제너레이터 — 사용자 가이드\]\(https:\/\/example\.test\/XCONDA_info\/assets\/guides\/current\/ko\/image\.html\)/);
+  // 한국어 문서는 **섹션 상한(perSection=20)** 까지만 싣고, 넘치면 사이트맵으로 안내합니다
+  // (llmsTxt 의 다른 섹션과 같은 규칙). 현재 가이드는 24개이므로 상한에 걸립니다.
+  const koGuides = [...txt.matchAll(/assets\/guides\/current\/ko\/[a-z0-9-]+\.html/g)];
+  assert.equal(koGuides.length, 20);
+  // 넘친 문서 수는 툴 사용법 섹션 안내문에 사이트맵과 함께 적힙니다.
+  assert.match(txt, /^## 툴 사용법[\s\S]*?- … 외 \d+건은 https:\/\/example\.test\/XCONDA_info\/sitemap\.xml 참고/m);
 });

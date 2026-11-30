@@ -76,6 +76,10 @@ import {
   summarize,
   textOf,
 } from "../src/content/seo.js";
+import {
+  CURRENT_GUIDES_DIR,
+  currentGuideSitemapEntries,
+} from "../src/content/currentGuides.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(here, "..");
@@ -1406,6 +1410,64 @@ export function readOgLangManifest(warnings = []) {
  * 사이트 전체를 만듭니다. `localeBases` 를 넘기면 그 빌드에서만 언어별 공개 주소 스위치를 바꿉니다
  * (테스트·미리보기용. 넘기지 않으면 src/content/seo.js 의 LOCALE_BASE_URLS 값).
  */
+/**
+ * llms.txt 에 실을 현재 가이드 목록 — 한국어 문서 24개 + 언어별 색인 4개.
+ * 요약은 문서의 표지 부제(`.cover-subtitle`)를 그대로 씁니다. 파일을 읽지 못하면 빈 배열.
+ */
+function currentGuideLlmsPages(siteUrl, manifest) {
+  if (!manifest || !Array.isArray(manifest.docs)) return [];
+  const out = [];
+  const seen = new Set();
+  for (const doc of manifest.docs) {
+    if (doc.lang !== "ko" || !doc.slug || seen.has(doc.slug)) continue;
+    seen.add(doc.slug);
+    let summary = "";
+    try {
+      const html = fs.readFileSync(path.join(here, "..", doc.path), "utf8");
+      const m = /<div class="cover-subtitle">([\s\S]*?)<\/div>/.exec(html) ?? /<meta name="description" content="([^"]*)"/.exec(html);
+      summary = (m?.[1] ?? "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/\s+/g, " ").trim();
+    } catch {
+      summary = "";
+    }
+    const title = (() => {
+      try {
+        const html = fs.readFileSync(path.join(here, "..", doc.path), "utf8");
+        return (/<title>([\s\S]*?)<\/title>/.exec(html)?.[1] ?? doc.slug).replace(/&amp;/g, "&").trim();
+      } catch {
+        return doc.slug;
+      }
+    })();
+    out.push({ type: "guide", title, url: currentGuideSitemapEntries(siteUrl, { updated: "", docs: [doc] })[0]?.loc ?? "", summary });
+  }
+  return out;
+}
+
+/**
+ * 현재 가이드 manifest(`assets/guides/current/manifest.json`) — 사이트맵·llms.txt 의 **단일 출처**.
+ * 가이드 임포터가 96개 문서/65개 영상을 만들 때 이 파일을 함께 씁니다. 없으면(빌드만 도는
+ * 체크아웃) 사이트맵에 가이드를 넣지 않습니다 — 없는 주소를 넣지 않는 규칙입니다.
+ */
+function currentGuideManifest() {
+  const file = path.join(here, "..", CURRENT_GUIDES_DIR, "manifest.json");
+  try {
+    const manifest = JSON.parse(fs.readFileSync(file, "utf8"));
+    // 각 문서의 **실제 수정일**을 페이지에서 읽어 붙입니다(사이트맵 lastmod 용).
+    // 현재판 기준일(manifest.updated)만 쓰면 비디오만 바뀐 날에도 96개가 전부 "오늘 수정" 이 됩니다.
+    manifest.docs = (manifest.docs ?? []).map((doc) => {
+      try {
+        const html = fs.readFileSync(path.join(here, "..", doc.path), "utf8");
+        const stamp = /data-current-guide-updated="(\d{4}-\d{2}-\d{2})"/.exec(html)?.[1] ?? "";
+        return stamp ? { ...doc, updated: stamp } : doc;
+      } catch {
+        return doc;
+      }
+    });
+    return manifest;
+  } catch {
+    return null;
+  }
+}
+
 export function renderSeoSite({ localeBases, ...input } = {}) {
   if (!localeBases) return renderSeoSiteWith(input);
   const previous = setLocaleBaseUrls(localeBases);
@@ -1861,6 +1923,9 @@ function renderSeoSiteWith({ rows, pages = {}, template: inputTemplate, siteUrl 
     ...pageRecords.map((p) => ({ loc: p.url, lastmod: p.modified || p.date || undefined })),
     // 노션 밖 정적 페이지(예: 스튜디오 19개 툴 사용자 가이드) — lastmod 는 생략
     ...EXTRA_INDEX_PAGES.map((file) => ({ loc: absoluteUrl(site, file) })),
+    // 현재 가이드 96개(24주제 × 4언어) + 색인 5개 — 2026-11-30 부터 색인 대상입니다.
+    // lastmod 는 manifest 의 `updated`(현재판 기준일) — 파일 수정 시각이 아닙니다.
+    ...currentGuideSitemapEntries(site, currentGuideManifest()),
   ];
   // (언어별 주소는 아래에서 합친 뒤 생성합니다)
   // 언어별 정적 페이지(/en/ 등) — 번역이 있는 글만. 앱 번들을 떼어 낸 정적 HTML 입니다.
@@ -1944,7 +2009,12 @@ function renderSeoSiteWith({ rows, pages = {}, template: inputTemplate, siteUrl 
           description: translations?.[code]?.site?.description ?? "",
         })),
       ],
-      pages: pageRecords.map((p) => ({ type: p.type, title: p.pageTitle || p.title, url: p.url, summary: p.summary })),
+      pages: [
+        ...pageRecords.map((p) => ({ type: p.type, title: p.pageTitle || p.title, url: p.url, summary: p.summary })),
+        // 현재 가이드 — AI 도우미가 "그 도구 어떻게 쓰나요" 에 바로 답하도록 툴 사용법 섹션에 넣습니다.
+        // 한국어 문서만(영어·일본어·중국어 문서는 각 언어 hub 항목에서 이어집니다).
+        ...currentGuideLlmsPages(site, currentGuideManifest()),
+      ],
       // 데이터 신뢰 규칙 — 기준일과 출처를 함께 적어, AI 가 인용할 때 "언제 기준"인지 알게 합니다.
       referenceDate: newest || "",
       sourceUrl: absoluteUrl(site, "sitemap.xml"),
