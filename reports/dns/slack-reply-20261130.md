@@ -1,7 +1,18 @@
 # 슬랙 회신 — 태윤 님 (2026-11-30, 복사용)
 
-- 채널/DM: `@태윤` (큐브베리원) · 슬랙은 `*굵게*`만 지원하므로 `**` 미사용
-- 내용: 읽기 초대 감사 → Worker 폴더 첨부 → ORIGIN_KEY DM 예정 → observe 점검 주소 안내 → hub 주황+SSL Full 승인(조건 2개) → Web Analytics 끄기 → Route 53 존 보관
+## 초간단 버전 (더 요약)
+
+```text
+태윤님, 감사합니다!
+• 읽기 초대: wjwn93@gmail.com
+• Worker 폴더 첨부 — MODE="observe" 그대로 배포해 주세요 (on은 저희 확인 후)
+• ORIGIN_KEY는 제가 만들어서 DM으로 따로 드릴게요
+• 관찰 점검 주소: https://hub.xconda.ai/en/ — 단, hub가 회색 구름인 동안은 Worker에 요청이 안 갑니다
+• hub만 주황 + SSL Full 켜셔도 됩니다! 단, NS 전파 확인 후 hub 200 확인 + observe Worker 배포 이후에요
+• Web Analytics는 켜지 말아 주세요 (GA4만 씁니다)
+```
+
+## 표준 버전
 
 ```text
 태윤님, 초대 감사합니다!
