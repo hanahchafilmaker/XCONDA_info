@@ -48,10 +48,14 @@ export default function Hero({
               <button type="submit" aria-label={t("v.nav.search")} className="grid w-12 shrink-0 place-items-center rounded-lg bg-volt-500 text-neutral-950 shadow-sm transition hover:bg-volt-200 sm:w-14"><ArrowRight className="size-5" aria-hidden /></button>
             </form>
 
+            <p data-testid="hero-search-hint" className="mt-2 text-xs leading-relaxed text-neutral-600">
+              {t("home.searchHint")}
+            </p>
+
             {/* 검색창 아래 · 빠른 검색 위 — XCONDA AI 어시스턴트 전용 프롬프트 바 */}
             <div
               data-testid="hero-ai-row"
-              className="mt-3.5 flex flex-wrap items-center gap-1.5 rounded-xl border border-neutral-900/12 bg-white p-1.5 shadow-[0_6px_24px_-14px_rgba(20,20,18,0.22)] sm:flex-nowrap"
+              className="mt-3 flex flex-wrap items-center gap-1.5 rounded-xl border border-neutral-900/12 bg-white p-1.5 shadow-[0_6px_24px_-14px_rgba(20,20,18,0.22)] sm:flex-nowrap"
             >
               <button
                 type="button"
