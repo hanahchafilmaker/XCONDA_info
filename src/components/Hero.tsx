@@ -1,7 +1,8 @@
-import { ArrowRight, ArrowUpRight, BookOpen, FileText, Megaphone, MessageCircle, Newspaper, Search, Sparkles } from "lucide-react";
+import { ArrowRight, ArrowUpRight, BookOpen, FileText, Megaphone, MessageCircle, Newspaper, Search } from "lucide-react";
 import { useLang } from "../i18n";
 import { useContent } from "../content/ContentContext";
 import { SmartImage } from "./common";
+import { XcondaAiAvatar } from "./volt";
 import { hubBase } from "../seo";
 
 export interface HeroAiOpenOptions {
@@ -53,9 +54,7 @@ export default function Hero({
                     onClick={(event) => onOpenAi?.({ entryPoint: "hero_button", opener: event.currentTarget })}
                     className="group inline-flex items-center gap-2 rounded-lg py-0.5 pr-2 text-left transition"
                   >
-                    <span className="ai-orb grid size-6 shrink-0 place-items-center rounded-full text-neutral-950" aria-hidden>
-                      <Sparkles className="size-3.5" />
-                    </span>
+                    <XcondaAiAvatar size="xs" />
                     <span className="text-[13.5px] font-semibold tracking-[-0.015em] text-neutral-950 transition-colors group-hover:text-neutral-700">
                       {t("chat.open")}
                     </span>

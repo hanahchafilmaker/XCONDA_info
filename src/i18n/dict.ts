@@ -255,8 +255,8 @@ export const DICT: Dict = {
   "home.description": { ko: "첫 장면부터 마지막 컷까지. XCONDA의 사용법과 새로운 소식, 제작에 필요한 답을 한곳에서 만나보세요.", en: "From your first scene to the final cut. Explore XCONDA guides, discover what’s new, and find the answers you need." },
   "home.searchPlaceholder": { ko: "공지·뉴스·가이드·블로그 검색", en: "Search notices, news, guides and blog posts" },
   "home.searchHint": {
-    ko: "검색창은 허브 글(공지·뉴스·가이드·블로그) 전용입니다. 제작 질문은 아래 AI 가이드에게 물어보세요.",
-    en: "Search is for hub posts (notices, news, guides, blog). For production questions, ask the AI guide below.",
+    ko: "검색창은 허브 글(공지·뉴스·가이드·블로그) 전용입니다. 제작 질문은 위 AI 가이드에게 물어보세요.",
+    en: "Search is for hub posts (notices, news, guides, blog). For production questions, ask XCONDA AI above.",
   },
   "home.quickSearch": { ko: "빠른 검색", en: "Quick search" },
   "home.startHere": { ko: "시작 가이드", en: "START HERE" },

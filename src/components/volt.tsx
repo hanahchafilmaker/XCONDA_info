@@ -143,8 +143,18 @@ const LOGO_GAP = 4.8;
  * 화이트 획은 마스크로 잘라내 배경색과 무관하게 틈이 보입니다.
  * 에셋 원본: assets/img/logo/xconda-mark.svg (단일 파일 빌드를 위해 인라인으로도 유지)
  */
-export function LogoMark({ className, title }: { className?: string; title?: string }) {
+export function LogoMark({
+  className,
+  title,
+  variant = "mono",
+}: {
+  className?: string;
+  title?: string;
+  variant?: "mono" | "brand" | "brand-ink";
+}) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const primaryFill = variant === "brand" ? "#FFD60A" : variant === "brand-ink" ? "#F3C928" : "currentColor";
+  const secondaryFill = variant === "brand" ? "#FFFFFF" : variant === "brand-ink" ? "#0B0B0B" : "currentColor";
   return (
     <svg
       viewBox="0 0 27 32"
@@ -160,11 +170,50 @@ export function LogoMark({ className, title }: { className?: string; title?: str
           <path d={LOGO_YELLOW} fill="#000" stroke="#000" strokeWidth={LOGO_GAP} strokeLinejoin="round" />
         </mask>
       </defs>
-      {/* 화이트 획 (／) — 옐로 획 주변을 잘라냄 */}
-      <path d={LOGO_WHITE} fill="currentColor" mask={`url(#${uid}-cut)`} />
+      {/* 화이트/잉크 획 (／) — 옐로 획 주변을 잘라냄 */}
+      <path d={LOGO_WHITE} fill={secondaryFill} mask={`url(#${uid}-cut)`} />
       {/* 옐로 획 (＼) */}
-      <path d={LOGO_YELLOW} fill="currentColor" />
+      <path d={LOGO_YELLOW} fill={primaryFill} />
     </svg>
+  );
+}
+
+const AI_AVATAR_SIZES = {
+  xs: { box: "size-6 rounded-[7px]", mark: "h-3.5 w-auto", dot: "size-2 -bottom-0.5 -right-0.5" },
+  sm: { box: "size-7 rounded-[8px]", mark: "h-4 w-auto", dot: "size-2 -bottom-0.5 -right-0.5" },
+  md: { box: "size-8 rounded-[10px]", mark: "h-[18px] w-auto", dot: "size-2.5 -bottom-0.5 -right-0.5" },
+  lg: { box: "size-9 rounded-[11px]", mark: "h-5 w-auto", dot: "size-2.5 -top-0.5 -right-0.5" },
+} as const;
+
+/**
+ * XCONDA AI 화자 마크 — 공식 XCONDA X 로고(화이트 + #FFD60A)가 직접 대화하는 아바타 배지.
+ * (헤더·푸터 워드마크 검증 `[data-brand-logo]` 와 분리되어 장식용 화자 아이콘으로만 쓰입니다)
+ */
+export function XcondaAiAvatar({
+  size = "xs",
+  speaking = false,
+  online = false,
+  className,
+}: {
+  size?: keyof typeof AI_AVATAR_SIZES;
+  speaking?: boolean;
+  online?: boolean;
+  className?: string;
+}) {
+  const s = AI_AVATAR_SIZES[size];
+  return (
+    <span
+      aria-hidden
+      className={cn(
+        "xconda-ai-badge relative grid shrink-0 place-items-center",
+        s.box,
+        speaking && "xconda-ai-speaking",
+        className,
+      )}
+    >
+      <LogoMark variant="brand" className={s.mark} />
+      {online && <span className={cn("absolute rounded-full bg-emerald-500 ring-2 ring-white", s.dot)} />}
+    </span>
   );
 }
 
