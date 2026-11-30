@@ -12,3 +12,5 @@ www/dist/
 playwright-report/
 # wrangler 로컬 캐시
 .wrangler/
+# 대외 전송용 묶음(Worker zip 등) — 저장소에는 올리지 않습니다.
+/deliveries/
