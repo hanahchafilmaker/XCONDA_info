@@ -220,24 +220,24 @@ function ThinkingProgressCard({
       data-testid="chat-pending"
       role="status"
       aria-busy="true"
-      className="min-w-0 flex-1 rounded-2xl rounded-tl-md border border-black/[0.06] bg-white px-4 py-3.5 shadow-[0_2px_10px_-4px_rgba(20,20,18,0.08)]"
+      className="min-w-0 flex-1 rounded-2xl border border-black/[0.05] bg-neutral-50/75 px-3.5 py-3"
     >
       <div className="flex items-center gap-2">
         <span className="inline-flex items-center gap-1" aria-hidden>
-          <span className="ai-dot size-1.5 rounded-full bg-neutral-900" />
-          <span className="ai-dot size-1.5 rounded-full bg-neutral-900" />
-          <span className="ai-dot size-1.5 rounded-full bg-neutral-900" />
+          <span className="ai-dot size-1.5 rounded-full bg-neutral-800" />
+          <span className="ai-dot size-1.5 rounded-full bg-neutral-800" />
+          <span className="ai-dot size-1.5 rounded-full bg-neutral-800" />
         </span>
-        <p className="text-[13px] font-semibold text-neutral-900">{pendingLabel}</p>
+        <p className="text-[12.5px] font-medium text-neutral-800">{pendingLabel}</p>
       </div>
-      <ol data-testid="chat-pending-steps" className="mt-2.5 space-y-1.5 border-t border-neutral-100 pt-2.5">
+      <ol data-testid="chat-pending-steps" className="mt-2.5 space-y-1.5 border-t border-black/[0.05] pt-2.5">
         {steps.map((label, idx) => {
           const done = idx < stage;
           const active = idx === stage;
           return (
             <li key={label} className="flex items-center gap-2 text-xs">
               {done ? (
-                <span className="grid size-4 shrink-0 place-items-center rounded-full bg-neutral-950 text-volt-500" aria-hidden>
+                <span className="grid size-4 shrink-0 place-items-center rounded-full bg-neutral-900 text-white" aria-hidden>
                   <Check className="size-2.5" strokeWidth={3} />
                 </span>
               ) : active ? (
@@ -260,7 +260,7 @@ function ThinkingProgressCard({
   );
 }
 
-/** AI 답변 본문 — 번호 매김 단계가 포함되면 Volt 번호 배지 기반 '바로 할 일' 리스트로 구조화 */
+/** AI 답변 본문 — 카드리스 에디토리얼 타이포 + 번호 매김 단계는 미니멀 수직 액센트 리스트로 구조화 */
 function AiAnswerBody({
   text,
   stepsLabel,
@@ -274,19 +274,19 @@ function AiAnswerBody({
   const cls = notranslate ? " notranslate" : "";
 
   return (
-    <div className={`space-y-2.5${cls}`}>
+    <div className={`space-y-3${cls}`}>
       {blocks.map((block, idx) =>
         block.type === "p" ? (
-          <p key={idx} className="whitespace-pre-line text-pretty text-[13.5px] leading-[1.74] text-neutral-900">
+          <p key={idx} className="whitespace-pre-line text-pretty text-[13.5px] leading-[1.78] text-neutral-900">
             {block.text}
           </p>
         ) : (
-          <div key={idx} data-testid="chat-ai-steps" className="rounded-xl border border-neutral-200/80 bg-neutral-50/80 px-3 py-2.5">
-            <p className="mb-2 text-[11px] font-bold tracking-tight text-neutral-700">{stepsLabel}</p>
+          <div key={idx} data-testid="chat-ai-steps" className="border-l-2 border-volt-500/55 py-0.5 pl-3">
+            <p className="mb-2 text-[11px] font-semibold tracking-tight text-neutral-600">{stepsLabel}</p>
             <ol className="space-y-2">
               {block.items.map((item, sIdx) => (
                 <li key={sIdx} className="flex items-start gap-2 text-[13px] leading-relaxed text-neutral-900">
-                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-volt-500 text-[11px] font-extrabold text-neutral-950">
+                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-volt-500/30 text-[11px] font-bold text-neutral-950">
                     {sIdx + 1}
                   </span>
                   <span className="min-w-0 flex-1 text-pretty">{item}</span>
@@ -891,55 +891,55 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
     submitQuestion();
   };
 
-  /** AI 어시스턴트 아바타 오브 */
+  /** 루미너스 글래스 AI 아바타 오브 */
   const AiAvatar = ({ pulse = false }: { pulse?: boolean }) => (
     <span
       aria-hidden
-      className={`mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-neutral-950 text-volt-500 ring-1 ring-volt-500/40 shadow-sm${pulse ? " animate-pulse" : ""}`}
+      className={`ai-orb mt-0.5 grid size-6 shrink-0 place-items-center rounded-full text-neutral-950${pulse ? " ai-orb-pulse" : ""}`}
     >
-      <Sparkles className="size-3.5" />
+      <Sparkles className="size-3" />
     </span>
   );
 
-  // 대화형 후속 질문 제안 버튼: 클릭 시 입력칸만 채웁니다 (자동 전송 안 함)
+  // Perplexity 스타일 헤어라인 후속 질문 리스트: 클릭 시 입력칸만 채웁니다 (자동 전송 안 함)
   const FillChips = ({ items, source }: { items: string[]; source: ChatInputSource }) => (
-    <div className="flex flex-col gap-1.5">
+    <div className="divide-y divide-black/[0.06] border-y border-black/[0.06]">
       {items.map((s) => (
         <button
           key={s}
           type="button"
           onClick={() => fillInputOnly(s, source)}
-          className="group flex w-full items-center gap-2 rounded-xl border border-neutral-200/90 bg-white px-3 py-2 text-left text-xs font-medium leading-snug text-neutral-800 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition hover:border-neutral-400 hover:bg-neutral-50 hover:text-neutral-950"
+          className="group flex w-full items-center gap-2 py-2 text-left text-[12.5px] font-medium leading-snug text-neutral-800 transition hover:text-neutral-950"
         >
-          <CornerDownRight className="size-3.5 shrink-0 text-neutral-500 transition-colors group-hover:text-neutral-900" aria-hidden />
+          <CornerDownRight className="size-3.5 shrink-0 text-neutral-500 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-950" aria-hidden />
           <span className="min-w-0 flex-1 break-words">{s}</span>
         </button>
       ))}
     </div>
   );
 
-  /** 대표 공식 가이드 풀폭 CTA 버튼(#1) + Perplexity 스타일 번호 출처 배지(#2~4) */
+  /** 라이트 글래스 대표 공식 가이드 액션 카드(#1) + Perplexity 스타일 번호 출처 배지(#2~4) */
   const SourcesList = ({ sources }: { sources: SourceLink[] }) => {
     if (sources.length === 0) return null;
     const [primary, ...rest] = sources;
     const primaryKoOnlyOnEn = target === "en" && !primary.translated;
     return (
-      <div data-testid="chat-sources" className="pl-9">
+      <div data-testid="chat-sources" className="pl-8">
         <p className="mb-1.5 text-[11px] font-semibold tracking-tight text-neutral-600">{t("chat.sources")}</p>
         <button
           type="button"
           data-testid="chat-source-link"
           data-source-slug={primary.slug}
           onClick={() => openSource(primary)}
-          className="group flex w-full items-center gap-2.5 rounded-xl bg-neutral-950 px-3 py-2.5 text-left text-white shadow-sm transition hover:bg-neutral-800 active:scale-[0.99]"
+          className="group flex w-full items-center gap-2.5 rounded-xl border border-black/[0.09] bg-neutral-50/70 px-3 py-2.5 text-left transition hover:border-neutral-900/30 hover:bg-white hover:shadow-[0_6px_16px_-10px_rgba(20,20,18,0.18)] active:scale-[0.99]"
         >
-          <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-volt-500 text-neutral-950" aria-hidden>
+          <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-volt-500/25 text-neutral-950 transition-colors group-hover:bg-volt-500" aria-hidden>
             <BookOpen className="size-3.5" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-[10px] font-semibold text-neutral-300">{t("chat.guideOpen")}</span>
+            <span className="block text-[10.5px] font-semibold text-neutral-600">{t("chat.guideOpen")}</span>
             <span
-              className={`mt-0.5 block truncate text-xs font-bold text-white${primary.translated && target !== "ko" ? " notranslate" : ""}`}
+              className={`mt-0.5 block truncate text-xs font-semibold text-neutral-950${primary.translated && target !== "ko" ? " notranslate" : ""}`}
               lang={primary.translated && target !== "ko" ? target : undefined}
             >
               {primary.title}
@@ -948,15 +948,15 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
           {primaryKoOnlyOnEn && (
             <span
               data-testid="chat-source-lang-badge"
-              className="shrink-0 rounded bg-white/15 px-1.5 py-0.5 text-[9px] font-semibold text-white"
+              className="shrink-0 rounded bg-neutral-200 px-1.5 py-0.5 text-[9px] font-semibold text-neutral-800"
             >
               {t("chat.koOnlyBadge")}
             </span>
           )}
-          <ArrowUpRight className="size-4 shrink-0 text-volt-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" aria-hidden />
+          <ArrowUpRight className="size-4 shrink-0 text-neutral-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-neutral-950" aria-hidden />
         </button>
         {rest.length > 0 && (
-          <div className="mt-1.5 flex flex-wrap gap-1.5">
+          <div className="mt-2 flex flex-wrap gap-1.5">
             {rest.map((src, idx) => {
               const koOnlyOnEn = target === "en" && !src.translated;
               return (
@@ -966,9 +966,9 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                   data-testid="chat-source-link"
                   data-source-slug={src.slug}
                   onClick={() => openSource(src)}
-                  className="group inline-flex max-w-full items-center gap-1.5 rounded-full border border-neutral-200/90 bg-white px-2.5 py-1 text-left text-[11px] font-medium text-neutral-800 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition hover:border-neutral-900 hover:bg-neutral-950 hover:text-white"
+                  className="group inline-flex max-w-full items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-2.5 py-1 text-left text-[11px] font-medium text-neutral-700 transition hover:border-neutral-900/35 hover:text-neutral-950"
                 >
-                  <span className="grid size-4 shrink-0 place-items-center rounded-full bg-neutral-100 text-[10px] font-bold text-neutral-700 group-hover:bg-volt-500 group-hover:text-neutral-950">
+                  <span className="grid size-4 shrink-0 place-items-center rounded-full bg-neutral-100 text-[10px] font-bold text-neutral-700 group-hover:bg-volt-500/35 group-hover:text-neutral-950">
                     {idx + 2}
                   </span>
                   <span
@@ -980,12 +980,12 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                   {koOnlyOnEn && (
                     <span
                       data-testid="chat-source-lang-badge"
-                      className="shrink-0 rounded bg-neutral-200 px-1 py-0.5 text-[9px] font-semibold text-neutral-700 group-hover:bg-white/20 group-hover:text-white"
+                      className="shrink-0 rounded bg-neutral-200 px-1 py-0.5 text-[9px] font-semibold text-neutral-700"
                     >
                       {t("chat.koOnlyBadge")}
                     </span>
                   )}
-                  <ArrowUpRight className="size-3 shrink-0 opacity-60 group-hover:opacity-100" aria-hidden />
+                  <ArrowUpRight className="size-3 shrink-0 text-neutral-500 group-hover:text-neutral-950" aria-hidden />
                 </button>
               );
             })}
@@ -995,10 +995,10 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
     );
   };
 
-  /** 슬림 보조 근거 카드 (AI 대화 본문이 주인공이 되도록 컴팩트한 2차 참조 형태로 배치) */
+  /** 미니멀 헤어라인 보조 참고 푸터 (AI 에디토리얼 본문이 주인공이 되도록 조용한 2줄 참조 형태) */
   const FaqCard = ({ doc }: { doc: Doc }) => (
-    <div className="pl-9">
-      <article data-testid="chat-answer" className="rounded-xl border border-neutral-200/80 bg-white/80 px-3.5 py-2.5">
+    <div className="pl-8">
+      <article data-testid="chat-answer" className="rounded-xl border border-black/[0.06] bg-neutral-50/50 px-3 py-2">
         <div className="flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-neutral-600">
             <BookOpen className="size-3" aria-hidden />
@@ -1024,8 +1024,8 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
           </button>
         </div>
         <div className={doc.translated && target !== "ko" ? "notranslate" : undefined} lang={doc.translated && target !== "ko" ? target : undefined}>
-          <h3 className="mt-1 text-[13px] font-semibold leading-snug text-neutral-900">{doc.title}</h3>
-          <p className="mt-1 line-clamp-3 whitespace-pre-line text-pretty text-xs leading-relaxed text-neutral-600">
+          <h3 className="mt-1 text-[12.5px] font-semibold leading-snug text-neutral-900">{doc.title}</h3>
+          <p className="mt-0.5 line-clamp-2 whitespace-pre-line text-pretty text-xs leading-relaxed text-neutral-600">
             <RichText value={doc.summary} />
           </p>
         </div>
@@ -1043,18 +1043,21 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
           aria-expanded={false}
           aria-controls={panelId}
           data-testid="chat-open"
-          className="chat-launcher fixed z-[60] inline-flex items-center gap-2 rounded-lg bg-neutral-950 px-4 py-3 text-left text-[13px] font-medium text-white shadow-[0_8px_28px_-12px_rgba(28,28,26,0.45)] transition-all hover:bg-neutral-800 active:scale-[0.98] sm:gap-3 sm:rounded-full sm:border sm:border-volt-500/50 sm:bg-neutral-950 sm:py-2.5 sm:pl-2.5 sm:pr-5 sm:text-white sm:shadow-[0_16px_40px_-10px_rgba(12,12,10,0.6),0_0_0_1px_rgba(243,201,40,0.28)] sm:hover:-translate-y-0.5 sm:hover:border-volt-500 sm:hover:bg-neutral-900 sm:hover:shadow-[0_20px_44px_-10px_rgba(12,12,10,0.7),0_0_0_2px_rgba(243,201,40,0.4)]"
+          className="chat-launcher group fixed z-[60] inline-flex items-center gap-2 rounded-lg bg-neutral-950 px-4 py-3 text-left text-[13px] font-medium text-white shadow-[0_8px_28px_-12px_rgba(28,28,26,0.45)] transition-all hover:bg-neutral-800 active:scale-[0.98] sm:gap-3 sm:rounded-full sm:border sm:border-black/[0.09] sm:bg-white/90 sm:py-2 sm:pl-2.5 sm:pr-3.5 sm:text-neutral-950 sm:shadow-[0_14px_38px_-10px_rgba(20,20,18,0.22),0_1px_2px_rgba(20,20,18,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] sm:backdrop-blur-2xl sm:hover:-translate-y-0.5 sm:hover:border-neutral-900/25 sm:hover:bg-white sm:hover:shadow-[0_18px_44px_-12px_rgba(20,20,18,0.28)]"
         >
           <MessageCircle className="size-4 shrink-0 sm:hidden" aria-hidden />
-          <span className="relative hidden size-9 shrink-0 place-items-center rounded-full bg-volt-500 text-neutral-950 shadow-[0_0_0_3px_rgba(243,201,40,0.2)] sm:grid" aria-hidden>
+          <span className="ai-orb relative hidden size-9 shrink-0 place-items-center rounded-full text-neutral-950 sm:grid" aria-hidden>
             <Sparkles className="size-4" />
-            <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-emerald-400 ring-2 ring-neutral-950" />
+            <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
           </span>
           <span className="flex flex-col">
-            <span className="sm:text-[14px] sm:font-bold sm:leading-tight sm:text-white">{t("chat.open")}</span>
-            <span className="mt-0.5 hidden text-[11px] font-medium leading-tight text-neutral-300 sm:block">
+            <span className="sm:text-[13.5px] sm:font-semibold sm:leading-tight sm:tracking-[-0.015em] sm:text-neutral-950">{t("chat.open")}</span>
+            <span className="mt-0.5 hidden text-[11px] font-medium leading-tight text-neutral-600 sm:block">
               {t("chat.launcherHint")}
             </span>
+          </span>
+          <span className="ml-1 hidden size-7 shrink-0 place-items-center rounded-full bg-neutral-100 text-neutral-700 transition-colors group-hover:bg-neutral-950 group-hover:text-white sm:grid" aria-hidden>
+            <ArrowUpRight className="size-3.5" />
           </span>
         </button>
       )}
@@ -1068,34 +1071,31 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
           aria-label={t("chat.title")}
           data-testid="chat-panel"
           data-chat-lang={trMap && trMap.size ? target : "ko"}
-          className="chat-panel fixed z-[70] flex flex-col overflow-hidden bg-white text-neutral-950 outline-none sm:w-[400px] sm:rounded-2xl sm:border sm:border-neutral-900/15 sm:shadow-[0_24px_64px_-16px_rgba(12,12,10,0.38)]"
+          className="chat-panel ai-panel-in fixed z-[70] flex flex-col overflow-hidden bg-white text-neutral-950 outline-none sm:w-[400px] sm:rounded-[22px] sm:border sm:border-black/[0.08] sm:bg-white/96 sm:shadow-[0_28px_72px_-16px_rgba(18,18,16,0.22),0_2px_8px_-2px_rgba(18,18,16,0.05)] sm:backdrop-blur-2xl"
         >
           {/* 스크린 리더 상태 안내 (생성 중 · 완료 · 오류) */}
           <div role="status" aria-live="polite" aria-atomic="true" className="sr-only" data-testid="chat-live-status">
             {statusAnnouncement}
           </div>
 
-          {/* 다크 옵시디언 AI 어시스턴트 헤더 — 일반 검색창과 시각적으로 명확히 구분 */}
-          <header className="relative flex shrink-0 items-center justify-between gap-2.5 bg-neutral-950 px-4 py-3.5 text-white [background-image:radial-gradient(120%_140%_at_0%_0%,rgba(243,201,40,0.18),transparent_58%)]">
+          {/* 미니멀 반투명 라이트 글래스 헤더 (Claude · Linear · Notion AI 감성) */}
+          <header className="relative flex shrink-0 items-center justify-between gap-2 border-b border-black/[0.06] bg-white/88 px-4 py-3 backdrop-blur-xl [background-image:radial-gradient(65%_140%_at_0%_0%,rgba(243,201,40,0.14),transparent_68%)]">
             <div className="flex min-w-0 items-center gap-2.5">
-              <span className="relative grid size-8 shrink-0 place-items-center rounded-full bg-volt-500 text-neutral-950 shadow-[0_0_0_3px_rgba(243,201,40,0.18)]" aria-hidden>
-                <Sparkles className="size-4" />
-                <span className="absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full bg-emerald-400 ring-2 ring-neutral-950" />
+              <span className="ai-orb relative grid size-7 shrink-0 place-items-center rounded-full text-neutral-950" aria-hidden>
+                <Sparkles className="size-3.5" />
+                <span className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full bg-emerald-500 ring-2 ring-white" />
               </span>
-              <div className="min-w-0">
-                <p className="truncate text-sm font-bold tracking-tight text-white">{t("chat.title")}</p>
-                <p className="mt-0.5 truncate text-[11px] text-neutral-300">{t("chat.sub")}</p>
-              </div>
+              <p className="truncate text-[13.5px] font-semibold tracking-[-0.02em] text-neutral-950">{t("chat.title")}</p>
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
               <button
                 type="button"
                 onClick={() => showGuideStep(0, undefined, "beginner_guide")}
                 data-testid="chat-header-guide"
-                className={`inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/10 px-2.5 py-1 text-[11px] font-semibold text-white transition hover:bg-white/20${target === "ko" ? "" : " notranslate"}`}
+                className={`inline-flex items-center gap-1 rounded-full border border-black/[0.08] bg-neutral-50/90 px-2.5 py-1 text-[11px] font-semibold text-neutral-800 transition hover:border-neutral-400 hover:bg-white hover:text-neutral-950${target === "ko" ? "" : " notranslate"}`}
                 lang={target === "ko" ? undefined : target}
               >
-                <Sparkles className="size-3 text-volt-500" aria-hidden />
+                <Sparkles className="size-3 text-neutral-700" aria-hidden />
                 {beginnerGuide.ui.headerBtn}
               </button>
               <button
@@ -1103,71 +1103,83 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                 onClick={closePanel}
                 aria-label={t("chat.close")}
                 data-testid="chat-close"
-                className="grid size-8 shrink-0 place-items-center rounded-lg text-neutral-200 transition hover:bg-white/15 hover:text-white"
+                className="grid size-8 shrink-0 place-items-center rounded-full text-neutral-600 transition hover:bg-neutral-100 hover:text-neutral-950"
               >
                 <IconClose className="size-4" />
               </button>
             </div>
           </header>
 
-          <div ref={logRef} className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden overscroll-y-contain bg-[#f6f5f2]">
-            <div className="flex grow flex-col gap-4 px-4 py-4">
-              {msgs.map((m) =>
+          <div ref={logRef} className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden overscroll-y-contain bg-white">
+            <div className="flex grow flex-col gap-5 px-4 py-4">
+              {msgs.map((m, idx) =>
                 m.who === "user" ? (
                   <p
                     key={m.id}
                     data-msg={m.id}
                     data-testid="chat-user-msg"
-                    className="ai-msg-in max-w-[84%] self-end break-words whitespace-pre-line rounded-2xl rounded-br-md bg-neutral-950 px-3.5 py-2.5 text-[13.5px] leading-relaxed text-white shadow-sm"
+                    className="ai-msg-in max-w-[84%] self-end break-words whitespace-pre-line rounded-[18px] rounded-br-sm bg-neutral-100 px-3.5 py-2.5 text-[13.5px] font-medium leading-relaxed text-neutral-950"
                   >
                     {m.text}
                   </p>
                 ) : m.who === "bot" ? (
-                  <div key={m.id} data-msg={m.id} className="ai-msg-in flex flex-col gap-2">
-                    <div className="flex items-start gap-2">
-                      <AiAvatar />
-                      <div
-                        data-testid={m.clarify ? "chat-clarify" : undefined}
-                        className="min-w-0 flex-1 rounded-2xl rounded-tl-md border border-black/[0.06] bg-white px-3.5 py-3 text-[13.5px] leading-[1.7] text-neutral-800 shadow-[0_1px_4px_rgba(20,20,18,0.05)]"
-                      >
-                        <p className="whitespace-pre-line">
-                          {m.text}
-                          {m.text === t("chat.notFound") && (
-                            <>
-                              {"\n"}
-                              <span className="select-all font-semibold text-neutral-950">{supportEmail}</span>
-                            </>
-                          )}
-                        </p>
-                        {m.clarify && m.options && m.options.length > 0 && (
-                          <div className="mt-2.5 flex flex-col gap-1.5">
-                            {m.options.map((opt) => (
-                              <button
-                                key={opt}
-                                type="button"
-                                disabled={isGenerating}
-                                onClick={() => ask(opt, "follow_up_chip")}
-                                className="group flex w-full items-center justify-between gap-2 rounded-xl border border-neutral-200 bg-neutral-50/80 px-3 py-2 text-left text-xs font-semibold text-neutral-900 transition hover:border-neutral-950 hover:bg-neutral-950 hover:text-white disabled:opacity-50"
-                              >
-                                <span className="min-w-0 flex-1 break-words">{opt}</span>
-                                <ArrowRight className="size-3.5 shrink-0 text-neutral-500 transition-transform group-hover:translate-x-0.5 group-hover:text-volt-500" aria-hidden />
-                              </button>
-                            ))}
-                          </div>
-                        )}
-                      </div>
+                  msgs.length === 1 && idx === 0 && !m.clarify && !m.options?.length ? (
+                    /* 초기 웰컴 히어로 — 박스 없는 여유로운 Claude/Notion 스타일 에디토리얼 인사 */
+                    <div key={m.id} data-msg={m.id} className="ai-msg-in flex flex-col items-start gap-3 px-1 pb-1 pt-3">
+                      <span className="ai-orb grid size-10 place-items-center rounded-full text-neutral-950" aria-hidden>
+                        <Sparkles className="size-5" />
+                      </span>
+                      <p className="text-pretty text-[14px] font-medium leading-[1.68] tracking-[-0.015em] text-neutral-800">
+                        {m.text}
+                      </p>
                     </div>
-                    {!m.clarify && m.options && m.options.length > 0 && (
-                      <div className="pl-9">
-                        <p className="mb-1.5 text-[11px] font-semibold text-neutral-600">{t("chat.maybe")}</p>
-                        <FillChips items={m.options} source="follow_up_chip" />
+                  ) : (
+                    <div key={m.id} data-msg={m.id} className="ai-msg-in flex flex-col gap-2">
+                      <div className="flex items-start gap-2.5">
+                        <AiAvatar />
+                        <div
+                          data-testid={m.clarify ? "chat-clarify" : undefined}
+                          className="min-w-0 flex-1 pt-0.5 text-[13.5px] leading-[1.72] text-neutral-800"
+                        >
+                          <p className="whitespace-pre-line">
+                            {m.text}
+                            {m.text === t("chat.notFound") && (
+                              <>
+                                {"\n"}
+                                <span className="select-all font-semibold text-neutral-950">{supportEmail}</span>
+                              </>
+                            )}
+                          </p>
+                          {m.clarify && m.options && m.options.length > 0 && (
+                            <div className="mt-3 flex flex-col gap-1.5">
+                              {m.options.map((opt) => (
+                                <button
+                                  key={opt}
+                                  type="button"
+                                  disabled={isGenerating}
+                                  onClick={() => ask(opt, "follow_up_chip")}
+                                  className="group flex w-full items-center justify-between gap-2 rounded-xl border border-black/[0.08] bg-neutral-50/70 px-3 py-2 text-left text-xs font-medium text-neutral-900 transition hover:border-neutral-900/30 hover:bg-white hover:shadow-sm disabled:opacity-50"
+                                >
+                                  <span className="min-w-0 flex-1 break-words">{opt}</span>
+                                  <ArrowRight className="size-3.5 shrink-0 text-neutral-500 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-950" aria-hidden />
+                                </button>
+                              ))}
+                            </div>
+                          )}
+                        </div>
                       </div>
-                    )}
-                  </div>
+                      {!m.clarify && m.options && m.options.length > 0 && (
+                        <div className="pl-8">
+                          <p className="mb-1.5 text-[11px] font-semibold text-neutral-600">{t("chat.maybe")}</p>
+                          <FillChips items={m.options} source="follow_up_chip" />
+                        </div>
+                      )}
+                    </div>
+                  )
                 ) : m.who === "turn" ? (
-                  <div key={m.id} data-msg={m.id} data-testid="chat-turn" data-turn-status={m.status} className="ai-msg-in flex flex-col gap-2.5">
+                  <div key={m.id} data-msg={m.id} data-testid="chat-turn" data-turn-status={m.status} className="ai-msg-in flex flex-col gap-3">
                     {m.status === "pending" && (
-                      <div className="flex items-start gap-2">
+                      <div className="flex items-start gap-2.5">
                         <AiAvatar pulse />
                         <ThinkingProgressCard
                           pendingLabel={t("chat.aiPending")}
@@ -1180,19 +1192,19 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                       const isNoticePrimary = m.sources[0]?.kind === "notice";
                       return (
                         <>
-                          <div className="flex items-start gap-2">
+                          <div className="flex items-start gap-2.5">
                             <AiAvatar />
                             <div
                               data-testid="chat-ai"
                               data-notice-highlight={isNoticePrimary ? "true" : undefined}
-                              className={`min-w-0 flex-1 rounded-2xl rounded-tl-md border px-4 py-3.5 shadow-[0_2px_12px_-4px_rgba(20,20,18,0.08)] ${
+                              className={
                                 isNoticePrimary
-                                  ? "border-volt-500/80 bg-[#fffdf2]"
-                                  : "border-black/[0.07] bg-white"
-                              }`}
+                                  ? "min-w-0 flex-1 rounded-2xl border border-volt-500/55 bg-[#fffdf2]/90 px-3.5 py-3"
+                                  : "min-w-0 flex-1 pt-0.5"
+                              }
                             >
                               {isNoticePrimary && (
-                                <span className="mb-2 inline-flex items-center gap-1 rounded-md bg-neutral-950 px-2 py-0.5 text-[10px] font-bold text-volt-500">
+                                <span className="mb-2 inline-flex items-center gap-1 rounded-full bg-volt-500/30 px-2 py-0.5 text-[10.5px] font-semibold text-neutral-950">
                                   <Sparkles className="size-2.5" aria-hidden />
                                   {t("chat.noticeBadge")}
                                 </span>
@@ -1202,14 +1214,14 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                                 stepsLabel={t("chat.stepsLabel")}
                                 notranslate={target !== "ko"}
                               />
-                              <p className="mt-2.5 border-t border-black/[0.06] pt-2 text-[11px] text-neutral-600">{t("chat.aiNote")}</p>
+                              <p className="mt-2.5 text-[11px] text-neutral-600">{t("chat.aiNote")}</p>
                             </div>
                           </div>
                           <SourcesList sources={m.sources} />
                           {m.faqDoc && <FaqCard doc={m.faqDoc} />}
                           {m.followUps.length > 0 && (
-                            <div data-testid="chat-followups" className="pl-9">
-                              <p className="mb-1.5 text-[11px] font-semibold text-neutral-600">{t("chat.followUp")}</p>
+                            <div data-testid="chat-followups" className="pl-8">
+                              <p className="mb-1 text-[11px] font-semibold text-neutral-600">{t("chat.followUp")}</p>
                               <FillChips items={m.followUps} source="follow_up_chip" />
                             </div>
                           )}
@@ -1222,8 +1234,8 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                         {m.faqDoc && <FaqCard doc={m.faqDoc} />}
                         <SourcesList sources={m.sources} />
                         {m.followUps.length > 0 && (
-                          <div data-testid="chat-followups" className="pl-9">
-                            <p className="mb-1.5 text-[11px] font-semibold text-neutral-600">{t("chat.followUp")}</p>
+                          <div data-testid="chat-followups" className="pl-8">
+                            <p className="mb-1 text-[11px] font-semibold text-neutral-600">{t("chat.followUp")}</p>
                             <FillChips items={m.followUps} source="follow_up_chip" />
                           </div>
                         )}
@@ -1232,11 +1244,11 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
 
                     {m.status === "error" && (
                       <>
-                        <div className="flex items-start gap-2">
+                        <div className="flex items-start gap-2.5">
                           <AiAvatar />
-                          <div data-testid="chat-error" className="min-w-0 flex-1 rounded-2xl rounded-tl-md border border-red-200 bg-red-50/75 px-4 py-3.5 shadow-sm">
+                          <div data-testid="chat-error" className="min-w-0 flex-1 rounded-2xl border border-red-200/80 bg-red-50/60 px-3.5 py-3">
                             <p className="text-[13px] font-medium leading-relaxed text-red-950">{t("chat.aiError")}</p>
-                            <div className="mt-3 flex flex-wrap gap-2">
+                            <div className="mt-2.5 flex flex-wrap gap-2">
                               <button
                                 type="button"
                                 data-testid="chat-retry"
@@ -1281,7 +1293,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                       <article
                         data-testid="chat-guide"
                         data-step={step.number}
-                        className="rounded-xl border border-neutral-200 bg-white px-4 py-3.5"
+                        className="rounded-2xl border border-black/[0.08] bg-neutral-50/60 px-4 py-3.5"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <Pill tone="amber">{beginnerGuide.ui.badge}</Pill>
@@ -1456,67 +1468,58 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
 
             {msgs.length <= 1 && (
               <div data-testid="chat-examples" className="flex flex-col gap-2.5 px-4 pb-4">
-                {(["make", "use"] as const).map((group) => {
-                  const groupItems = STARTER_PROMPTS.filter((p) => p.group === group);
-                  const isMake = group === "make";
-                  return (
-                    <div key={group} className="flex flex-col gap-1.5">
-                      <p className="flex items-center gap-1.5 px-0.5 text-[11px] font-bold tracking-tight text-neutral-600">
-                        <span
-                          aria-hidden
-                          className={`size-1.5 rounded-full ${isMake ? "bg-volt-500 ring-1 ring-neutral-900/20" : "bg-neutral-900"}`}
-                        />
-                        {t(isMake ? "chat.startersMake" : "chat.startersUse")}
-                      </p>
-                      {groupItems.map(({ key, Icon }) => {
-                        const text = t(key);
-                        return (
-                          <button
-                            key={key}
-                            type="button"
-                            onClick={() => fillInputOnly(text, "example_chip")}
-                            className="group flex w-full items-center gap-2.5 rounded-xl border border-black/[0.08] bg-white px-3 py-2.5 text-left text-xs font-medium leading-snug text-neutral-800 shadow-[0_1px_2px_rgba(20,20,18,0.04)] transition hover:border-neutral-900/30 hover:bg-white hover:text-neutral-950 hover:shadow-sm"
+                <div className="grid grid-cols-2 gap-2">
+                  {STARTER_PROMPTS.map(({ key, group, Icon }) => {
+                    const text = t(key);
+                    const isMake = group === "make";
+                    return (
+                      <button
+                        key={key}
+                        type="button"
+                        onClick={() => fillInputOnly(text, "example_chip")}
+                        className="group flex flex-col justify-between gap-2.5 rounded-2xl border border-black/[0.07] bg-neutral-50/60 p-3 text-left transition-all hover:border-black/[0.2] hover:bg-white hover:shadow-[0_8px_22px_-12px_rgba(20,20,18,0.18)]"
+                      >
+                        <span className="flex w-full items-center justify-between" aria-hidden>
+                          <span
+                            className={`grid size-6 place-items-center rounded-lg transition-colors group-hover:bg-neutral-950 group-hover:text-volt-500 ${
+                              isMake ? "bg-volt-500/25 text-neutral-900" : "bg-neutral-200/75 text-neutral-800"
+                            }`}
                           >
-                            <span
-                              className={`grid size-6 shrink-0 place-items-center rounded-lg transition-colors group-hover:bg-neutral-950 group-hover:text-volt-500 ${
-                                isMake ? "bg-volt-500/20 text-neutral-900" : "bg-neutral-200/80 text-neutral-900"
-                              }`}
-                              aria-hidden
-                            >
-                              <Icon className="size-3.5" />
-                            </span>
-                            <span className="min-w-0 flex-1 break-words">{text}</span>
-                            <ArrowUpRight className="size-3.5 shrink-0 text-neutral-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-neutral-900" aria-hidden />
-                          </button>
-                        );
-                      })}
-                    </div>
-                  );
-                })}
+                            <Icon className="size-3.5" />
+                          </span>
+                          <ArrowUpRight className="size-3.5 text-neutral-400 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-neutral-950" />
+                        </span>
+                        <span className="text-[12px] font-medium leading-[1.45] text-neutral-800 group-hover:text-neutral-950">
+                          {text}
+                        </span>
+                      </button>
+                    );
+                  })}
+                </div>
                 <button
                   type="button"
                   onClick={() => showGuideStep(0, undefined, "beginner_guide")}
                   data-testid="chat-beginner-start"
-                  className={`group flex w-full items-center justify-between gap-2 rounded-xl bg-neutral-950 px-3.5 py-2.5 text-left text-xs font-semibold text-white shadow-sm transition hover:bg-neutral-800${target === "ko" ? "" : " notranslate"}`}
+                  className={`group flex w-full items-center justify-between gap-2 rounded-2xl border border-volt-500/45 bg-[#fffdf6] bg-gradient-to-r from-[#fffdf2] via-[#fffef8] to-white px-3.5 py-2.5 text-left text-xs font-semibold text-neutral-950 transition hover:border-volt-500 hover:shadow-[0_6px_18px_-10px_rgba(217,155,8,0.3)]${target === "ko" ? "" : " notranslate"}`}
                   lang={target === "ko" ? undefined : target}
                 >
                   <span className="inline-flex min-w-0 items-center gap-2">
-                    <span className="grid size-6 shrink-0 place-items-center rounded-lg bg-volt-500 text-neutral-950" aria-hidden>
-                      <Sparkles className="size-3.5" />
+                    <span className="ai-orb grid size-6 shrink-0 place-items-center rounded-full text-neutral-950" aria-hidden>
+                      <Sparkles className="size-3" />
                     </span>
                     <span className="truncate">{beginnerGuide.ui.chip}</span>
                   </span>
-                  <ArrowRight className="size-3.5 shrink-0 text-volt-500 transition-transform group-hover:translate-x-0.5" aria-hidden />
+                  <ArrowRight className="size-3.5 shrink-0 text-neutral-600 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-950" aria-hidden />
                 </button>
               </div>
             )}
           </div>
 
-          {/* 통합형 AI 컴포저 (원형 전송 버튼 내장 — 키워드 검색창과 완전히 차별화) */}
-          <div className="chat-composer flex shrink-0 flex-col gap-2 border-t border-black/[0.06] bg-white px-3.5 pt-3 pb-[calc(12px+env(safe-area-inset-bottom,0px))] sm:pb-3">
+          {/* 플로팅 라이트 글래스 AI 컴포저 (Claude · ChatGPT 스타일) */}
+          <div className="chat-composer flex shrink-0 flex-col gap-1.5 bg-white/95 px-3.5 pt-2 pb-[calc(12px+env(safe-area-inset-bottom,0px))] backdrop-blur-xl sm:pb-3">
             <form
               onSubmit={submit}
-              className="flex items-end gap-2 rounded-2xl border border-neutral-300/90 bg-neutral-50/70 py-1.5 pl-3.5 pr-1.5 shadow-[0_2px_8px_-4px_rgba(0,0,0,0.08)] transition focus-within:border-neutral-900 focus-within:bg-white focus-within:ring-2 focus-within:ring-neutral-900/10"
+              className="flex items-end gap-2 rounded-[20px] border border-black/[0.11] bg-white py-1.5 pl-4 pr-1.5 shadow-[0_4px_20px_-8px_rgba(20,20,18,0.12)] transition focus-within:border-neutral-900/35 focus-within:shadow-[0_6px_24px_-8px_rgba(20,20,18,0.16),0_0_0_3px_rgba(243,201,40,0.18)]"
             >
               <textarea
                 ref={inputRef}
@@ -1543,16 +1546,16 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                 disabled={isGenerating || !q.trim()}
                 aria-label={t("chat.send")}
                 data-testid="chat-send"
-                className="grid size-9 shrink-0 place-items-center rounded-full bg-neutral-950 text-volt-500 shadow-sm transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:bg-neutral-200 disabled:text-neutral-500 disabled:shadow-none"
+                className="grid size-8 shrink-0 place-items-center rounded-full bg-neutral-950 text-white shadow-sm transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-500 disabled:shadow-none"
               >
                 {isGenerating ? (
                   <Loader2 className="size-4 animate-spin" aria-hidden />
                 ) : (
-                  <ArrowUp className="size-4" strokeWidth={2.5} aria-hidden />
+                  <ArrowUp className="size-4" strokeWidth={2.4} aria-hidden />
                 )}
               </button>
             </form>
-            <p className="px-1 text-[11px] leading-snug text-neutral-600">{t("chat.disclaimer")}</p>
+            <p className="px-1 text-center text-[10.5px] leading-snug text-neutral-600">{t("chat.disclaimer")}</p>
           </div>
         </section>
       )}

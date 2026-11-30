@@ -39,55 +39,93 @@ export default function Hero({
             </h1>
             <p className="mt-5 max-w-md text-[15px] leading-[1.8] text-neutral-700 sm:text-base">{t("home.description")}</p>
 
-            <form className="mt-7 flex items-stretch gap-2.5" role="search"
-              onSubmit={(event) => { event.preventDefault(); onSearch(String(new FormData(event.currentTarget).get("query") ?? "")); }}>
-              <div className="flex min-w-0 flex-1 items-center gap-3 rounded-lg border border-neutral-200 bg-white px-4 shadow-sm transition focus-within:border-neutral-600 focus-within:ring-2 focus-within:ring-neutral-200">
-                <Search className="size-5 shrink-0 text-neutral-500" aria-hidden />
-                <input name="query" aria-label={t("v.search.placeholder")} placeholder={t("home.searchPlaceholder")} className="min-w-0 flex-1 bg-transparent py-3.5 text-sm text-neutral-950 outline-none placeholder:text-neutral-500 focus-visible:outline-none sm:text-base" />
-              </div>
-              <button type="submit" aria-label={t("v.nav.search")} className="grid w-12 shrink-0 place-items-center rounded-lg bg-volt-500 text-neutral-950 shadow-sm transition hover:bg-volt-200 sm:w-14"><ArrowRight className="size-5" aria-hidden /></button>
-            </form>
+            {/* AI + 허브 검색 통합 라이트 글래스 커맨드 덱 */}
+            <div className="mt-7 rounded-2xl border border-black/[0.08] bg-white/90 p-2 shadow-[0_14px_38px_-18px_rgba(20,20,18,0.18),0_1px_2px_rgba(20,20,18,0.04)] backdrop-blur-xl">
+              {/* 상단: XCONDA AI 코파일럿 프롬프트 영역 */}
+              <div
+                data-testid="hero-ai-row"
+                className="rounded-xl border border-black/[0.05] bg-[#fffdf8] bg-gradient-to-br from-[#fffdf4] via-white to-[#fafaf8] p-2.5"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <button
+                    type="button"
+                    data-testid="hero-ai-open"
+                    onClick={(event) => onOpenAi?.({ entryPoint: "hero_button", opener: event.currentTarget })}
+                    className="group inline-flex items-center gap-2 rounded-lg py-0.5 pr-2 text-left transition"
+                  >
+                    <span className="ai-orb grid size-6 shrink-0 place-items-center rounded-full text-neutral-950" aria-hidden>
+                      <Sparkles className="size-3.5" />
+                    </span>
+                    <span className="text-[13.5px] font-semibold tracking-[-0.015em] text-neutral-950 transition-colors group-hover:text-neutral-700">
+                      {t("chat.open")}
+                    </span>
+                  </button>
+                  <span className="hidden text-[11px] font-medium text-neutral-600 sm:inline">
+                    {t("chat.launcherHint")}
+                  </span>
+                </div>
 
-            <p data-testid="hero-search-hint" className="mt-2 text-xs leading-relaxed text-neutral-600">
+                <button
+                  type="button"
+                  data-testid="hero-ai-example"
+                  onClick={(event) =>
+                    onOpenAi?.({
+                      entryPoint: "hero_example",
+                      prefill: t("chat.heroExample"),
+                      opener: event.currentTarget,
+                    })
+                  }
+                  className="group mt-2 flex w-full items-center justify-between gap-2.5 rounded-xl border border-black/[0.07] bg-white px-3 py-2 text-left text-[13px] font-medium leading-snug text-neutral-700 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition hover:border-neutral-900/25 hover:text-neutral-950 hover:shadow-[0_4px_12px_-6px_rgba(20,20,18,0.14)]"
+                >
+                  <span className="min-w-0 flex-1 break-words">{t("chat.heroExample")}</span>
+                  <ArrowUpRight className="size-3.5 shrink-0 text-neutral-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-neutral-950" aria-hidden />
+                </button>
+              </div>
+
+              <div className="my-1.5 h-px bg-black/[0.05]" aria-hidden />
+
+              {/* 하단: 미니멀 허브 문서 검색 */}
+              <form
+                className="flex items-center gap-2 rounded-xl px-2.5 py-0.5 transition focus-within:bg-neutral-50/90 focus-within:ring-1 focus-within:ring-black/[0.12]"
+                role="search"
+                onSubmit={(event) => {
+                  event.preventDefault();
+                  onSearch(String(new FormData(event.currentTarget).get("query") ?? ""));
+                }}
+              >
+                <Search className="size-4 shrink-0 text-neutral-500" aria-hidden />
+                <input
+                  name="query"
+                  aria-label={t("v.search.placeholder")}
+                  placeholder={t("home.searchPlaceholder")}
+                  className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-neutral-950 outline-none placeholder:text-neutral-500 focus-visible:outline-none"
+                />
+                <button
+                  type="submit"
+                  aria-label={t("v.nav.search")}
+                  className="grid size-8 shrink-0 place-items-center rounded-lg bg-neutral-100 text-neutral-950 transition hover:bg-neutral-950 hover:text-white"
+                >
+                  <ArrowRight className="size-4" aria-hidden />
+                </button>
+              </form>
+            </div>
+
+            <p data-testid="hero-search-hint" className="mt-2.5 text-[11.5px] leading-relaxed text-neutral-600">
               {t("home.searchHint")}
             </p>
 
-            {/* 검색창 아래 · 빠른 검색 위 — XCONDA AI 어시스턴트 전용 프롬프트 바 */}
-            <div
-              data-testid="hero-ai-row"
-              className="mt-3 flex flex-wrap items-center gap-1.5 rounded-xl border border-neutral-900/12 bg-white p-1.5 shadow-[0_6px_24px_-14px_rgba(20,20,18,0.22)] sm:flex-nowrap"
-            >
-              <button
-                type="button"
-                data-testid="hero-ai-open"
-                onClick={(event) => onOpenAi?.({ entryPoint: "hero_button", opener: event.currentTarget })}
-                className="inline-flex shrink-0 items-center gap-2 rounded-lg bg-neutral-950 px-3 py-2 text-xs font-semibold text-white transition hover:bg-neutral-800 active:scale-[0.98]"
-              >
-                <span className="grid size-4 shrink-0 place-items-center rounded-full bg-volt-500 text-neutral-950" aria-hidden>
-                  <Sparkles className="size-2.5" />
-                </span>
-                {t("chat.open")}
-              </button>
-              <button
-                type="button"
-                data-testid="hero-ai-example"
-                onClick={(event) =>
-                  onOpenAi?.({
-                    entryPoint: "hero_example",
-                    prefill: t("chat.heroExample"),
-                    opener: event.currentTarget,
-                  })
-                }
-                className="group flex min-w-0 flex-1 items-center justify-between gap-2 rounded-lg px-2.5 py-1.5 text-left text-xs font-medium leading-snug text-neutral-700 transition hover:bg-neutral-100 hover:text-neutral-950"
-              >
-                <span className="min-w-0 flex-1 break-words">{t("chat.heroExample")}</span>
-                <ArrowUpRight className="size-3.5 shrink-0 text-neutral-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-neutral-950" aria-hidden />
-              </button>
-            </div>
-
-            <div className="mt-3.5 flex flex-wrap items-center gap-x-3 gap-y-2 text-xs">
+            <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs">
               <span className="font-medium text-neutral-600">{t("home.quickSearch")}</span>
-              {["Flex Board", "Seedance 2.5", "Turn"].map((keyword) => <button type="button" key={keyword} onClick={() => onSearch(keyword)} className="rounded-full bg-ink-850 px-3 py-1.5 font-medium text-neutral-700 transition hover:bg-neutral-200">{keyword}</button>)}
+              {["Flex Board", "Seedance 2.5", "Turn"].map((keyword) => (
+                <button
+                  type="button"
+                  key={keyword}
+                  onClick={() => onSearch(keyword)}
+                  className="rounded-full border border-black/[0.08] bg-white/80 px-2.5 py-1 font-medium text-neutral-700 shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition hover:border-neutral-400 hover:bg-white hover:text-neutral-950"
+                >
+                  {keyword}
+                </button>
+              ))}
             </div>
           </div>
 
