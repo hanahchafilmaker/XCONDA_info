@@ -1072,7 +1072,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
           {/* 미니멀 반투명 라이트 글래스 헤더 — XCONDA 공식 X 로고 적용 */}
           <header className="relative flex shrink-0 items-center justify-between gap-2 border-b border-black/[0.06] bg-white/88 px-4 py-3 backdrop-blur-xl [background-image:radial-gradient(65%_140%_at_0%_0%,rgba(243,201,40,0.12),transparent_68%)]">
             <div className="flex min-w-0 items-center gap-2.5">
-              <XcondaAiAvatar size="sm" />
+              <XcondaAiAvatar size="sm" animated={false} />
               <p className="truncate text-[13.5px] font-semibold tracking-[-0.02em] text-neutral-950">{t("chat.title")}</p>
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
