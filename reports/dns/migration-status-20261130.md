@@ -25,7 +25,7 @@
 - 23개 레코드 **전부 회색 구름**으로 이관 완료(주황 구름 0개)
 - `hub` 호스팅은 **GitHub Pages 그대로** — Pages 이전 안 함. DNS만 연결 + Worker로 `/en`만 넘김
 - 301 대상은 **`hub.xconda.ai/en` · `/en/*` 두 주소뿐** (ko/ja/zh/assets 등 그 외 전부 해당 없음)
-- **Web Analytics 안 씀** — 허브는 GA4만 사용 (태윤 님에게 재확인 필요, §4-2)
+- **Web Analytics 안 씀** — 허브는 GA4만 사용 (2026-11-30 규칙으로 강제 차단 확인, §4-1)
 - DNSSEC 끄기 유지 · Route 53 존은 **최소 2주 보관**(롤백 = NS를 Route 53 값으로 되돌리기)
 - `ml.xconda.ai` 는 이전 전부터 **503** — 이전 후에도 503이면 정상(롤백 사유 아님)
 
@@ -35,7 +35,7 @@
 |---|---|---|---|
 | 3 | Cloudflare **NS 전파 확인** (최대 24~48h, 후이즈 안내) | 태윤 | 전파 전에는 Cloudflare 경유 실측 결과가 혼재할 수 있음 |
 | 4 | 이전 후 검증: `npm run hub:headers`(실패 0) · `npm run proxy:check`(`www.xconda.ai/hub/` 200) · `dns-before/after.txt` diff(빠진 레코드 0) | 저희 | **전파 끝난 뒤** 실행. 여기서는 실측 불가(아웃바운드 제한) |
-| 5 | **`hub` 를 주황 구름 + SSL/TLS `Full`** 로 전환 | 태윤 (저희 확인 후) | §4-2 참고. 301 이 아니라 "관찰 점검이 가능한 상태" 만들기 |
+| 5 | **`hub` 를 주황 구름 + SSL/TLS `Full`** 로 전환 | 태윤 (저희 확인 후) | §3-2 참고. 301 이 아니라 "관찰 점검이 가능한 상태" 만들기 |
 | 6 | Worker를 **`MODE = "observe"`** 로 배포 (첨부 `hub-redirect-worker/`) + `ORIGIN_KEY` 를 Worker 시크릿으로(`npx wrangler secret put ORIGIN_KEY`) | 태윤 | 값은 저희가 DM 으로 생성·전달(§5) |
 | 6' | 제품 사이트 프록시(`www`)가 `/hub/*` 요청에 **`x-hub-origin-key: <ORIGIN_KEY>` 헤더** 붙이도록 설정 | 태윤(제품 사이트 측) | **2026-11-30 확인 완료 — 출력됨**(태윤 님 회신). 켜면 이 헤더로 무한 반복을 막습니다 |
 | 7 | `npm run redirect:check` → 관찰 단계에서 **"켜도 안전합니다"** 확인 | 저희 | observe 에서는 301이 안 나갑니다 |
