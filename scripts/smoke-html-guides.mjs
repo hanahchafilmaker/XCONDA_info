@@ -43,6 +43,10 @@ async function openApp(url, snapshot, fetchDelay = 0) {
       window.scrollTo = () => {};
       Object.defineProperty(window.HTMLElement.prototype, "scrollIntoView", { value() {}, writable: true });
       Object.defineProperty(window.HTMLElement.prototype, "scrollTo", { value() {}, writable: true });
+      // jsdom 은 미디어 재생을 구현하지 않습니다 — `play()` 가 undefined 를 돌려줘
+      // `play().catch` 가 터지고 런타임 오류로 잡힙니다(2026-11-30). 실제 브라우저처럼 Promise.
+      window.HTMLMediaElement.prototype.play = function play() { return Promise.resolve(); };
+      window.HTMLMediaElement.prototype.pause = function pause() {};
       if (snapshot) window.fetch = async (input) => {
         if (!String(input).includes("notion-content.json")) return { ok: false, status: 404, json: async () => ({}) };
         if (fetchDelay) await wait(fetchDelay);

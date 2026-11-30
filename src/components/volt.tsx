@@ -231,11 +231,16 @@ export function XcondaAiAvatar({
   const useVideo = animated && !videoFailed && !reduceMotion;
   const videoRef = useRef<HTMLVideoElement>(null);
   // React 는 muted 를 프로퍼티로 확실히 설정하지 않아 Chrome 자동재생이 막힐 수 있어 ref 로 직접 맞춥니다.
+  // ⚠️ `play()` 는 브라우저·환경에 따라 **Promise 를 돌려주지 않을 수 있습니다** — jsdom(스모크 테스트)처럼
+  //    미디어를 구현하지 않은 환경에서는 `undefined` 가 되어 `undefined.catch` 로 터지고, 그 예외가
+  //    React 렌더 루트까지 올라가 **앱 전체가 마운트되지 않습니다**(2026-11-30 main 빌드 실패).
+  //    그래서 반환값을 확인한 뒤에만 `.catch` 를 붙입니다.
   useEffect(() => {
     const v = videoRef.current;
     if (!v) return;
     v.muted = true;
-    void v.play().catch(() => setVideoFailed(true));
+    const started = v.play();
+    if (typeof started?.catch === "function") started.catch(() => setVideoFailed(true));
   }, [useVideo]);
   return (
     <span
