@@ -2,7 +2,7 @@
 
 > XCONDA허브에서 공지사항, 타 SNS 뉴스, 툴 사용법, 블로그, Q&A를 한곳에 확인하세요.
 
-기준일: 2026-11-29 · 출처: https://hub.xconda.ai/sitemap.xml
+기준일: 2026-11-30 · 출처: https://hub.xconda.ai/sitemap.xml
 이 파일의 목록은 위 기준일 빌드 결과입니다. 목록에 없는 글도 사이트맵에 있을 수 있고, 숫자·요금·크레딧처럼 바뀌는 값은 각 글의 본문과 요금 페이지가 기준입니다 — 확인할 수 없는 값은 0 이 아니라 "확인 불가" 로 다루세요.
 
 ## 섹션
@@ -42,6 +42,7 @@
 - [XCONDA 허브 챗봇 오픈 | 질문하기 위젯으로 바로 답변](https://hub.xconda.ai/notice/hub-chatbot/): XCONDA 허브에 Q&A 챗봇(질문하기 위젯) 추가. 가이드·크레딧·기능 관련 질문에 바로 답변.
 - [XCONDA 비디오 업스케일러 오픈 | AI 영상 화질 개선, 최대 4K](https://hub.xconda.ai/notice/video-upscaler/): 11월 30일(월)부터 비디오 업스케일러 이용 가능. XCONDA에서 만든 영상이나 직접 올린 영상을 최대 4K까지 화질 개선.
 - [XCONDA 웰컴 크레딧 지급 일시 중단 안내](https://hub.xconda.ai/notice/welcome-credit-pause/): 비정상적인 대량 가입이 확인되어 웰컴 크레딧 신규 지급을 일시 중단하고, 관련 계정의 크레딧 회수 및 차단 조치를 진행합니다. 정상 가입 회원의 이용에는 영향이 없습니다.
+- [Wan 3.0 XCONDA 오픈 | 가성비 영상 생성, 최대 30초·1080p](https://hub.xconda.ai/notice/wan-30-xconda/): 11월 30일 Wan 3.0 XCONDA 오픈. Seedance 2.5보다 낮은 비용으로 다양한 장르와 장면을 최대 30초·1080p 영상으로.
 
 ## 뉴스
 
