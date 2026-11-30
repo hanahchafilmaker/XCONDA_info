@@ -395,3 +395,33 @@ test("step-by-step beginner guide starts from image generation, steps through 1�
   });
   expect(violations).toEqual([]);
 });
+
+test("desktop floating AI launcher stays aligned with the content grid and passes WCAG A/AA while mobile stays compact @a11y", async ({ page }) => {
+  // 와이드 데스크톱(1920x1080): 화면 바깥 구석으로 밀리지 않고 본문(80rem) 우측 선에 맞춰 표시
+  await page.setViewportSize({ width: 1920, height: 1080 });
+  const launcher = page.getByTestId("chat-open");
+  await expect(launcher).toBeVisible();
+  await expect(launcher).toContainText("도구 추천 · 제작 순서 · Q&A");
+  const wideBox = (await launcher.boundingBox())!;
+  const rightGap = 1920 - (wideBox.x + wideBox.width);
+  // (1920 - 1280)/2 + 28 = 348px
+  expect(rightGap).toBeGreaterThan(300);
+  expect(rightGap).toBeLessThan(380);
+
+  // 데스크톱 플로팅 버튼 자체의 WCAG 2.1 A/AA 대비·접근성 검사
+  await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+  const violations = await page.evaluate(async () => {
+    const axe = (window as any).axe;
+    const r = await axe.run(document.querySelector("[data-testid=chat-open]"), {
+      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+    });
+    return r.violations.map((v: any) => ({ id: v.id, nodes: v.nodes.map((n: any) => n.target) }));
+  });
+  expect(violations).toEqual([]);
+
+  // 모바일(390x844): 기존 컴팩트 우측 하단 버튼 유지
+  await page.setViewportSize({ width: 390, height: 844 });
+  const mobileBox = (await launcher.boundingBox())!;
+  expect(390 - (mobileBox.x + mobileBox.width)).toBeCloseTo(16, 0);
+  expect(844 - (mobileBox.y + mobileBox.height)).toBeCloseTo(16, 0);
+});

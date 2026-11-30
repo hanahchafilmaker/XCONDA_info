@@ -372,6 +372,7 @@ export const DICT: Dict = {
 
   /* --------------------- XCONDA AI 가이드 (ChatBot.tsx) --------------------- */
   "chat.open": { ko: "XCONDA AI에 물어보기", en: "Ask XCONDA AI" },
+  "chat.launcherHint": { ko: "도구 추천 · 제작 순서 · Q&A", en: "Tool picks · Next steps · Q&A" },
   "chat.heroExample": {
     ko: "15초 대화 장면, 어떤 도구부터 쓰면 좋을까요?",
     en: "Which tool should I start with for a 15-second dialogue scene?",
