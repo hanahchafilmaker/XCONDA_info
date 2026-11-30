@@ -425,3 +425,80 @@ test("desktop floating AI launcher stays aligned with the content grid and passe
   expect(390 - (mobileBox.x + mobileBox.width)).toBeCloseTo(16, 0);
   expect(844 - (mobileBox.y + mobileBox.height)).toBeCloseTo(16, 0);
 });
+
+test("hybrid UX: search hint, vague-question clarify, 3-stage pending, structured steps, notice highlight & WCAG A/AA @a11y", async ({ page }) => {
+  let askCalls = 0;
+  let releaseFirst!: () => void;
+  const firstGate = new Promise<void>((resolve) => {
+    releaseFirst = resolve;
+  });
+
+  await page.route("https://qna-ai.test/ask", async (route) => {
+    askCalls += 1;
+    if (askCalls === 1) {
+      await firstGate;
+      return route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({
+          answer:
+            "대화 장면은 Blocking Board에서 동선을 먼저 잡은 뒤 FlexBoard로 컷을 나누세요.\n1. Blocking Board에서 두 배우 위치와 카메라 경로 배치하기\n2. FlexBoard에서 컷별 이미지 만들기",
+        }),
+      });
+    }
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({
+        answer: "웰컴 크레딧 지급은 현재 일시 중단되었습니다.\n1. 상단 고정 공지 확인하기\n2. 재개 공지를 기다려 주세요",
+      }),
+    });
+  });
+
+  await page.evaluate(() => localStorage.setItem("xconda-qna-ai-endpoint", "https://qna-ai.test"));
+  await page.reload();
+  await expect(page.locator("#top h1")).toBeVisible();
+
+  // 검색창 아래 용도 안내 문구 표시
+  await expect(page.getByTestId("hero-search-hint")).toContainText("허브 글");
+
+  // 모호한 질문 → 단정하지 않고 1개 질문 + 선택지 칩 되묻기 (/ask 미호출)
+  await page.getByTestId("hero-ai-open").click();
+  await page.getByTestId("chat-input").fill("영상 만들고 싶어요");
+  await page.getByTestId("chat-input").press("Enter");
+  const clarify = page.getByTestId("chat-clarify");
+  await expect(clarify).toBeVisible();
+  expect(askCalls).toBe(0);
+
+  // 선택지 클릭 → 3단계 진행 상태(chat-pending-steps) 표시
+  await clarify.getByRole("button").first().click();
+  await expect(page.getByTestId("chat-pending-steps").locator("li")).toHaveCount(3);
+
+  // 완료 → 번호 단계 '바로 할 일'(chat-ai-steps) 구조화 + 대표 공식 가이드 버튼
+  releaseFirst();
+  await expect(page.getByTestId("chat-ai-steps").first().locator("li")).toHaveCount(2);
+  await expect(page.getByTestId("chat-source-link").first()).toContainText("공식 가이드 열기");
+
+  // 웰컴 500 질문 → 공지 강조(data-notice-highlight) 카드 표시
+  await page.getByTestId("chat-input").fill("가입하면 500크레딧 주나요?");
+  await page.getByTestId("chat-input").press("Enter");
+  await expect(page.locator('[data-testid="chat-ai"][data-notice-highlight="true"]')).toBeVisible();
+
+  // 신규 UX 요소 전체 WCAG 2.1 A/AA 검사
+  await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+  const violations = await page.evaluate(async () => {
+    const axe = (window as any).axe;
+    const panelRes = await axe.run(document.querySelector("[data-testid=chat-panel]"), {
+      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+    });
+    const heroRes = await axe.run(document.querySelector("[data-testid=hero-search-hint]"), {
+      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+    });
+    return [...panelRes.violations, ...heroRes.violations].map((v: any) => ({
+      id: v.id,
+      nodes: v.nodes.map((n: any) => n.target),
+    }));
+  });
+  expect(violations).toEqual([]);
+});
+
