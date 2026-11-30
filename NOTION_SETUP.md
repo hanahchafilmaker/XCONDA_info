@@ -315,7 +315,7 @@ crons = ["*/10 * * * *"]
 
 ### 🎬 현재 가이드 문서·영상 (같은 출처 자산)
 
-2026-11-18 현재판 HTML 96개와 MP4 65편은 `assets/guides/current/` 에 sanitize해 보관합니다.
+2026-11-29 현재판 HTML 96개와 활성 MP4 63편은 `assets/guides/current/` 에 sanitize해 보관합니다.
 앱과 상세 모달은 이 파일들을 같은 출처 `<iframe>`·`<video>`로 페이지 안에서 열고, 정적 안내 페이지도 같은 출처 자산으로 연결합니다.
 외부 Drive `/view`·`/preview` 링크, 외부 스크립트·폰트, 원본 다운로드 폴더는 사이트나 커밋에 넣지 않습니다.
 

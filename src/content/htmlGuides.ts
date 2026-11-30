@@ -3,7 +3,7 @@ import { currentGuideIndexPath, currentGuidePath, embeddedGuideUrl, siteAssetUrl
 import type { Target } from "../i18n/google";
 
 /**
- * The 2026-11-18 current Drive HTML is sanitized into this repository and served
+ * The current Drive HTML is sanitized into this repository and served
  * from `assets/guides/current/`. The hub embeds those same-origin pages; it never
  * opens Drive /view or /preview URLs.
  */

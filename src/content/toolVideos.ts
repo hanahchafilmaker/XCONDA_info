@@ -3,7 +3,7 @@ import { DRIVE_GUIDE_DOCS, DRIVE_GUIDE_VIDEOS } from "./driveGuides";
 import { currentVideoPath, mediaLangOf, siteAssetUrl } from "./siteAssets";
 
 /**
- * Playable same-origin MP4s copied from the 2026-11-18 current Drive set.
+ * Playable same-origin MP4s copied from the current Drive set (`driveGuides.json`).
  * KO uses the Korean clip; EN/JA/ZH use the English clip (there are no JA/ZH videos).
  */
 const VIDEO_NO_BY_SLUG = new Map(DRIVE_GUIDE_VIDEOS.filter((video) => video.slug).map((video) => [video.slug!, video.no]));

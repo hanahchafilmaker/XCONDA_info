@@ -1,10 +1,11 @@
 #!/usr/bin/env node
 /**
- * Publish the 2026-11-18 current Drive guides as sanitized, same-origin assets.
+ * Publish the current Drive guides (`src/content/driveGuides.json`) as sanitized, same-origin assets.
  *
  *   node scripts/import-current-guides.mjs [raw-download-dir] [output-dir]
  *
- * The raw directory is produced by the Drive connector (96 HTML docs + 65 MP4s).
+ * The raw directory is produced by the Drive connector (HTML docs + active MP4s
+ * listed in `driveGuides.json`).
  * Nothing from it is copied verbatim: executable tags, remote loaders, localhost
  * references, HTML comments, event handlers and external URLs are removed;
  * base64 screenshots are extracted once by SHA-256. The staged output replaces
@@ -26,14 +27,20 @@ const DOCS = CATALOG.docs;
 const VIDEOS = [...CATALOG.videos, ...CATALOG.extraVideos];
 const INPUT = process.argv[2] ? path.resolve(process.argv[2]) : path.join(ROOT, "google_drive");
 const OUT = process.argv[3] ? path.resolve(process.argv[3]) : path.join(ROOT, "assets/guides/current");
+const UPDATED = CATALOG.updated;
 const LANGS = [
-  { code: "ko", file: "KO", html: "ko", title: "현재 사용자 가이드", intro: "2026-11-18 현재판 문서와 KO/EN 영상 가이드를 이 사이트에서 바로 열어 보세요." },
-  { code: "en", file: "EN", html: "en", title: "Current user guides", intro: "Open the 2026-11-18 current documents and KO/EN video guides directly on this site." },
-  { code: "ja", file: "JA", html: "ja", title: "現在のユーザーガイド", intro: "2026-11-18 現在版の文書と KO/EN 動画ガイドをこのサイトで開けます。" },
-  { code: "zh", file: "ZH", html: "zh-CN", title: "当前用户指南", intro: "可在本站直接打开 2026-11-18 当前版文档和 KO/EN 视频指南。" },
+  { code: "ko", file: "KO", html: "ko", title: "현재 사용자 가이드", intro: `${UPDATED} 현재판 문서와 KO/EN 영상 가이드를 이 사이트에서 바로 열어 보세요.` },
+  { code: "en", file: "EN", html: "en", title: "Current user guides", intro: `Open the ${UPDATED} current documents and KO/EN video guides directly on this site.` },
+  { code: "ja", file: "JA", html: "ja", title: "現在のユーザーガイド", intro: `${UPDATED} 現在版の文書と KO/EN 動画ガイドをこのサイトで開けます。` },
+  { code: "zh", file: "ZH", html: "zh-CN", title: "当前用户指南", intro: `可在本站直接打开 ${UPDATED} 当前版文档和 KO/EN 视频指南。` },
 ];
 const DOC_LANGS = ["ko", "en", "ja", "zh"];
 const VIDEO_LANGS = ["ko", "en"];
+const EXPECTED_DOCS = DOCS.length * DOC_LANGS.length;
+const EXPECTED_VIDEOS = VIDEOS.reduce(
+  (count, video) => count + VIDEO_LANGS.filter((code) => Boolean(video.files[code])).length,
+  0,
+);
 const CSP = [
   "default-src 'self'",
   "img-src 'self' data:",
@@ -46,9 +53,7 @@ const CSP = [
   "form-action 'none'",
   "frame-src 'none'",
 ].join("; ");
-const RAW_VIDEO_NAME_BY_ID = {
-  "1Ok4RcN9em2XzvTRyOUlJ5AiNYCF0obsS": "workspace-guide-en-16x9-2min30.mp4",
-};
+const RAW_VIDEO_NAME_BY_ID = {};
 
 if (!fs.existsSync(INPUT) || !fs.statSync(INPUT).isDirectory()) {
   throw new Error(`원본 다운로드 디렉터리가 없습니다: ${INPUT}`);
@@ -62,8 +67,8 @@ if (DOCS.length !== 24 || new Set(DOCS.map((doc) => doc.slug)).size !== 24) {
 const filenames = fs.readdirSync(INPUT);
 const htmlFiles = filenames.filter((name) => name.toLowerCase().endsWith(".html"));
 const mp4Files = filenames.filter((name) => name.toLowerCase().endsWith(".mp4"));
-if (htmlFiles.length !== 96) throw new Error(`원본 HTML 96개가 필요합니다: ${htmlFiles.length}개`);
-if (mp4Files.length !== 65) throw new Error(`원본 MP4 65개가 필요합니다: ${mp4Files.length}개`);
+if (htmlFiles.length !== EXPECTED_DOCS) throw new Error(`원본 HTML ${EXPECTED_DOCS}개가 필요합니다: ${htmlFiles.length}개`);
+if (mp4Files.length !== EXPECTED_VIDEOS) throw new Error(`원본 MP4 ${EXPECTED_VIDEOS}개가 필요합니다: ${mp4Files.length}개`);
 
 const findRaw = (list, predicate, label) => {
   const hits = list.filter(predicate);
@@ -246,12 +251,12 @@ function createIndex(lang) {
   addStylesheet(doc, "../index.css");
   const main = doc.createElement("main");
   main.className = "manual-index";
-  main.setAttribute("data-current-guide-count", "96");
-  main.setAttribute("data-current-video-count", "65");
+  main.setAttribute("data-current-guide-count", String(EXPECTED_DOCS));
+  main.setAttribute("data-current-video-count", String(EXPECTED_VIDEOS));
   const header = doc.createElement("header");
   const eyebrow = doc.createElement("p");
   eyebrow.className = "eyebrow";
-  eyebrow.textContent = `XCONDA / CURRENT GUIDE LIBRARY · ${CATALOG.updated}`;
+  eyebrow.textContent = `XCONDA / CURRENT GUIDE LIBRARY · ${UPDATED}`;
   const h1 = doc.createElement("h1");
   h1.textContent = lang.title;
   const intro = doc.createElement("p");
@@ -276,7 +281,7 @@ function createIndex(lang) {
   main.append(docs);
   const videos = doc.createElement("section");
   const videoHeading = doc.createElement("h2");
-  videoHeading.textContent = "KO/EN video guides · 65 clips";
+  videoHeading.textContent = `KO/EN video guides · ${EXPECTED_VIDEOS} clips`;
   const videoList = doc.createElement("ul");
   for (const video of VIDEOS) {
     for (const code of VIDEO_LANGS) {
@@ -301,19 +306,19 @@ function createIndex(lang) {
 function createRootIndex() {
   const dom = new JSDOM('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body></body></html>');
   const { document: doc } = dom.window;
-  doc.title = "2026-11-18 Current guides | XCONDA HUB";
+  doc.title = `${UPDATED} Current guides | XCONDA HUB`;
   setPolicy(doc);
   addStylesheet(doc, "navigation.css");
   addStylesheet(doc, "index.css");
   const main = doc.createElement("main");
   main.className = "manual-index";
-  main.setAttribute("data-current-guide-count", "96");
-  main.setAttribute("data-current-video-count", "65");
+  main.setAttribute("data-current-guide-count", String(EXPECTED_DOCS));
+  main.setAttribute("data-current-video-count", String(EXPECTED_VIDEOS));
   const h1 = doc.createElement("h1");
-  h1.textContent = "2026-11-18 현재 가이드";
+  h1.textContent = `${UPDATED} 현재 가이드`;
   const intro = doc.createElement("p");
   intro.className = "intro";
-  intro.textContent = "24주제 × 4개 언어 문서 96개와 KO/EN 영상 65편. 언어를 선택하세요.";
+  intro.textContent = `24주제 × 4개 언어 문서 ${EXPECTED_DOCS}개와 KO/EN 영상 ${EXPECTED_VIDEOS}편. 언어를 선택하세요.`;
   const list = doc.createElement("ul");
   for (const lang of LANGS) {
     const item = doc.createElement("li");
@@ -346,11 +351,11 @@ for (const video of VIDEOS) {
     if (id) filePathById.set(id, `assets/guides/current/video/${video.no}_${code}.mp4`);
   }
 }
-filePathById.set(CATALOG.indexes.master, "assets/guides/current/index.html");
-filePathById.set(CATALOG.indexes.textIndex, "assets/guides/current/index.html");
-filePathById.set(CATALOG.indexes.videoZip, "assets/guides/current/index.html");
-filePathById.set(CATALOG.indexes.textFolder, "assets/guides/current/index.html");
-filePathById.set(CATALOG.indexes.videoFolder, "assets/guides/current/index.html");
+if (CATALOG.indexes.master) filePathById.set(CATALOG.indexes.master, "assets/guides/current/index.html");
+if (CATALOG.indexes.textIndex) filePathById.set(CATALOG.indexes.textIndex, "assets/guides/current/index.html");
+if (CATALOG.indexes.videoZip) filePathById.set(CATALOG.indexes.videoZip, "assets/guides/current/index.html");
+if (CATALOG.indexes.textFolder) filePathById.set(CATALOG.indexes.textFolder, "assets/guides/current/index.html");
+if (CATALOG.indexes.videoFolder) filePathById.set(CATALOG.indexes.videoFolder, "assets/guides/current/index.html");
 const folderIds = [CATALOG.sourceFolder, driveFolder(CATALOG.indexes.textFolder), driveFolder(CATALOG.indexes.videoFolder)]
   .map((url) => String(url).match(/\/folders\/([^/?]+)/)?.[1])
   .filter(Boolean);
@@ -385,7 +390,8 @@ function updateStaticLinks() {
       const original = fs.readFileSync(file, "utf8");
       let { text } = rewriteDriveUrls(original, "../../", `manuals/${lang.code}/${name}`);
       text = text
-        .replace(/2026-11-18 최신본을 Google Drive에서 열기/g, "2026-11-18 현재판을 이 사이트에서 열기")
+        .replace(/\d{4}-\d{2}-\d{2} 최신본을 Google Drive에서 열기/g, `${UPDATED} 현재판을 이 사이트에서 열기`)
+        .replace(/\d{4}-\d{2}-\d{2} 현재판을 이 사이트에서 열기/g, `${UPDATED} 현재판을 이 사이트에서 열기`)
         .replace(/Google Drive에서 열기/g, "이 사이트에서 열기")
         .replace(/공유 Drive/g, "이 사이트");
       fs.writeFileSync(file, cleanText(text), "utf8");
@@ -399,10 +405,11 @@ function updateStaticLinks() {
     .replace(/href="manuals\/ko\/index\.html"/g, 'href="assets/guides/current/ko/index.html"')
     .replace(/<p style="margin-top:10px;font-size:13px">[\s\S]*?<\/p>/, '<p style="margin-top:10px;font-size:13px"><a href="assets/guides/current/index.html" target="_blank" rel="noopener noreferrer">현재 가이드 색인 ↗</a></p>')
     .replace(/CURRENT DRIVE GUIDE LIBRARY/g, "CURRENT GUIDE LIBRARY")
-    .replace(/공유 Drive의 현재판입니다\.[^<]*/g, "이 사이트에 보관한 2026-11-18 현재판입니다. 24주제 × 4개 언어 문서 96개와 KO/EN 영상 65편을 연결했습니다. 이전 버전 정적 사본 링크는 제거했고, 문서와 영상은 이 사이트에서 바로 열립니다.")
+    .replace(/공유 Drive의 현재판입니다\.[^<]*/g, `이 사이트에 보관한 ${UPDATED} 현재판입니다. 24주제 × 4개 언어 문서 ${EXPECTED_DOCS}개와 KO/EN 영상 ${EXPECTED_VIDEOS}편을 연결했습니다. 이전 버전 정적 사본 링크는 제거했고, 문서와 영상은 이 사이트에서 바로 열립니다.`)
+    .replace(/이 사이트에 보관한 \d{4}-\d{2}-\d{2} 현재판입니다\.[^<]*/g, `이 사이트에 보관한 ${UPDATED} 현재판입니다. 24주제 × 4개 언어 문서 ${EXPECTED_DOCS}개와 KO/EN 영상 ${EXPECTED_VIDEOS}편을 연결했습니다. 이전 버전 정적 사본 링크는 제거했고, 문서와 영상은 이 사이트에서 바로 열립니다.`)
     .replace(/최신 상세 가이드 \(Google Drive에서 열기\)/g, "현재 상세 가이드 (이 사이트에서 열기)")
     .replace(/화면별 상세 가이드 \(새 탭\)/g, "현재 상세 가이드 (이 사이트에서 열기)")
-    .replace(/현재 가이드 목록 · 문서 96 \/ 영상 65 \(새 탭\)/g, "현재 가이드 목록 · 문서 96 / 영상 65 (이 사이트에서 열기)")
+    .replace(/현재 가이드 목록 · 문서 \d+ \/ 영상 \d+ \((?:새 탭|이 사이트에서 열기)\)/g, `현재 가이드 목록 · 문서 ${EXPECTED_DOCS} / 영상 ${EXPECTED_VIDEOS} (이 사이트에서 열기)`)
     .replace(/현재 상세 가이드 \(새 탭\)/g, "현재 상세 가이드 (이 사이트에서 열기)")
     .replace(/최신 가이드 목록/g, "현재 가이드 목록")
     .replace(/Google Drive에서 열기/g, "이 사이트에서 열기")
@@ -455,7 +462,7 @@ try {
       videoCount++;
     }
   }
-  if (manifest.docs.length !== 96 || videoCount !== 65) throw new Error(`산출물 수가 맞지 않습니다 (${manifest.docs.length}/${videoCount})`);
+  if (manifest.docs.length !== EXPECTED_DOCS || videoCount !== EXPECTED_VIDEOS) throw new Error(`산출물 수가 맞지 않습니다 (${manifest.docs.length}/${videoCount})`);
   fs.writeFileSync(path.join(stage, "manifest.json"), cleanText(`${JSON.stringify(manifest, null, 2)}\n`), "utf8");
   const copyText = (source, destination) => fs.writeFileSync(destination, cleanText(fs.readFileSync(source, "utf8")), "utf8");
   copyText(path.join(ROOT, "manuals/assets/navigation.css"), path.join(stage, "navigation.css"));

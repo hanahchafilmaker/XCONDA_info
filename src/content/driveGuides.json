@@ -1,13 +1,13 @@
 {
-  "updated": "2026-11-18",
+  "updated": "2026-11-29",
   "sourceFolder": "https://drive.google.com/drive/folders/1g9CyTfpCtPE7jPHSVdvv_kK18QNZ5WIN",
-  "note": "공유 Drive 폴더의 2026-11-18 최신본. 문서 KO/EN은 00_XCONDA_가이드_통합관리.html 현재판, JA/ZH는 00_Guide_Index.html 기준. 이전 버전 링크는 포함하지 않습니다.",
+  "note": "공유 Drive 폴더의 2026-11-29 최신본. 00_XCONDA_가이드_통합관리.html 현재판 기준(문서 96개, 활성 KO/EN 영상 63편). 17_Turn 1080p KO/EN 교체, 25_Workspace_EN 실파일 ID 갱신, 20_Turn_Video는 구본 휴지통 이동(1080p 재제작 대기)으로 비어 있음. 이전 버전 링크는 포함하지 않습니다.",
   "indexes": {
-    "master": "184BJwB3ZcntIoHApK1Q4gF9E62SqRmdv",
+    "master": "1983tIrUFQ-9Gkh107VGrd1zZL9UtrcTW",
     "textIndex": "1SHjJyljrNbfS9ohptIu_eNGzl1xeA40Y",
     "textFolder": "15BYUYRJQJ8Sah6iOdpZ3sm3RSv2xBjbB",
     "videoFolder": "1zjUR-T6J0BE1jfTrw7YWWazO7huHKDQD",
-    "videoZip": "1roJvqQDgUgHSX1seG_xUgiolKJ4APe5k"
+    "videoZip": null
   },
   "docs": [
     {
@@ -466,8 +466,8 @@
       "name": "Turn",
       "group": "video",
       "files": {
-        "ko": "1H0BRqdrQ-2OnrtgRgEv3PKMVu_2JPAB1",
-        "en": "1OBT-0W2FKThdmy-tkZXVXG6Wszp-qMwc"
+        "ko": "1mva5dTweOEcIvh7je54tTHJ4fU6tvIwN",
+        "en": "1lDWGAX-BeYCYGZgKIaAL6A134aB4jp4_"
       }
     },
     {
@@ -496,8 +496,8 @@
       "name": "Turn Video",
       "group": "video",
       "files": {
-        "ko": "1EkrkwdULtM44OuQLpKcS5270PoMzLTat",
-        "en": "1M7kf_xccHfkFgXjwEN-LkF0Jp4N0HgBA"
+        "ko": null,
+        "en": null
       }
     },
     {
@@ -605,7 +605,7 @@
       "name": "XCONDA Workspace Guide",
       "files": {
         "ko": "1VM01cVRsjWLLX82VAr-xBk5fV8KRQkct",
-        "en": "1Ok4RcN9em2XzvTRyOUlJ5AiNYCF0obsS"
+        "en": "1epo-1SWxXK_IhT10WkOOhhzlzpSdZzhp"
       }
     }
   ]
