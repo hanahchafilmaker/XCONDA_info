@@ -28,12 +28,15 @@ import os from "node:os";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
-import { DEFAULT_SITE_URL, guideDescription } from "../src/content/seo.js";
+import { DEFAULT_SITE_URL } from "../src/content/seo.js";
 import {
   CURRENT_GUIDE_LANGS,
   currentGuideHeadTags,
   currentGuideJsonLd,
   currentGuideUrl,
+  // guideDescription 는 2026-11-30(PR #194) 에 seo.js → currentGuides.js 로 옮겼습니다.
+  // import 를 옛 파일에 두면 스크립트가 뜨기도 전에 SyntaxError 로 죽습니다.
+  guideDescription,
 } from "../src/content/currentGuides.js";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");

@@ -579,7 +579,7 @@ Slack `#all-cuberry-mhw`(2026-11-26~27)에서 **이진서 대표가 도메인·�
 | 명령 | 내용 | 소요 |
 |---|---|---|
 | `npm run test:unit` | `node --test` (notion-snapshot / classify / fields / seo) **+** `scripts/smoke-sections.mjs` | ~3초 |
-| `npm run test:smoke` | `vite build --config scripts/vite.smoke.config.ts` (IIFE 번들 → `dist-test/`) → `smoke.mjs` + `smoke-sync.mjs` + `smoke-lang.mjs` + `smoke-seo.mjs` | ~40초 |
+| `npm run test:smoke` | `vite build --config scripts/vite.smoke.config.ts` (IIFE 번들 → `dist-test/`) → `smoke.mjs` + `smoke-html-guides.mjs` + `smoke-sync.mjs` + `smoke-lang.mjs` + `smoke-seo.mjs` + `smoke-social.mjs` | ~40초 |
 
 **둘 다 CI 에서 돕니다**(2026-10-25). `build-site.yml` 이 `test:unit` → `test:smoke` → `www:check`·`www:build` → 빌드 → 게시 순으로 실행하므로, 스모크가 실패하면 **게시(배포) 단계가 실행되지 않습니다**. `scripts/docs.test.mjs` 가 "스모크가 게시 단계보다 앞에 있는지"까지 검사합니다.
 
@@ -596,6 +596,9 @@ Slack `#all-cuberry-mhw`(2026-11-26~27)에서 **이진서 대표가 도메인·�
 | `scripts/seo.test.mjs` | 슬러그 검증·경로 규칙, 발행 조건(`SEO 준비됨`·Slug), 제목·설명·이미지 대체 순서, 본문 HTML(H1 → h2, 이미지 alt), `sitemap.xml` 은 발행 글만, `robots.txt` 가 sitemap 을 가리킴, 생성 결과 멱등성, `$` 기호가 든 제목 안전 치환 |
 | `scripts/smoke-seo.mjs` | **실제 번들**을 jsdom 에서 실행: `/post/{slug}/` 직접 열기 → 글 제목·설명·canonical·og:type, 닫으면 홈 주소·홈 제목, 공유 버튼 → 글 주소 복사, 주소 조건 미달 글은 열리지 않음, 예전 `#post=ID` 는 이동 요청 (jsdom 은 실제 이동을 하지 않아 목적지 주소는 `seo.test.mjs` 가 확인) |
 | `scripts/smoke-lang.mjs` | **언어 전환 "리로드 이후" 회귀**: 실제 `dev.html` + 번들을 쿠키·localStorage를 이어 붙여 재로드. 영어·일본어·중국어 브라우저에서 KO를 고르면 리로드 후에도 KO, KO에선 위젯 미로드, 지워지지 않는 상위 도메인 쿠키가 있어도 KO 유지, 위젯 콜백 옵션(EN 자동 감지 / JA·ZH `pageLanguage: ko`), 크롬 UI 언어와 웹 선호 목록이 어긋나는 경우(UI ja + 선호 [ko,ja] → KO) |
+| `scripts/smoke-html-guides.mjs` | 현재 가이드(`assets/guides/current/`)가 **같은 출처 인라인 자산**으로 열리는지 — 문서·영상 수, 언어별 제목, `iframe`/`video` 소스 경로 |
+| `scripts/smoke-social.mjs` | 실제 번들을 4개 언어로 마운트해 SNS 링크 구성이 `socialAccounts.js` 와 같은지 |
+| `scripts/script-imports.test.mjs` | **운영 스크립트의 import 회귀** — `scripts/*.mjs` 가 `src/content/*` 에서 가져오는 이름이 실제로 export 되어 있는지 실제 모듈을 불러 확인(2026-11-30 `guideDescription` 이동 사고) |
 
 ### 12.2 새 규칙을 추가했다면
 
@@ -679,7 +682,7 @@ Slack `#all-cuberry-mhw`(2026-11-26~27)에서 **이진서 대표가 도메인·�
 | 5 | 표(데이터베이스)를 **2개까지만** 읽음 (메인 표 + 허브 Q&A 표) | 그 밖의 표는 무시됨 → `NOTION_DATABASE_ID` · `NOTION_FAQ_DATABASE_ID`(뷰) · `NOTION_FAQ_DATA_SOURCE_ID`(데이터 소스)로 지정하거나 표를 합치기 |
 | 6 | 노션에 직접 업로드한 이미지의 서명 URL은 약 1시간 후 만료 | 만료되지 않는 notion.so 프록시 주소로 변환(`fields.js` `signNotionImage`) + `coverFallback`. 장기 노출 커버는 외부 URL 권장 |
 | 7 | ~~`redesign-xconda-website-ui/` 미사용 프로토타입~~ | **2026-10-26 ①-6 에서 삭제** — `src/` 가 같은 화면의 정본이라 중복. 필요하면 `git log --all -- redesign-xconda-website-ui` 로 되살립니다 |
-| 8 | **현재 가이드(`assets/guides/current/`) head 는 손으로 고치지 말 것** — canonical·hreflang·description·JSON-LD 가 101개 파일에 박혀 있어 손 편집은 곧 서로 어긋남 | `node scripts/refresh-current-guides.mjs` 로 다시 씁니다(멱등). 규칙은 `src/content/currentGuides.js` 한 곳. 테스트(`scripts/html-guides.test.mjs` 10개)와 `--check` 가 회귀를 막습니다. **2026-11-30 부터 색인 대상** — `manuals/`(날짜별 보관본)는 계속 noindex 입니다 |
+| 8 | **현재 가이드(`assets/guides/current/`) head 는 손으로 고치지 말 것** — canonical·hreflang·description·JSON-LD 가 101개 파일에 박혀 있어 손 편집은 곧 서로 어긋남 | `node scripts/refresh-current-guides.mjs` 로 다시 씁니다(멱등). 규칙은 `src/content/currentGuides.js` 한 곳. 테스트(`scripts/html-guides.test.mjs` 11개)와 `--check` 가 회귀를 막습니다. **2026-11-30 부터 색인 대상** — `manuals/`(날짜별 보관본)는 계속 noindex 입니다 |
 | 9 | 저장소 첫 화면(`README.md`)은 요약만 | 상세는 본 문서(`HANDOFF.md`), 운영은 `NOTION_SETUP.md`. README 의 링크·명령은 `scripts/docs.test.mjs` 가 실제 파일·`package.json` 과 대조합니다 |
 | 10 | `src/i18n/dict.ts`가 모듈 전역 `_current` 언어를 둠 | 비 React 유틸(날짜 포맷)이 언어를 참조하기 위한 의도된 설계. SSR 없음 |
 | 11 | 루트 `index.html`(약 507 KB)이 저장소에 커밋됨 | 의도된 설계(Pages 브랜치 배포). 히스토리가 커지면 Pages Actions 배포로 전환 검토 |
@@ -690,6 +693,7 @@ Slack `#all-cuberry-mhw`(2026-11-26~27)에서 **이진서 대표가 도메인·�
 | 16 | **노션 공개 API 의 레이트리밋(`HTTP 429` · Cloudflare `Error 1015`)** — 2026-11-08 05:13Z~11-10 00:53Z, 44시간 동안 동기화가 **매 실행 실패**해 그 사이 쓴 글이 사이트에 올라가지 않았음. 5분 주기 동기화가 실행마다 글 40여 건 + Q&A 70여 건의 **본문을 매번 새로** 요청해 노션 쪽 제한에 걸린 것 | **본문 재사용**으로 해결 — 행의 `__modified`(노션 `last_edited_time`)가 그대로면 이전 스냅샷 본문을 그대로 씀(`reusableBody` · `loadHubQna` 의 `previous` 캐시). 요청 수 100+/회 → 평시 5~6/회. 429 는 `Retry-After` 를 존중해 길게 재시도. **수정 시각을 모르면 재사용하지 않음**(안전한 쪽) |
 | 17 | **실패한 동기화가 초록불로 보였음** — `continue-on-error` 때문에 스냅샷이 실패해도 워크플로 결론은 `success` | 이제 마지막 스텝이 실행을 **실패로 되돌리고**(`::error::` + exit 1), 실패 로그 마지막 20줄을 실행 요약에 남김. 저장소 `Actions` 목록에서 빨간불이면 실제로 반영이 멈춘 상태 |
 | 18 | **내용이 그대로여도 사이트 전체가 다시 배포되던 문제** — ①1시간 하트비트(1.5MB 스냅샷 재커밋, 하루 24회) ②Q&A 답변이 일부만 읽혀 비었다가 되돌아오는 **요동 커밋**(표본 30쌍 중 8쌍, 바뀐 속성 43건 중 42건이 `Summary`) | ①하트비트 폐지 — **콘텐츠가 바뀔 때만** 커밋·배포, 생존 신호는 Actions 상태로 ②읽기 실패/빈 본문이면 **이전 스냅샷 본문·답변을 그대로 유지**(`previousBodyOf` · `previousQnaRow`, `report.kept`) ③본문 재사용(#120)으로 요청 100+/회 → 평시 5~6/회 |
+| 19 | **jsdom 은 미디어 재생을 구현하지 않음** — `video.play()` 가 `undefined` 를 돌려주는데 `play().catch(...)` 로 받으면 `TypeError` 가 React 루트까지 올라가 앱이 마운트되지 않고, 스모크는 `#top h1` 단언에서 멈춤(2026-11-30 main 사이트 빌드 4회 연속 실패의 원인) | 배지는 반환값이 Promise 일 때만 `.catch` 를 붙입니다(`src/components/volt.tsx`). 스모크 하네스 6개는 `HTMLMediaElement.prototype.play/pause/load` 폴리필을 각자 둡니다 — **하나를 새로 만들 때 빠뜨리면 그 하네스만 죽습니다**. `scripts/html-guides.test.mjs` 테스트 #11 이 폴리필 6개와 배지 방어를 동시에 검사합니다. jsdom 기본 UA 는 크롤러로 판정되므로 하네스는 Chrome UA 를 고정해야 합니다(`isCrawlerUA`) |
 
 ---
 
