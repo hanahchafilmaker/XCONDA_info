@@ -375,7 +375,10 @@ export const DICT: Dict = {
   "chat.title": { ko: "XCONDA Q&A 도우미", en: "XCONDA Q&A helper" },
   "chat.sub": { ko: "허브의 Q&A·공지·가이드에서 찾아 답해요", en: "Answers from the hub’s Q&A, notices and guides" },
   "chat.close": { ko: "챗봇 닫기", en: "Close chat" },
-  "chat.hello": { ko: "안녕하세요! XCONDA에 대해 궁금한 걸 물어보세요. 가격, 크레딧, 환불, 툴 사용법 같은 질문에 허브 글을 찾아 답해 드려요.", en: "Hi! Ask anything about XCONDA — pricing, credits, refunds or how to use the tools. I’ll answer from the hub’s articles." },
+  "chat.hello": {
+    ko: "안녕하세요! XCONDA에 대해 궁금한 걸 물어보세요. 가격, 크레딧, 환불, 툴 사용법 같은 질문에 허브 글을 찾아 답해 드려요. 처음이시라면 아래 ‘초보자 가이드’로 이미지 생성부터 단계별로 시작해 보세요.",
+    en: "Hi! Ask anything about XCONDA — pricing, credits, refunds or tool guides. New here? Tap the beginner guide below to start step by step from your first image.",
+  },
   "chat.notFound": { ko: "허브 글에서 딱 맞는 답을 찾지 못했어요. 단어를 바꿔 다시 물어보시거나 고객센터로 문의해 주세요.", en: "I couldn’t find a matching answer in the hub. Try different words, or contact support:" },
   "chat.maybe": { ko: "혹시 이 질문인가요?", en: "Did you mean one of these?" },
   "chat.related": { ko: "이런 질문도 있어요", en: "Related questions" },

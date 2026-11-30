@@ -9,8 +9,12 @@
  */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { buildChatIndex, searchChat, SCORE_GOOD } from "../src/content/chatSearch.js";
+import { hasKoreanSupportContact, localizeChatContact, SUPPORT_EMAIL_GLOBAL, SUPPORT_EMAIL_KR, SUPPORT_PHONE_KR } from "../src/content/chatContact.js";
+import { BEGINNER_STEP_COUNT, getBeginnerGuide, matchBeginnerGuideIntent } from "../src/content/beginnerGuide.js";
+import { wwwUrl } from "../src/content/cta.js";
+import { checkLink } from "./utm-check.mjs";
 
 const snap = JSON.parse(readFileSync(new URL("../notion-content.json", import.meta.url), "utf8"));
 const docs = snap.rows
@@ -146,4 +150,101 @@ test("build makes a slim chat translation file (Q&A·notice·guide titles and an
   assert.ok(!Object.keys(slim.entries).some((k) => k.startsWith("post/")), "blog posts are left out");
   assert.ok(!("blocks" in slim.entries["qna/credit-packs-and-price"]), "article bodies are left out");
   assert.ok(JSON.stringify(slim).length < 80_000, "small enough to fetch on demand");
+});
+
+/* ---------------------------------------------------------------------------
+ * 국제 사용자 문의처 정리 (src/content/chatContact.js)
+ * ------------------------------------------------------------------------- */
+test("chatContact: 한국어(ko)는 한국 고객센터 연락처를 그대로 유지한다", () => {
+  const koContact = snap.rows.find((r) => r.Slug === "contact-inquiry")?.Summary ?? "";
+  assert.equal(localizeChatContact(koContact, "ko", "contact-inquiry"), koContact);
+  assert.ok(koContact.includes(SUPPORT_EMAIL_KR));
+  assert.ok(koContact.includes(SUPPORT_PHONE_KR));
+});
+
+test("chatContact: EN/JA/ZH 챗봇 답변에는 한국 전화번호(+82-70-8095-2302)와 한국 이메일이 노출되지 않는다", () => {
+  for (const [file, target] of [["en", "en"], ["ja", "ja"], ["zh", "zh-CN"]]) {
+    const entries = JSON.parse(readFileSync(new URL(`../content/i18n/${file}.json`, import.meta.url), "utf8")).entries;
+    for (const [key, entry] of Object.entries(entries)) {
+      if (!/^(qna|notice|guide)\//.test(key)) continue;
+      const slug = key.split("/")[1];
+      const out = localizeChatContact(entry.summary ?? "", target, slug);
+      assert.equal(hasKoreanSupportContact(out), false, `[${file}] ${key} still has Korean support contact: ${out}`);
+    }
+    const contactOut = localizeChatContact(entries["qna/contact-inquiry"].summary, target, "contact-inquiry");
+    assert.ok(contactOut.includes(SUPPORT_EMAIL_GLOBAL), `[${file}] contact-inquiry missing ${SUPPORT_EMAIL_GLOBAL}`);
+    assert.ok(contactOut.includes("info@cubeberry.ai"), `[${file}] contact-inquiry missing US billing email`);
+    const refundOut = localizeChatContact(entries["qna/how-to-request-refund"].summary, target, "how-to-request-refund");
+    assert.ok(refundOut.includes(SUPPORT_EMAIL_GLOBAL), `[${file}] refund answer missing ${SUPPORT_EMAIL_GLOBAL}`);
+  }
+  // 미번역 한국어 원문이 국제 화면에 폴백될 때도 한국 전화번호·이메일을 치환합니다.
+  for (const d of docs) {
+    const out = localizeChatContact(d.text, "en", d.slug);
+    assert.equal(hasKoreanSupportContact(out), false, `KO fallback leaked Korean contact for ${d.slug}`);
+  }
+});
+
+/* ---------------------------------------------------------------------------
+ * 이미지 생성부터 시작하는 챗봇 단계별 초보자 가이드 (src/content/beginnerGuide.js)
+ * ------------------------------------------------------------------------- */
+test("beginnerGuide: 4개 언어 모두 이미지 생성(1단계)부터 5단계까지 유효한 툴·가이드·UTM 링크를 갖는다", () => {
+  const toolsSrc = readFileSync(new URL("../src/content/tools.ts", import.meta.url), "utf8");
+  const validTools = new Set([...toolsSrc.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]));
+
+  for (const [target, dir] of [["ko", "ko"], ["en", "en"], ["ja", "ja"], ["zh-CN", "zh"]]) {
+    const guide = getBeginnerGuide(target);
+    assert.equal(guide.steps.length, BEGINNER_STEP_COUNT);
+    assert.equal(guide.steps[0].id, "image-create");
+    assert.equal(guide.steps[0].toolSlug, "image");
+
+    for (const [idx, step] of guide.steps.entries()) {
+      assert.equal(step.number, idx + 1);
+      assert.ok(step.actions.length >= 3, `${target} step ${step.number} should have 3 concrete actions`);
+      if (step.toolSlug) assert.ok(validTools.has(step.toolSlug), `unknown toolSlug ${step.toolSlug}`);
+      if (step.secondaryToolSlug) assert.ok(validTools.has(step.secondaryToolSlug), `unknown toolSlug ${step.secondaryToolSlug}`);
+      for (const docSlug of [step.guideDocSlug, step.secondaryGuideDocSlug].filter(Boolean)) {
+        const htmlUrl = new URL(`../assets/guides/current/${dir}/${docSlug}.html`, import.meta.url);
+        assert.ok(existsSync(htmlUrl), `missing guide doc ${dir}/${docSlug}.html`);
+      }
+      const utmCheck = checkLink(wwwUrl(step.studioPath, "bottom"));
+      assert.deepEqual(utmCheck.errors, [], `${target} step ${step.number} invalid UTM: ${utmCheck.errors.join(", ")}`);
+    }
+
+    if (target !== "ko") {
+      const serialized = JSON.stringify(guide);
+      assert.equal(hasKoreanSupportContact(serialized), false, `${target} beginner guide leaked Korean contact`);
+      assert.ok(serialized.includes(SUPPORT_EMAIL_GLOBAL), `${target} beginner guide should mention ${SUPPORT_EMAIL_GLOBAL}`);
+    }
+  }
+});
+
+test("beginnerGuide: 4개 언어 초보자 질문은 단계별 가이드를 열고, 기존 Q&A 질문은 가로채지 않는다", () => {
+  const expectedMatches = [
+    ["초보자 가이드", 0],
+    ["처음인데 어떻게 시작해요?", 0],
+    ["이미지 생성부터 시작하고 싶어요", 0],
+    ["초보자 가이드 3단계", 2],
+    ["beginner guide", 0],
+    ["How do I get started?", 0],
+    ["Where should I start?", 0],
+    ["beginner guide step 4", 3],
+    ["初心者ガイド", 0],
+    ["どこから始めればいいですか？", 0],
+    ["新手指南", 0],
+    ["新手指南 第2步", 1],
+  ];
+  for (const [q, stepIndex] of expectedMatches) {
+    const m = matchBeginnerGuideIntent(q);
+    assert.deepEqual(m, { matched: true, stepIndex }, `expected beginner match for "${q}"`);
+  }
+
+  for (const [q] of CASES) {
+    assert.equal(matchBeginnerGuideIntent(q).matched, false, `must not hijack KO Q&A: "${q}"`);
+  }
+  for (const cases of Object.values(LOCALE_CASES)) {
+    for (const [q] of cases) {
+      assert.equal(matchBeginnerGuideIntent(q).matched, false, `must not hijack locale Q&A: "${q}"`);
+    }
+  }
+  assert.equal(matchBeginnerGuideIntent("오늘 날씨 어때").matched, false);
 });

@@ -19,6 +19,7 @@ import { fileURLToPath } from "node:url";
 import { JSDOM } from "jsdom";
 
 import worker, {
+  buildMessages,
   resetRateLimitsForTest,
   sanitizeDocUrl,
   validatePayload,
@@ -317,4 +318,28 @@ test("키 없이 Workers AI 만 있어도 답하고, 하루 한도를 넘기면 
   });
   assert.equal(quota.status, 503);
   assert.equal((await quota.json()).fallback, "bm25");
+});
+
+test("buildMessages: 한국어(ko)는 한국 창구, 국제 언어(en·ja·zh-CN)는 글로벌 이메일을 안내하고 한국 전화번호를 정리한다", () => {
+  const koMsg = buildMessages("환불은 어떻게 받나요?", SAMPLE_DOCS, "ko");
+  assert.match(koMsg.system, /cubeberry@cuberry\.kr/);
+  assert.match(koMsg.system, /\+82-70-8095-2302/);
+
+  const rawIntlDocs = [
+    {
+      title: "How do I request a refund?",
+      answer: "Contact support (cubeberry@cuberry.kr or +82-70-8095-2302, weekdays 10:00–17:00 KST) with your order number.",
+      url: "https://hub.xconda.ai/qna/how-to-request-refund/",
+      kind: "qna",
+      date: "2026-10-11",
+    },
+  ];
+  for (const lang of ["en", "ja", "zh-CN"]) {
+    const msg = buildMessages("How do I get a refund?", rawIntlDocs, lang);
+    assert.match(msg.system, /product@cubeberry\.ai/, `${lang}: 글로벌 이메일 안내 규칙이 없습니다`);
+    assert.match(msg.system, /안내하지 마세요/, `${lang}: 한국 내수 전화번호 금지 지침이 없습니다`);
+    assert.ok(!msg.user.includes("+82-70-8095-2302"), `${lang}: 참고 문서에 한국 전화번호가 남았습니다`);
+    assert.ok(!msg.user.includes("cubeberry@cuberry.kr"), `${lang}: 참고 문서에 한국 이메일이 남았습니다`);
+    assert.ok(msg.user.includes("product@cubeberry.ai"), `${lang}: 참고 문서가 글로벌 이메일로 정리되지 않았습니다`);
+  }
 });

@@ -163,4 +163,91 @@ test("Q&A chatbot answers in English on the English hub", async ({ page }) => {
   await page.getByTestId("chat-input").fill("엑스콘다 가격이 얼마예요?");
   await page.getByTestId("chat-input").press("Enter");
   await expect(page.getByTestId("chat-answer").last().locator("h3")).toHaveText(/credit packs/i);
+
+  // International answers never push the Korean domestic phone number (+82-70-8095-2302).
+  await page.getByTestId("chat-input").fill("How do I get a refund?");
+  await page.getByTestId("chat-input").press("Enter");
+  const refundAnswer = page.getByTestId("chat-answer").last();
+  await expect(refundAnswer).toContainText("product@cubeberry.ai");
+  await expect(refundAnswer).not.toContainText("+82-70-8095-2302");
+  await expect(refundAnswer).not.toContainText("cubeberry@cuberry.kr");
+
+  await page.getByTestId("chat-input").fill("How do I contact support?");
+  await page.getByTestId("chat-input").press("Enter");
+  const contactAnswer = page.getByTestId("chat-answer").last();
+  await expect(contactAnswer).toContainText("product@cubeberry.ai");
+  await expect(contactAnswer).not.toContainText("+82-70-8095-2302");
+  await expect(contactAnswer).not.toContainText("cubeberry@cuberry.kr");
+});
+
+test("step-by-step beginner guide starts from image generation, steps through 1→5, and passes WCAG A/AA @a11y", async ({ page }) => {
+  await page.getByTestId("chat-open").click();
+  await expect(page.getByTestId("chat-beginner-start")).toBeVisible();
+
+  await page.getByTestId("chat-beginner-start").click();
+  const step1 = page.getByTestId("chat-guide").last();
+  await expect(step1).toHaveAttribute("data-step", "1");
+  await expect(step1.locator("h3")).toContainText("Image Generator");
+
+  // Open the illustrated Image Generator guide modal directly from Step 1.
+  await step1.getByRole("button", { name: /Image Generator 상세 가이드/ }).click();
+  await expect(page.locator("[role=dialog][aria-modal=true]")).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("chat-panel")).toBeVisible();
+
+  // Walk through Steps 2 → 5 via the Next button.
+  for (const expectedStep of ["2", "3", "4", "5"]) {
+    await page.getByTestId("chat-guide").last().getByTestId("chat-guide-next").click();
+    await expect(page.getByTestId("chat-guide").last()).toHaveAttribute("data-step", expectedStep);
+  }
+  await expect(page.getByTestId("chat-guide").last().getByTestId("chat-guide-restart")).toBeVisible();
+
+  // WCAG 2.1 A/AA check with the beginner guide card rendered.
+  await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
+  const violations = await page.evaluate(async () => {
+    const axe = (window as any).axe;
+    const r = await axe.run(document.querySelector("[data-testid=chat-panel]"), {
+      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+    });
+    return r.violations.map((v: any) => ({ id: v.id, nodes: v.nodes.map((n: any) => n.target) }));
+  });
+  expect(violations).toEqual([]);
+});
+
+test("English beginner guide and AI worker payload use global support email without Korean phone numbers", async ({ page }) => {
+  const sentDocs: any[] = [];
+  await page.route("https://qna-ai.test/ask", async (route) => {
+    sentDocs.push(route.request().postDataJSON());
+    return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ answer: "Email product@cubeberry.ai for refunds." }) });
+  });
+  await page.evaluate(() => {
+    localStorage.setItem("xconda-lang", "en");
+    localStorage.setItem("xconda-qna-ai-endpoint", "https://qna-ai.test");
+  });
+  await page.reload();
+  await expect(page.locator("#top h1")).toBeVisible();
+
+  await page.getByTestId("chat-open").click();
+  await expect(page.getByTestId("chat-panel")).toHaveAttribute("data-chat-lang", "en", { timeout: 15_000 });
+
+  // Natural-language beginner query launches English Step 1 (Image Generator).
+  await page.getByTestId("chat-input").fill("beginner guide");
+  await page.getByTestId("chat-input").press("Enter");
+  const guide = page.getByTestId("chat-guide").last();
+  await expect(guide).toHaveAttribute("data-step", "1");
+  await expect(guide.locator("h3")).toContainText(/Image Generator/i);
+  await guide.getByRole("button", { name: /^5\./ }).click();
+  const step5 = page.getByTestId("chat-guide").last();
+  await expect(step5).toHaveAttribute("data-step", "5");
+  await expect(step5).toContainText("product@cubeberry.ai");
+  await expect(step5).not.toContainText("+82-70-8095-2302");
+
+  // Worker payload for an English refund question also omits the Korean phone number.
+  await page.getByTestId("chat-input").fill("How do I get a refund?");
+  await page.getByTestId("chat-input").press("Enter");
+  await expect(page.getByTestId("chat-ai")).toContainText("product@cubeberry.ai");
+  expect(sentDocs.length).toBe(1);
+  expect(JSON.stringify(sentDocs[0].docs)).toContain("product@cubeberry.ai");
+  expect(JSON.stringify(sentDocs[0].docs)).not.toContain("+82-70-8095-2302");
+  expect(JSON.stringify(sentDocs[0].docs)).not.toContain("cubeberry@cuberry.kr");
 });

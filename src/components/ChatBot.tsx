@@ -3,12 +3,16 @@ import type { Entry } from "../content/types";
 import { RichText } from "./common";
 import { useContent } from "../content/ContentContext";
 import { buildChatIndex, searchChat, SCORE_GOOD, SCORE_MAYBE } from "../content/chatSearch";
+import { localizeChatContact } from "../content/chatContact";
+import { BEGINNER_STEP_COUNT, getBeginnerGuide, matchBeginnerGuideIntent } from "../content/beginnerGuide";
 import { useLang } from "../i18n";
 import { routePathFor, routePrefixFor } from "../content/seo";
 import { aiLangOf, loadChatTranslations, type ChatTranslations } from "../content/chatI18n";
 import { askQnaAi, resolveQnaAiEndpoint, type AiDoc } from "../content/qnaAi";
+import { wwwUrl } from "../content/cta";
+import { currentGuidePath, siteAssetUrl } from "../content/siteAssets";
 import { supportEmailFor } from "./Qna";
-import { ArrowRight, MessageCircle } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUpRight, BookOpen, MessageCircle, RotateCcw, Sparkles } from "lucide-react";
 import { IconArrow, IconClose, Pill } from "./volt";
 import { Button } from "./ui/button";
 
@@ -17,10 +21,12 @@ import { Button } from "./ui/button";
  *
  * - AI·API 키 없이 동작합니다. 사이트가 이미 읽어 온 Q&A · 공지 · 툴 사용법 글에서
  *   질문과 가장 비슷한 글을 찾아(`src/content/chatSearch.js`) 그 답변(요약)을 그대로 보여 줍니다.
+ * - 처음 쓰는 방문자는 이미지 생성부터 시작하는 5단계 초보자 가이드(`src/content/beginnerGuide.js`)를
+ *   대화 창 안에서 순서대로 따라갈 수 있습니다.
  * - 노션에서 글을 고치면 사이트와 함께 챗봇 답변도 자동으로 바뀝니다(따로 데이터 파일 없음).
  * - "전체 보기"는 기존 글 상세 창(ArticleModal)을 엽니다.
  * - 허브가 EN/JA/ZH 화면이면 사람이 검수한 번역(`src/content/chatI18n.ts`)으로 제목·답변을 보여 주고,
- *   검색도 번역문과 한국어 원문을 함께 찾습니다. 번역이 없는 글만 한국어로 보입니다.
+ *   국제 사용자에게는 한국 전화번호 대신 글로벌 이메일 창구(`src/content/chatContact.js`)를 안내합니다.
  */
 
 type Kind = "faq" | "notice" | "guide";
@@ -30,6 +36,8 @@ type Msg =
   | { id: number; who: "user"; text: string }
   | { id: number; who: "bot"; text: string; options?: string[] }
   | { id: number; who: "answer"; doc: Doc; related: string[] }
+  /** 이미지 생성부터 시작하는 단계별 초보자 가이드 카드 */
+  | { id: number; who: "guide"; stepIndex: number }
   /** AI 요약 — text 가 null 이면 아직 답을 기다리는 중 */
   | { id: number; who: "ai"; text: string | null };
 
@@ -38,15 +46,16 @@ type NewMsg = Msg extends infer M ? (M extends Msg ? Omit<M, "id"> : never) : ne
 
 const EXAMPLE_KEYS = ["chat.ex1", "chat.ex2", "chat.ex3", "chat.ex4"] as const;
 
-const toDoc = (entry: Entry, kind: Kind, tr: ChatTranslations): Doc => {
+const toDoc = (entry: Entry, kind: Kind, tr: ChatTranslations, target: string): Doc => {
   const prefix = routePrefixFor(entry.type);
   const local = prefix && entry.slug ? tr.get(`${prefix}/${entry.slug}`) : undefined;
   const ko = [entry.summary, entry.seoTitle, entry.seoDescription, entry.category, ...entry.tags].filter(Boolean).join(" ");
+  const rawSummary = local?.summary ?? entry.summary;
   return {
     kind,
     slug: entry.slug,
     title: local?.title ?? entry.title,
-    summary: local?.summary ?? entry.summary,
+    summary: localizeChatContact(rawSummary, target, entry.slug ?? ""),
     translated: Boolean(local),
     // 번역문과 한국어 원문을 함께 넣어, 어느 언어로 물어도 찾을 수 있게 합니다.
     text: local ? `${local.summary} ${entry.title} ${ko}` : ko,
@@ -58,7 +67,7 @@ export default function ChatBot() {
   const { t, target } = useLang();
   // 답을 못 찾았을 때 안내하는 문의 메일도 화면 언어(시장)를 따릅니다 — ko=cuberry.kr, 그 밖=cubeberry.ai.
   const supportEmail = supportEmailFor(target);
-  const { faqs, notices, guides, openEntry, active } = useContent();
+  const { faqs, notices, guides, openEntry, openTool, active } = useContent();
   const [open, setOpen] = useState(false);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [q, setQ] = useState("");
@@ -69,6 +78,7 @@ export default function ChatBot() {
   const panelId = useId();
   // 화면 언어의 번역(한국어면 빈 표). 챗봇을 처음 열 때 그 언어 파일만 불러옵니다.
   const [tr, setTr] = useState<{ target: string; map: ChatTranslations }>({ target: "ko", map: new Map() });
+  const beginnerGuide = useMemo(() => getBeginnerGuide(target), [target]);
 
   useEffect(() => {
     if (!open || tr.target === target) return;
@@ -82,8 +92,12 @@ export default function ChatBot() {
   const trMap = tr.target === target ? tr.map : null;
   const index = useMemo(() => {
     const m = trMap ?? new Map();
-    return buildChatIndex([...faqs.map((e) => toDoc(e, "faq", m)), ...notices.map((e) => toDoc(e, "notice", m)), ...guides.map((e) => toDoc(e, "guide", m))]);
-  }, [faqs, notices, guides, trMap]);
+    return buildChatIndex([
+      ...faqs.map((e) => toDoc(e, "faq", m, target)),
+      ...notices.map((e) => toDoc(e, "notice", m, target)),
+      ...guides.map((e) => toDoc(e, "guide", m, target)),
+    ]);
+  }, [faqs, notices, guides, trMap, target]);
 
   const kindLabel: Record<Kind, string> = { faq: t("nav.qna"), notice: t("nav.notices"), guide: t("nav.tools") };
 
@@ -94,9 +108,24 @@ export default function ChatBot() {
     return withIds.map((m) => m.id);
   };
 
+  /** 이미지 생성부터 시작하는 단계별 초보자 가이드의 특정 단계를 대화에 추가합니다. */
+  const showGuideStep = (stepIndex: number, customUserText?: string) => {
+    const clamped = Math.max(0, Math.min(BEGINNER_STEP_COUNT - 1, stepIndex));
+    const step = beginnerGuide.steps[clamped];
+    const promptText = customUserText ?? beginnerGuide.ui.userPrompt(step.number, step.shortTitle);
+    push({ who: "user", text: promptText }, { who: "guide", stepIndex: clamped });
+  };
+
   const ask = (raw: string) => {
     const question = raw.trim();
     if (!question) return;
+
+    const beginnerIntent = matchBeginnerGuideIntent(question);
+    if (beginnerIntent.matched) {
+      showGuideStep(beginnerIntent.stepIndex, question);
+      return;
+    }
+
     // 같은 글이 여러 번 나오지 않게 묶은 뒤 점수 순으로
     const seen = new Set<string>();
     const hits = searchChat(index, question)
@@ -226,14 +255,26 @@ export default function ChatBot() {
           data-chat-lang={trMap && trMap.size ? target : "ko"}
           className="chat-panel fixed z-[70] flex flex-col overflow-hidden bg-white text-neutral-950 sm:w-[400px] sm:rounded-2xl sm:border sm:border-black/10 sm:shadow-2xl"
         >
-          <header className="flex items-start justify-between gap-3 border-b border-black/[0.06] px-5 pt-4 pb-3">
+          <header className="flex items-start justify-between gap-2 border-b border-black/[0.06] px-5 pt-4 pb-3">
             <div className="min-w-0">
               <p className="text-sm font-semibold">{t("chat.title")}</p>
               <p className="mt-1 text-xs text-neutral-600">{t("chat.sub")}</p>
             </div>
-            <Button variant="ghost" size="icon" onClick={() => setOpen(false)} aria-label={t("chat.close")} className="-mr-2 -mt-1">
-              <IconClose className="size-4" />
-            </Button>
+            <div className="flex shrink-0 items-center gap-1">
+              <button
+                type="button"
+                onClick={() => showGuideStep(0)}
+                data-testid="chat-header-guide"
+                className={`inline-flex items-center gap-1 rounded-full border border-neutral-300 bg-white px-2.5 py-1 text-xs font-medium text-neutral-800 transition hover:bg-neutral-100${target === "ko" ? "" : " notranslate"}`}
+                lang={target === "ko" ? undefined : target}
+              >
+                <Sparkles className="size-3.5" aria-hidden />
+                {beginnerGuide.ui.headerBtn}
+              </button>
+              <Button variant="ghost" size="icon" onClick={() => setOpen(false)} aria-label={t("chat.close")} className="-mr-2 -mt-1">
+                <IconClose className="size-4" />
+              </Button>
+            </div>
           </header>
 
           <div ref={logRef} aria-live="polite" className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overscroll-y-contain">
@@ -273,7 +314,178 @@ export default function ChatBot() {
                       </>
                     )}
                   </div>
-                ) : (
+                ) : m.who === "guide" ? (() => {
+                  const step = beginnerGuide.steps[m.stepIndex] ?? beginnerGuide.steps[0];
+                  const nextStep = beginnerGuide.steps[m.stepIndex + 1];
+                  const isIntl = target !== "ko";
+                  return (
+                    <div
+                      key={m.id}
+                      data-msg={m.id}
+                      className={`flex flex-col gap-2${isIntl ? " notranslate" : ""}`}
+                      lang={isIntl ? target : undefined}
+                    >
+                      <article
+                        data-testid="chat-guide"
+                        data-step={step.number}
+                        className="rounded-xl border border-neutral-200 bg-white px-4 py-3.5"
+                      >
+                        <div className="flex flex-wrap items-center justify-between gap-2">
+                          <Pill tone="amber">{beginnerGuide.ui.badge}</Pill>
+                          <span className="text-xs font-semibold text-neutral-700">
+                            {beginnerGuide.ui.stepLabel(step.number, BEGINNER_STEP_COUNT)}
+                          </span>
+                        </div>
+
+                        <div
+                          role="group"
+                          aria-label={beginnerGuide.ui.stepNavAria}
+                          className="mt-2.5 flex flex-wrap gap-1"
+                        >
+                          {beginnerGuide.steps.map((s, idx) => {
+                            const activeStep = idx === m.stepIndex;
+                            return (
+                              <button
+                                key={s.id}
+                                type="button"
+                                aria-current={activeStep ? "step" : undefined}
+                                onClick={() => !activeStep && showGuideStep(idx)}
+                                className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
+                                  activeStep
+                                    ? "bg-neutral-950 text-white"
+                                    : "bg-neutral-100 text-neutral-800 hover:bg-neutral-200"
+                                }`}
+                              >
+                                {s.number}. {s.shortTitle}
+                              </button>
+                            );
+                          })}
+                        </div>
+
+                        <h3 className="mt-3 text-[15px] font-semibold leading-snug text-neutral-950">
+                          {step.title}
+                        </h3>
+                        <p className="mt-1.5 text-pretty text-sm leading-relaxed text-neutral-700">
+                          {step.intro}
+                        </p>
+
+                        <ol className="mt-3 space-y-2 text-sm leading-relaxed text-neutral-800">
+                          {step.actions.map((action, idx) => (
+                            <li key={idx} className="flex gap-2">
+                              <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-neutral-100 text-[11px] font-semibold text-neutral-900">
+                                {idx + 1}
+                              </span>
+                              <span className="min-w-0 flex-1 text-pretty">{action}</span>
+                            </li>
+                          ))}
+                        </ol>
+
+                        <p className="mt-3 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-relaxed text-amber-950">
+                          <strong className="font-semibold">{beginnerGuide.ui.tipLabel}: </strong>
+                          {step.tip}
+                        </p>
+
+                        <div className="mt-3 flex flex-wrap gap-1.5">
+                          {step.toolSlug && step.toolName && (
+                            <button
+                              type="button"
+                              onClick={() => openTool(step.toolSlug!)}
+                              className="inline-flex items-center gap-1 rounded-lg border border-neutral-300 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-900 transition hover:bg-neutral-100"
+                            >
+                              <BookOpen className="size-3.5" aria-hidden />
+                              {beginnerGuide.ui.openToolGuide(step.toolName)}
+                            </button>
+                          )}
+                          {step.secondaryToolSlug && step.secondaryToolName && (
+                            <button
+                              type="button"
+                              onClick={() => openTool(step.secondaryToolSlug!)}
+                              className="inline-flex items-center gap-1 rounded-lg border border-neutral-300 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-900 transition hover:bg-neutral-100"
+                            >
+                              <BookOpen className="size-3.5" aria-hidden />
+                              {beginnerGuide.ui.openToolGuide(step.secondaryToolName)}
+                            </button>
+                          )}
+                          {step.guideDocSlug && step.guideDocName && (
+                            <a
+                              href={siteAssetUrl(currentGuidePath(step.guideDocSlug, target))}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 rounded-lg border border-neutral-300 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-900 transition hover:bg-neutral-100"
+                            >
+                              <BookOpen className="size-3.5" aria-hidden />
+                              {beginnerGuide.ui.openDocGuide(step.guideDocName)}
+                            </a>
+                          )}
+                          {step.secondaryGuideDocSlug && step.secondaryGuideDocName && (
+                            <a
+                              href={siteAssetUrl(currentGuidePath(step.secondaryGuideDocSlug, target))}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="inline-flex items-center gap-1 rounded-lg border border-neutral-300 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-900 transition hover:bg-neutral-100"
+                            >
+                              <BookOpen className="size-3.5" aria-hidden />
+                              {beginnerGuide.ui.openDocGuide(step.secondaryGuideDocName)}
+                            </a>
+                          )}
+                          <a
+                            href={wwwUrl(step.studioPath, "bottom")}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-1 rounded-lg border border-neutral-300 bg-white px-2.5 py-1.5 text-xs font-medium text-neutral-900 transition hover:bg-neutral-100"
+                          >
+                            {beginnerGuide.ui.tryStudio(step.studioLabel)}
+                            <ArrowUpRight className="size-3.5" aria-hidden />
+                          </a>
+                        </div>
+
+                        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-neutral-100 pt-3">
+                          {m.stepIndex > 0 ? (
+                            <button
+                              type="button"
+                              onClick={() => showGuideStep(m.stepIndex - 1)}
+                              data-testid="chat-guide-prev"
+                              className="inline-flex items-center gap-1 rounded-lg border border-neutral-300 bg-white px-3 py-1.5 text-xs font-medium text-neutral-800 transition hover:bg-neutral-100"
+                            >
+                              <ArrowLeft className="size-3.5" aria-hidden />
+                              {beginnerGuide.ui.prev}
+                            </button>
+                          ) : (
+                            <span />
+                          )}
+                          {nextStep ? (
+                            <button
+                              type="button"
+                              onClick={() => showGuideStep(m.stepIndex + 1)}
+                              data-testid="chat-guide-next"
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-950 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-neutral-800"
+                            >
+                              {beginnerGuide.ui.next(nextStep.shortTitle)}
+                              <ArrowRight className="size-3.5" aria-hidden />
+                            </button>
+                          ) : (
+                            <button
+                              type="button"
+                              onClick={() => showGuideStep(0)}
+                              data-testid="chat-guide-restart"
+                              className="inline-flex items-center gap-1.5 rounded-lg bg-neutral-950 px-3 py-1.5 text-xs font-medium text-white transition hover:bg-neutral-800"
+                            >
+                              <RotateCcw className="size-3.5" aria-hidden />
+                              {beginnerGuide.ui.restart}
+                            </button>
+                          )}
+                        </div>
+                      </article>
+
+                      {!nextStep && (
+                        <>
+                          <p className="text-xs font-medium text-neutral-600">{beginnerGuide.ui.followUpTitle}</p>
+                          <Chips items={beginnerGuide.ui.followUps} />
+                        </>
+                      )}
+                    </div>
+                  );
+                })() : (
                   <div key={m.id} data-msg={m.id} className="flex flex-col gap-2">
                     {/* 통합검색 결과 · Q&A 섹션과 같은 구성: Pill 분류 + 제목 + 답변 + "전체 보기" */}
                     <article data-testid="chat-answer" className="rounded-xl border border-neutral-200 bg-white px-4 py-3.5">
@@ -302,7 +514,21 @@ export default function ChatBot() {
               )}
             </div>
             {msgs.length <= 1 && (
-              <div className="px-4 pt-3"><Chips items={EXAMPLE_KEYS.map((k) => t(k))} /></div>
+              <div className="flex flex-col gap-2 px-4 pt-3">
+                <div>
+                  <button
+                    type="button"
+                    onClick={() => showGuideStep(0)}
+                    data-testid="chat-beginner-start"
+                    className={`inline-flex items-center gap-1.5 rounded-full bg-neutral-950 px-3.5 py-2 text-left text-xs font-medium text-white transition hover:bg-neutral-800${target === "ko" ? "" : " notranslate"}`}
+                    lang={target === "ko" ? undefined : target}
+                  >
+                    <Sparkles className="size-3.5 shrink-0" aria-hidden />
+                    {beginnerGuide.ui.chip}
+                  </button>
+                </div>
+                <Chips items={EXAMPLE_KEYS.map((k) => t(k))} />
+              </div>
             )}
           </div>
 
