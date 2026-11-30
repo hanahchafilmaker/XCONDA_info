@@ -491,10 +491,13 @@ test("hybrid UX: search hint, vague-question clarify, 3-stage pending, structure
     const panelRes = await axe.run(document.querySelector("[data-testid=chat-panel]"), {
       runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
     });
+    const heroAiRes = await axe.run(document.querySelector("[data-testid=hero-ai-row]"), {
+      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
+    });
     const heroRes = await axe.run(document.querySelector("[data-testid=hero-search-hint]"), {
       runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
     });
-    return [...panelRes.violations, ...heroRes.violations].map((v: any) => ({
+    return [...panelRes.violations, ...heroAiRes.violations, ...heroRes.violations].map((v: any) => ({
       id: v.id,
       nodes: v.nodes.map((n: any) => n.target),
     }));
