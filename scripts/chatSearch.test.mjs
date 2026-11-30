@@ -13,6 +13,8 @@ import { existsSync, readFileSync } from "node:fs";
 import { buildChatIndex, searchChat, SCORE_GOOD } from "../src/content/chatSearch.js";
 import { hasKoreanSupportContact, localizeChatContact, SUPPORT_EMAIL_GLOBAL, SUPPORT_EMAIL_KR, SUPPORT_PHONE_KR } from "../src/content/chatContact.js";
 import { BEGINNER_STEP_COUNT, getBeginnerGuide, matchBeginnerGuideIntent } from "../src/content/beginnerGuide.js";
+import { parseChatDeepLink } from "../src/content/chatDeepLink.js";
+import { createChatAnalytics } from "../src/content/chatAnalytics.js";
 import { wwwUrl } from "../src/content/cta.js";
 import { checkLink } from "./utm-check.mjs";
 
@@ -248,3 +250,68 @@ test("beginnerGuide: 4개 언어 초보자 질문은 단계별 가이드를 열�
   }
   assert.equal(matchBeginnerGuideIntent("오늘 날씨 어때").matched, false);
 });
+
+test("v1.0 제작 장면·정책 질문(KO/EN)이 공식 가이드와 최신 공지를 상위로 찾는다 (QA 03·05)", () => {
+  // KO 제작·정책 질문
+  const koSceneHits = searchChat(ix, "15초 대화 장면을 만들려면 어떤 도구부터 써야 하나요?").slice(0, 5).map((h) => ix.docs[h.index].slug);
+  assert.ok(koSceneHits.some((s) => s.includes("blocking-board")), `Blocking Board 누락: ${koSceneHits}`);
+  assert.ok(koSceneHits.some((s) => s.includes("flexboard")), `FlexBoard 누락: ${koSceneHits}`);
+  assert.equal(top("한 장의 사진으로 같은 공간의 여러 앵글을 만들고 싶어요.").slug, "what-is-turn");
+  assert.match(top("배우 위치와 카메라 이동을 영상 생성 전에 잡을 수 있나요?").slug, /blocking/);
+  assert.equal(top("오늘 가입하면 500크레딧 주나요?").slug, "welcome-credit-pause");
+
+  // EN 제작·정책 질문
+  const enEntries = JSON.parse(readFileSync(new URL("../content/i18n/en.json", import.meta.url), "utf8")).entries;
+  const PREFIX = { faq: "qna", notice: "notice", guide: "guide" };
+  const ixEn = buildChatIndex(
+    docs.map((d) => {
+      const tr = enEntries[`${PREFIX[d.kind]}/${d.slug}`];
+      return tr?.title && tr?.summary ? { ...d, title: tr.title, text: `${tr.summary} ${d.title} ${d.text}` } : d;
+    }),
+  );
+  const topEn = (q) => ixEn.docs[searchChat(ixEn, q)[0].index].slug;
+  assert.equal(topEn("How can I create several angles of the same space from one photo?"), "what-is-turn");
+  assert.match(topEn("Can I plan actor positions and camera movement before generating video?"), /blocking/);
+  assert.equal(topEn("Where can I check pricing and credits?"), "credit-packs-and-price");
+  assert.equal(topEn("If I sign up today, do I get 500 credits?"), "welcome-credit-pause");
+});
+
+test("parseChatDeepLink: 바로 체험 링크(?ai=1·?ask=·#ai)를 안전하게 해석한다 (QA 01)", () => {
+  assert.deepEqual(parseChatDeepLink("", ""), { open: false, prefill: "" });
+  assert.deepEqual(parseChatDeepLink("?ai=1", ""), { open: true, prefill: "" });
+  assert.deepEqual(parseChatDeepLink("?ai=open&q=15%EC%B4%88%20%EB%8C%80%ED%99%94", ""), { open: true, prefill: "15초 대화" });
+  assert.deepEqual(parseChatDeepLink("?ask=Which%20tool%3F", ""), { open: true, prefill: "Which tool?" });
+  assert.deepEqual(parseChatDeepLink("", "#ai"), { open: true, prefill: "" });
+  assert.deepEqual(parseChatDeepLink("?foo=bar", "#notices"), { open: false, prefill: "" });
+});
+
+test("chatAnalytics: 열기·첫 질문(세션당 1회)·공식 가이드 클릭을 기록하되 질문·답변 원문은 포함하지 않는다 (QA 10)", () => {
+  const pushed = [];
+  const gtags = [];
+  const fakeWin = {
+    dataLayer: pushed,
+    gtag: (cmd, name, params) => gtags.push({ cmd, name, params }),
+  };
+  const analytics = createChatAnalytics(fakeWin);
+  analytics.trackOpen({ entryPoint: "hero_button", lang: "ko" });
+  const q1 = analytics.trackFirstQuestion({ inputSource: "example_chip", lang: "ko" });
+  const q2 = analytics.trackFirstQuestion({ inputSource: "typed", lang: "ko" });
+  const s1 = analytics.trackSourceClick({ sourceKind: "tool", sourceSlug: "flexboard", sourceLang: "ko", lang: "ko" });
+  const s2 = analytics.trackSourceClick({ sourceKind: "notice", sourceSlug: "welcome-credit-pause", sourceLang: "ko", lang: "en" });
+
+  assert.ok(q1, "첫 질문 이벤트는 기록되어야 합니다");
+  assert.equal(q2, null, "같은 세션의 두 번째 질문은 중복 기록하지 않습니다");
+  assert.equal(s1.params.first_in_session, true);
+  assert.equal(s2.params.first_in_session, false);
+  assert.equal(analytics.events.length, 4);
+  assert.equal(gtags.length, 4);
+  assert.equal(pushed.length, 4);
+
+  const allParams = analytics.events.map((e) => e.params);
+  for (const params of allParams) {
+    assert.equal("question" in params, false, "질문 원문 키가 포함되면 안 됩니다");
+    assert.equal("answer" in params, false, "답변 원문 키가 포함되면 안 됩니다");
+    assert.equal("text" in params, false, "자유 텍스트 키가 포함되면 안 됩니다");
+  }
+});
+

@@ -9,7 +9,7 @@ import Qna from "./components/Qna";
 import Closing from "./components/Closing";
 import SearchOverlay from "./components/SearchOverlay";
 import ArticleModal from "./components/ArticleModal";
-import ChatBot from "./components/ChatBot";
+import ChatBot, { type ChatOpenRequest } from "./components/ChatBot";
 import { Toaster } from "./components/ui/sonner";
 import { ContentProvider } from "./content/ContentContext";
 import { useLang } from "./i18n";
@@ -19,10 +19,15 @@ export default function App() {
   const { t } = useLang();
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+  const [chatRequest, setChatRequest] = useState<ChatOpenRequest | null>(null);
 
   const openSearch = useCallback((query = "") => {
     setSearchQuery(query);
     setSearchOpen(true);
+  }, []);
+
+  const openAi = useCallback((opts: Omit<ChatOpenRequest, "seq">) => {
+    setChatRequest((prev) => ({ ...opts, seq: (prev?.seq ?? 0) + 1 }));
   }, []);
 
   /**
@@ -72,7 +77,7 @@ export default function App() {
         <Nav onSearch={() => openSearch()} />
 
         <main id="main">
-          <Hero onSearch={openSearch} />
+          <Hero onSearch={openSearch} onOpenAi={openAi} />
           {/* 섹션 순서: 공지사항 → 뉴스(타 SNS 정보) → 툴 사용법 → 블로그 → Q&A */}
           <Notices />
           <News />
@@ -84,7 +89,7 @@ export default function App() {
         <Closing />
 
         <SearchOverlay initialQuery={searchQuery} open={searchOpen} onClose={() => setSearchOpen(false)} />
-        <ChatBot />
+        <ChatBot openRequest={chatRequest} />
         <ArticleModal />
         <Toaster />
       </div>

@@ -8,47 +8,202 @@ test.beforeEach(async ({ page }) => {
     const url = new URL(route.request().url());
     return ["127.0.0.1", "localhost"].includes(url.hostname) ? route.continue() : route.abort();
   });
-  await page.addInitScript(() => { if (!localStorage.getItem("xconda-lang")) localStorage.setItem("xconda-lang", "ko"); });
+  await page.addInitScript(() => {
+    if (!localStorage.getItem("xconda-lang")) localStorage.setItem("xconda-lang", "ko");
+  });
   await page.goto("/dev.html");
   await expect(page.locator("#top h1")).toBeVisible();
 });
 
-test("Q&A chatbot answers from hub content and opens the full article", async ({ page }) => {
+test("QA 01 & 02: hero entry points, direct link, and starter examples fill input without auto-sending", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
 
-  await page.getByTestId("chat-open").click();
+  let askCalls = 0;
+  await page.route("https://qna-ai.test/ask", async (route) => {
+    askCalls += 1;
+    return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ answer: "ok" }) });
+  });
+  await page.evaluate(() => localStorage.setItem("xconda-qna-ai-endpoint", "https://qna-ai.test"));
+  await page.reload();
+  await expect(page.locator("#top h1")).toBeVisible();
+
+  // 기존 검색창 placeholder 및 검색 동작 유지
+  const heroInput = page.locator("#top input[name=query]");
+  await expect(heroInput).toHaveAttribute("placeholder", "공지·뉴스·가이드·블로그 검색");
+  await expect(page.getByTestId("chat-open")).toContainText("XCONDA AI에 물어보기");
+
+  // 히어로 AI 버튼 클릭 → 빈 입력 상태로 패널 열림
+  await page.getByTestId("hero-ai-open").click();
   const panel = page.getByTestId("chat-panel");
   await expect(panel).toBeVisible();
-  await expect(page.getByTestId("chat-input")).toBeFocused();
+  await expect(panel).toContainText("XCONDA AI 가이드");
+  await expect(page.getByTestId("chat-input")).toHaveValue("");
 
-  await page.getByTestId("chat-input").fill("엑스콘다 가격이 얼마예요?");
-  await page.getByTestId("chat-input").press("Enter");
-  const answer = page.getByTestId("chat-answer").last();
-  await expect(answer.locator("h3")).toHaveText(/크레딧 팩/);
+  // 패널 안 4개 시작 질문 클릭 → 입력칸에만 채우고 자동 전송하지 않음
+  const firstExample = page.getByTestId("chat-examples").getByRole("button").first();
+  await expect(firstExample).toHaveText("15초 대화 장면을 만들려면 어떤 도구부터 써야 하나요?");
+  await firstExample.click();
+  await expect(page.getByTestId("chat-input")).toHaveValue("15초 대화 장면을 만들려면 어떤 도구부터 써야 하나요?");
+  await expect(page.getByTestId("chat-user-msg")).toHaveCount(0);
+  expect(askCalls).toBe(0);
 
-  // Unrelated question: no confident answer, support email shown instead.
-  await page.getByTestId("chat-input").fill("오늘 날씨 어때");
-  await page.getByTestId("chat-input").press("Enter");
-  await expect(panel).toContainText("cubeberry@cuberry.kr");
-
-  // "전체 보기" opens the existing article dialog above the chat panel.
-  await answer.getByRole("button", { name: /전체 보기/ }).click();
-  await expect(page.locator("[role=dialog][aria-modal=true]")).toBeVisible();
-  await page.keyboard.press("Escape");
-  await expect(panel).toBeVisible();
-
-  await page.getByRole("button", { name: "챗봇 닫기" }).click();
+  // 닫았다가 히어로 예시 클릭 → 입력칸에 채워지고 편집 가능, 자동 전송 안 함
+  await page.getByTestId("chat-close").click();
   await expect(panel).toBeHidden();
-  await expect(page.getByTestId("chat-open")).toBeVisible();
+  await page.getByTestId("hero-ai-example").click();
+  await expect(panel).toBeVisible();
+  await expect(page.getByTestId("chat-input")).toHaveValue("15초 대화 장면, 어떤 도구부터 쓰면 좋을까요?");
+  await expect(page.getByTestId("chat-user-msg")).toHaveCount(0);
+  expect(askCalls).toBe(0);
+
+  // 공유용 '바로 체험' 링크(?ai=1&q=...) → 열리면서 입력칸만 채움 (자동 전송 안 함)
+  await page.goto("/dev.html?ai=1&q=" + encodeURIComponent("한 장의 사진으로 같은 공간의 여러 앵글을 만들고 싶어요."));
+  await expect(page.getByTestId("chat-panel")).toBeVisible();
+  await expect(page.getByTestId("chat-input")).toHaveValue("한 장의 사진으로 같은 공간의 여러 앵글을 만들고 싶어요.");
+  await expect(page.getByTestId("chat-user-msg")).toHaveCount(0);
+  expect(askCalls).toBe(0);
   expect(errors).toEqual([]);
 });
 
-test("mobile chat follows keyboard resize and pan independently of the layout viewport", async ({ page }) => {
+test("QA 03 & 04 & 10: production tool recommendation, multi-turn follow-up history, official source click & privacy-safe metrics", async ({ page }) => {
+  const requests: any[] = [];
+  await page.route("https://qna-ai.test/ask", async (route) => {
+    const body = route.request().postDataJSON();
+    requests.push(body);
+    const answer =
+      requests.length === 1
+        ? "컷 구성이 아직 없다면 FlexBoard부터 시작하고, 배우 위치와 카메라 이동이 핵심이라면 Blocking Board부터 시작해 보세요.\n1. 장면 구성 결정\n2. 도구에서 첫 컷 생성"
+        : "배우는 앉아 있고 카메라 이동 경로가 핵심이라면 Blocking Board Top View에서 카메라 시작·종료 위치를 먼저 잡으세요.";
+    return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ answer }) });
+  });
+  await page.evaluate(() => localStorage.setItem("xconda-qna-ai-endpoint", "https://qna-ai.test"));
+  await page.reload();
+  await expect(page.locator("#top h1")).toBeVisible();
+
+  await page.getByTestId("hero-ai-open").click();
+  const q1 = "15초 대화 장면을 만들려면 어떤 도구부터 써야 하나요?";
+  await page.getByTestId("chat-input").fill(q1);
+  await page.getByTestId("chat-input").press("Enter");
+
+  await expect(page.getByTestId("chat-ai").first()).toContainText("FlexBoard");
+  await expect(page.getByTestId("chat-sources").first()).toContainText("공식 가이드·공지");
+  // FlexBoard와 Blocking Board 공식 문서가 함께 전달되었는지 검증
+  const docStr = JSON.stringify(requests[0].docs);
+  expect(docStr).toMatch(/FlexBoard/i);
+  expect(docStr).toMatch(/Blocking Board|블로킹/i);
+
+  // 같은 대화 창에서 후속 질문 전송 → history에 직전 질문·답변 포함
+  const q2 = "배우는 앉아 있고 카메라만 움직이면요?";
+  await page.getByTestId("chat-input").fill(q2);
+  await page.getByTestId("chat-input").press("Enter");
+  await expect(page.getByTestId("chat-ai")).toHaveCount(2);
+  expect(requests.length).toBe(2);
+  expect(Array.isArray(requests[1].history)).toBe(true);
+  expect(JSON.stringify(requests[1].history)).toContain("15초 대화 장면");
+
+  // 공식 가이드 출처 클릭 → 상세 모달 열림 + 지표 기록
+  await page.getByTestId("chat-source-link").first().click();
+  await expect(page.locator("[role=dialog][aria-modal=true]")).toBeVisible();
+  await page.keyboard.press("Escape");
+
+  // QA 10: 열기·첫 질문(1회)·출처 클릭 기록 + 질문/답변 원문 미포함 검증
+  const metrics = await page.evaluate(() => (window as any).__xcondaAiMetrics ?? []);
+  const openEvents = metrics.filter((m: any) => m.event === "ai_guide_open");
+  const firstQEvents = metrics.filter((m: any) => m.event === "ai_guide_first_question");
+  const sourceEvents = metrics.filter((m: any) => m.event === "ai_guide_source_click");
+  expect(openEvents.length).toBe(1);
+  expect(openEvents[0].params.entry_point).toBe("hero_button");
+  expect(firstQEvents.length).toBe(1); // 2번째 질문에는 중복 기록 안 됨
+  expect(sourceEvents.length).toBe(1);
+  const serialized = JSON.stringify(metrics);
+  expect(serialized).not.toContain("15초 대화 장면");
+  expect(serialized).not.toContain("카메라만 움직이면요");
+  expect(serialized).not.toContain("FlexBoard부터 시작하고");
+});
+
+test("QA 06: pending state hides FAQ, AI appears above FAQ on success, failure shows retry & guides without duplicating question", async ({ page }) => {
+  let callCount = 0;
+  let releaseFirst!: () => void;
+  const firstGate = new Promise<void>((resolve) => {
+    releaseFirst = resolve;
+  });
+
+  await page.route("https://qna-ai.test/ask", async (route) => {
+    callCount += 1;
+    if (callCount === 1) {
+      await firstGate;
+      return route.fulfill({
+        status: 200,
+        contentType: "application/json",
+        body: JSON.stringify({ answer: "AI가 정리한 최신 크레딧 안내입니다." }),
+      });
+    }
+    if (callCount === 2) {
+      return route.fulfill({
+        status: 503,
+        contentType: "application/json",
+        body: JSON.stringify({ error: "llm_unavailable", fallback: "bm25" }),
+      });
+    }
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ answer: "다시 시도로 불러온 환불 안내입니다." }),
+    });
+  });
+
+  await page.evaluate(() => localStorage.setItem("xconda-qna-ai-endpoint", "https://qna-ai.test"));
+  await page.reload();
+  await expect(page.locator("#top h1")).toBeVisible();
+
+  await page.getByTestId("chat-open").click();
+  await page.getByTestId("chat-input").fill("엑스콘다 가격이 얼마예요?");
+  await page.getByTestId("chat-input").press("Enter");
+
+  // 생성 중: 상태 문구만 보이고 FAQ 카드는 섞이지 않음 + 중복 전송 차단
+  await expect(page.getByTestId("chat-pending")).toContainText("공식 가이드를 확인하고 있어요.");
+  await expect(page.getByTestId("chat-answer")).toHaveCount(0);
+  await expect(page.getByTestId("chat-send")).toBeDisabled();
+
+  releaseFirst();
+  await expect(page.getByTestId("chat-ai").first()).toContainText("AI가 정리한 최신 크레딧 안내입니다.");
+  await expect(page.getByTestId("chat-answer")).toHaveCount(1);
+
+  // 성공 시 AI 답변이 공식 출처 및 FAQ 카드보다 위에 위치
+  const aiBox = (await page.getByTestId("chat-ai").first().boundingBox())!;
+  const srcBox = (await page.getByTestId("chat-sources").first().boundingBox())!;
+  const faqBox = (await page.getByTestId("chat-answer").first().boundingBox())!;
+  expect(aiBox.y).toBeLessThan(srcBox.y);
+  expect(srcBox.y).toBeLessThan(faqBox.y);
+
+  // 2번째 질문 실패(503) → 복구 문구 + 다시 시도 + 관련 가이드 보기 + 별도 출처 링크
+  await page.getByTestId("chat-input").fill("환불 받고 싶어요");
+  await page.getByTestId("chat-input").press("Enter");
+  await expect(page.getByTestId("chat-error")).toContainText("지금은 AI 답변을 불러오지 못했어요.");
+  await expect(page.getByTestId("chat-retry")).toBeVisible();
+  await expect(page.getByTestId("chat-view-guides")).toBeVisible();
+  await expect(page.getByTestId("chat-sources")).toHaveCount(2); // 실패 상태에도 공식 출처 제공
+
+  // 관련 가이드 보기 클릭 → 허브 근거 FAQ 펼쳐짐
+  await page.getByTestId("chat-view-guides").click();
+  await expect(page.getByTestId("chat-answer")).toHaveCount(2);
+
+  // 다시 시도 클릭 → 중복 사용자 질문 없이 같은 턴이 성공으로 갱신
+  const userCountBeforeRetry = await page.getByTestId("chat-user-msg").count();
+  await page.getByTestId("chat-retry").click();
+  await expect(page.getByTestId("chat-ai").last()).toContainText("다시 시도로 불러온 환불 안내입니다.");
+  expect(await page.getByTestId("chat-user-msg").count()).toBe(userCountBeforeRetry);
+  expect(callCount).toBe(3);
+});
+
+test("QA 07: mobile 390px keyboard resize, scroll lock, zero horizontal overflow, and desktop layout", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  // 히어로 AI 행 포함 가로 넘침 없음
+  const heroOverflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  expect(heroOverflow).toBe(false);
+
   const panel = page.getByTestId("chat-panel");
-  // A headless browser has no software keyboard. Leave the page at 844px and
-  // change only the metrics/events iOS exposes when the keyboard moves.
   const setView = (event: "resize" | "scroll", height: number, offsetTop: number) =>
     page.evaluate(({ event, height, offsetTop }) => {
       const viewport = window.visualViewport!;
@@ -63,7 +218,11 @@ test("mobile chat follows keyboard resize and pan independently of the layout vi
 
   await setView("resize", 780, 0);
   await page.getByTestId("chat-open").click();
-  await expectPanel(780, 0); // read the current size before any subsequent event
+  await expectPanel(780, 0);
+  // 모바일에서 열릴 때 배경 스크롤 잠금 + 입력창 자동 포커스로 키보드 강제 팝업 방지
+  await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe("hidden");
+  await expect(page.getByTestId("chat-input")).not.toBeFocused();
+
   await setView("resize", 420, 0);
   await expectPanel(420, 0);
   await setView("scroll", 420, 90);
@@ -75,20 +234,25 @@ test("mobile chat follows keyboard resize and pan independently of the layout vi
     expect(input.y + input.height).toBeLessThanOrEqual(frame.y + frame.height);
   };
   await expectInputInsidePanel();
-  await setView("resize", 844, 0); // keyboard dismissed
+  await setView("resize", 844, 0);
   await expectPanel(844, 0);
 
-  // A phone in landscape uses the floating card. Its initial question chips
-  // must scroll with the conversation, not push the input out of the card.
+  // 가로 모드에서도 입력칸이 카드 안에 유지됨
   await page.setViewportSize({ width: 844, height: 390 });
   await setView("resize", 200, 80);
   const card = (await panel.boundingBox())!;
   expect(card.y).toBeGreaterThanOrEqual(80);
   expect(card.y + card.height).toBeLessThanOrEqual(280);
   await expectInputInsidePanel();
+
+  // 데스크톱 전환 시 배경 스크롤 잠금 해제 + 400x620 우측 패널 유지
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await setView("resize", 900, 0);
+  await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe("");
+  await expect.poll(() => panel.boundingBox()).toEqual({ x: 860, y: 260, width: 400, height: 620 });
 });
 
-test("chat falls back to the dynamic viewport and keeps its desktop card layout", async ({ page }) => {
+test("chat falls back to the dynamic viewport when visualViewport is unavailable", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.evaluate(() => Object.defineProperty(window, "visualViewport", { configurable: true, value: null }));
   await page.getByTestId("chat-open").click();
@@ -100,11 +264,42 @@ test("chat falls back to the dynamic viewport and keeps its desktop card layout"
   await expect.poll(() => panel.boundingBox()).toEqual({ x: 860, y: 260, width: 400, height: 620 });
 });
 
-test("Q&A chatbot panel has no WCAG A/AA violations @a11y", async ({ page }) => {
-  await page.getByTestId("chat-open").click();
-  await page.getByTestId("chat-input").fill("환불 받고 싶어요");
-  await page.getByTestId("chat-input").press("Enter");
-  await expect(page.getByTestId("chat-answer")).toBeVisible();
+test("QA 08 & 09: IME composition guard, Shift+Enter newline, Esc focus restoration, session draft persistence & WCAG A/AA @a11y", async ({ page }) => {
+  await page.evaluate(() => {
+    (window as any).__XCONDA_QNA_AI__ = "";
+  });
+
+  // 히어로 AI 버튼으로 열기 → Esc 닫기 시 히어로 AI 버튼으로 포커스 복귀
+  const heroBtn = page.getByTestId("hero-ai-open");
+  await heroBtn.click();
+  const input = page.getByTestId("chat-input");
+  await expect(input).toBeFocused();
+
+  // 한글 IME 조합 중 Enter는 전송하지 않음
+  await input.fill("15초 대화");
+  await input.dispatchEvent("keydown", { key: "Enter", isComposing: true });
+  await expect(page.getByTestId("chat-user-msg")).toHaveCount(0);
+
+  // Shift+Enter는 줄바꿈만 입력
+  await input.press("Shift+Enter");
+  await input.type("장면 초안");
+  await expect(page.getByTestId("chat-user-msg")).toHaveCount(0);
+  await expect(input).toHaveValue("15초 대화\n장면 초안");
+
+  // 닫고 다시 열어도 미전송 초안과 대화가 유지됨 + Esc 닫기 시 원래 버튼으로 포커스 복귀
+  await page.keyboard.press("Escape");
+  await expect(page.getByTestId("chat-panel")).toBeHidden();
+  await expect(heroBtn).toBeFocused();
+
+  await heroBtn.click();
+  await expect(input).toHaveValue("15초 대화\n장면 초안");
+
+  // 관련 없는 질문은 고객센터 이메일 안내
+  await input.fill("오늘 날씨 어때");
+  await input.press("Enter");
+  await expect(page.getByTestId("chat-panel")).toContainText("cubeberry@cuberry.kr");
+
+  // WCAG 2.1 A/AA 검사 (히어로 AI 행 + 열린 채팅 패널)
   await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
   const violations = await page.evaluate(async () => {
     const axe = (window as any).axe;
@@ -116,68 +311,58 @@ test("Q&A chatbot panel has no WCAG A/AA violations @a11y", async ({ page }) => 
   expect(violations).toEqual([]);
 });
 
-test("AI summary appears above the hub answer when a worker is connected, and disappears on failure", async ({ page }) => {
-  let calls = 0;
-  let fail = false;
+test("QA 05 & 09: English UI copy, welcome credit pause, international support email & Korean-free refund guidance", async ({ page }) => {
+  const sentPayloads: any[] = [];
   await page.route("https://qna-ai.test/ask", async (route) => {
-    calls += 1;
     const body = route.request().postDataJSON();
-    expect(body.docs[0].url).toMatch(/^https:\/\/hub\.xconda\.ai\/qna\//);
-    if (fail) return route.fulfill({ status: 503, contentType: "application/json", body: JSON.stringify({ error: "llm_unavailable", fallback: "bm25" }) });
-    return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ answer: "AI가 정리한 테스트 답변입니다." }) });
+    sentPayloads.push(body);
+    return route.fulfill({
+      status: 200,
+      contentType: "application/json",
+      body: JSON.stringify({ answer: "Welcome credits are currently paused. Email product@cubeberry.ai for support." }),
+    });
   });
-  await page.evaluate(() => localStorage.setItem("xconda-qna-ai-endpoint", "https://qna-ai.test"));
+
+  await page.evaluate(() => {
+    localStorage.setItem("xconda-lang", "en");
+    localStorage.setItem("xconda-qna-ai-endpoint", "https://qna-ai.test");
+  });
   await page.reload();
   await expect(page.locator("#top h1")).toBeVisible();
 
-  await page.getByTestId("chat-open").click();
-  await page.getByTestId("chat-input").fill("엑스콘다 가격이 얼마예요?");
-  await page.getByTestId("chat-input").press("Enter");
-  await expect(page.getByTestId("chat-ai")).toContainText("AI가 정리한 테스트 답변입니다.");
-  await expect(page.getByTestId("chat-answer")).toHaveCount(1);
-
-  fail = true;
-  await page.getByTestId("chat-input").fill("환불 받고 싶어요");
-  await page.getByTestId("chat-input").press("Enter");
-  await expect(page.getByTestId("chat-answer")).toHaveCount(2);
-  await expect(page.getByTestId("chat-ai")).toHaveCount(1); // 실패한 AI 칸은 사라지고 검색 답변만 남음
-  expect(calls).toBe(2);
-});
-
-test("Q&A chatbot answers in English on the English hub", async ({ page }) => {
-  await page.evaluate(() => localStorage.setItem("xconda-lang", "en"));
-  await page.reload();
-  await expect(page.locator("#top h1")).toBeVisible();
+  // 영문 §03 확정 문구 확인
+  await expect(page.locator("#top input[name=query]")).toHaveAttribute(
+    "placeholder",
+    "Search notices, news, guides and blog posts",
+  );
+  await expect(page.getByTestId("hero-ai-open")).toContainText("Ask XCONDA AI");
+  await expect(page.getByTestId("hero-ai-example")).toHaveText(
+    "Which tool should I start with for a 15-second dialogue scene?",
+  );
+  await expect(page.getByTestId("chat-open")).toContainText("Ask XCONDA AI");
 
   await page.getByTestId("chat-open").click();
-  // The English translations load when the chat first opens.
   await expect(page.getByTestId("chat-panel")).toHaveAttribute("data-chat-lang", "en", { timeout: 15_000 });
-  await page.getByTestId("chat-input").fill("How much do credit packs cost?");
-  await page.getByTestId("chat-input").press("Enter");
-  const answer = page.getByTestId("chat-answer").last();
-  // Human translation from content/i18n/en.json, not the Korean original.
-  await expect(answer.locator("h3")).toHaveText(/credit packs/i);
-  await expect(answer).not.toContainText("크레딧");
+  await expect(page.getByTestId("chat-panel")).toContainText("XCONDA AI Guide");
 
-  // A Korean question on the English hub still finds the same article, shown in English.
-  await page.getByTestId("chat-input").fill("엑스콘다 가격이 얼마예요?");
+  // 500크레딧 신규 가입 질문 → 최신 중단 공지(welcome-credit-pause)가 전달됨
+  await page.getByTestId("chat-input").fill("If I sign up today, do I get 500 credits?");
   await page.getByTestId("chat-input").press("Enter");
-  await expect(page.getByTestId("chat-answer").last().locator("h3")).toHaveText(/credit packs/i);
+  await expect(page.getByTestId("chat-ai").first()).toContainText("Welcome credits are currently paused");
+  await expect(page.getByTestId("chat-sources").first()).toContainText("Official guides and notices");
+  expect(JSON.stringify(sentPayloads[0].docs)).toContain("welcome-credit-pause");
 
-  // International answers never push the Korean domestic phone number (+82-70-8095-2302).
+  // 영문 환불 질문 → 한국 전화번호·한국 이메일 누출 없음
   await page.getByTestId("chat-input").fill("How do I get a refund?");
   await page.getByTestId("chat-input").press("Enter");
+  await expect(page.getByTestId("chat-ai")).toHaveCount(2);
   const refundAnswer = page.getByTestId("chat-answer").last();
   await expect(refundAnswer).toContainText("product@cubeberry.ai");
   await expect(refundAnswer).not.toContainText("+82-70-8095-2302");
   await expect(refundAnswer).not.toContainText("cubeberry@cuberry.kr");
-
-  await page.getByTestId("chat-input").fill("How do I contact support?");
-  await page.getByTestId("chat-input").press("Enter");
-  const contactAnswer = page.getByTestId("chat-answer").last();
-  await expect(contactAnswer).toContainText("product@cubeberry.ai");
-  await expect(contactAnswer).not.toContainText("+82-70-8095-2302");
-  await expect(contactAnswer).not.toContainText("cubeberry@cuberry.kr");
+  expect(JSON.stringify(sentPayloads[1].docs)).toContain("product@cubeberry.ai");
+  expect(JSON.stringify(sentPayloads[1].docs)).not.toContain("+82-70-8095-2302");
+  expect(JSON.stringify(sentPayloads[1].docs)).not.toContain("cubeberry@cuberry.kr");
 });
 
 test("step-by-step beginner guide starts from image generation, steps through 1→5, and passes WCAG A/AA @a11y", async ({ page }) => {
@@ -189,20 +374,17 @@ test("step-by-step beginner guide starts from image generation, steps through 1�
   await expect(step1).toHaveAttribute("data-step", "1");
   await expect(step1.locator("h3")).toContainText("Image Generator");
 
-  // Open the illustrated Image Generator guide modal directly from Step 1.
   await step1.getByRole("button", { name: /Image Generator 상세 가이드/ }).click();
   await expect(page.locator("[role=dialog][aria-modal=true]")).toBeVisible();
   await page.keyboard.press("Escape");
   await expect(page.getByTestId("chat-panel")).toBeVisible();
 
-  // Walk through Steps 2 → 5 via the Next button.
   for (const expectedStep of ["2", "3", "4", "5"]) {
     await page.getByTestId("chat-guide").last().getByTestId("chat-guide-next").click();
     await expect(page.getByTestId("chat-guide").last()).toHaveAttribute("data-step", expectedStep);
   }
   await expect(page.getByTestId("chat-guide").last().getByTestId("chat-guide-restart")).toBeVisible();
 
-  // WCAG 2.1 A/AA check with the beginner guide card rendered.
   await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
   const violations = await page.evaluate(async () => {
     const axe = (window as any).axe;
@@ -212,42 +394,4 @@ test("step-by-step beginner guide starts from image generation, steps through 1�
     return r.violations.map((v: any) => ({ id: v.id, nodes: v.nodes.map((n: any) => n.target) }));
   });
   expect(violations).toEqual([]);
-});
-
-test("English beginner guide and AI worker payload use global support email without Korean phone numbers", async ({ page }) => {
-  const sentDocs: any[] = [];
-  await page.route("https://qna-ai.test/ask", async (route) => {
-    sentDocs.push(route.request().postDataJSON());
-    return route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ answer: "Email product@cubeberry.ai for refunds." }) });
-  });
-  await page.evaluate(() => {
-    localStorage.setItem("xconda-lang", "en");
-    localStorage.setItem("xconda-qna-ai-endpoint", "https://qna-ai.test");
-  });
-  await page.reload();
-  await expect(page.locator("#top h1")).toBeVisible();
-
-  await page.getByTestId("chat-open").click();
-  await expect(page.getByTestId("chat-panel")).toHaveAttribute("data-chat-lang", "en", { timeout: 15_000 });
-
-  // Natural-language beginner query launches English Step 1 (Image Generator).
-  await page.getByTestId("chat-input").fill("beginner guide");
-  await page.getByTestId("chat-input").press("Enter");
-  const guide = page.getByTestId("chat-guide").last();
-  await expect(guide).toHaveAttribute("data-step", "1");
-  await expect(guide.locator("h3")).toContainText(/Image Generator/i);
-  await guide.getByRole("button", { name: /^5\./ }).click();
-  const step5 = page.getByTestId("chat-guide").last();
-  await expect(step5).toHaveAttribute("data-step", "5");
-  await expect(step5).toContainText("product@cubeberry.ai");
-  await expect(step5).not.toContainText("+82-70-8095-2302");
-
-  // Worker payload for an English refund question also omits the Korean phone number.
-  await page.getByTestId("chat-input").fill("How do I get a refund?");
-  await page.getByTestId("chat-input").press("Enter");
-  await expect(page.getByTestId("chat-ai")).toContainText("product@cubeberry.ai");
-  expect(sentDocs.length).toBe(1);
-  expect(JSON.stringify(sentDocs[0].docs)).toContain("product@cubeberry.ai");
-  expect(JSON.stringify(sentDocs[0].docs)).not.toContain("+82-70-8095-2302");
-  expect(JSON.stringify(sentDocs[0].docs)).not.toContain("cubeberry@cuberry.kr");
 });
