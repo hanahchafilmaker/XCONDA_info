@@ -48,10 +48,9 @@ import {
   Orbit,
   RefreshCw,
   RotateCcw,
-  Sparkles,
   Video,
 } from "lucide-react";
-import { IconArrow, IconClose, Pill } from "./volt";
+import { IconArrow, IconClose, Pill, XcondaAiAvatar } from "./volt";
 
 /**
  * XCONDA AI 가이드 패널 (ChatBot.tsx).
@@ -891,14 +890,9 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
     submitQuestion();
   };
 
-  /** 루미너스 글래스 AI 아바타 오브 */
+  /** XCONDA 공식 X 로고 AI 화자 아바타 */
   const AiAvatar = ({ pulse = false }: { pulse?: boolean }) => (
-    <span
-      aria-hidden
-      className={`ai-orb mt-0.5 grid size-6 shrink-0 place-items-center rounded-full text-neutral-950${pulse ? " ai-orb-pulse" : ""}`}
-    >
-      <Sparkles className="size-3" />
-    </span>
+    <XcondaAiAvatar size="xs" speaking={pulse} className="mt-0.5" />
   );
 
   // Perplexity 스타일 헤어라인 후속 질문 리스트: 클릭 시 입력칸만 채웁니다 (자동 전송 안 함)
@@ -1046,10 +1040,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
           className="chat-launcher group fixed z-[60] inline-flex items-center gap-2 rounded-lg bg-neutral-950 px-4 py-3 text-left text-[13px] font-medium text-white shadow-[0_8px_28px_-12px_rgba(28,28,26,0.45)] transition-all hover:bg-neutral-800 active:scale-[0.98] sm:gap-3 sm:rounded-full sm:border sm:border-black/[0.09] sm:bg-white/90 sm:py-2 sm:pl-2.5 sm:pr-3.5 sm:text-neutral-950 sm:shadow-[0_14px_38px_-10px_rgba(20,20,18,0.22),0_1px_2px_rgba(20,20,18,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] sm:backdrop-blur-2xl sm:hover:-translate-y-0.5 sm:hover:border-neutral-900/25 sm:hover:bg-white sm:hover:shadow-[0_18px_44px_-12px_rgba(20,20,18,0.28)]"
         >
           <MessageCircle className="size-4 shrink-0 sm:hidden" aria-hidden />
-          <span className="ai-orb relative hidden size-9 shrink-0 place-items-center rounded-full text-neutral-950 sm:grid" aria-hidden>
-            <Sparkles className="size-4" />
-            <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-emerald-500 ring-2 ring-white" />
-          </span>
+          <XcondaAiAvatar size="lg" online className="hidden sm:grid" />
           <span className="flex flex-col">
             <span className="sm:text-[13.5px] sm:font-semibold sm:leading-tight sm:tracking-[-0.015em] sm:text-neutral-950">{t("chat.open")}</span>
             <span className="mt-0.5 hidden text-[11px] font-medium leading-tight text-neutral-600 sm:block">
@@ -1078,13 +1069,10 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
             {statusAnnouncement}
           </div>
 
-          {/* 미니멀 반투명 라이트 글래스 헤더 (Claude · Linear · Notion AI 감성) */}
-          <header className="relative flex shrink-0 items-center justify-between gap-2 border-b border-black/[0.06] bg-white/88 px-4 py-3 backdrop-blur-xl [background-image:radial-gradient(65%_140%_at_0%_0%,rgba(243,201,40,0.14),transparent_68%)]">
+          {/* 미니멀 반투명 라이트 글래스 헤더 — XCONDA 공식 X 로고 적용 */}
+          <header className="relative flex shrink-0 items-center justify-between gap-2 border-b border-black/[0.06] bg-white/88 px-4 py-3 backdrop-blur-xl [background-image:radial-gradient(65%_140%_at_0%_0%,rgba(243,201,40,0.12),transparent_68%)]">
             <div className="flex min-w-0 items-center gap-2.5">
-              <span className="ai-orb relative grid size-7 shrink-0 place-items-center rounded-full text-neutral-950" aria-hidden>
-                <Sparkles className="size-3.5" />
-                <span className="absolute -bottom-0.5 -right-0.5 size-2 rounded-full bg-emerald-500 ring-2 ring-white" />
-              </span>
+              <XcondaAiAvatar size="sm" online />
               <p className="truncate text-[13.5px] font-semibold tracking-[-0.02em] text-neutral-950">{t("chat.title")}</p>
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
@@ -1095,7 +1083,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                 className={`inline-flex items-center gap-1 rounded-full border border-black/[0.08] bg-neutral-50/90 px-2.5 py-1 text-[11px] font-semibold text-neutral-800 transition hover:border-neutral-400 hover:bg-white hover:text-neutral-950${target === "ko" ? "" : " notranslate"}`}
                 lang={target === "ko" ? undefined : target}
               >
-                <Sparkles className="size-3 text-neutral-700" aria-hidden />
+                <BookOpen className="size-3 text-neutral-700" aria-hidden />
                 {beginnerGuide.ui.headerBtn}
               </button>
               <button
@@ -1124,14 +1112,15 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                   </p>
                 ) : m.who === "bot" ? (
                   msgs.length === 1 && idx === 0 && !m.clarify && !m.options?.length ? (
-                    /* 초기 웰컴 히어로 — 박스 없는 여유로운 Claude/Notion 스타일 에디토리얼 인사 */
-                    <div key={m.id} data-msg={m.id} className="ai-msg-in flex flex-col items-start gap-3 px-1 pb-1 pt-3">
-                      <span className="ai-orb grid size-10 place-items-center rounded-full text-neutral-950" aria-hidden>
-                        <Sparkles className="size-5" />
-                      </span>
-                      <p className="text-pretty text-[14px] font-medium leading-[1.68] tracking-[-0.015em] text-neutral-800">
-                        {m.text}
-                      </p>
+                    /* 초기 웰컴 인사 — XCONDA 공식 X 로고가 직접 말을 거는 에디토리얼 스타일 */
+                    <div key={m.id} data-msg={m.id} className="ai-msg-in flex items-start gap-3 px-0.5 pb-1 pt-2">
+                      <XcondaAiAvatar size="md" className="mt-0.5" />
+                      <div className="min-w-0 flex-1">
+                        <p className="text-[11px] font-semibold tracking-tight text-neutral-600">XCONDA AI</p>
+                        <p className="mt-1 text-pretty text-[13.5px] font-medium leading-[1.68] tracking-[-0.015em] text-neutral-900">
+                          {m.text}
+                        </p>
+                      </div>
                     </div>
                   ) : (
                     <div key={m.id} data-msg={m.id} className="ai-msg-in flex flex-col gap-2">
@@ -1204,8 +1193,8 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                               }
                             >
                               {isNoticePrimary && (
-                                <span className="mb-2 inline-flex items-center gap-1 rounded-full bg-volt-500/30 px-2 py-0.5 text-[10.5px] font-semibold text-neutral-950">
-                                  <Sparkles className="size-2.5" aria-hidden />
+                                <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-volt-500/30 px-2.5 py-0.5 text-[10.5px] font-semibold text-neutral-950">
+                                  <span className="size-1.5 rounded-full bg-neutral-950" aria-hidden />
                                   {t("chat.noticeBadge")}
                                 </span>
                               )}
@@ -1504,8 +1493,8 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                   lang={target === "ko" ? undefined : target}
                 >
                   <span className="inline-flex min-w-0 items-center gap-2">
-                    <span className="ai-orb grid size-6 shrink-0 place-items-center rounded-full text-neutral-950" aria-hidden>
-                      <Sparkles className="size-3" />
+                    <span className="grid size-6 shrink-0 place-items-center rounded-lg bg-volt-500/25 text-neutral-950" aria-hidden>
+                      <BookOpen className="size-3.5" />
                     </span>
                     <span className="truncate">{beginnerGuide.ui.chip}</span>
                   </span>
