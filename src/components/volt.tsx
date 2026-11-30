@@ -186,8 +186,32 @@ const AI_AVATAR_SIZES = {
 } as const;
 
 /**
- * XCONDA AI 화자 마크 — 공식 XCONDA X 로고(화이트 + #FFD60A)가 직접 대화하는 아바타 배지.
+ * 공식 XCONDA X 로고 애니메이션 — 챗봇 시안("XCONDA AI 가이드 챗봇 시안 (2).html")에
+ * 쓰인 것과 동일한 파일입니다 (3초 · 160×160 · 블랙 배경 · 페이드 인/아웃, 18KB).
+ * 아바타 타일(`.xconda-ai-badge`, #0b0b0b)에 object-fit: cover 로 꽉 채워 씁니다.
+ */
+const AI_LOGO_VIDEO = "assets/img/logo/xconda-ai-avatar.webm";
+
+/** `prefers-reduced-motion: reduce` 이면 true — 그때는 정적 SVG 마크를 씁니다. */
+function usePrefersReducedMotion(): boolean {
+  const [reduced, setReduced] = useState(false);
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.matchMedia !== "function") return;
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const apply = () => setReduced(mq.matches);
+    apply();
+    mq.addEventListener("change", apply);
+    return () => mq.removeEventListener("change", apply);
+  }, []);
+  return reduced;
+}
+
+/**
+ * XCONDA AI 화자 마크 — 공식 XCONDA X 로고(애니메이션 WebM)가 직접 대화하는 아바타 배지.
  * (헤더·푸터 워드마크 검증 `[data-brand-logo]` 와 분리되어 장식용 화자 아이콘으로만 쓰입니다)
+ *
+ * 영상은 장식용이라 `aria-hidden` 이고, `prefers-reduced-motion: reduce` 이거나
+ * 영상을 못 불러오면 정적 SVG 마크로 대체됩니다.
  */
 export function XcondaAiAvatar({
   size = "xs",
@@ -201,17 +225,44 @@ export function XcondaAiAvatar({
   className?: string;
 }) {
   const s = AI_AVATAR_SIZES[size];
+  const [videoFailed, setVideoFailed] = useState(false);
+  const reduceMotion = usePrefersReducedMotion();
+  const useVideo = !videoFailed && !reduceMotion;
+  const videoRef = useRef<HTMLVideoElement>(null);
+  // React 는 muted 를 프로퍼티로 확실히 설정하지 않아 Chrome 자동재생이 막힐 수 있어 ref 로 직접 맞춥니다.
+  useEffect(() => {
+    const v = videoRef.current;
+    if (!v) return;
+    v.muted = true;
+    void v.play().catch(() => setVideoFailed(true));
+  }, [useVideo]);
   return (
     <span
       aria-hidden
       className={cn(
-        "xconda-ai-badge relative grid shrink-0 place-items-center",
+        "xconda-ai-badge relative grid shrink-0 place-items-center overflow-hidden",
         s.box,
         speaking && "xconda-ai-speaking",
         className,
       )}
     >
-      <LogoMark variant="brand" className={s.mark} />
+      {useVideo ? (
+        <video
+          ref={videoRef}
+          className="h-full w-full object-cover"
+          src={siteAssetUrl(AI_LOGO_VIDEO)}
+          autoPlay
+          loop
+          muted
+          playsInline
+          preload="auto"
+          tabIndex={-1}
+          aria-hidden="true"
+          onError={() => setVideoFailed(true)}
+        />
+      ) : (
+        <LogoMark variant="brand" className={s.mark} />
+      )}
       {online && <span className={cn("absolute rounded-full bg-emerald-500 ring-2 ring-white", s.dot)} />}
     </span>
   );
