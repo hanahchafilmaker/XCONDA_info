@@ -44,7 +44,7 @@ export default function Hero({
               {/* 상단: XCONDA AI 코파일럿 프롬프트 영역 */}
               <div
                 data-testid="hero-ai-row"
-                className="rounded-xl border border-black/[0.05] bg-gradient-to-br from-[#fffdf4] via-white to-[#fafaf8] p-2.5"
+                className="rounded-xl border border-black/[0.05] bg-[#fffdf8] bg-gradient-to-br from-[#fffdf4] via-white to-[#fafaf8] p-2.5"
               >
                 <div className="flex items-center justify-between gap-2">
                   <button
@@ -103,7 +103,7 @@ export default function Hero({
                 <button
                   type="submit"
                   aria-label={t("v.nav.search")}
-                  className="grid size-8 shrink-0 place-items-center rounded-lg bg-neutral-100 text-neutral-800 transition hover:bg-neutral-950 hover:text-white"
+                  className="grid size-8 shrink-0 place-items-center rounded-lg bg-neutral-100 text-neutral-950 transition hover:bg-neutral-950 hover:text-white"
                 >
                   <ArrowRight className="size-4" aria-hidden />
                 </button>

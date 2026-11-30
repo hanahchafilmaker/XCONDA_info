@@ -1500,7 +1500,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                   type="button"
                   onClick={() => showGuideStep(0, undefined, "beginner_guide")}
                   data-testid="chat-beginner-start"
-                  className={`group flex w-full items-center justify-between gap-2 rounded-2xl border border-volt-500/45 bg-gradient-to-r from-[#fffdf2] via-[#fffef8] to-white px-3.5 py-2.5 text-left text-xs font-semibold text-neutral-950 transition hover:border-volt-500 hover:shadow-[0_6px_18px_-10px_rgba(217,155,8,0.3)]${target === "ko" ? "" : " notranslate"}`}
+                  className={`group flex w-full items-center justify-between gap-2 rounded-2xl border border-volt-500/45 bg-[#fffdf6] bg-gradient-to-r from-[#fffdf2] via-[#fffef8] to-white px-3.5 py-2.5 text-left text-xs font-semibold text-neutral-950 transition hover:border-volt-500 hover:shadow-[0_6px_18px_-10px_rgba(217,155,8,0.3)]${target === "ko" ? "" : " notranslate"}`}
                   lang={target === "ko" ? undefined : target}
                 >
                   <span className="inline-flex min-w-0 items-center gap-2">
