@@ -106,17 +106,22 @@ export function currentGuideAlternates(siteUrl, slug = "", folders = CURRENT_GUI
  */
 export function currentGuideSitemapEntries(siteUrl, manifest) {
   if (!manifest || !Array.isArray(manifest.docs)) return [];
-  const lastmod = /^\d{4}-\d{2}-\d{2}$/.test(String(manifest.updated ?? "")) ? String(manifest.updated) : "";
+  const dateOf = (value) => (/^\d{4}-\d{2}-\d{2}$/.test(String(value ?? "")) ? String(value) : "");
+  const lastmod = dateOf(manifest.updated);
   const seen = new Set();
   const out = [];
-  const add = (loc) => {
+  const add = (loc, stamp = lastmod) => {
     if (seen.has(loc)) return;
     seen.add(loc);
-    out.push(lastmod ? { loc, lastmod } : { loc });
+    const value = dateOf(stamp) || lastmod;
+    out.push(value ? { loc, lastmod: value } : { loc });
   };
   for (const doc of manifest.docs) {
     if (!doc?.slug || !CURRENT_GUIDE_LANGS.some((l) => l.folder === doc.lang)) continue;
-    add(currentGuideUrl(siteUrl, doc.lang, doc.slug));
+    // 문서는 **그 문서의 수정일**(`data-current-guide-updated`)을 씁니다.
+    // 현재판 기준일을 모든 문서에 찍으면 실제로 바뀌지 않은 문서까지 "오늘 고쳤다" 가 되어
+    // 크롤러의 재방문 신호가 무의미해집니다(2026-11-30 — 비디오만 갱신된 경우 등).
+    add(currentGuideUrl(siteUrl, doc.lang, doc.slug), doc.updated || lastmod);
   }
   // 언어별 색인 4개 + 루트 색인(/assets/guides/current/index.html) 1개 — 문서 목록의 입구입니다.
   for (const lang of CURRENT_GUIDE_LANGS) add(currentGuideUrl(siteUrl, lang.folder));

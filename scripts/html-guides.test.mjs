@@ -387,7 +387,13 @@ test("현재 가이드 주소는 허브 자산 경로 하나이고, hreflang 은
 test("현재 가이드 101개가 사이트맵 목록에 들어가고 lastmod 는 현재판 기준일이다", () => {
   const entries = currentGuideSitemapEntries("https://hub.xconda.ai/", MANIFEST);
   assert.equal(entries.length, 101); // 96 문서 + 언어별 색인 4 + 루트 색인 1
-  assert.ok(entries.every((e) => e.lastmod === MANIFEST.updated));
+  // lastmod 는 **그 문서의 수정일** — 현재판 기준일을 전부에 찍지 않습니다(비디오만 바뀐 날 방지).
+  const stamped = currentGuideSitemapEntries("https://hub.xconda.ai/", {
+    ...MANIFEST,
+    docs: MANIFEST.docs.map((doc) => ({ ...doc, updated: "2026-11-29" })),
+  });
+  assert.ok(stamped.slice(0, 96).every((e) => e.lastmod === "2026-11-29"));
+  assert.ok(stamped.slice(96).every((e) => e.lastmod === MANIFEST.updated)); // 색인 5개 = 현재판 기준일
   assert.equal(new Set(entries.map((e) => e.loc)).size, entries.length, "중복 주소가 있습니다");
   // manifest 가 없으면 아무것도 넣지 않습니다 — 없는 주소를 사이트맵에 넣지 않는 규칙.
   assert.deepEqual(currentGuideSitemapEntries("https://hub.xconda.ai/", null), []);

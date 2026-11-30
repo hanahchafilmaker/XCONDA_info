@@ -1450,7 +1450,19 @@ function currentGuideLlmsPages(siteUrl, manifest) {
 function currentGuideManifest() {
   const file = path.join(here, "..", CURRENT_GUIDES_DIR, "manifest.json");
   try {
-    return JSON.parse(fs.readFileSync(file, "utf8"));
+    const manifest = JSON.parse(fs.readFileSync(file, "utf8"));
+    // 각 문서의 **실제 수정일**을 페이지에서 읽어 붙입니다(사이트맵 lastmod 용).
+    // 현재판 기준일(manifest.updated)만 쓰면 비디오만 바뀐 날에도 96개가 전부 "오늘 수정" 이 됩니다.
+    manifest.docs = (manifest.docs ?? []).map((doc) => {
+      try {
+        const html = fs.readFileSync(path.join(here, "..", doc.path), "utf8");
+        const stamp = /data-current-guide-updated="(\d{4}-\d{2}-\d{2})"/.exec(html)?.[1] ?? "";
+        return stamp ? { ...doc, updated: stamp } : doc;
+      } catch {
+        return doc;
+      }
+    });
+    return manifest;
   } catch {
     return null;
   }

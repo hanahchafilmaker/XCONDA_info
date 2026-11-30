@@ -2309,9 +2309,14 @@ test("사이트맵에 현재 가이드 101개가 들어가고 lastmod 는 현재
   // 언어 접두사(/en/assets/…)를 쓰지 않습니다 — 그 주소는 저장소에 없습니다(2026-11-30).
   assert.deepEqual(guideLocs.filter((u) => /\/(?:en|ja|zh)\/assets\//.test(u)), []);
   assert.ok(guideLocs.includes(`${SITE}assets/guides/current/en/image.html`));
-  // lastmod = manifest.updated (현재판 기준일) — 체크아웃 시각이 아닙니다.
+  // lastmod 는 그 문서의 수정일(data-current-guide-updated) — 체크아웃 시각이 아니라 내용 기준입니다.
   const block = sitemap.split("<url>").find((b) => b.includes("guides/current/ko/image.html"));
   assert.match(block, /<lastmod>\d{4}-\d{2}-\d{2}<\/lastmod>/);
+  // 색인 페이지 5개는 현재판 기준일(manifest.updated)을 씁니다.
+  const indexBlocks = sitemap.split("<url>").filter((b) => /guides\/current\/(?:[a-z]{2}\/)?index\.html/.test(b));
+  assert.equal(indexBlocks.length, 5);
+  const updated = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "assets/guides/current/manifest.json"), "utf8")).updated;
+  assert.ok(indexBlocks.every((b) => b.includes(`<lastmod>${updated}</lastmod>`)), "색인 5개는 현재판 기준일을 씁니다");
 });
 
 test("llms.txt 툴 사용법 섹션에 현재 가이드(한국어)가 함께 실린다", () => {
