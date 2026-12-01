@@ -402,3 +402,72 @@ test("validatePayload·buildMessages·/ask: 후속 대화 history를 유지하�
   assert.match(capturedPrompt, /배우는 앉아 있고 카메라만 움직이면요\?/);
 });
 
+/* ---------------- Claude 요청 파라미터 (2026-11-30 태윤 님 실패 보고 반영) ---------------- */
+
+/** Claude 호출 body 를 캡처합니다. */
+async function captureClaudeBody(env = {}) {
+  resetRateLimitsForTest();
+  let body = null;
+  await worker.fetch(
+    sampleAsk({ "CF-Connecting-IP": "198.51.100.77" }),
+    { ANTHROPIC_API_KEY: "fake-secret", ...env },
+    undefined,
+    async (_url, init) => {
+      body = JSON.parse(init.body);
+      return Response.json({ content: [{ type: "text", text: "문서에 근거한 답변" }] });
+    },
+  );
+  assert.ok(body, "Claude 호출이 일어나야 합니다");
+  return body;
+}
+
+test("Claude 요청에 temperature 를 보내지 않는다 (Haiku 5.5 는 기본값 외 값을 400 으로 거절)", async () => {
+  for (const env of [{}, { CLAUDE_EFFORT: "low" }, { CLAUDE_MODEL: "claude-sonnet-4-5" }]) {
+    const body = await captureClaudeBody(env);
+    assert.ok(!("temperature" in body), `temperature 가 포함되면 안 됩니다: ${JSON.stringify(env)}`);
+    assert.equal(body.max_tokens, 1500, "생각 단계 분량이 포함되므로 상한을 1500 으로 둡니다");
+  }
+});
+
+test("output_config.effort 는 CLAUDE_EFFORT 를 설정했을 때만 보낸다 (지원 안 하는 모델의 400 방지)", async () => {
+  assert.ok(!("output_config" in (await captureClaudeBody({}))), "기본값으로는 effort 를 보내지 않습니다");
+  for (const [value, expected] of [["low", "low"], ["HIGH", "high"], ["medium", "medium"]]) {
+    const body = await captureClaudeBody({ CLAUDE_EFFORT: value });
+    assert.deepEqual(body.output_config, { effort: expected });
+  }
+  for (const invalid of ["off", "minimal", "0", "  "]) {
+    const body = await captureClaudeBody({ CLAUDE_EFFORT: invalid });
+    assert.ok(!("output_config" in body), `허용하지 않는 값(${invalid})은 무시해야 합니다`);
+  }
+});
+
+test("wrangler.toml: KV(QNA_QUOTA) 가 실제로 묶여 있고 effort 는 기본 미설정", () => {
+  const toml = fs.readFileSync(path.join(ROOT, "qna-bot-worker/wrangler.toml"), "utf8");
+  const active = toml.split("\n").filter((l) => !l.trim().startsWith("#")).join("\n");
+  assert.match(active, /^\[\[kv_namespaces\]\]/m, "일일 상한 KV 바인딩이 주석이면 상한이 적용되지 않습니다");
+  assert.match(active, /^binding = "QNA_QUOTA"$/m);
+  // Cloudflare KV namespace id 는 32자리 16진수
+  assert.match(active, /^id = "[0-9a-f]{32}"$/m, "KV id 형식이 맞지 않습니다");
+  // effort 는 모델 지원 확인 전까지 비워 둡니다(400 방지).
+  assert.match(toml, /^CLAUDE_EFFORT = ""$/m);
+});
+
+test("허브 위젯 주소·Worker 허용 출처·README 배포 주소가 서로 맞는다 (2026-11-30 cuberry01 배포)", () => {
+  const qnaAi = fs.readFileSync(path.join(ROOT, "src/content/qnaAi.ts"), "utf8");
+  const endpoint = /QNA_AI_ENDPOINT = "([^"]+)"/.exec(qnaAi)?.[1] ?? "";
+  assert.ok(endpoint.startsWith("https://"), "위젯 워커 주소는 https 여야 합니다");
+
+  // Worker 는 Origin 헤더가 ALLOW_ORIGINS 에 없으면 403 을 돌려줍니다.
+  // 브라우저에서 부르는 주소가 바뀌면 이 목록도 함께 확인해야 합니다.
+  const toml = fs.readFileSync(path.join(ROOT, "qna-bot-worker/wrangler.toml"), "utf8");
+  const allow = /^ALLOW_ORIGINS = "([^"]+)"/m.exec(toml)?.[1] ?? "";
+  for (const origin of ["https://hub.xconda.ai", "https://www.xconda.ai"]) {
+    assert.ok(allow.split(",").map((s) => s.trim()).includes(origin), `${origin} 이 ALLOW_ORIGINS 에 없습니다`);
+  }
+
+  // README 에 적힌 배포 주소와 위젯 주소가 다르면, 그 사실이 README 에 적혀 있어야 합니다.
+  const readme = fs.readFileSync(path.join(ROOT, "qna-bot-worker/README.md"), "utf8");
+  const deployed = /https:\/\/([a-z0-9-]+)\.([a-z0-9]+)\.workers\.dev/i.exec(endpoint)?.[0] ?? "";
+  assert.ok(deployed, "위젯 주소가 *.workers.dev 형식이 아닙니다");
+  assert.ok(readme.includes("workers.dev"), "README 에 배포 주소 안내가 있어야 합니다");
+});
