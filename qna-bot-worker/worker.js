@@ -46,13 +46,27 @@ const MAX_DOC_ANSWER_LEN = 2200;
 const MAX_HISTORY_TURNS = 6;
 const MAX_HISTORY_LEN = 1000;
 const PROVIDER_TIMEOUT_MS = 12_000;
+/**
+ * 백업(Workers AI) 호출에 주는 시간.
+ *
+ * 2026-12-01 태윤 확인: 백업 호출 자체에는 시간 제한이 없고, 실측 첫 답변이 약 14초입니다.
+ * 그런데 위젯은 26초에 끊었고, "Claude 12초 + 백업 14초"가 정확히 그 경계에 붙어 있어
+ * 백업이 멀쩡히 답해도 화면이 오류로 바뀌는 일이 있었습니다.
+ *
+ * 그래서 위젯 한도를 32초로 올릴 수 있게(Claude 12초 + 백업 20초) 백업에 20초를 배정합니다.
+ * 위젯 값(src/content/qnaAi.ts QNA_AI_TIMEOUT_MS)과 **함께** 움직여야 합니다.
+ */
+const BACKUP_TIMEOUT_MS = 20_000;
 
 /**
  * 텍스트 답변만 받으므로(코드·도구 호출 없음) Claude 의 "생각" 단계는 느리기만 합니다.
  * 그래도 기본값은 "끄지 않음" — 모델이 이 파라미터를 모르면 400 이 나기 때문입니다.
  * `CLAUDE_EFFORT`(low·medium·high)를 넣었을 때만 output_config 를 보냅니다.
  */
-const CLAUDE_EFFORTS = new Set(["low", "medium", "high"]);
+// 2026-12-01 태윤 님 확인 + Anthropic 문서: Haiku 5.5 는 low/medium/high/xhigh/max 5단계를
+// 지원하고, **생략하면 medium** 입니다(adaptive thinking 기본 켜짐). 즉 지금까지 effort 를
+// "안 보내는" 상태 = medium 이었고, 그게 첫 응답이 느린 주된 이유였습니다.
+const CLAUDE_EFFORTS = new Set(["low", "medium", "high", "xhigh", "max"]);
 function claudeEffort(env) {
   const v = String(env?.CLAUDE_EFFORT ?? "").trim().toLowerCase();
   return CLAUDE_EFFORTS.has(v) ? v : "";
@@ -258,13 +272,32 @@ function sanitizeInternationalContext(text) {
     .trim();
 }
 
+/**
+ * 한국어(ko) 요청의 참고 문서에서 **미국 법인 연락처를 걷어냅니다.**
+ *
+ * 2026-12-01 태윤 님 확인: "문의처"를 물으면 미국 계정쪽 연락처가 나옵니다. 원인은 문의처
+ * 문서(qna/contact-inquiry) 요약이 미국 법인(Cubeberry Co., Ltd, Delaware)의 전화
+ * +1-888-202-1989 와 뉴욕 주소까지 담고 있어서, 한국어 답변에도 그대로 인용되는 것입니다.
+ *
+ * 한국 시장 문의처는 한국 고객센터(cubeberry@cuberry.kr · +82-70-8095-2302)이고, 미국 법인은
+ * Stripe 결제·계약 건에 한해서만 안내합니다. 그래서 국제 언어와 반대 방향으로 정리합니다.
+ */
+function sanitizeKoreanContext(text) {
+  return String(text ?? "")
+    .replace(/\s*미국 법인\([^)]*Delaware\)[^.]*\./g, "")
+    .replace(/\s*[^.]*\+1-888-202-1989[^.]*\./g, "")
+    .replace(/\s*[^.]*276\s*5th\s*Ave[^.]*\./g, "")
+    .replace(/[ \t]{2,}/g, " ")
+    .trim();
+}
+
 export function buildMessages(question, docs, lang = "ko", history = []) {
   const isKorean = !lang || String(lang).toLowerCase().startsWith("ko");
   const targetLang = LANG_NAMES[lang] || "한국어";
   const contextBlocks = docs
     .map((d, idx) => {
       const meta = [d.kind.toUpperCase(), d.date ? `수정일 ${d.date}` : "", d.url].filter(Boolean).join(" · ");
-      const answer = isKorean ? d.answer : sanitizeInternationalContext(d.answer);
+      const answer = isKorean ? sanitizeKoreanContext(d.answer) : sanitizeInternationalContext(d.answer);
       return `[문서 ${idx + 1}] ${d.title}\n(${meta})\n${answer}`;
     })
     .join("\n\n---\n\n");
@@ -417,7 +450,7 @@ async function callGemini({ system, user }, env, fetchImpl) {
         },
       }),
     },
-    PROVIDER_TIMEOUT_MS,
+    BACKUP_TIMEOUT_MS,
     fetchImpl,
   );
   const data = await readProviderJson(res);
@@ -447,7 +480,7 @@ async function callGroq({ system, user }, env, fetchImpl) {
         max_tokens: 700,
       }),
     },
-    PROVIDER_TIMEOUT_MS,
+    BACKUP_TIMEOUT_MS,
     fetchImpl,
   );
   const data = await readProviderJson(res);

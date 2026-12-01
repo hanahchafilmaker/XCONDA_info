@@ -441,15 +441,49 @@ test("output_config.effort 는 CLAUDE_EFFORT 를 설정했을 때만 보낸다 (
   }
 });
 
-test("wrangler.toml: KV(QNA_QUOTA) 가 실제로 묶여 있고 effort 는 기본 미설정", () => {
+test("wrangler.toml: KV(QNA_QUOTA) 가 실제로 묶여 있고 effort 는 저지연 기본값(low)", () => {
   const toml = fs.readFileSync(path.join(ROOT, "qna-bot-worker/wrangler.toml"), "utf8");
   const active = toml.split("\n").filter((l) => !l.trim().startsWith("#")).join("\n");
   assert.match(active, /^\[\[kv_namespaces\]\]/m, "일일 상한 KV 바인딩이 주석이면 상한이 적용되지 않습니다");
   assert.match(active, /^binding = "QNA_QUOTA"$/m);
   // Cloudflare KV namespace id 는 32자리 16진수
   assert.match(active, /^id = "[0-9a-f]{32}"$/m, "KV id 형식이 맞지 않습니다");
-  // effort 는 모델 지원 확인 전까지 비워 둡니다(400 방지).
-  assert.match(toml, /^CLAUDE_EFFORT = ""$/m);
+  // 2026-12-01: Haiku 5.5 의 effort 지원이 확인되어 low 로 고정합니다.
+  // (비워 두면 생략 = medium 이라 첫 응답이 12초를 넘겨 백업으로 떨어졌습니다)
+  assert.match(toml, /^CLAUDE_EFFORT = "low"$/m);
+});
+
+test("한국어 참고 문서에서는 미국 법인 연락처를 걷어낸다 (2026-12-01 태윤 확인)", () => {
+  const koSummary =
+    "고객센터는 모든 고객에게 한 곳에서 운영합니다. 이메일 cubeberry@cuberry.kr, 전화 +82-70-8095-2302입니다. " +
+    "미국 법인(Cubeberry Co., Ltd, Delaware)은 info@cubeberry.ai, 전화 +1-888-202-1989이고 " +
+    "뉴욕 주소는 276 5th Ave, Ste 704-2816, New York, NY 10001입니다. 환불도 같은 고객센터로 요청하시면 됩니다.";
+  const docs = [{ title: "문의는 어디로 하나요?", answer: koSummary, url: "https://hub.xconda.ai/qna/contact-inquiry/", kind: "qna", date: "" }];
+  const ko = buildMessages("문의처 알려줘", docs, "ko", []);
+  assert.doesNotMatch(ko.user, /\+1-888-202-1989/, "한국어 답변에 미국 법인 전화가 남으면 안 됩니다");
+  assert.doesNotMatch(ko.user, /276 5th Ave/, "한국어 답변에 뉴욕 주소가 남으면 안 됩니다");
+  assert.match(ko.user, /cubeberry@cuberry\.kr/, "한국 고객센터 이메일은 유지되어야 합니다");
+  assert.match(ko.user, /\+82-70-8095-2302/, "한국 고객센터 전화는 유지되어야 합니다");
+
+  // 국제 언어는 반대 방향(한국 내수 연락처 제거)이 그대로 동작해야 합니다.
+  const en = buildMessages("contact", docs, "en", []);
+  assert.doesNotMatch(en.user, /\+82-70-8095-2302/);
+  assert.doesNotMatch(en.user, /cubeberry@cuberry\.kr/);
+});
+
+test("백업 공급자는 Claude(12초)보다 긴 시간을 받는다 — 위젯 32초 예산과 맞물림", () => {
+  const src = fs.readFileSync(path.join(ROOT, "qna-bot-worker/worker.js"), "utf8");
+  const claude = Number(/const PROVIDER_TIMEOUT_MS = ([\d_]+)/.exec(src)[1].replace(/_/g, ""));
+  const backup = Number(/const BACKUP_TIMEOUT_MS = ([\d_]+)/.exec(src)[1].replace(/_/g, ""));
+  assert.equal(claude, 12_000);
+  assert.ok(backup > claude, "백업 대기(20초)가 Claude 대기(12초)보다 길어야 합니다");
+  // 위젯 한도는 Claude 대기 + 백업 대기를 덮어야 합니다 (qnaAi.ts 주석의 32초 근거).
+  const qnaAi = fs.readFileSync(path.join(ROOT, "src/content/qnaAi.ts"), "utf8");
+  const widget = Number(/(?:QNA_AI_TIMEOUT_MS) = ([\d_]+)/.exec(qnaAi)[1].replace(/_/g, ""));
+  assert.ok(
+    widget >= claude + backup,
+    `위젯 한도(${widget}ms)가 Claude(${claude}ms)+백업(${backup}ms)보다 짧으면 백업 답변이 잘립니다`,
+  );
 });
 
 test("허브 위젯 주소·Worker 허용 출처·README 배포 주소가 서로 맞는다 (2026-11-30 cuberry01 배포)", () => {
