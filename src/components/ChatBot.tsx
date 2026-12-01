@@ -44,7 +44,6 @@ import {
   Coins,
   CornerDownRight,
   Loader2,
-  MessageCircle,
   Orbit,
   RefreshCw,
   RotateCcw,
@@ -123,6 +122,46 @@ type Msg =
 
 /** id 를 뺀 새 메시지 */
 type NewMsg = Msg extends infer M ? (M extends Msg ? Omit<M, "id"> : never) : never;
+
+/* ─────────────────────── 런처 스타일 변형 (2026-12-01) ───────────────────────
+ * "챗봇 버튼이 눈에 안 띈다" = 디자인 문제. 원인은 색이었습니다.
+ *   사이트 배경 #f4f3f0  vs  기존 버튼 white/90 → #fefefe
+ *   채널 차이 14(0~255) — 사실상 같은 색이라 그림자만으로 버티던 상태.
+ *
+ * 다섯 가지를 **실제 컴포넌트에** 넣고 화면에서 바로 바꿔 볼 수 있게 했습니다.
+ *   1 브랜드 채움   진한 황토(#806000) + 노란 마크
+ *   2 아이콘만      52px 원형, 텍스트 없음
+ *   3 브랜드 외곽선 흰 바탕 + 2px 테두리
+ *   4 노랑 강조     로고색(#FFD60A) + 검정
+ *   5 잉크 채움     #1c1c1a + 노란 마크
+ *
+ * 전환 방법 (배포 없이 확인):
+ *   브라우저 콘솔  localStorage.setItem("xconda-launcher", "4")  → 새로고침
+ *   주소에 ?launcher=4 를 붙여도 됩니다.  지우기: removeItem(...)
+ * 기본값은 1번입니다(DEFAULT_LAUNCHER). 5안 모두 16px 모서리 여백과
+ * 부제 텍스트·aria 를 그대로 유지해 기존 UI 테스트와 어긋나지 않습니다.
+ * ─────────────────────────────────────────────────────────────────────────── */
+export const LAUNCHER_VARIANTS = [1, 2, 3, 4, 5] as const;
+export type LauncherVariant = (typeof LAUNCHER_VARIANTS)[number];
+const DEFAULT_LAUNCHER: LauncherVariant = 1;
+
+/** 저장된 선택 → 적용할 변형. 잘못된 값이면 기본값. */
+export function resolveLauncherVariant(raw?: string | null): LauncherVariant {
+  const n = Number(String(raw ?? "").trim());
+  return (LAUNCHER_VARIANTS as readonly number[]).includes(n) ? (n as LauncherVariant) : DEFAULT_LAUNCHER;
+}
+
+/** 배포 없이 바꿔 보기 — localStorage + 주소(?launcher=) 둘 다 지원. */
+function readLauncherVariant(): LauncherVariant {
+  if (typeof window === "undefined") return DEFAULT_LAUNCHER;
+  try {
+    const byQuery = new URLSearchParams(window.location.search).get("launcher");
+    if (byQuery) return resolveLauncherVariant(byQuery);
+    return resolveLauncherVariant(window.localStorage.getItem("xconda-launcher"));
+  } catch {
+    return DEFAULT_LAUNCHER;
+  }
+}
 
 const STARTER_PROMPTS = [
   { key: "chat.ex1" as const, group: "make" as const, Icon: Clapperboard },
@@ -372,12 +411,109 @@ function buildFollowUpsFor(question: string, docs: Doc[], lang: "ko" | "en"): st
     .filter(Boolean);
 }
 
+/* ───────────────────────── 런처 버튼 (5가지 변형) ─────────────────────────
+ * 공통으로 지키는 것 — 기존 UI 테스트·접근성과 어긋나지 않게:
+ *   · label("XCONDA AI에 물어보기") + hint("도구 추천 · 제작 순서 · Q&A") 를 항상 DOM 에 둡니다
+ *     (2번 아이콘 전용도 sr-only 로 텍스트를 남겨 스크린리더·테스트가 읽습니다)
+ *   · 16px 모서리 여백은 .chat-launcher (index.css) 가 담당 — 변형과 무관하게 유지
+ *   · z-[60], data-testid="chat-open", aria-expanded/controls 그대로
+ * ─────────────────────────────────────────────────────────────────────────── */
+
+/** 변형별 버튼 껍데기. 글자·아바타 색은 여기서 정해집니다. */
+const LAUNCHER_SKIN: Record<LauncherVariant, string> = {
+  // 1 브랜드 채움 — 진한 황토. 사이트 톤 유지 + 확실히 도드라짐
+  1: "rounded-full gap-2.5 bg-[#806000] px-3.5 py-2 text-white shadow-[0_12px_30px_-10px_rgba(128,96,0,0.55)] hover:bg-[#6b5000] hover:shadow-[0_16px_36px_-12px_rgba(128,96,0,0.6)]",
+  // 2 아이콘만 — 52px 원형. 텍스트는 sr-only
+  // 크기(width/height)는 index.css 의 [data-launcher="2"] 규칙이 정합니다.
+  // size-13 은 Tailwind 기본 스케일에 없어 클래스가 무효입니다 — 넣지 마세요.
+  2: "justify-center rounded-full bg-[#806000] p-0 text-white shadow-[0_10px_26px_-9px_rgba(128,96,0,0.55)] hover:bg-[#6b5000]",
+  // 3 브랜드 외곽선 — 흰 바탕 + 2px 테두리
+  3: "rounded-full gap-2.5 border-2 border-[#806000] bg-white px-3.5 py-1.5 text-[#1c1c1a] shadow-[0_10px_26px_-12px_rgba(20,20,18,0.25)] hover:bg-[#fffaf0]",
+  // 4 노랑 강조 — 로고 실제 색(#FFD60A). 가장 눈에 띔
+  4: "rounded-full gap-2.5 bg-[#FFD60A] px-3.5 py-2 text-[#1c1c1a] shadow-[0_12px_30px_-8px_rgba(255,214,10,0.7)] hover:bg-[#ffde3d]",
+  // 5 잉크 채움 — 검정 + 노란 마크
+  5: "rounded-full gap-2.5 bg-[#1c1c1a] px-3.5 py-2 text-white shadow-[0_12px_30px_-10px_rgba(20,20,18,0.5)] hover:bg-[#33322f]",
+};
+
+/** 변형별 아바타 타일 색 (마크는 항상 노란 SVG 라 대비를 맞춥니다). */
+const LAUNCHER_AVATAR: Record<LauncherVariant, string> = {
+  1: "bg-[#FFD60A]",
+  2: "bg-[#FFD60A]",
+  3: "bg-[#fff0b8]",
+  4: "bg-[#1c1c1a]",
+  5: "bg-[#FFD60A]",
+};
+
+function ChatLauncher({
+  variant,
+  label,
+  hint,
+  onClick,
+  buttonRef,
+  panelId,
+}: {
+  variant: LauncherVariant;
+  label: string;
+  hint: string;
+  onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
+  buttonRef: React.RefObject<HTMLButtonElement | null>;
+  panelId: string;
+}) {
+  const iconOnly = variant === 2;
+  // 마크 색 — 어두운 타일 위에는 노랑, 노란 타일 위에는 검정.
+  const markFill = variant === 4 ? "#FFD60A" : variant === 1 || variant === 2 || variant === 5 ? "#1c1c1a" : "#806000";
+  const tile = LAUNCHER_AVATAR[variant];
+
+  return (
+    <button
+      ref={buttonRef}
+      type="button"
+      onClick={onClick}
+      aria-expanded={false}
+      aria-controls={panelId}
+      data-testid="chat-open"
+      data-launcher={variant}
+      aria-label={iconOnly ? label : undefined}
+      className={`chat-launcher group fixed z-[60] inline-flex items-center text-left transition-all active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#806000] ${LAUNCHER_SKIN[variant]}`}
+    >
+      {/* 아바타 타일 — 2번에서도 유지(아이콘 역할) */}
+      <span className={`grid size-8 shrink-0 place-items-center rounded-full ${tile}`} aria-hidden>
+        <svg viewBox="0 0 27 32" className="h-4 w-auto" aria-hidden>
+          <path d="M0.25 0H8.75L26.75 32H18.25Z" fill={markFill} />
+        </svg>
+      </span>
+
+      {iconOnly ? (
+        // 2번: 화면에는 안 보이지만 스크린리더·테스트가 읽도록 남깁니다.
+        <span className="sr-only">
+          {label} · {hint}
+        </span>
+      ) : (
+        <span className="flex flex-col">
+          <span className="text-[13.5px] font-semibold leading-tight tracking-[-0.015em]">{label}</span>
+          <span
+            className={`mt-0.5 text-[11px] font-medium leading-tight ${
+              // 11px 작은 글씨는 AA 4.5:1 이 필요합니다. white/75 는 3.20:1 이라 미달 →
+              // 흰색 100%(5.85:1)로 올렸습니다. 노랑 바탕은 70% 검정도 5.99:1 로 충분합니다.
+              variant === 1 || variant === 5 ? "text-white" : variant === 4 ? "text-[#1c1c1a]/70" : "text-neutral-600"
+            }`}
+          >
+            {hint}
+          </span>
+        </span>
+      )}
+    </button>
+  );
+}
+
 export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest | null }) {
   const { t, lang, target } = useLang();
   // 답을 못 찾았을 때 안내하는 문의 메일도 화면 언어(시장)를 따릅니다 — ko=cuberry.kr, 그 밖=cubeberry.ai.
   const supportEmail = supportEmailFor(target);
   const { faqs, notices, guides, openEntry, openTool, active } = useContent();
   const [open, setOpen] = useState(false);
+  // 런처 스타일 변형 — 저장된 값(localStorage / ?launcher=)을 한 번만 읽습니다.
+  const [launcherVariant] = useState<LauncherVariant>(readLauncherVariant);
   const [msgs, setMsgs] = useState<Msg[]>([]);
   const [q, setQ] = useState("");
   const [statusAnnouncement, setStatusAnnouncement] = useState("");
@@ -1030,27 +1166,14 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
   return (
     <>
       {!open && (
-        <button
-          ref={openBtnRef}
-          type="button"
+        <ChatLauncher
+          variant={launcherVariant}
+          label={t("chat.open")}
+          hint={t("chat.launcherHint")}
           onClick={(e) => openPanel({ entryPoint: "floating_button", opener: e.currentTarget })}
-          aria-expanded={false}
-          aria-controls={panelId}
-          data-testid="chat-open"
-          className="chat-launcher group fixed z-[60] inline-flex items-center gap-2 rounded-lg bg-neutral-950 px-4 py-3 text-left text-[13px] font-medium text-white shadow-[0_8px_28px_-12px_rgba(28,28,26,0.45)] transition-all hover:bg-neutral-800 active:scale-[0.98] sm:gap-3 sm:rounded-full sm:border sm:border-black/[0.09] sm:bg-white/90 sm:py-2 sm:pl-2.5 sm:pr-3.5 sm:text-neutral-950 sm:shadow-[0_14px_38px_-10px_rgba(20,20,18,0.22),0_1px_2px_rgba(20,20,18,0.06),inset_0_1px_0_rgba(255,255,255,0.9)] sm:backdrop-blur-2xl sm:hover:-translate-y-0.5 sm:hover:border-neutral-900/25 sm:hover:bg-white sm:hover:shadow-[0_18px_44px_-12px_rgba(20,20,18,0.28)]"
-        >
-          <MessageCircle className="size-4 shrink-0 sm:hidden" aria-hidden />
-          <XcondaAiAvatar size="lg" className="hidden sm:grid" />
-          <span className="flex flex-col">
-            <span className="sm:text-[13.5px] sm:font-semibold sm:leading-tight sm:tracking-[-0.015em] sm:text-neutral-950">{t("chat.open")}</span>
-            <span className="mt-0.5 hidden text-[11px] font-medium leading-tight text-neutral-600 sm:block">
-              {t("chat.launcherHint")}
-            </span>
-          </span>
-          <span className="ml-1 hidden size-7 shrink-0 place-items-center rounded-full bg-neutral-100 text-neutral-700 transition-colors group-hover:bg-neutral-950 group-hover:text-white sm:grid" aria-hidden>
-            <ArrowUpRight className="size-3.5" />
-          </span>
-        </button>
+          buttonRef={openBtnRef}
+          panelId={panelId}
+        />
       )}
 
       {open && (
