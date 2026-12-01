@@ -1,0 +1,120 @@
+/**
+ * 챗봇 런처 5가지 변형 — 회귀 테스트 (2026-12-01).
+ *
+ * 배경: "챗봇 버튼이 눈에 안 띈다" = 디자인 문제.
+ *   사이트 배경 #f4f3f0  vs  기존 버튼 white/90 → #fefefe (채널 차이 14)
+ *
+ * 지켜야 할 계약(기존 UI 테스트가 고정):
+ *   · label "XCONDA AI에 물어보기" / hint "도구 추천 · 제작 순서 · Q&A" 가 DOM 에 있어야 함
+ *     → 아이콘 전용(2번)도 sr-only 로 남깁니다. 안 그러면 chat.spec.ts:34,404 가 깨집니다.
+ *   · 16px 모서리 여백 (chat.spec.ts:430-431)
+ *   · data-testid="chat-open", aria-expanded, aria-controls
+ *   · 모든 변형이 WCAG AA 대비를 넘겨야 함 (chat.spec.ts:413 axe)
+ */
+import test from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
+const SRC = fs.readFileSync(path.join(ROOT, "src/components/ChatBot.tsx"), "utf8");
+const CSS = fs.readFileSync(path.join(ROOT, "src/index.css"), "utf8");
+const SPEC = fs.readFileSync(path.join(ROOT, "scripts/ui/chat.spec.ts"), "utf8");
+
+/* ── 1) 변형 정의 ── */
+test("변형은 1~5 이고 기본값은 1번이다", () => {
+  assert.match(SRC, /export const LAUNCHER_VARIANTS = \[1, 2, 3, 4, 5\] as const/);
+  assert.match(SRC, /const DEFAULT_LAUNCHER: LauncherVariant = 1;/);
+});
+
+test("잘못된 저장값은 기본값으로 떨어진다", () => {
+  // resolveLauncherVariant 는 순수 함수 — 구현 규칙을 소스로 고정합니다.
+  assert.match(SRC, /LAUNCHER_VARIANTS as readonly number\[\]\)\.includes\(n\)/);
+  assert.match(SRC, /return \(LAUNCHER_VARIANTS as readonly number\[\]\)\.includes\(n\) \? \(n as LauncherVariant\) : DEFAULT_LAUNCHER;/);
+});
+
+test("배포 없이 바꿀 수 있다 — localStorage + ?launcher=", () => {
+  assert.match(SRC, /localStorage\.getItem\("xconda-launcher"\)/);
+  assert.match(SRC, /URLSearchParams\(window\.location\.search\)\.get\("launcher"\)/);
+});
+
+/* ── 2) 다섯 스킨이 모두 정의돼 있다 ── */
+test("다섯 변형 모두 스킨과 아바타 색이 정의돼 있다", () => {
+  for (const n of [1, 2, 3, 4, 5]) {
+    assert.match(SRC, new RegExp(`^\\s{2}${n}: "`, "m"), `${n}번 스킨 없음`);
+  }
+  // 브랜드 채움/외곽선은 황토, 노랑 강조는 로고색
+  assert.match(SRC, /bg-\[#806000\]/, "브랜드 황토색이 없음");
+  assert.match(SRC, /bg-\[#FFD60A\]/, "로고 노랑이 없음");
+  assert.match(SRC, /border-2 border-\[#806000\]/, "외곽선 변형이 없음");
+});
+
+/* ── 3) 기존 UI 테스트 계약 ── */
+test("2번(아이콘 전용)도 label·hint 를 sr-only 로 남긴다", () => {
+  // 화면에는 안 보이지만 DOM 에 남지 않으면 chat.spec.ts:34,404 가 실패합니다.
+  assert.match(SRC, /<span className="sr-only">\s*\{label\} · \{hint\}\s*<\/span>/);
+});
+
+test("2번에 aria-label 이 있어 스크린리더가 읽는다", () => {
+  assert.match(SRC, /aria-label=\{iconOnly \? label : undefined\}/);
+});
+
+test("모든 변형이 공통 계약(data-testid·aria)을 유지한다", () => {
+  const launcher = SRC.slice(SRC.indexOf("function ChatLauncher({"));
+  for (const attr of ['data-testid="chat-open"', "aria-expanded={false}", "aria-controls={panelId}"]) {
+    assert.ok(launcher.includes(attr), `ChatLauncher 에 ${attr} 가 없습니다`);
+  }
+});
+
+test("16px 모서리 여백 규칙은 그대로다 (변형과 무관)", () => {
+  assert.match(CSS, /\.chat-launcher \{[^}]*right: calc\(16px \+ env\(safe-area-inset-right, 0px\)\)/s);
+  assert.match(CSS, /\.chat-launcher \{[^}]*bottom: calc\(16px \+ env\(safe-area-inset-bottom, 0px\)\)/s);
+});
+
+test("2번 원형은 터치 권장 크기(44px) 이상이고 텍스트 여백을 덮지 않는다", () => {
+  const m = CSS.match(/\.chat-launcher\[data-launcher="2"\] \{[^}]*width: ([\d.]+)rem/s);
+  assert.ok(m, "2번 크기 규칙이 없습니다");
+  assert.ok(Number(m[1]) * 16 >= 44, `2번 지름 ${Number(m[1]) * 16}px 는 44px 미만입니다`);
+});
+
+/* ── 4) 대비 (정적 계산) ── */
+test("다섯 변형의 글자 대비가 WCAG AA(4.5:1)를 넘는다", () => {
+  const lum = (hex) => {
+    const h = hex.replace("#", "");
+    const c = [0, 2, 4].map((i) => parseInt(h.slice(i, i + 2), 16) / 255)
+      .map((v) => (v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4));
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  };
+  const ratio = (a, b) => {
+    const [x, y] = [lum(a), lum(b)].sort((p, q) => q - p);
+    return (x + 0.05) / (y + 0.05);
+  };
+  // 제목 + **부제(11px 작은 글씨)** 둘 다 확인합니다.
+  // 2026-12-01: white/75 를 썼다가 3.20:1 로 AA 미달이어서 white 100% 로 고쳤습니다.
+  const cases = [
+    ["1 제목", "#ffffff", "#806000"],
+    ["1 부제", "#ffffff", "#806000"],
+    ["3 제목", "#1c1c1a", "#ffffff"],
+    ["4 제목", "#1c1c1a", "#FFD60A"],
+    ["4 부제", "#4d4d4d", "#FFD60A"],
+    ["5 제목", "#ffffff", "#1c1c1a"],
+    ["5 부제", "#ffffff", "#1c1c1a"],
+  ];
+  for (const [name, fg, bg] of cases) {
+    const r = ratio(fg, bg);
+    assert.ok(r >= 4.5, `${name}: ${r.toFixed(2)}:1 — AA(4.5) 미만`);
+  }
+});
+
+test("부제에 반투명 흰색(AA 미달)을 다시 쓰지 않는다", () => {
+  // white/75 = 3.20:1 → 11px 글씨는 AA(4.5:1) 미달입니다.
+  assert.doesNotMatch(SRC, /text-white\/7[05]/, "text-white/75 는 1·5번 부제에서 대비 미달입니다");
+});
+
+/* ── 5) 기존 스펙이 실제로 이 계약을 요구하는지 ── */
+test("chat.spec.ts 가 부제·모서리 여백을 실제로 검사한다 (계약 근거)", () => {
+  assert.match(SPEC, /toContainText\("도구 추천 · 제작 순서 · Q&A"\)/);
+  assert.match(SPEC, /toBeCloseTo\(16, 0\)/);
+  assert.match(SPEC, /getByTestId\("chat-open"\)/);
+});

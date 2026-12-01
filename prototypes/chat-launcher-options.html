@@ -111,6 +111,13 @@
     <b>문제:</b> 지금 버튼은 <code>white/90</code> = <b>#fefefe</b>인데 사이트 배경이 <b>#f4f3f0</b>입니다.
     채널 차이 <b>14</b> — 사실상 같은 색이라 테두리 그림자만으로 버티고 있습니다.
     그래서 “밋밋하고 안 띈다”가 정확한 지적입니다.
+  <p class="note" style="border-color:#806000;background:#fffaf0">
+    <b>이제 실제 사이트에서 바로 바꿔 볼 수 있습니다.</b> 다섯 가지를 모두
+    <code>ChatBot.tsx</code> 에 넣었습니다(기본값 1번).
+    브라우저 콘솔에서 <code>localStorage.setItem("xconda-launcher","4")</code> → 새로고침,
+    또는 주소에 <code>?launcher=4</code>. 지우기 <code>localStorage.removeItem("xconda-launcher")</code>.
+    이 페이지는 그 다섯 가지를 나란히 놓은 <b>비교용</b>입니다.
+  </p>
   </p>
 </header>
 

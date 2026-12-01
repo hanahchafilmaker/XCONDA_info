@@ -255,6 +255,12 @@ html:lang(ja) body, html:lang(zh-CN) body { word-break: normal; }
     bottom: 1.75rem;
   }
 }
+/* 2번(아이콘만) — 정사각 원형. 텍스트가 없으므로 최소 44px(터치 권장) 이상. */
+.chat-launcher[data-launcher="2"] {
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+}
 
 /* ChatBot replaces these defaults with the visible viewport while the panel is open. */
 .chat-panel {
