@@ -116,10 +116,12 @@ export async function askXcondaBot(
     return { mode: "bm25-fallback", primary: topDocs[0] };
   }
 
-  // 워커가 첫 공급자를 12초까지 기다린 뒤 백업을 부르므로, 8초에서 끊으면 백업 답변이 잘립니다.
-  // 허브 위젯은 src/content/qnaAi.ts 의 QNA_AI_TIMEOUT_MS(26초)를 씁니다.
+  // 워커는 Claude 를 12초까지 기다린 뒤 백업(최대 20초)을 부릅니다. 이 예시의 8초처럼 짧게
+  // 끊으면 백업이 정상으로 답하고 있어도 화면은 오류가 됩니다.
+  // 허브 위젯은 src/content/qnaAi.ts 의 QNA_AI_TIMEOUT_MS(**32초**)를 씁니다.
+  // 예시 코드라도 8초/26초를 남겨 두면 "위젯이 8초에 끊는다"는 오해를 만듭니다(2026-12-01).
   const ctrl = new AbortController();
-  const timer = window.setTimeout(() => ctrl.abort(), 26000);
+  const timer = window.setTimeout(() => ctrl.abort(), 32000);
   try {
     const res = await fetch(`${workerUrl.replace(/\/$/, "")}/ask`, {
       method: "POST",

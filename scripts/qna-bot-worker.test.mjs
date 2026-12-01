@@ -280,6 +280,19 @@ test("단독 프로토타입 HTML 은 BM25 검색과 API 실패 시 자동 폴�
   dom.window.close();
 });
 
+test("프로토타입 HTML 의 API 시간 제한이 실제 위젯과 같은 32초 (8초로 남아 있으면 백업 답변이 잘림)", () => {
+  const html = fs.readFileSync(path.join(ROOT, "prototypes/xconda-qna-bot.html"), "utf8");
+  const widget = fs.readFileSync(path.join(ROOT, "src/content/qnaAi.ts"), "utf8");
+  const widgetMs = Number(/export const QNA_AI_TIMEOUT_MS = ([\d_]+)/.exec(widget)?.[1]?.replace(/_/g, ""));
+  assert.ok(widgetMs >= 32_000, "위젯 시간 제한은 12초(Claude)+20초(백업) 이상이어야 합니다");
+
+  const protoMs = Number(/var API_TIMEOUT_MS = ([\d_]+)/.exec(html)?.[1]?.replace(/_/g, ""));
+  assert.equal(protoMs, widgetMs, "프로토타입의 API_TIMEOUT_MS 가 위젯 QNA_AI_TIMEOUT_MS 와 다릅니다");
+  // 코드에 짧은 기본값이 남아 있으면 안 됩니다 (태윤 님이 읽고 '8초에 끊는다'고 판단한 원인).
+  assert.doesNotMatch(html, /timeoutMs\s*\|\|\s*8000/, "8000ms 기본값이 남아 있습니다");
+  assert.equal([...html.matchAll(/\b8000\b/g)].length, 1, "8000 은 '예전에 8000 이 남아 있었습니다' 설명 주석에만 있어야 합니다");
+});
+
 /* ---------------- Claude 우선 · Workers AI 백업 배포 설정 ---------------- */
 
 test("wrangler.toml: Claude가 첫 공급자이고 Workers AI 백업 바인딩이 켜져 있다", () => {
