@@ -424,7 +424,9 @@ const LAUNCHER_SKIN: Record<LauncherVariant, string> = {
   // 1 브랜드 채움 — 진한 황토. 사이트 톤 유지 + 확실히 도드라짐
   1: "rounded-full gap-2.5 bg-[#806000] px-3.5 py-2 text-white shadow-[0_12px_30px_-10px_rgba(128,96,0,0.55)] hover:bg-[#6b5000] hover:shadow-[0_16px_36px_-12px_rgba(128,96,0,0.6)]",
   // 2 아이콘만 — 52px 원형. 텍스트는 sr-only
-  2: "size-13 justify-center rounded-full bg-[#806000] p-0 text-white shadow-[0_10px_26px_-9px_rgba(128,96,0,0.55)] hover:bg-[#6b5000]",
+  // 크기(width/height)는 index.css 의 [data-launcher="2"] 규칙이 정합니다.
+  // size-13 은 Tailwind 기본 스케일에 없어 클래스가 무효입니다 — 넣지 마세요.
+  2: "justify-center rounded-full bg-[#806000] p-0 text-white shadow-[0_10px_26px_-9px_rgba(128,96,0,0.55)] hover:bg-[#6b5000]",
   // 3 브랜드 외곽선 — 흰 바탕 + 2px 테두리
   3: "rounded-full gap-2.5 border-2 border-[#806000] bg-white px-3.5 py-1.5 text-[#1c1c1a] shadow-[0_10px_26px_-12px_rgba(20,20,18,0.25)] hover:bg-[#fffaf0]",
   // 4 노랑 강조 — 로고 실제 색(#FFD60A). 가장 눈에 띔

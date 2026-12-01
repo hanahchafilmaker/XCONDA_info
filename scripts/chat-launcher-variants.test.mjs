@@ -72,6 +72,14 @@ test("16px 모서리 여백 규칙은 그대로다 (변형과 무관)", () => {
   assert.match(CSS, /\.chat-launcher \{[^}]*bottom: calc\(16px \+ env\(safe-area-inset-bottom, 0px\)\)/s);
 });
 
+test("2번 원형은 Tailwind 에 없는 size-13 에 의존하지 않는다", () => {
+  // size-13 은 기본 스케일(1~12, 14~)에 없어 클래스가 아예 생성되지 않습니다.
+  // 크기는 index.css 규칙이 담당합니다.
+  // 주석은 무시하고 실제 코드(className 문자열)만 봅니다.
+  const code = SRC.split("\n").filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");
+  assert.doesNotMatch(code, /\bsize-13\b/, "size-13 은 무효 클래스입니다 — index.css 규칙을 쓰세요");
+});
+
 test("2번 원형은 터치 권장 크기(44px) 이상이고 텍스트 여백을 덮지 않는다", () => {
   const m = CSS.match(/\.chat-launcher\[data-launcher="2"\] \{[^}]*width: ([\d.]+)rem/s);
   assert.ok(m, "2번 크기 규칙이 없습니다");

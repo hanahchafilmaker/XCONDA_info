@@ -86,3 +86,31 @@ localStorage.removeItem("xconda-launcher");
 - 2번에서 `toContainText` 가 실제로 통과하는지
 
 정적 대비 계산과 소스 계약 검사로 미리 막아 두었지만, CI 결과를 봐야 확정입니다.
+
+---
+
+## 추가 검증 (CI 실패 이후)
+
+### 실제 렌더로 DOM 계약 확인
+
+jsdom + esbuild 로 `ChatLauncher` 를 **실제로 렌더**해 다섯 변형을 검사했습니다.
+
+| 변형 | data-launcher | aria-expanded | label | hint | aria-label |
+|---|---|---|---|---|---|
+| 1 | 1 | false | ✅ | ✅ | – |
+| 2 | 2 | false | ✅ | ✅ | XCONDA AI에 물어보기 |
+| 3 | 3 | false | ✅ | ✅ | – |
+| 4 | 4 | false | ✅ | ✅ | – |
+| 5 | 5 | false | ✅ | ✅ | – |
+
+**부제 텍스트가 다섯 변형 모두 DOM 에 있습니다.** `chat.spec.ts:34,404` 의
+`toContainText` 가 깨질 이유가 없습니다.
+
+### `size-13` 은 무효 클래스였습니다
+
+처음에 2번 버튼에 `size-13` 을 넣었는데 **Tailwind 기본 스케일에 없어**
+클래스가 생성되지 않았습니다. 크기는 `index.css` 의
+`.chat-launcher[data-launcher="2"] { width: 3.25rem; height: 3.25rem }` 가 담당합니다.
+빌드 산출물에서 이 규칙이 실제로 나오는 것을 확인했습니다.
+
+회귀 방지: 코드에 `size-13` 이 다시 들어오면 테스트가 실패합니다(주석은 제외).
