@@ -599,6 +599,28 @@ export function hubAssetUrl(src, base = HUB_MANUALS_BASE_URL, pathname) {
 }
 
 /**
+ * `assets/i18n-paths.json` 을 **지금 주소에서 실제로 읽히는 절대 경로**로 풀어 줍니다.
+ *
+ * 2026-12-01 실측(Cloudflare HTTP 로그): 글 주소(`/qna/<슬러그>/`)에서 상대 경로를 쓰면
+ * 글 폴더 기준으로 풀려 `/qna/<슬러그>/assets/i18n-paths.json` 이 404 가 됩니다.
+ * 파일은 `/assets/i18n-paths.json` 에 멀쩡히 있습니다 — 경로 계산 문제입니다.
+ *
+ * 두 경우를 모두 처리합니다.
+ *   /hub/* 프록시       → 원본 도메인 절대 주소 (프록시 아래 `/hub/assets/*` 는 앱 셸 404)
+ *   그 외(글 주소 포함) → 문서 루트 기준 (`/assets/i18n-paths.json`)
+ */
+export function i18nPathsUrl(pathname) {
+  const p = String(pathname ?? (typeof window !== "undefined" ? window.location?.pathname : "/") ?? "/");
+  if (isProxiedLocalePath(p)) return new URL("assets/i18n-paths.json", HUB_MANUALS_BASE_URL).href;
+  // `hubBaseFromPathname` 은 글 폴더만 벗겨 내고 **언어 조각은 남깁니다**(`/en/` → `/en/`).
+  // 그대로 쓰면 `/en/assets/i18n-paths.json` 이 되어 또 404 입니다 — 번역 홈도 여기로 옵니다.
+  // 자산은 언어 폴더 안에 있지 않으므로 언어 조각까지 벗겨 냅니다.
+  //   /en/  /ja/post/<슬러그>/  /XCONDA_info/en/  →  루트(또는 저장소 접두사) 기준
+  const base = hubBaseFromPathname(p).replace(/\/(?:en|ja|zh)\/$/, "/");
+  return `${base}assets/i18n-paths.json`;
+}
+
+/**
  * 주소 첫 조각이 언어 코드인가 — 정적으로 만든 **번역 홈**(`/en/`, `/ja/`, `/zh/`)을
  * 그 언어로 띄우기 위한 판정입니다.
  *

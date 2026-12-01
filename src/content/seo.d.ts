@@ -83,6 +83,8 @@ export function parseRoute(pathname: string): { prefix: string; slug: string } |
 export const HUB_MANUALS_BASE_URL: string;
 export function isProxiedLocalePath(pathname?: string): boolean;
 export function hubAssetUrl(src: string | undefined, base?: string, pathname?: string): string | undefined;
+/** `assets/i18n-paths.json` 을 지금 주소에서 읽히는 절대 경로로 풀어 줍니다. */
+export function i18nPathsUrl(pathname?: string): string;
 export function hubBaseFromPathname(pathname: string): string;
 /** 주소가 가리키는 번역 언어(`/en/` · `/hub/zh/`) — 없으면 null */
 export function pathLanguage(pathname: string): "en" | "ja" | "zh-CN" | null;
