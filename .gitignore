@@ -14,3 +14,7 @@ playwright-report/
 .wrangler/
 # 대외 전송용 묶음(Worker zip 등) — 저장소에는 올리지 않습니다.
 /deliveries/
+
+# 비밀값 전달 문서는 절대 커밋하지 않습니다 (2026-12-01)
+ORIGIN_KEY*
+*전달용.docx
