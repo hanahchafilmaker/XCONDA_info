@@ -48,7 +48,22 @@ elif printf '%s' "$S" | grep -q 'blocked:'; then
   echo "   → 지금은 사이트가 안전하지만(301 이 안 나가서) 리다이렉트도 안 됩니다."
   FAIL=$((FAIL+1))
 else
+  # ★ 2026-12-01 수정: xfh= 는 프록시가 x-forwarded-host 를 붙였는지입니다.
+  #    xfh=- 는 "프록시 표식이 없다"는 뜻이고, 이때 Worker 는 ORIGIN_KEY 로만
+  #    프록시를 구분합니다. curl 에는 그 키가 없으므로 **여기서 확인할 수 없습니다.**
+  #    확인 없이 "켜도 된다"고 말하면 안 됩니다.
+  XFH=$(printf '%s' "$S" | sed -n 's/.*xfh=\([^;]*\).*/\1/p')
   say "✅" "x-hub-redirect: $S  (HTTP $C)"
+  if [ -z "$XFH" ] || [ "$XFH" = "-" ]; then
+    say "❌" "프록시가 x-forwarded-host 를 보내지 않습니다 (xfh=$XFH)"
+    echo "   → 이 상태에서 MODE=on 은 'ORIGIN_KEY 로만' 안전합니다."
+    echo "   → 그런데 이 스크립트(curl)에는 키가 없어서 확인할 수 없습니다."
+    echo "   → MODE=on 으로 바꾼 뒤 반드시 새 시크릿 창에서 hub.xconda.ai/en/ 이"
+    echo "     www.xconda.ai/hub/ 로 넘어가는지, 그리고 www.xconda.ai/hub/ 가"
+    echo "     계속 정상인지 두 가지를 눈으로 확인하세요."
+    echo "   → 하나라도 이상하면 즉시 MODE=off 로 되돌리세요 (사이트는 그대로)."
+    FAIL=$((FAIL+1))
+  fi
 fi
 
 echo
@@ -96,3 +111,5 @@ fi
 echo "결론: 켜도 되는 상태로 보입니다."
 echo "      → MODE 를 \"observe\" 에서 \"on\" 으로 바꿔 배포해 주세요."
 echo "      → 그 뒤 이 스크립트를 한 번 더 돌려 '301 이 실제로 나가는지' 확인합니다."
+echo "      ⚠️ 단, 프록시가 x-forwarded-host 를 안 보내면(xfh=-) 사람 눈으로 한 번 더"
+echo "         확인해야 합니다. 위 1번 항목 안내를 읽어 주세요."
