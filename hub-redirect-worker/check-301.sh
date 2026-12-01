@@ -12,6 +12,8 @@
 #   · hub.xconda.ai/en/ 응답 헤더 x-hub-redirect 가 observe*  → Worker 배포됨, 아직 301 아님
 #   · www.xconda.ai/hub/ 가 200                               → 무한 반복 위험 없음
 #   · ja / zh / en/assets 가 x-hub-redirect 헤더 없이 200      → 손대면 안 되는 주소 정상
+#   · x-hub-redirect 에 blocked: 가 있으면 우회 미설정 — 켜도 301 이 안 나감 (사이트는 안전)
+#     → ORIGIN_KEY 시크릿 또는 BYPASS_FORWARDED_HOSTS 를 먼저 설정하세요
 
 set -u
 HUB="${1:-https://hub.xconda.ai/}"
@@ -39,6 +41,12 @@ if [ -z "$S" ]; then
   echo "   → Worker 라우트가 안 걸렸거나 hub 레코드가 회색 구름입니다."
   echo "   → Cloudflare → Workers Routes 에 hub.xconda.ai/en* 라우트가 있는지 확인하세요."
   FAIL=$((FAIL+1))
+elif printf '%s' "$S" | grep -q 'blocked:'; then
+  say "❌" "x-hub-redirect: $S  (HTTP $C)"
+  echo "   → Worker 가 301 을 내지 않고 있습니다 (우회 설정이 없거나 프록시가 키를 안 보냄)."
+  echo "   → ORIGIN_KEY 시크릿 또는 BYPASS_FORWARDED_HOSTS 를 먼저 설정하세요."
+  echo "   → 지금은 사이트가 안전하지만(301 이 안 나가서) 리다이렉트도 안 됩니다."
+  FAIL=$((FAIL+1))
 else
   say "✅" "x-hub-redirect: $S  (HTTP $C)"
 fi
@@ -50,6 +58,18 @@ WC=$(code "$W"); WS=$(state "$W")
 if [ "$WC" = "200" ]; then
   say "✅" "${WWW} → 200"
   if [ -n "$WS" ]; then say "ℹ️" "프록시 판정: $WS"; fi
+  case "$WS" in
+    *blocked:no-bypass*)
+      say "❌" "우회 설정이 아예 없습니다 ($WS)"
+      echo "   → ORIGIN_KEY 시크릿 또는 BYPASS_FORWARDED_HOSTS 를 먼저 설정하세요."
+      FAIL=$((FAIL+1))
+      ;;
+    *blocked:key-unverified*)
+      say "❌" "프록시가 키를 안 보내고 있습니다 ($WS)"
+      echo "   → 제품 사이트 프록시에 x-hub-origin-key 헤더가 붙는지 확인하세요."
+      FAIL=$((FAIL+1))
+      ;;
+  esac
 else
   say "❌" "${WWW} → HTTP $WC"
   echo "   → 이 상태로 MODE=on 을 켜면 /hub/ 가 무한 반복으로 멈춥니다. 켜지 마세요."

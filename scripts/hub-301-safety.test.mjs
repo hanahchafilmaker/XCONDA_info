@@ -27,9 +27,9 @@ test("on + 키 일치 → 프록시는 통과, 실제 방문자는 301", () => {
   assert.equal(v.location, "https://www.xconda.ai/hub/notice/x/");
 });
 
-test("on + 키 오타 → 관측된 적 없으면 '실제 방문자'도 301 이 나가지 않는다", () => {
-  // 프록시 요청은 bypass 가 먼저 걸려 통과하므로, 위험한 건 301 이 나가는 방문자 요청입니다.
-  const env = { MODE: "on", ORIGIN_KEY: "K", __KEY_NOT_VERIFIED: true };
+test("on + 키 오타 → KV 에 검증 기록이 없으면 '실제 방문자'도 301 이 나가지 않는다", () => {
+  // fetch 가 KV 를 읽어 __KEY_VERIFIED=false 를 넣어 주는 상황
+  const env = { MODE: "on", ORIGIN_KEY: "K", __KEY_VERIFIED: false };
   const visitor = decide({ url: u("/en/notice/x/") }, env);
   assert.equal(visitor.action, "pass", "키가 검증되지 않았으면 301 을 내면 안 됩니다");
   assert.match(visitor.state, /blocked:key-unverified/);
@@ -37,12 +37,21 @@ test("on + 키 오타 → 관측된 적 없으면 '실제 방문자'도 301 이 
   // 프록시 요청은 여전히 통과(bypass) — 막히면 허브가 안 보입니다.
   const proxied = decide({ url: u("/en/notice/x/"), headers: PROXY }, env);
   assert.equal(proxied.state, "bypass:key");
+
+  // 검증 기록이 있으면 정상 301
+  const verified = decide({ url: u("/en/notice/x/") }, { ...env, __KEY_VERIFIED: true });
+  assert.equal(verified.action, "redirect");
 });
 
 test("observe 단계는 키가 없어도 301 을 내지 않는다", () => {
   const r = decide({ url: u("/en/notice/x/") }, { MODE: "observe" });
   assert.equal(r.action, "pass");
-  assert.match(r.state, /observe; would=301/);
+  // 우회 설정이 없으면 "켜도 301 이 안 나간다"를 미리 알립니다(페일세이프).
+  assert.match(r.state, /would=blocked:no-bypass/);
+
+  // 우회 설정이 있으면 정상적으로 would=301
+  const ok = decide({ url: u("/en/notice/x/") }, { MODE: "observe", ORIGIN_KEY: "k" });
+  assert.match(ok.state, /observe; would=301/);
 });
 
 test("off 는 통과", () => {

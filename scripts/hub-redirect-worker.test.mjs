@@ -105,19 +105,29 @@ test("x-forwarded-host 로도 프록시를 알아볼 수 있다 (설정했을 �
   assert.equal(unset.action, "pass");
   assert.match(unset.state, /blocked:no-bypass/);
   assert.equal(ask("https://hub.xconda.ai/en/", { MODE: "on", BYPASS_FORWARDED_HOSTS: "www.xconda.ai, xconda.ai" }, { headers }).state, "bypass:forwarded-host");
-  assert.equal(ask("https://hub.xconda.ai/en/", { MODE: "on", BYPASS_FORWARDED_HOSTS: "www.xconda.ai" }, { headers: { "x-forwarded-host": "other.example" } }).action, "redirect");
+  // fwd-host 목록에 없는 호스트 → 프록시로 확신할 수 없어 on 이라도 차단
+  assert.match(
+    ask("https://hub.xconda.ai/en/", { MODE: "on", BYPASS_FORWARDED_HOSTS: "www.xconda.ai" }, { headers: { "x-forwarded-host": "other.example" } }).state,
+    /blocked:key-unverified/,
+  );
 });
 
 /* ------------------------------ 3) 단계 ------------------------------ */
 
 test("MODE 를 안 넣으면 observe — 301 을 내지 않고 '냈을 것' 만 알린다", () => {
   for (const env of [{}, { MODE: "" }, { MODE: "ON" }, { MODE: "observe" }]) {
-    const verdict = ask("https://hub.xconda.ai/en/qna/?a=1", env, { headers: { "x-forwarded-host": "www.xconda.ai" } });
+    // 우회 설정(키)이 있고 검증됐으며, 프록시 표식이 없는 방문자 요청 → would=301
+    const verdict = ask("https://hub.xconda.ai/en/qna/?a=1", { ...env, ORIGIN_KEY: "k", __KEY_VERIFIED: true });
     assert.equal(verdict.action, "pass");
-    assert.equal(verdict.state, "observe; would=301; xfh=www.xconda.ai");
+    assert.equal(verdict.state, "observe; would=301; xfh=-");
     assert.equal(verdict.location, "https://www.xconda.ai/hub/qna/?a=1");
+
+    // x-forwarded-host 가 왔는데 키가 안 왔으면 프록시 확정 → 켜도 안 나간다고 알림
+    const proxied = ask("https://hub.xconda.ai/en/qna/?a=1", { ...env, ORIGIN_KEY: "k", __KEY_VERIFIED: true }, { headers: { "x-forwarded-host": "www.xconda.ai" } });
+    assert.match(proxied.state, /would=blocked:key-unverified/);
   }
-  assert.equal(ask("https://hub.xconda.ai/en/", {}).state, "observe; would=301; xfh=-");
+  // ★ 변경(2026-12-01): 우회 설정이 아예 없으면 observe 라도 "켜도 안 나간다"고 알립니다
+  assert.equal(ask("https://hub.xconda.ai/en/", {}).state, "observe; would=blocked:no-bypass; xfh=-");
   assert.deepEqual(ask("https://hub.xconda.ai/en/", { MODE: "off" }), { action: "pass", state: "off" });
 });
 
