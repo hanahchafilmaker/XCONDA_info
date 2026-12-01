@@ -276,7 +276,10 @@ export function XcondaAiAvatar({
 /**
  * 헤더·푸터 로고 — **대표가 준 워드마크 이미지를 그대로** 씁니다(글자 모양·자간·비율 유지).
  *
- * 원본 `xconda-wordmark-official.png` 은 투명 배경의 **흰색** 워드마크라 흰 헤더에서
+ * 2026-12-01 대표님 로고 교체본으로 파일을 바꿨습니다(원본 도안 크게 수정: `xconda-wordmark-official.png`
+ * 1486×314, 2026-11-30 이전 268×64 판과 도안이 다름 — 마크·글자 비율 변경).
+ *
+ * `xconda-wordmark-official.png` 은 투명 배경의 **흰색** 워드마크라 흰 헤더에서
  * "conda" 가 사라집니다. 그래서 같은 원본에서 글자 획만 잉크색(#0B0B0B)으로 바꾼
  * `xconda-wordmark-ink.png` 를 화면용으로 함께 두었습니다 — 옐로 마크·글자 모양·비율은
  * 원본과 1:1 로 같고, 밝은 배경에서 읽히도록 색만 바꾼 것입니다.
@@ -287,6 +290,9 @@ export function XcondaAiAvatar({
 export function Logo({ className, href = "#top", tone = "ink" }: { className?: string; href?: string; tone?: "ink" | "light" }) {
   const src = siteAssetUrl("assets/img/logo/xconda-wordmark-ink.png");
   const srcLight = siteAssetUrl("assets/img/logo/xconda-wordmark-official.png");
+  // width/height 는 **실제 파일 비율**(1486×314)과 맞춰야 합니다. 화면 크기는 CSS(h-6 sm:h-7)가
+  // 정하고, 이 값은 브라우저가 잡는 가로세로 비율표(로딩 전 자리표시)에 쓰입니다 —
+  // 예전 268×64 를 그대로 두면 비율이 어긋나 글자가 세로로 늘어납니다.
   return (
     <a
       href={href}
@@ -297,8 +303,8 @@ export function Logo({ className, href = "#top", tone = "ink" }: { className?: s
       <img
         src={tone === "light" ? srcLight : src}
         alt="Xconda"
-        width={268}
-        height={64}
+        width={1486}
+        height={314}
         data-brand-wordmark
         className="h-6 w-auto select-none sm:h-7"
         draggable={false}

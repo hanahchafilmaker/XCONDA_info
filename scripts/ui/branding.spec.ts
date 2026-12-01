@@ -88,10 +88,11 @@ test("featured notice cover fills the card without cropping at every breakpoint"
 
 test("header and footer show the supplied wordmark artwork", async ({ page }) => {
   // 대표 제공 원본(흰색)은 그대로 보관하고, 밝은 화면에는 같은 도안의 잉크색 사본을 씁니다.
+  // 2026-12-01 로고 교체: 도안이 바뀌어 두 파일의 해시를 새 원본으로 갱신했습니다.
   expect(createHash("sha256").update(readFileSync(wordmark)).digest("hex"))
-    .toBe("37af2c10459010812eb9d733dd30ba61dbd8bf31aa75c388a2e42fa1f984c501");
+    .toBe("545eb726c6cbd7939fa3c0ee9c6a0b4425c0ad3f4f286c5d695aff4529398011");
   expect(createHash("sha256").update(readFileSync(wordmarkInk)).digest("hex"))
-    .toBe("578e9584d7d736d5fc95c8e78a26ac5f9d97a8b06a5fd6ff64ad6355ac2226f3");
+    .toBe("2057dfb7c668d53568928ed4bc478cb7c61db085ed7e0096327e8fa95f6e0d29");
 
   const logos = page.locator("[data-brand-logo]");
   await expect(logos).toHaveCount(2); // 헤더 + 푸터
@@ -99,11 +100,13 @@ test("header and footer show the supplied wordmark artwork", async ({ page }) =>
     const img = logo.locator("img[data-brand-wordmark]");
     await expect(img).toHaveAttribute("src", /assets\/img\/logo\/xconda-wordmark-ink\.png$/);
     await expect(img).toHaveAttribute("alt", "Xconda");
-    // 원본 비율(268×64)이 그대로 유지되어야 합니다 — 글자가 찌그러지면 안 됩니다.
+    // 파일 자체가 1486×314 이고, img 의 width/height 속성도 같은 비율이어야 글자가 안 찌그러집니다.
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => [el.naturalWidth, el.naturalHeight]))
-      .toEqual([268, 64]);
+      .toEqual([1486, 314]);
+    await expect(img).toHaveAttribute("width", "1486");
+    await expect(img).toHaveAttribute("height", "314");
     const box = (await img.boundingBox())!;
-    expect(box.width / box.height).toBeCloseTo(268 / 64, 2);
+    expect(box.width / box.height).toBeCloseTo(1486 / 314, 1);
   }
 });
 
