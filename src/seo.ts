@@ -7,16 +7,7 @@
  * 규칙 자체(우선순위 · 주소 · 기본 이미지)는 src/content/seo.js 에 있습니다.
  * ========================================================================== */
 
-import {
-  DEFAULT_OG_IMAGE_PATH,
-  hubAssetUrl,
-  hubBaseFromPathname,
-  localizedUrl,
-  resolveArticleMeta,
-  routePathFor,
-  sectionPageFromPathname,
-  siteMetaFor,
-} from "./content/seo";
+import { DEFAULT_OG_IMAGE_PATH, hubBaseFromPathname, i18nPathsUrl, localizedUrl, resolveArticleMeta, routePathFor, sectionPageFromPathname, siteMetaFor } from "./content/seo";
 import type { Entry } from "./content/types";
 
 /** 자산 절대 주소 해석은 순수 로직이라 `content/seo.js` 에 두고 여기서 다시 내보냅니다(테스트용). */
@@ -106,7 +97,7 @@ function applyHead(v: HeadValues) {
   if (path !== null && typeof fetch === "function") {
     // 프록시(`/hub/*`) 아래에서는 `/hub/assets/*` 가 404 → 앱 셸 HTML 이라 JSON 이 아닙니다.
     // 같은 저장소 자산은 원본 도메인 절대 주소로 읽습니다(hubAssetUrl 과 같은 규칙).
-    fetch(hubAssetUrl("assets/i18n-paths.json") ?? `${base}assets/i18n-paths.json`)
+    fetch(i18nPathsUrl())
       .then((response) => response.ok ? response.json() : {})
       .then((paths: Record<string, string[]>) => {
         // 이전 요청이 늦게 도착해 현재 페이지를 덮어쓰지 않도록 합니다.

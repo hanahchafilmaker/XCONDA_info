@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { hubBaseFromPathname, localeBaseUrl, pathLanguage } from "../content/seo";
+import { hubBaseFromPathname, i18nPathsUrl, localeBaseUrl, pathLanguage } from "../content/seo";
 import { setCurrentLang, translate, type Lang } from "./dict";
 import { applyGoogtransCookie, isTarget, loadTranslateWidget, readGoogtransTarget, type Target } from "./google";
 
@@ -220,17 +220,27 @@ function applyDocumentLanguage(target: Target): void {
  * 앱에서 언어를 고를 때 그 주소가 있으면 **이동**하고, 없으면 지금처럼 번역 위젯으로 폴백합니다.
  * 목록은 빌드가 만드는 `assets/i18n-paths.json` 이고, 실패하면 조용히 무시합니다.
  */
-const LOCALIZED_PATHS_URL = "assets/i18n-paths.json";
 let localizedPaths: Record<string, string[]> | null = null;
 
 /** 목표 언어(Target) → 번역 파일의 언어 코드 */
 const langCodeOf = (t: Target): string => (t === "zh-CN" ? "zh" : t);
 
-/** 번역 주소 목록을 미리 받아 둡니다(없거나 실패해도 앱은 그대로 동작). */
+/**
+ * 번역 주소 목록을 미리 받아 둡니다(없거나 실패해도 앱은 그대로 동작).
+ *
+ * 2026-12-01 실측(Cloudflare HTTP 로그): 글 주소(`/qna/<슬러그>/`)에서 이 함수가 돌면
+ * 상대 경로 `assets/i18n-paths.json` 이 **글 폴더 기준**으로 풀립니다.
+ *   → `/qna/subscription-credit-rollover/assets/i18n-paths.json` 404 (origin 도 404)
+ * 파일은 `/assets/i18n-paths.json` 에 멀쩡히 있습니다. 즉 경로 계산 문제입니다.
+ *
+ * 실패하면 `localizedPaths` 가 null 로 남아, **번역 페이지가 있어도 언어 토글이
+ * 그 주소로 이동하지 못하고 위젯 폴백**으로 떨어집니다. 그래서 `seo.ts` 와 같은 규칙
+ * (`hubAssetUrl`)으로 원본 도메인 절대 주소를 씁니다.
+ */
 export function prefetchLocalizedPaths(): void {
   if (localizedPaths || typeof window === "undefined" || typeof fetch !== "function") return;
   try {
-    fetch(LOCALIZED_PATHS_URL, { cache: "force-cache" })
+    fetch(i18nPathsUrl(), { cache: "force-cache" })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data && typeof data === "object") localizedPaths = data as Record<string, string[]>;
