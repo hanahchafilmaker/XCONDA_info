@@ -151,11 +151,16 @@ function search(ix,q){
 }
 
 /* ===== 2. 무료 LLM 프록시(qna-bot-worker) 호출 + 자동 BM25 폴백 ===== */
+/* 시간 제한: 실제 위젯(src/content/qnaAi.ts QNA_AI_TIMEOUT_MS)과 같은 32초.
+   12초(Claude) + 20초(백업) = 32초이므로 이보다 짧으면 백업 답변이 화면에 못 나옵니다.
+   (예전에 8000 이 남아 있어 '위젯이 8초에 끊는다'는 오해가 있었습니다.) */
+var API_TIMEOUT_MS = 32000;
+
 function askBotApi(apiUrl, question, docs, lang, fetchFn, timeoutMs){
   var fn = fetchFn || (typeof fetch !== "undefined" ? fetch : null);
   if(!apiUrl || !fn || !docs || !docs.length) return Promise.resolve(null);
   var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, timeoutMs || 8000) : null;
+  var timer = ctrl ? setTimeout(function(){ ctrl.abort(); }, timeoutMs || API_TIMEOUT_MS) : null;
   var payload = {
     question: question,
     lang: lang || "ko",
