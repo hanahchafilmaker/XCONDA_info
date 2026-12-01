@@ -38,7 +38,7 @@ curl https://xconda-qna-bot.<회사계정>.workers.dev/health
 
 > 위 0번은 CLI 기준입니다. 터미널을 못 쓰는 환경이면 이 순서로 하세요.
 > **주의: 대시보드에 코드를 붙여넣으면 `wrangler.toml` 은 적용되지 않습니다.**
-> 그래서 아래 ③·④(변수·바인딩)를 **반드시 손으로** 넣어야 합니다. 빼먹으면 조용히 느려집니다.
+> 그래서 아래 ③~⑦(Secret·변수·바인딩)을 **반드시 손으로** 넣어야 합니다. 빼먹으면 오류 없이 조용히 기능이 빠집니다.
 
 | # | 대시보드 위치 | 할 일 |
 |---|---|---|
@@ -47,6 +47,8 @@ curl https://xconda-qna-bot.<회사계정>.workers.dev/health
 | ③ | Settings → **Variables and Secrets** → Add → **Secret** | Name `ANTHROPIC_API_KEY`, 값은 직접 붙여넣기 (채팅·파일·레포에 남기지 않기) |
 | ④ | 같은 화면 → Add → **Text** | 아래 3개를 **그대로** |
 | ⑤ | Settings → **Bindings** → Add → **Workers AI** | Variable name `AI` (이걸 빼면 **백업 공급자가 사라집니다**) |
+| ⑥ | Workers & Pages → **KV** → Create namespace | 이름 예: `QNA_QUOTA` — 만든 뒤 그 **ID** 를 복사 |
+| ⑦ | Worker → Settings → **Bindings** → Add → **KV namespace** | Variable name `QNA_QUOTA`, ⑥ 의 네임스페이스 선택 |
 
 ④에 넣을 텍스트 변수:
 
@@ -60,6 +62,13 @@ CLAUDE_MODEL    = claude-haiku-5-5
   Claude Haiku 5.5 의 기본값은 `medium` 이라 답이 느려집니다(태윤 님이 체감한 지연의 원인).
 - `ALLOW_ORIGINS` 는 **넣지 않아도 됩니다.** 비어 있으면 코드 기본값에 `hub.xconda.ai`·`www.xconda.ai` 가 들어 있습니다.
 - ⑤의 Workers AI 바인딩은 **유료 결제 없이** 쓸 수 있는 백업입니다(계정 무료 한도 내).
+- ⑥⑦(KV)을 빼면 **일일 상한(500건)이 조용히 사라집니다.** 코드가 `QNA_QUOTA` 가 없으면
+  검사를 `skipped` 로 넘기기 때문에 **오류가 나지 않습니다** — 그냥 무제한이 됩니다.
+  분당 제한(20회)도 KV 가 아니라 Worker 메모리에서 세므로 인스턴스마다 따로 셉니다.
+  비용이 걱정되면 ⑥⑦은 **꼭** 넣으세요.
+- `wrangler.toml` 의 `[[kv_namespaces]] id` 는 **이미 만들어진 네임스페이스**를 가리킵니다.
+  대시보드에서 새로 만들면 **ID 가 달라지므로**, 새 ID 를 ⑦ 에 넣으면 됩니다
+  (파일의 옛 ID 를 그대로 쓰지 마세요 — 그건 CLI 로 배포할 때만 유효합니다).
 
 배포 뒤 확인:
 
@@ -70,6 +79,14 @@ https://xconda-qna-bot.cuberry01.workers.dev/health
 
 `providers` 에 `workers-ai` 가 없으면 ⑤ 를 빠뜨린 것이고, `claude` 가 없으면 ③ 을 빠뜨린 것입니다.
 **둘 다 있어야** "Claude 가 느리거나 실패해도 백업이 답하는" 구조가 완성됩니다.
+
+KV 는 `/health` 에 나오지 않습니다. ⑥⑦ 확인 방법:
+
+```
+/ask 를 51번 연속 호출 → 50번째 이후 503 + {"reason":"daily_limit_per_ip"}
+```
+
+(정상 동작이면 걸립니다. 안 걸리면 ⑦ 바인딩이 빠진 것입니다.)
 
 Secret(`ANTHROPIC_API_KEY`)을 등록하면 `providers`에 `claude`가 뜨고, 등록 전에는 Workers AI 백업만 뜹니다(`["workers-ai"]`). 둘 다 비어 있으면 `[ai]` 바인딩이 안 된 겁니다. 키 값은 `/health`에 노출되지 않습니다.
 
