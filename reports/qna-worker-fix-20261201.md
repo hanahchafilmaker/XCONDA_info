@@ -49,9 +49,9 @@ Anthropic 문서 기준 `claude-haiku-5-5`: `output_config.effort` 5단계(`low`
 
 ## 검증
 
-- `node --test scripts/qna-bot-worker.test.mjs` → **27/27**
+- `node --test scripts/qna-bot-worker.test.mjs` → **28/28**
 - `node --test scripts/chatSearch.test.mjs` → **49/49**
-- `npm run test:unit` → **417/417**, `npm run test:smoke` → exit 0, `tsc --noEmit` → 0
+- `npm run test:unit` → **418/418**, `npm run test:smoke` → exit 0, `tsc --noEmit` → 0
 
 ## 배포 파일
 
@@ -59,10 +59,34 @@ Anthropic 문서 기준 `claude-haiku-5-5`: `output_config.effort` 5단계(`low`
 
 - `worker.js` sha256 `5a97f268562b3559a707f2e2fc83007f637cc1e934056077be4390131bd0c10a`
 - `wrangler.toml` sha256 `93dcd7157b7629b40d08a2658033b67a5443cc880aadfd7ad80e27bf098d04d9`
-- zip sha256 `f988917b7d6bd17157bfc10203cbf76813ecf22d51933c2efad6a38ddbe3e97d`
+- zip sha256 `4df438bb5d8e4145758a12004a696048851e4f5183f801f966418cbc68eb440b`
 
 배포 후 확인:
 1. `curl https://xconda-qna-bot.cuberry01.workers.dev/health` → `providers` 에 `claude` 가 보이는지
    (Secret 등록 전이면 `["workers-ai"]` 가 정상)
 2. 한국어로 "문의처 알려줘" → **한국 고객센터**가 나오고 미국 전화(+1-888)가 없어야 함
 3. 같은 질문의 응답 시간이 12초 안쪽으로 떨어지는지 (effort low 효과)
+
+## 3차 피드백 추가분 (PR #203, main `63529d1`)
+
+태윤 님이 "위젯이 8초에 끊으면 백업 답변이 안 나온다"고 하신 근거는 **코드가 아니라 예시 두 군데**였습니다. 둘 다 제거했습니다.
+
+| 위치 | 문제 | 수정 |
+|---|---|---|
+| `qna-bot-worker/README.md` | 예시 `setTimeout(…, 26000)` + "8초" 주석 | `32000` + 이유 주석 |
+| `prototypes/xconda-qna-bot.html` | `timeoutMs \|\| 8000` (공개 주소로 서빙됨) | `API_TIMEOUT_MS = 32000` |
+
+가드 테스트: 프로토타입 값 == 위젯 `QNA_AI_TIMEOUT_MS`, `8000` 리터럴 부재.
+
+실제 위젯은 처음부터 32초였고, 14초 백업 답변은 정상 표시됩니다.
+
+## hub 301 — 태윤 님용 판정 스크립트
+
+`hub-redirect-worker/check-301.sh` (읽기 전용, curl 만 사용 · 레포 체크아웃·npm 불필요)
+
+```
+bash check-301.sh
+```
+
+- `켜도 되는 상태로 보입니다.` → MODE=on 배포 요청
+- `아직 켜지 마세요 (N 건 실패)` → 특히 `www.xconda.ai/hub/` 가 301 이면 무한 반복이므로 **절대 켜지 않음**
