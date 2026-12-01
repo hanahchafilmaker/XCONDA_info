@@ -87,14 +87,23 @@ test("GET·HEAD 가 아니면 통과시킨다", () => {
 
 test("프록시 요청(키가 맞음)은 통과시킨다 — 무한 반복 방지", () => {
   assert.deepEqual(ask("https://hub.xconda.ai/en/qna/", ON, { headers: { [KEY_HEADER]: KEY } }), { action: "pass", state: "bypass:key" });
-  // 키가 틀리거나, ORIGIN_KEY 를 안 넣었는데 빈 헤더가 온 경우는 통과가 아닙니다.
+  // 키가 틀린 프록시 요청은 통과시키지 않습니다(= 301 이 나갑니다).
+  // 다만 2026-12-01 부터 "검증 전"이면 방문자 요청도 막습니다(__KEY_NOT_VERIFIED). 아래 별도 테스트 참고.
   assert.equal(ask("https://hub.xconda.ai/en/qna/", ON, { headers: { [KEY_HEADER]: "wrong" } }).action, "redirect");
-  assert.equal(ask("https://hub.xconda.ai/en/qna/", { MODE: "on" }, { headers: { [KEY_HEADER]: "" } }).action, "redirect");
+
+  // ★ 변경(2026-12-01): ORIGIN_KEY 를 아예 안 넣은 채 MODE=on 이면
+  //    옛 동작은 301(무한 반복 위험)이었습니다. 이제는 막고 그 사실을 헤더에 남깁니다.
+  const noKey = ask("https://hub.xconda.ai/en/qna/", { MODE: "on" }, { headers: { [KEY_HEADER]: "" } });
+  assert.equal(noKey.action, "pass", "우회 수단이 없는데 301 을 내면 무한 반복이 됩니다");
+  assert.match(noKey.state, /blocked:no-bypass/);
 });
 
 test("x-forwarded-host 로도 프록시를 알아볼 수 있다 (설정했을 때만)", () => {
   const headers = { "x-forwarded-host": "www.xconda.ai" };
-  assert.equal(ask("https://hub.xconda.ai/en/", { MODE: "on" }, { headers }).action, "redirect");
+  // ★ 변경(2026-12-01): 설정 없이 MODE=on 이면 이제 301 이 아니라 차단입니다.
+  const unset = ask("https://hub.xconda.ai/en/", { MODE: "on" }, { headers });
+  assert.equal(unset.action, "pass");
+  assert.match(unset.state, /blocked:no-bypass/);
   assert.equal(ask("https://hub.xconda.ai/en/", { MODE: "on", BYPASS_FORWARDED_HOSTS: "www.xconda.ai, xconda.ai" }, { headers }).state, "bypass:forwarded-host");
   assert.equal(ask("https://hub.xconda.ai/en/", { MODE: "on", BYPASS_FORWARDED_HOSTS: "www.xconda.ai" }, { headers: { "x-forwarded-host": "other.example" } }).action, "redirect");
 });
