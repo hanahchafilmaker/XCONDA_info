@@ -40,6 +40,22 @@ Secret(`ANTHROPIC_API_KEY`)을 등록하면 `providers`에 `claude`가 뜨고, �
 합치기 전에 내 브라우저에서만 먼저 시험하려면 허브를 열고 개발자 도구 Console 에
 `localStorage.setItem("xconda-qna-ai-endpoint", "https://xconda-qna-bot.<회사계정>.workers.dev")` 를 입력한 뒤 새로고침하세요 (지우기: `localStorage.removeItem("xconda-qna-ai-endpoint")`).
 
+### 먼저 확인 — 배포한 주소와 허브가 부르는 주소가 같은가
+
+| 확인 | 값 |
+|---|---|
+| 실제 배포 주소 | `https://xconda-qna-bot.cuberry01.workers.dev` (2026-11-30 배포) |
+| 허브 위젯이 부르는 주소 | `src/content/qnaAi.ts` 의 `QNA_AI_ENDPOINT` |
+| Worker 가 허용하는 출처 | `wrangler.toml` 의 `ALLOW_ORIGINS` (기본값에 `hub.xconda.ai` 있음) |
+
+`curl https://<배포주소>/health` 가 `{"ok":true,...,"providers":["claude","workers-ai"]}` 를 돌려주면 Worker 는 정상입니다.
+여기에 `claude` 가 없으면 Secrets 에 `ANTHROPIC_API_KEY` 가 없는 것이고, 그러면 Claude 는 시도조차 하지 않습니다.
+
+> ⚠️ **예전에 받은 폴더로 배포하면 안 됩니다.** 이 저장소의 `qna-bot-worker/` 는 그 뒤로
+> 후속 대화(history) 유지, 국제 사용자 문의처 정리, 공급자 실패 로그 같은 수정이 들어갔습니다.
+> 오래된 사본을 배포하면 그 기능들이 조용히 빠집니다. **항상 이 폴더의 최신 파일로 배포**하고,
+> 배포 뒤 `curl /health` 로 확인하세요.
+
 ---
 
 ## 1. 사용량 제한
@@ -49,7 +65,8 @@ Secret(`ANTHROPIC_API_KEY`)을 등록하면 `providers`에 `claude`가 뜨고, �
 | IP당 분당 최대 질문 수 | 20회 | `RATE_LIMIT_RPM` | 초과 시 429 + BM25 폴백 |
 | 하루 전체 최대 질문 수 | 500건 | `DAILY_LIMIT` | KV 바인딩이 있을 때만 적용 |
 | IP 하나당 하루 최대 질문 수 | 50건 | `DAILY_LIMIT_PER_IP` | KV 바인딩이 있을 때만 적용 |
-| 답변 최대 토큰 | 700 | 코드 고정 (`max_tokens`) | 비용 상한용 |
+| 답변 최대 토큰 | 1500 (Claude) / 700 (백업 공급자) | 코드 고정 (`max_tokens`) | 비용 상한용. Claude 는 생각 단계 분량이 포함되어 여유를 둠 |
+| Claude 생각 단계(effort) | 미설정 | `CLAUDE_EFFORT` (`low`/`medium`/`high`) | 비워 두면 **effort 파라미터를 보내지 않습니다** — 모델이 지원하지 않으면 400 이 나기 때문입니다. 응답이 느릴 때만 `low` 를 넣으세요 |
 
 - **초과 시 동작:** Worker가 503(`daily_limit` / `rate_limited`)을 돌려주고, 챗봇은 AI 칸을 지운 채 지금처럼 허브 글 검색 답변만 보여 줍니다.
 - **초기화:** 일일 상한은 UTC 날짜 기준이라 매일 UTC 0시 = 한국 오전 9시에 초기화됩니다.
@@ -98,8 +115,10 @@ export async function askXcondaBot(
     return { mode: "bm25-fallback", primary: topDocs[0] };
   }
 
+  // 워커가 첫 공급자를 12초까지 기다린 뒤 백업을 부르므로, 8초에서 끊으면 백업 답변이 잘립니다.
+  // 허브 위젯은 src/content/qnaAi.ts 의 QNA_AI_TIMEOUT_MS(26초)를 씁니다.
   const ctrl = new AbortController();
-  const timer = window.setTimeout(() => ctrl.abort(), 8000);
+  const timer = window.setTimeout(() => ctrl.abort(), 26000);
   try {
     const res = await fetch(`${workerUrl.replace(/\/$/, "")}/ask`, {
       method: "POST",

@@ -47,6 +47,17 @@ const MAX_HISTORY_TURNS = 6;
 const MAX_HISTORY_LEN = 1000;
 const PROVIDER_TIMEOUT_MS = 12_000;
 
+/**
+ * 텍스트 답변만 받으므로(코드·도구 호출 없음) Claude 의 "생각" 단계는 느리기만 합니다.
+ * 그래도 기본값은 "끄지 않음" — 모델이 이 파라미터를 모르면 400 이 나기 때문입니다.
+ * `CLAUDE_EFFORT`(low·medium·high)를 넣었을 때만 output_config 를 보냅니다.
+ */
+const CLAUDE_EFFORTS = new Set(["low", "medium", "high"]);
+function claudeEffort(env) {
+  const v = String(env?.CLAUDE_EFFORT ?? "").trim().toLowerCase();
+  return CLAUDE_EFFORTS.has(v) ? v : "";
+}
+
 /** 워커 인스턴스 내 가벼운 분당 IP 제한 (무료 티어 일일 쿼터 소진 방지) */
 const ipBuckets = new Map();
 
@@ -361,9 +372,11 @@ async function callClaude({ system, user }, env, fetchImpl) {
       },
       body: JSON.stringify({
         model,
-        max_tokens: 1600,
-        // Haiku 4.5 등 effort를 지원하지 않는 모델로 교체하면 이 필드를 보내지 않는다.
-        ...(model === "claude-haiku-5-5" ? { output_config: { effort: "low" } } : {}),
+        // 생각(thinking) 단계 분량도 이 상한에 포함됩니다. effort 를 낮출수록 짧아집니다.
+        max_tokens: 1500,
+        // temperature 는 보내지 않습니다 — Haiku 5.5 는 기본값 외의 값을 400 으로 거절합니다.
+        // effort 는 모델이 지원한다고 확인한 경우(+CLAUDE_EFFORT 설정)에만 보냅니다.
+        ...(claudeEffort(env) ? { output_config: { effort: claudeEffort(env) } } : {}),
         system,
         messages: [{ role: "user", content: user }],
       }),

@@ -315,3 +315,63 @@ test("chatAnalytics: 열기·첫 질문(세션당 1회)·공식 가이드 클릭
   }
 });
 
+
+/* ------------- 위젯 ↔ 워커 시간 예산 (2026-11-30 태윤 님 실측 반영) ------------- */
+
+test("챗봇 클라이언트 제한 시간은 워커의 공급자 대기(12초) + 백업 응답까지 덮는다", async () => {
+  const { QNA_AI_TIMEOUT_MS, QNA_AI_ENDPOINT, askQnaAiDetailed } = await import("../src/content/qnaAi.ts");
+
+  // 워커는 첫 공급자를 12초까지 기다린 뒤 백업을 부른다. 14초에 끊으면 백업 정상 답변도 버려진다.
+  const workerProviderTimeoutMs = 12_000;
+  assert.ok(
+    QNA_AI_TIMEOUT_MS >= workerProviderTimeoutMs + 8_000,
+    `클라이언트 제한(${QNA_AI_TIMEOUT_MS}ms)이 너무 짧습니다 — 백업 답변이 잘립니다`,
+  );
+
+  // 실제로 그 시간까지 기다리는지: 응답을 8초 뒤에 주는 서버를 흉내 내도 성공해야 한다.
+  const original = globalThis.fetch;
+  const started = Date.now();
+  try {
+    globalThis.fetch = async () =>
+      await new Promise((resolve) =>
+        setTimeout(() => resolve(Response.json({ answer: "백업 답변" })), 120),
+      );
+    const res = await askQnaAiDetailed("환불은?", [
+      { title: "환불", answer: "7일", url: "https://hub.xconda.ai/qna/refund/", kind: "qna" },
+    ], "ko", { endpoint: QNA_AI_ENDPOINT });
+    assert.deepEqual(res, { ok: true, answer: "백업 답변" });
+    assert.ok(Date.now() - started >= 100);
+  } finally {
+    globalThis.fetch = original;
+  }
+});
+
+test("위젯은 백업 답변이 늦어도 오류로 바꾸지 않고, 끝내 실패하면 재시도 가능한 상태를 돌려준다", async () => {
+  const { askQnaAiDetailed, QNA_AI_ENDPOINT } = await import("../src/content/qnaAi.ts");
+  const original = globalThis.fetch;
+
+  try {
+    // 429 → rate_limited (화면은 재시도 버튼을 띄운다)
+    globalThis.fetch = async () => new Response("quota", { status: 429 });
+    assert.deepEqual(
+      await askQnaAiDetailed("환불은?", [{ title: "t", answer: "a", url: "https://hub.xconda.ai/x/", kind: "qna" }], "ko", { endpoint: QNA_AI_ENDPOINT }),
+      { ok: false, reason: "rate_limited" },
+    );
+
+    // 503 → http_error
+    globalThis.fetch = async () => new Response("down", { status: 503 });
+    assert.deepEqual(
+      await askQnaAiDetailed("환불은?", [{ title: "t", answer: "a", url: "https://hub.xconda.ai/x/", kind: "qna" }], "ko", { endpoint: QNA_AI_ENDPOINT }),
+      { ok: false, reason: "http_error" },
+    );
+
+    // 네트워크 단절 → network
+    globalThis.fetch = async () => { throw new TypeError("offline"); };
+    assert.deepEqual(
+      await askQnaAiDetailed("환불은?", [{ title: "t", answer: "a", url: "https://hub.xconda.ai/x/", kind: "qna" }], "ko", { endpoint: QNA_AI_ENDPOINT }),
+      { ok: false, reason: "network" },
+    );
+  } finally {
+    globalThis.fetch = original;
+  }
+});

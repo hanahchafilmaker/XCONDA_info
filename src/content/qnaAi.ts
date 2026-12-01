@@ -1,13 +1,23 @@
 /**
  * 허브 Q&A 챗봇이 Cloudflare Worker(qna-bot-worker)를 통해 AI 답변을 받아오는 클라이언트.
  * ----------------------------------------------------------------------------
- * - 워커 URL이 비어 있거나, 시간 초과(14초)·한도 초과(429)·장애(503) 시
+ * - 워커 URL이 비어 있거나, 시간 초과(26초)·한도 초과(429)·장애(503) 시
  *   구조화된 오류 상태({ ok: false, reason })를 돌려줘 채팅 화면이 복구 버튼
  *   (다시 시도 · 관련 가이드 보기)을 표시할 수 있게 합니다.
  * - 후속 대화 맥락 유지를 위해 최근 대화(history, 최대 6턴)를 함께 전달합니다.
  */
 
 export const QNA_AI_ENDPOINT = "https://xconda-qna-bot.wjwn93.workers.dev";
+
+/**
+ * 위젯이 기다리는 최대 시간(ms).
+ *
+ * 예전에는 14초였는데, 워커는 첫 공급자(Claude)를 **최대 12초** 기다린 뒤에야 백업
+ * (Workers AI)을 부릅니다. 백업은 다시 몇 초가 걸리므로, 14초에 끊으면 **백업이 정상으로
+ * 답하고 있어도 위젯은 오류 화면**이 됩니다(2026-11-30 실측: 백업 첫 답변 14초).
+ * 워커의 12초 + 백업 응답 시간을 넉넉히 덮도록 26초로 늘렸습니다.
+ */
+export const QNA_AI_TIMEOUT_MS = 26_000;
 
 export interface AiDoc {
   title: string;
@@ -64,7 +74,7 @@ export async function askQnaAiDetailed(
   if (!base || docs.length === 0) return { ok: false, reason: "no_endpoint" };
 
   const ctrl = new AbortController();
-  const timeoutMs = options.timeoutMs ?? 14_000;
+  const timeoutMs = options.timeoutMs ?? QNA_AI_TIMEOUT_MS;
   const timer = setTimeout(() => ctrl.abort(), timeoutMs);
   const safeHistory = (options.history ?? [])
     .filter((t) => (t.role === "user" || t.role === "assistant") && t.content.trim())
