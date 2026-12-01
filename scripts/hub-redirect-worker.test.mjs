@@ -152,6 +152,21 @@ test("Worker 의 새 주소는 영어 허브 스위치와 같다", () => {
   }
 });
 
+test("wrangler.toml — MODE 가 on 이면 KV 바인딩이 선언돼 있어야 한다", () => {
+  // 2026-12-01 사고: 태윤 님이 대시보드로 M until KV 를 붙였는데, wrangler.toml 에
+  // [[kv_namespaces]] 선언이 없어서 다음 wrangler 배포 때 바인딩이 사라질 수 있었습니다.
+  // 대시보드에만 있는 설정은 파일로 배포하면 없어집니다.
+  const mode = /^MODE\s*=\s*"([^"]*)"/m.exec(wrangler)?.[1];
+  if (mode === "on") {
+    assert.match(
+      wrangler,
+      /binding\s*=\s*"QNA_STATE"/,
+      'MODE 를 "on" 으로 커밋했으면 [[kv_namespaces]] binding = "QNA_STATE" 도 같이 있어야 합니다. '
+      + "없으면 wrangler 배포 때 바인딩이 사라져 301 무한 반복 위험이 되살아납니다."
+    );
+  }
+});
+
 test("wrangler.toml — 영어 폴더에만 걸고, 비밀값은 적지 않는다", () => {
   const patterns = [...wrangler.matchAll(/pattern\s*=\s*"([^"]+)"/g)].map((m) => m[1]).sort();
   assert.deepEqual(patterns, ["hub.xconda.ai/en", "hub.xconda.ai/en/*"], "한국어·일본어·중국어·자산까지 Worker 를 거치게 하지 않습니다");

@@ -19,7 +19,17 @@ routes = [
 ]
 
 [vars]
-# observe → (npm run redirect:check 전부 ✅) → on.  되돌리기: off
-MODE = "observe"
+# 2026-12-01 태윤 님이 대시보드에서 MODE=on 으로 배포 완료 (3·4번 확인 정상).
+# 이 파일이 observe 인 채로 두면 다음 배포 때 301 이 꺼집니다 — 그래서 맞춰 둡니다.
+# 되돌리기: "off"
+MODE = "on"
 # 프록시가 x-hub-origin-key 를 붙일 수 없을 때만: "www.xconda.ai"
 BYPASS_FORWARDED_HOSTS = ""
+
+# 프록시가 키를 빠뜨린 요청이 301 로 되돌아가 무한 반복되는 것을 막는 기록.
+# 이 바인딩이 없으면 worker.js 는 검사를 건너뜁니다(대시보드에서 붙였어도
+# wrangler 로 배포하면 이 선언이 없어서 사라집니다).
+# id 는 양쪽 Worker 가 같은 KV 네임스페이스를 봅니다.
+[[kv_namespaces]]
+binding = "QNA_STATE"
+id = "dc29279a4f144b40b7bd75ed84815ffd"
