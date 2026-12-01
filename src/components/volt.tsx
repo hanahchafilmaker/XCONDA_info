@@ -276,7 +276,10 @@ export function XcondaAiAvatar({
 /**
  * 헤더·푸터 로고 — **대표가 준 워드마크 이미지를 그대로** 씁니다(글자 모양·자간·비율 유지).
  *
- * 원본 `xconda-wordmark-official.png` 은 투명 배경의 **흰색** 워드마크라 흰 헤더에서
+ * 2026-12-01 대표님 로고 교체본으로 파일을 바꿨습니다(원본 도안 크게 수정: `xconda-wordmark-official.png`
+ * 1486×314, 2026-11-30 이전 268×64 판과 도안이 다름 — 마크·글자 비율 변경).
+ *
+ * `xconda-wordmark-official.png` 은 투명 배경의 **흰색** 워드마크라 흰 헤더에서
  * "conda" 가 사라집니다. 그래서 같은 원본에서 글자 획만 잉크색(#0B0B0B)으로 바꾼
  * `xconda-wordmark-ink.png` 를 화면용으로 함께 두었습니다 — 옐로 마크·글자 모양·비율은
  * 원본과 1:1 로 같고, 밝은 배경에서 읽히도록 색만 바꾼 것입니다.
@@ -287,6 +290,8 @@ export function XcondaAiAvatar({
 export function Logo({ className, href = "#top", tone = "ink" }: { className?: string; href?: string; tone?: "ink" | "light" }) {
   const src = siteAssetUrl("assets/img/logo/xconda-wordmark-ink.png");
   const srcLight = siteAssetUrl("assets/img/logo/xconda-wordmark-official.png");
+  // 표기 크기는 그대로 268×64 로 두고 내부 해상도만 1486×314(약 5.5배)로 올렸습니다 —
+  // 고해상도 화면에서도 글자 획이 뭉개지지 않고, 레이아웃은 이전과 똑같습니다.
   return (
     <a
       href={href}
