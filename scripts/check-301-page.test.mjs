@@ -53,9 +53,11 @@ test("이미 301 이면 → 되돌리는 방법을 안내", () => {
 });
 
 test("①②만 해도 판정하고, paste 로 확정할 수 있다", () => {
+  // ①② 만 했을 때: "켜도 된다"고 단정하지 않고, 프록시 우회 확인을 남겨 둡니다.
   const partial = verdict({ en: "open", hub: "ok" });
-  assert.match(partial.cls, /\bmid\b/);
-  assert.match(partial.text, /3단계까지/);
+  assert.match(partial.cls, /\bmid\b/, "확인 안 한 항목이 있으면 확정하면 안 됩니다");
+  assert.doesNotMatch(partial.cls, /\bgo\b/);
+  assert.match(partial.text, /프록시|4단계/);
 
   const full = verdict({ en: "open", hub: "ok", proxy: "yes", paste: "HTTP/2 200\nx-hub-redirect: observe; would=301; xfh=-" });
   assert.match(full.cls, /\bgo\b/);

@@ -45,7 +45,7 @@
 <body>
 <main>
   <h1>허브 301 — 지금 켜도 되는지 확인</h1>
-  <p class="sub">아래 3단계면 끝납니다. 설치도, 터미널도 필요 없습니다.</p>
+  <p class="sub">아래 4단계면 끝납니다. 설치도, 터미널도 필요 없습니다.</p>
 
   <!-- 검사 1 -->
   <div class="card">
@@ -104,7 +104,9 @@
     <pre id="hdr">찾을 것 ①  x-hub-redirect: observe; would=301; xfh=…
 찾을 것 ②  HTTP 상태 코드가 200 인지 301 인지</pre>
     <p class="note">
-      찾았으면 결과를 붙여넣어 주세요. <span class="mono">xfh=</span> 값이 프록시를 구분하는 표식입니다.
+      찾았으면 결과를 붙여넣어 주세요. <span class="mono">xfh=</span> 값은 프록시를 구분하는 표식인데,
+      <b>브라우저에서 직접 열면 <span class="mono">xfh=-</span> 가 정상</b>입니다. 프록시가 가져올 때만
+      <span class="mono">xfh=www.xconda.ai</span> 가 찍히고, 그 요청은 브라우저에서 안 보입니다.
     </p>
     <textarea id="paste" placeholder="예) HTTP/2 200  /  x-hub-redirect: observe; would=301; xfh=www.xconda.ai"></textarea>
     <div class="inline"><button id="readpaste">결과 해석하기</button></div>
@@ -122,8 +124,13 @@
     <pre>① x-hub-origin-key 헤더 (ORIGIN_KEY 시크릿과 같음)   ← 권장
 ② x-forwarded-host 가 BYPASS_FORWARDED_HOSTS 에 있음  ← 대체</pre>
     <p class="note">
-      확인: <b>F12 → Network</b> 에서 <span class="mono">www.xconda.ai/hub/</span> 를 새로고침한 뒤,
-      <span class="mono">/en/…</span> 요청의 헤더에 <span class="mono">x-hub-origin-key</span> 가 있는지 봅니다.
+      확인: 이 우회는 <b>브라우저 Network에서 안 보입니다</b>(프록시가 원본을 가져오는 요청은 서버 쪽 일이라서요).
+      <b>Cloudflare 대시보드 → Workers &amp; Pages → xconda-hub-en-redirect → Logs(실시간 로그)</b>에서
+      <span class="mono">www.xconda.ai/hub/</span> 를 새로고침한 뒤
+      <span class="mono">bypass:key</span> 또는 <span class="mono">bypass:forwarded-host</span> 가 찍히는지 봅니다.
+      둘 중 하나라도 찍히면 우회 설정이 된 겁니다.
+      <span class="mono">blocked:no-bypass</span> 나 <span class="mono">blocked:key-unverified</span> 가 찍히면 아직 안 된 겁니다.
+      (이 상태에서도 사이트는 안 멈춥니다 — 301 이 안 나갈 뿐입니다.)
     </p>
     <div class="inline">
       <button class="ghost" data-proxy="yes">우회 설정을 확인했어요</button>
@@ -200,6 +207,10 @@
     if (state) {
       if (/^301\b/.test(state)) {
         row("r3","x-hub-redirect: "+state,"301 나가는 중","warn","이미 켜져 있음");
+      } else if (/blocked:no-bypass/.test(state)) {
+        row("r3","x-hub-redirect: "+state,"우회 설정 없음 — 301 안 냄","bad","ORIGIN_KEY 또는 BYPASS_FORWARDED_HOSTS를 먼저 설정하세요");
+      } else if (/blocked:key-unverified/.test(state)) {
+        row("r3","x-hub-redirect: "+state,"프록시가 키를 안 보냄 — 301 안 냄","bad","x-hub-origin-key 헤더 값을 확인하세요");
       } else if (/observe/i.test(state)) {
         row("r3","x-hub-redirect: "+state,"✅ Worker 붙음 · 관찰 모드","ok","");
       } else if (/bypass|pass:/i.test(state)) {
@@ -209,7 +220,7 @@
       }
     }
     if (xfh) {
-      if (xfh === "-") row("r3","xfh 값이 비어 있음","⚠️ 프록시가 헤더를 안 보냄","warn","ORIGIN_KEY 방식으로 판별해야 합니다");
+      if (xfh === "-") row("r3","xfh 값이 비어 있음 (직접 연 요청)","정상","ok","브라우저에서 직접 열면 - 가 정상입니다");
       else row("r3","프록시 호스트: "+xfh,"참고","idle","이 값으로 프록시 요청을 구분합니다");
     } else if (state) {
       row("r3","xfh 값 없음","참고","idle","");
@@ -225,8 +236,8 @@
       if (S.proxy === "yes") {
         row("r4","프록시 요청을 구분할 수 있음","✅ 통과","ok","x-hub-origin-key 또는 BYPASS_FORWARDED_HOSTS");
       } else {
-        row("r4","프록시 요청을 구분하지 못함","❌ 켜면 무한 반복","bad",
-            "MODE=on 이면 /hub/ → /en/ → /hub/ 로 멈춥니다");
+        row("r4","프록시 요청을 구분하지 못함","❌ 켜면 안 됨","bad",
+            "MODE=on 전에 우회 설정이 필요합니다 — 없으면 리다이렉트가 안 되고, 프록시가 표식을 안 보내면 무한 반복이 됩니다");
       }
       verdictUpdate();
     });
@@ -243,10 +254,20 @@
     if (S.proxy === "no") {
       v.className="verdict show stop";
       v.innerHTML = "아직 켜지 마세요 — 프록시 우회 설정이 없습니다." +
-        "<small>이 상태로 MODE=on 을 켜면 <b>/hub/ → /en/ → /hub/</b> 무한 반복으로 영어 허브가 멈춥니다.<br>" +
+        "<small>이 상태로 MODE=on 을 켜면 리다이렉트가 안 되거나(우회 미설정) 무한 반복이 됩니다(프록시 표식 없음).<br>" +
         "→ Worker 의 <b>ORIGIN_KEY</b> 시크릿을 정하거나, Variables 에 " +
         "<b>BYPASS_FORWARDED_HOSTS</b> = <span class=\"mono\">www.xconda.ai</span> 를 넣고 배포하세요.<br>" +
         "→ 그 뒤 4단계를 다시 확인해 주세요. (지금은 observe 라 안전합니다)</small>";
+      return;
+    }
+    // 붙여넣은 Worker 표식이 blocked 면 — 우회 설정이 안 된 상태라 켜도 301 이 안 나간다.
+    var blocked = p && p.state && /blocked:/.test(p.state);
+    if (blocked) {
+      v.className="verdict show stop";
+      v.innerHTML = "아직 켜지 마세요 — 우회 설정부터 하세요." +
+        "<small>Worker가 301을 내지 않고 있습니다 (<b>" + p.state + "</b>).<br>" +
+        "지금은 사이트가 안전하지만 리다이렉트도 안 됩니다.<br>" +
+        "→ <b>ORIGIN_KEY</b> 시크릿을 정하거나 Variables에 <b>BYPASS_FORWARDED_HOSTS</b>를 넣고 배포한 뒤 다시 확인해 주세요.</small>";
       return;
     }
     var looping = S.hub === "loop";
@@ -269,19 +290,29 @@
       return;
     }
     if (!p) {
+      if (S.proxy === "yes") {
+        v.className="verdict show go";
+        v.innerHTML = "켜도 되는 상태입니다." +
+          "<small>영어 주소가 그대로 열리고 제품 사이트도 정상이며, 프록시 우회까지 확인됐습니다.<br>" +
+          "3단계 붙여넣기는 선택입니다 — <b>x-hub-redirect: observe</b> 까지 확인하면 더 확실합니다.<br>" +
+          "→ Worker → Settings → Variables 에서 <b>MODE</b> 를 <b>observe</b> 에서 <b>on</b> 으로 바꾸고 <b>Deploy</b> 하세요.<br>" +
+          "→ 그 뒤 시크릿 창에서 <span class=\"mono\">hub.xconda.ai/en/</span> 을 열어 새 주소로 넘어가면 완료입니다.</small>";
+        return;
+      }
       v.className="verdict show mid";
-      v.innerHTML = "①② 는 통과했습니다. 3단계까지 하면 확정할 수 있습니다." +
-        "<small>/en/ 이 그대로 열리고 /hub/ 도 정상이면, 대개 켜도 됩니다.<br>" +
-        "다만 x-hub-redirect 가 <b>observe</b> 인지 한 번만 확인해 주세요 — Worker 가 실제로 붙었다는 증거입니다.</small>";
+      v.innerHTML = "한 가지만 더 확인하면 됩니다 — 4단계(프록시 우회)." +
+        "<small>영어 주소도 그대로 열리고 제품 사이트도 살아 있습니다.<br>" +
+        "마지막으로 프록시 요청을 구분할 수 있는지 확인해야 합니다. " +
+        "이게 없으면 MODE=on 순간 리다이렉트가 안 되거나 무한 반복이 됩니다.</small>";
       return;
     }
     // paste 까지 있음
-    var workerOk = !!(p.state && /observe/i.test(p.state));
+    var workerOk = !!(p.state && /observe/i.test(p.state) && !/blocked:/.test(p.state));
     if (workerOk && S.proxy === "yes") {
       v.className="verdict show go";
       v.innerHTML = "켜도 되는 상태입니다." +
         "<small>Worker 가 <b>observe</b> 로 붙어 있고, 제품 사이트도 정상입니다.<br>" +
-        "→ Worker → Settings → Variables 에서 <b>MODE</b> 를 <b>off</b> 에서 <b>on</b> 으로 바꾸고 <b>Deploy</b> 하세요.<br>" +
+        "→ Worker → Settings → Variables 에서 <b>MODE</b> 를 <b>observe</b> 에서 <b>on</b> 으로 바꾸고 <b>Deploy</b> 하세요.<br>" +
         "→ 그 뒤 시크릿 창에서 <span class=\"mono\">hub.xconda.ai/en/</span> 을 열어 새 주소로 넘어가면 완료입니다.</small>";
       return;
     }
@@ -294,7 +325,7 @@
       v.innerHTML = "한 가지만 더 확인하면 됩니다 — 4단계(프록시 우회)." +
         "<small>Worker 는 <b>observe</b> 로 정상이고 제품 사이트도 살아 있습니다.<br>" +
         "마지막으로 프록시 요청을 구분할 수 있는지 확인해야 합니다. " +
-        "이게 없으면 MODE=on 순간 무한 반복이 됩니다.</small>";
+        "이게 없으면 MODE=on 순간 리다이렉트가 안 되거나 무한 반복이 됩니다.</small>";
     }
   }
 
