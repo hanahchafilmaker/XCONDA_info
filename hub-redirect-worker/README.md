@@ -55,3 +55,28 @@ node --test scripts/check-301-sh.test.mjs
 ```
 
 브라우저만으로 확인: `check-301.html` (터미널 불필요)
+
+## KV 바인딩이 파일에 없는 이유 (2026-12-01)
+
+`wrangler.toml` 의 `[[kv_namespaces]]` 는 **주석 처리**되어 있습니다. 실수가 아니라 의도입니다.
+
+- 이 Worker 는 **계정 `a38a2345…`** (존 `xconda.ai`) 에 있습니다.
+- `dc29279a…` 는 **다른 계정 `5f880e91…`** (`xconda-qna-bot` 이 있는 곳)의 KV 입니다.
+- KV 네임스페이스는 **계정을 넘을 수 없습니다.** 그 id 를 적으면 배포가 실패합니다.
+
+지금은 태윤 님이 **대시보드에서** `QNA_STATE` 를 붙여 둔 상태로 동작합니다.
+
+### ⚠️ `wrangler deploy` 를 쓰기 전에
+
+대시보드에만 있는 바인딩은 `wrangler deploy` 때 **사라집니다.** 그러면 `worker.js` 의
+KV 검사가 꺼지고(바인딩 없으면 건너뜀) **301 무한 반복 위험이 되살아납니다.**
+
+둘 중 하나를 먼저 하세요.
+
+| 선택 | 방법 |
+|---|---|
+| (a) KV 를 이 계정에 만든다 | `npx wrangler kv namespace create QNA_STATE` → 나온 id 를 `wrangler.toml` 에 넣고 주석 해제 |
+| (b) 대시보드 배포만 쓴다 | `wrangler deploy` 를 쓰지 않는다 |
+
+`scripts/hub-redirect-worker.test.mjs` 가 이 상태를 지킵니다 — 선언이 없으면
+위 설명이 주석으로 남아 있는지 검사하고, 다른 계정의 KV id 가 들어오면 실패합니다.

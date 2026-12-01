@@ -152,19 +152,42 @@ test("Worker 의 새 주소는 영어 허브 스위치와 같다", () => {
   }
 });
 
-test("wrangler.toml — MODE 가 on 이면 KV 바인딩이 선언돼 있어야 한다", () => {
-  // 2026-12-01 사고: 태윤 님이 대시보드로 M until KV 를 붙였는데, wrangler.toml 에
-  // [[kv_namespaces]] 선언이 없어서 다음 wrangler 배포 때 바인딩이 사라질 수 있었습니다.
-  // 대시보드에만 있는 설정은 파일로 배포하면 없어집니다.
-  const mode = /^MODE\s*=\s*"([^"]*)"/m.exec(wrangler)?.[1];
-  if (mode === "on") {
-    assert.match(
-      wrangler,
-      /binding\s*=\s*"QNA_STATE"/,
-      'MODE 를 "on" 으로 커밋했으면 [[kv_namespaces]] binding = "QNA_STATE" 도 같이 있어야 합니다. '
-      + "없으면 wrangler 배포 때 바인딩이 사라져 301 무한 반복 위험이 되살아납니다."
-    );
+test("wrangler.toml — MODE=on 이면 KV 바인딩 선언 여부를 '주석이 아닌 줄'로 판정한다", () => {
+  // 2026-12-01 사고: 대시보드에만 있던 QNA_STATE 를 파일에도 적으려다 **다른 계정의**
+  // KV id(dc29279a…)를 넣었습니다. 이 Worker 는 a38a2345 계정이라 배포가 실패했고,
+  // 되돌린 뒤로는 선언 없이 주석으로 경고만 남깁니다.
+  //
+  // 함정: 첫 버전 테스트는 주석 안의 `binding = "QNA_STATE"` 문자열까지 통과시켰습니다.
+  // 그래서 **주석을 제외한 실제 선언**만 봅니다.
+  const code = wrangler
+    .split("\n")
+    .filter((line) => !/^\s*#/.test(line))
+    .join("\n");
+
+  const declaresKv = /^\s*\[\[kv_namespaces\]\]/m.test(code) && /^\s*binding\s*=\s*"QNA_STATE"/m.test(code);
+  if (declaresKv) {
+    // 선언했으면 id 가 실제 값이어야 합니다(자리표시자 금지).
+    const id = /^\s*id\s*=\s*"([^"]*)"/m.exec(code)?.[1] ?? "";
+    assert.match(id, /^[0-9a-f]{32}$/, `QNA_STATE 의 id 가 올바른 KV id 가 아닙니다: "${id}"`);
+  } else {
+    // 선언하지 않았다면, 이 Worker 는 **대시보드 배포에 의존**합니다.
+    // 그 사실과 위험이 주석에 남아 있어야 합니다(같은 블록 안에서 확인).
+    const guard = wrangler.match(/QNA_STATE KV 바인딩[\s\S]*$/)?.[0] ?? "";
+    assert.ok(guard, "QNA_STATE 선언이 없으면 그 이유를 설명하는 주석 블록이 있어야 합니다");
+    assert.match(guard, /대시보드에만 있는 바인딩은 사라집니다/,
+      "대시보드 바인딩이 배포 때 사라진다는 경고가 주석 블록에 있어야 합니다");
+    assert.match(guard, /무한 반복/,
+      "선언이 없을 때의 위험(301 무한 반복)이 주석 블록에 있어야 합니다");
+    assert.match(guard, /wrangler kv namespace create QNA_STATE/,
+      "이 계정에서 KV 를 만드는 방법이 적혀 있어야 합니다");
   }
+
+  // 어느 쪽이든, 다른 계정의 KV id 를 이 파일에 적으면 안 됩니다.
+  assert.doesNotMatch(
+    code,
+    /dc29279a4f144b40b7bd75ed84815ffd/,
+    "dc29279a… 는 5f880e91 계정의 KV 입니다. 이 Worker(a38a2345)에서는 배포가 실패합니다"
+  );
 });
 
 test("wrangler.toml — 영어 폴더에만 걸고, 비밀값은 적지 않는다", () => {
