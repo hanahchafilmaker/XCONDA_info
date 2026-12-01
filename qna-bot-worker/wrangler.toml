@@ -34,9 +34,12 @@ PROVIDER_ORDER = "claude,workers-ai"
 
 # 공급자별 기본 모델 (필요할 때만 변경)
 CLAUDE_MODEL = "claude-haiku-5-5"
-# Claude 응답 속도/비용 조절. 비워 두면 "effort" 파라미터를 아예 보내지 않습니다(가장 안전).
-# 모델이 effort 를 지원하는 것을 확인한 뒤에만 "low" 를 넣으세요 — 지원하지 않는 모델은 400 을 돌려줍니다.
-CLAUDE_EFFORT = ""
+# Claude 응답 속도/비용 조절 (output_config.effort).
+# 2026-12-01 확인: claude-haiku-5-5 는 low·medium·high·xhigh·max 5단계를 지원하고, **생략 시 medium**.
+# 즉 그동안 비워 둔 상태도 medium 으로 동작해 첫 응답이 느렸습니다(12초 대기를 자주 초과 → 백업으로).
+# 저지연이 목표인 챗봇이므로 low 로 낮춰 Claude 가 먼저 답할 확률을 높입니다.
+# (품질이 부족하면 medium 으로 올리세요. 되돌리려면 이 줄을 "" 로 비우면 됩니다.)
+CLAUDE_EFFORT = "low"
 GEMINI_MODEL = "gemini-2.5-flash"
 GROQ_MODEL = "openai/gpt-oss-120b"
 CF_AI_MODEL = "@cf/meta/llama-3.3-70b-instruct-fp8-fast"

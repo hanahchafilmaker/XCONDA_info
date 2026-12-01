@@ -66,7 +66,8 @@ Secret(`ANTHROPIC_API_KEY`)을 등록하면 `providers`에 `claude`가 뜨고, �
 | 하루 전체 최대 질문 수 | 500건 | `DAILY_LIMIT` | KV 바인딩이 있을 때만 적용 |
 | IP 하나당 하루 최대 질문 수 | 50건 | `DAILY_LIMIT_PER_IP` | KV 바인딩이 있을 때만 적용 |
 | 답변 최대 토큰 | 1500 (Claude) / 700 (백업 공급자) | 코드 고정 (`max_tokens`) | 비용 상한용. Claude 는 생각 단계 분량이 포함되어 여유를 둠 |
-| Claude 생각 단계(effort) | 미설정 | `CLAUDE_EFFORT` (`low`/`medium`/`high`) | 비워 두면 **effort 파라미터를 보내지 않습니다** — 모델이 지원하지 않으면 400 이 나기 때문입니다. 응답이 느릴 때만 `low` 를 넣으세요 |
+| 공급자 대기 | Claude 12초 / 백업 20초 | 코드 고정 (`PROVIDER_TIMEOUT_MS` · `BACKUP_TIMEOUT_MS`) | 워커 `/health` 가 아니라 위젯 `QNA_AI_TIMEOUT_MS`(32초)와 함께 봅니다 |
+| Claude 생각 단계(effort) | `low` | `CLAUDE_EFFORT` (`low`/`medium`/`high`/`xhigh`/`max`) | 2026-12-01 확인: Haiku 5.5 는 없는 값이 아니라 5단계를 모두 지원하고, **생략하면 medium** 입니다. 챗봇은 저지연이 목표라 `low` 로 둡니다 |
 
 - **초과 시 동작:** Worker가 503(`daily_limit` / `rate_limited`)을 돌려주고, 챗봇은 AI 칸을 지운 채 지금처럼 허브 글 검색 답변만 보여 줍니다.
 - **초기화:** 일일 상한은 UTC 날짜 기준이라 매일 UTC 0시 = 한국 오전 9시에 초기화됩니다.
@@ -178,10 +179,21 @@ export async function askXcondaBot(
 위젯에서 `/ask`를 찾을 수 없으면 아래처럼 공개 문서로 운영 Worker를 **한 번** 직접 호출해 응답 헤더 `cf-ray`와 JSON `provider`를 확인할 수 있습니다. 실제 모델을 호출하며 API 키는 필요 없습니다.
 
 ```sh
-curl -siS --max-time 30 'https://xconda-qna-bot.wjwn93.workers.dev/ask' \
+curl -siS --max-time 30 'https://xconda-qna-bot.cuberry01.workers.dev/ask' \
   -H 'Content-Type: application/json' \
   --data '{"lang":"ko","question":"가입 시 웰컴 크레딧이 지급되나요?","docs":[{"title":"웰컴 크레딧 지급 일시 중단 안내","answer":"신규 가입 웰컴 크레딧 지급을 일시 중단했습니다.","url":"https://hub.xconda.ai/notice/welcome-credit-pause/"}]}'
 ```
+
+### `/ask` 상태 코드 읽는 법 (403 · 400 · 200)
+
+태윤 님이 확인한 "목록 없으면 403, 있으면 400, 그 외 질문은 200"은 **정상 동작**입니다. 셋 다
+LLM 을 부르기 전에 워커가 직접 돌려주는 값이라, 이 패턴이 보이면 배포와 라우팅은 살아 있다는 뜻입니다.
+
+| 응답 | 의미 | 원인 |
+| --- | --- | --- |
+| **403** `forbidden_origin` | 호출 출처가 허용 목록에 없음 | 브라우저/curl 이 `Origin` 헤더를 보냈는데 `ALLOW_ORIGINS` 에 없음. `curl` 은 기본적으로 `Origin` 을 보내지 않으므로 대개 문제되지 않고, 대신 아래 400 이 납니다 |
+| **400** `empty_docs` | `docs` 배열이 비었거나 유효 문서가 0개 | 검색 결과가 없는 질문이라 참고 문서가 없음 → 위젯은 이 경우 AI 를 부르지 않고 BM25 원문 카드로 폴백합니다 |
+| **200** | 정상 | 문서가 있는 질문. `provider` 가 `claude` 인지 `workers-ai` 인지 확인하세요 |
 
 `httpRequestsAdaptive`의 `edgeResponseStatus: 200`은 백업이 답해도 나옵니다. `originResponseStatus: 0`은 Anthropic 상태 코드가 아닙니다. `/health`에 Claude가 없다면 Claude는 시도하지 않으므로 실패 경고도 없습니다. 이 경고는 배포 **이후**의 요청부터 볼 수 있습니다. 질문·문서·IP·키·원본 오류 본문은 애플리케이션 경고에 넣지 않으며 공개 `/ask` 응답에도 진단 필드를 추가하지 않습니다.
 

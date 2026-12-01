@@ -17,6 +17,20 @@ export const SUPPORT_PHONE_KR = "+82-70-8095-2302";
 const KR_PHONE_RE = /\+82[-\s]?70[-\s]?8095[-\s]?2302/g;
 const KR_EMAIL_RE = /cubeberry@cuberry\.kr/gi;
 
+/**
+ * 한국 시장(ko)용 문의처 카드.
+ *
+ * 2026-12-01 수정: 이전에는 한국어 사용자에게도 원문 요약을 그대로 보여 줬는데, 그 안에
+ * 미국 법인(Cubeberry Co., Ltd, Delaware)의 전화 +1-888-202-1989 와 뉴욕 주소가 함께 들어
+ * 있어서 "문의처"를 물은 한국 사용자가 미국 계정 연락처를 받았습니다(태윤 님 확인).
+ * 한국 시장에서는 한국 고객센터를 먼저, 미국 법인은 Stripe 결제·계약 건에 한해서만 안내합니다.
+ */
+const KOREAN_CONTACT_INQUIRY =
+  "고객센터는 모든 고객에게 한 곳에서 운영합니다. 이메일 cubeberry@cuberry.kr, 전화 +82-70-8095-2302, " +
+  "평일 10:00~17:00(한국시간, 점심 12:00~13:00)입니다. " +
+  "미국 법인(Cubeberry Co., Ltd, Delaware)에서 Stripe 로 결제한 건은 info@cubeberry.ai 로 문의하시면 " +
+  "같은 고객센터에서 처리합니다. 미국 법인에서 구매한 건의 환불도 같은 고객센터로 요청하시면 됩니다.";
+
 const INTERNATIONAL_CONTACT_INQUIRY = {
   en:
     "For international product and account inquiries, email product@cubeberry.ai. " +
@@ -58,12 +72,16 @@ function intlKey(target) {
  */
 export function localizeChatContact(text, target, slug = "") {
   const raw = String(text ?? "");
-  if (!raw || isKoreanTarget(target)) return raw;
 
-  const lang = intlKey(target);
+  // 문의처 카드는 언어(시장)별로 **통째로** 바꿔 끼웁니다 — 부분 치환으로는 미국 법인
+  // 전화·주소가 한국어 답변에 남습니다(2026-12-01 태윤 님 확인).
   if (slug === "contact-inquiry") {
-    return INTERNATIONAL_CONTACT_INQUIRY[lang];
+    if (isKoreanTarget(target)) return KOREAN_CONTACT_INQUIRY;
+    return INTERNATIONAL_CONTACT_INQUIRY[intlKey(target)];
   }
+
+  if (!raw || isKoreanTarget(target)) return raw;
+  const lang = intlKey(target);
 
   let out = raw;
 

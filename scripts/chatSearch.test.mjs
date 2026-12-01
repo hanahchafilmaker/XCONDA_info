@@ -157,11 +157,20 @@ test("build makes a slim chat translation file (Q&A·notice·guide titles and an
 /* ---------------------------------------------------------------------------
  * 국제 사용자 문의처 정리 (src/content/chatContact.js)
  * ------------------------------------------------------------------------- */
-test("chatContact: 한국어(ko)는 한국 고객센터 연락처를 그대로 유지한다", () => {
+test("chatContact: 한국어(ko) 문의처 카드는 한국 고객센터만 보여 주고 미국 법인 연락처는 빼낸다", () => {
   const koContact = snap.rows.find((r) => r.Slug === "contact-inquiry")?.Summary ?? "";
-  assert.equal(localizeChatContact(koContact, "ko", "contact-inquiry"), koContact);
-  assert.ok(koContact.includes(SUPPORT_EMAIL_KR));
-  assert.ok(koContact.includes(SUPPORT_PHONE_KR));
+  const out = localizeChatContact(koContact, "ko", "contact-inquiry");
+
+  // 2026-12-01 태윤 확인: 원문 요약에는 미국 법인(Cubeberry Co., Ltd, Delaware)의 전화
+  // +1-888-202-1989 와 뉴욕 주소가 함께 들어 있어, "문의처"를 물은 한국 사용자가 미국 계정
+  // 연락처를 받았습니다. 한국 시장 카드에서는 그 부분을 걷어냅니다.
+  assert.ok(out.includes(SUPPORT_EMAIL_KR), "한국 고객센터 이메일은 유지");
+  assert.ok(out.includes(SUPPORT_PHONE_KR), "한국 고객센터 전화는 유지");
+  assert.doesNotMatch(out, /\+1-888-202-1989/, "미국 법인 전화는 한국 카드에서 빠져야 합니다");
+  assert.doesNotMatch(out, /276 5th Ave/, "뉴욕 주소는 한국 카드에서 빠져야 합니다");
+
+  // 문서에 없던 연락처를 만들어 넣지는 않아야 합니다.
+  assert.ok(!out.includes("product@cubeberry.ai"), "한국 카드에 글로벌 이메일을 새로 넣지 않습니다");
 });
 
 test("chatContact: EN/JA/ZH 챗봇 답변에는 한국 전화번호(+82-70-8095-2302)와 한국 이메일이 노출되지 않는다", () => {
@@ -318,13 +327,15 @@ test("chatAnalytics: 열기·첫 질문(세션당 1회)·공식 가이드 클릭
 
 /* ------------- 위젯 ↔ 워커 시간 예산 (2026-11-30 태윤 님 실측 반영) ------------- */
 
-test("챗봇 클라이언트 제한 시간은 워커의 공급자 대기(12초) + 백업 응답까지 덮는다", async () => {
+test("챗봇 클라이언트 제한 시간은 워커의 Claude 대기(12초) + 백업 대기(20초)를 덮는다", async () => {
   const { QNA_AI_TIMEOUT_MS, QNA_AI_ENDPOINT, askQnaAiDetailed } = await import("../src/content/qnaAi.ts");
 
-  // 워커는 첫 공급자를 12초까지 기다린 뒤 백업을 부른다. 14초에 끊으면 백업 정상 답변도 버려진다.
+  // 2026-12-01: 워커는 Claude 12초 대기 후 백업을 부르고, 백업 자체에는 시간 제한이 없습니다.
+  // 26초(12+14 실측)는 여유가 없어 백업 정상 답변도 버려졌으므로 32초로 맞췄습니다.
   const workerProviderTimeoutMs = 12_000;
+  const workerBackupTimeoutMs = 20_000;
   assert.ok(
-    QNA_AI_TIMEOUT_MS >= workerProviderTimeoutMs + 8_000,
+    QNA_AI_TIMEOUT_MS >= workerProviderTimeoutMs + workerBackupTimeoutMs,
     `클라이언트 제한(${QNA_AI_TIMEOUT_MS}ms)이 너무 짧습니다 — 백업 답변이 잘립니다`,
   );
 
