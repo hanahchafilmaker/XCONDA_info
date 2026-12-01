@@ -290,8 +290,9 @@ export function XcondaAiAvatar({
 export function Logo({ className, href = "#top", tone = "ink" }: { className?: string; href?: string; tone?: "ink" | "light" }) {
   const src = siteAssetUrl("assets/img/logo/xconda-wordmark-ink.png");
   const srcLight = siteAssetUrl("assets/img/logo/xconda-wordmark-official.png");
-  // 표기 크기는 그대로 268×64 로 두고 내부 해상도만 1486×314(약 5.5배)로 올렸습니다 —
-  // 고해상도 화면에서도 글자 획이 뭉개지지 않고, 레이아웃은 이전과 똑같습니다.
+  // width/height 는 **실제 파일 비율**(1486×314)과 맞춰야 합니다. 화면 크기는 CSS(h-6 sm:h-7)가
+  // 정하고, 이 값은 브라우저가 잡는 가로세로 비율표(로딩 전 자리표시)에 쓰입니다 —
+  // 예전 268×64 를 그대로 두면 비율이 어긋나 글자가 세로로 늘어납니다.
   return (
     <a
       href={href}
@@ -302,8 +303,8 @@ export function Logo({ className, href = "#top", tone = "ink" }: { className?: s
       <img
         src={tone === "light" ? srcLight : src}
         alt="Xconda"
-        width={268}
-        height={64}
+        width={1486}
+        height={314}
         data-brand-wordmark
         className="h-6 w-auto select-none sm:h-7"
         draggable={false}

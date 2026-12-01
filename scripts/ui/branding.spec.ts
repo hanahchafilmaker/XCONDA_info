@@ -100,11 +100,13 @@ test("header and footer show the supplied wordmark artwork", async ({ page }) =>
     const img = logo.locator("img[data-brand-wordmark]");
     await expect(img).toHaveAttribute("src", /assets\/img\/logo\/xconda-wordmark-ink\.png$/);
     await expect(img).toHaveAttribute("alt", "Xconda");
-    // 표기 크기는 268×64 그대로, 파일 해상도만 1486×314 로 올라갔습니다(고해상도 화면 대응).
+    // 파일 자체가 1486×314 이고, img 의 width/height 속성도 같은 비율이어야 글자가 안 찌그러집니다.
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => [el.naturalWidth, el.naturalHeight]))
       .toEqual([1486, 314]);
+    await expect(img).toHaveAttribute("width", "1486");
+    await expect(img).toHaveAttribute("height", "314");
     const box = (await img.boundingBox())!;
-    expect(box.width / box.height).toBeCloseTo(268 / 64, 1);
+    expect(box.width / box.height).toBeCloseTo(1486 / 314, 1);
   }
 });
 
