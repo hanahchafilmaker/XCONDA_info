@@ -388,8 +388,7 @@
         {
           "type": "ul",
           "items": [
-            "Email: cubeberry@cuberry.kr",
-            "Phone: +82-70-8095-2302 (weekdays 10:00-17:00)"
+            "Email: product@cubeberry.ai"
           ]
         },
         {
@@ -1045,8 +1044,7 @@
         {
           "type": "ul",
           "items": [
-            "**Enquiries:** cubeberry@cuberry.kr",
-            "**Phone:** +82-70-8095-2302 (weekdays 10:00-17:00)"
+            "**Enquiries:** product@cubeberry.ai"
           ]
         }
       ]
@@ -1269,8 +1267,7 @@
         {
           "type": "ul",
           "items": [
-            "**Partnerships and enquiries:** cubeberry@cuberry.kr",
-            "**Phone:** +82-70-8095-2302 (weekdays 10:00–17:00)"
+            "**Partnerships and enquiries:** product@cubeberry.ai"
           ]
         },
         {
@@ -1700,8 +1697,7 @@
         {
           "type": "ul",
           "items": [
-            "**Enquiries:** cubeberry@cuberry.kr",
-            "**Phone:** +82-70-8095-2302 (weekdays 10:00-17:00)"
+            "**Enquiries:** product@cubeberry.ai"
           ]
         },
         {
@@ -2099,8 +2095,7 @@
         {
           "type": "ul",
           "items": [
-            "Email: cubeberry@cuberry.kr",
-            "Phone: +82-70-8095-2302 (weekdays 10:00–17:00)"
+            "Email: product@cubeberry.ai"
           ]
         },
         {
@@ -2454,8 +2449,7 @@
         {
           "type": "ul",
           "items": [
-            "Email: cubeberry@cuberry.kr",
-            "Phone: +82-70-8095-2302 (weekdays 10:00–17:00)"
+            "Email: product@cubeberry.ai"
           ]
         },
         {
@@ -2928,8 +2922,7 @@
         {
           "type": "ul",
           "items": [
-            "**Enquiries:** cubeberry@cuberry.kr",
-            "**Phone:** +82-70-8095-2302 (weekdays 10:00-17:00)"
+            "**Enquiries:** product@cubeberry.ai"
           ]
         },
         {
@@ -3295,8 +3288,7 @@
         {
           "type": "ul",
           "items": [
-            "Email: cubeberry@cuberry.kr",
-            "Phone: +82-70-8095-2302 (weekdays 10:00-17:00)"
+            "Email: product@cubeberry.ai"
           ]
         },
         {
@@ -4029,8 +4021,7 @@
         {
           "type": "ul",
           "items": [
-            "Email: cubeberry@cuberry.kr",
-            "Phone: +82-70-8095-2302 (weekdays 10:00–17:00 KST)"
+            "Email: product@cubeberry.ai"
           ]
         },
         {
@@ -4041,7 +4032,7 @@
     },
     "qna/access-edit-delete-data": {
       "title": "How do I view, correct or delete my data?",
-      "summary": "Email cubeberry@cuberry.kr, call +82-70-8095-2302 (weekdays 10:00–17:00 KST), or make the request in your Xconda account settings. After verifying your identity we forward the request to the relevant company and answer within 45 days, at no charge. Requests through an authorised representative are also accepted. The data protection officer is the CEO, Jinseo Lee.",
+      "summary": "Email product@cubeberry.ai, or make the request in your Xconda account settings. After verifying your identity we forward the request to the relevant company and answer within 45 days, at no charge. Requests through an authorised representative are also accepted. The data protection officer is the CEO, Jinseo Lee.",
       "blocks": [
         {
           "type": "h2",
@@ -4059,7 +4050,7 @@
     },
     "qna/before-chargeback": {
       "title": "What should I do before filing a chargeback?",
-      "summary": "Contact cubeberry@cuberry.kr before filing a chargeback — support often resolves the issue faster. Stripe disputes are handled by the US entity and PortOne disputes by the Korean entity. A chargeback found to be unjustified may lead to the account being suspended or terminated under our terms.",
+      "summary": "Contact product@cubeberry.ai before filing a chargeback — support often resolves the issue faster. Stripe disputes are handled by the US entity and PortOne disputes by the Korean entity. A chargeback found to be unjustified may lead to the account being suspended or terminated under our terms.",
       "blocks": [
         {
           "type": "h2",
@@ -4157,7 +4148,7 @@
     },
     "qna/company-business-info": {
       "title": "Which company operates Xconda?",
-      "summary": "Xconda is developed and operated by Cubeberry Co., Ltd. (주식회사 큐브베리). CEO: Jinseo Lee (이진서). Business registration number 480-88-03079; e-commerce registration 2026-광주동구-0289. Address: 2F, 69-12 Chungjang-ro, Dong-gu, Jeonnam-Gwangju 61482, Republic of Korea. Phone +82-70-8095-2302, email cubeberry@cuberry.kr, weekdays 10:00–17:00 KST. Servers run on Amazon Web Services. The registration can be verified on the Korean Fair Trade Commission site (https://www.ftc.go.kr/bizCommPop.do?wrkr_no=4808803079).",
+      "summary": "Xconda is developed and operated by Cubeberry Co., Ltd. (주식회사 큐브베리). CEO: Jinseo Lee (이진서). Business registration number 480-88-03079; e-commerce registration 2026-광주동구-0289. Address: 2F, 69-12 Chungjang-ro, Dong-gu, Jeonnam-Gwangju 61482, Republic of Korea. Phone +82-70-8095-2302, email cubeberry@cuberry.kr, weekdays 10:00–17:00 KST. For English-language product support, email product@cubeberry.ai. Servers run on Amazon Web Services. The registration can be verified on the Korean Fair Trade Commission site (https://www.ftc.go.kr/bizCommPop.do?wrkr_no=4808803079).",
       "blocks": [
         {
           "type": "h2",
@@ -4171,7 +4162,7 @@
     },
     "qna/contact-inquiry": {
       "title": "How do I contact support?",
-      "summary": "Contact channels follow the market. Global and US product inquiries: product@cubeberry.ai. Payments and contracts (US entity, Cubeberry Co., Ltd, Delaware): info@cubeberry.ai or +1-888-202-1989; its New York address is 276 5th Ave, Ste 704-2816, New York, NY 10001. Korea: cubeberry@cuberry.kr or +82-70-8095-2302, weekdays 10:00–17:00 KST (lunch 12:00–13:00). Refunds for purchases made through the US entity go through the same support desk.",
+      "summary": "Contact channels follow the market. Global and US product inquiries: product@cubeberry.ai. Payments and contracts (US entity, Cubeberry Co., Ltd, Delaware): info@cubeberry.ai or +1-888-202-1989; its New York address is 276 5th Ave, Ste 704-2816, New York, NY 10001. For Korean-language support and purchases billed by the Korean entity, see the Korean hub page (https://hub.xconda.ai/qna/contact-inquiry/). Refunds for purchases made through the US entity go through the same support desk.",
       "blocks": [
         {
           "type": "h2",
@@ -4269,7 +4260,7 @@
     },
     "qna/error-support": {
       "title": "What should I do if something goes wrong?",
-      "summary": "Credits charged for a failed generation or a service outage are refunded automatically. For any other error, email cubeberry@cuberry.kr (phone +82-70-8095-2302, weekdays 10:00–17:00 KST). Include your account email, a screenshot of the error and the time it happened so we can look into it quickly.",
+      "summary": "Credits charged for a failed generation or a service outage are refunded automatically. For any other error, email product@cubeberry.ai. Include your account email, a screenshot of the error and the time it happened so we can look into it quickly.",
       "blocks": [
         {
           "type": "h2",
@@ -4407,7 +4398,7 @@
     },
     "qna/how-to-request-refund": {
       "title": "How do I request a refund, and how long does it take?",
-      "summary": "Contact support (cubeberry@cuberry.kr or +82-70-8095-2302, weekdays 10:00–17:00 KST) with your account email, order number, payment date and reason. Requests are reviewed within 2–3 business days, and once approved the charge is reversed to the original payment method; the amount can take 7–14 business days to appear. The same rule applies to a first subscription payment, a renewal, an upgrade and credit packs: a full refund within 7 days if none of the credits from that purchase have been used. Refunds are processed by the company you bought from — the US entity for Stripe payments, the Korean entity for PortOne payments.",
+      "summary": "Contact support (product@cubeberry.ai) with your account email, order number, payment date and reason. Requests are reviewed within 2–3 business days, and once approved the charge is reversed to the original payment method; the amount can take 7–14 business days to appear. The same rule applies to a first subscription payment, a renewal, an upgrade and credit packs: a full refund within 7 days if none of the credits from that purchase have been used. Refunds are processed by the company you bought from — the US entity for Stripe payments, the Korean entity for PortOne payments.",
       "blocks": [
         {
           "type": "h2",
@@ -4537,7 +4528,7 @@
     },
     "qna/payment-failed": {
       "title": "What should I do if a payment fails?",
-      "summary": "Common causes are insufficient balance or limit, an expired card, overseas payments blocked, a wrong billing address or CVV, and the card issuer's fraud prevention. Ask your card issuer whether overseas payments are allowed, then check balance, expiry and billing details. If it still fails, try another payment method or email cubeberry@cuberry.kr. For a payment page that will not open, or for declined authorisations, support will check with the payment provider (Stripe, PortOne and others).",
+      "summary": "Common causes are insufficient balance or limit, an expired card, overseas payments blocked, a wrong billing address or CVV, and the card issuer's fraud prevention. Ask your card issuer whether overseas payments are allowed, then check balance, expiry and billing details. If it still fails, try another payment method or email product@cubeberry.ai. For a payment page that will not open, or for declined authorisations, support will check with the payment provider (Stripe, PortOne and others).",
       "blocks": [
         {
           "type": "h2",

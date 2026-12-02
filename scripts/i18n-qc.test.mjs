@@ -56,6 +56,19 @@ test("연락처가 있으면 통과하고, 숫자는 글자 표기까지 인정�
   assert.deepEqual(r.warnings, []);
 });
 
+test("글로벌 창구로 바뀐 번역은 한국 주소·전화가 없어도 통과한다 (2026-12-02 영어 고객센터 통일)", () => {
+  const ko = new Map([
+    ["qna/a", { title: "문의는 어디로 하나요?", summary: "이메일 cubeberry@cuberry.kr, 전화 +82-70-8095-2302, 10,450원입니다.", category: "" }],
+  ]);
+  const global = { entries: { "qna/a": { title: "Where do I ask?", summary: "Email product@cubeberry.ai. Packs cost 10,450 KRW." } } };
+  assert.deepEqual(qcLanguage("en", global, ko).errors, [], "글로벌 창구로 바꾼 번역을 오류로 잡았습니다");
+
+  // 글로벌 창구도 없고 원문 연락처도 없으면 그대로 오류입니다.
+  const missing = qcLanguage("en", { entries: { "qna/a": { title: "Where do I ask?", summary: "Ask us. Packs cost 10,450 KRW." } } }, ko);
+  assert.ok(missing.errors.some((e) => e.kind === "email-missing"));
+  assert.ok(missing.errors.some((e) => e.kind === "phone-missing"));
+});
+
 test("본문 번역(blocks)의 형식 오류와 한글 잔존을 잡는다", () => {
   const ok = qcLanguage("en", {
     entries: {
