@@ -1098,6 +1098,58 @@ test("llms.txt — 사이트 요약 · 섹션 · 대표 글 링크를 절대 주
   assert.equal(again.files.get("llms.txt"), txt);
 }));
 
+test("영어 허브 llms.txt — 검토된 번역 목록과 사이트맵을 영어 문구로 담는다", () => withSwitchOff(() => {
+  const out = renderSeoSite({ rows: fixtureRows, pages: pagesFixture, template: TEMPLATE, siteUrl: SITE, ogManifest: {}, translations: EN_FIXTURE });
+  const txt = out.files.get("en/llms.txt");
+  assert.ok(txt, "en/llms.txt 가 생성되지 않았습니다");
+  assert.match(txt, /^# Xconda Hub/);
+  assert.match(txt, /^> English answers\.$/m);
+  assert.match(txt, /^## Sections$/m);
+  assert.match(txt, /^## Q&A$/m);
+  // 섹션과 글 링크는 그 언어의 주소(/en/…)로
+  assert.match(txt, /\[Xconda Q&A \(English\)\]\(https:\/\/example\.test\/XCONDA_info\/en\/qna\/\)/);
+  assert.match(txt, /\[How do refunds work\?\]\(https:\/\/example\.test\/XCONDA_info\/en\/qna\/refund-policy\/\)/);
+  // 데이터 신뢰 규칙 — 기준일·출처를 영어로 적고, 출처는 영어 사이트맵
+  assert.match(txt, /^Reference date: \d{4}-\d{2}-\d{2} · Source: https:\/\/example\.test\/XCONDA_info\/en\/sitemap\.xml$/m);
+  assert.match(txt, /not available/);
+  // 한국어 허브 문구가 섞이지 않습니다
+  assert.doesNotMatch(txt, /섹션|기준일|출처/);
+  for (const m of txt.matchAll(/\]\(([^)]+)\)/g)) assert.match(m[1], /^https:\/\/example\.test\//);
+}));
+
+test("영어 허브 llms.txt — 프록시 아래에서는 공개 주소(www.xconda.ai/hub/)로 적는다", () => {
+  const out = renderSeoSite({
+    rows: fixtureRows,
+    pages: pagesFixture,
+    template: TEMPLATE,
+    siteUrl: SITE,
+    ogManifest: {},
+    translations: EN_FIXTURE,
+    localeBases: { en: "https://www.xconda.ai/hub/" },
+  });
+  const txt = out.files.get("en/llms.txt");
+  assert.ok(txt);
+  assert.match(txt, /Source: https:\/\/www\.xconda\.ai\/hub\/sitemap\.xml/);
+  assert.match(txt, /\[How do refunds work\?\]\(https:\/\/www\.xconda\.ai\/hub\/qna\/refund-policy\/\)/);
+  assert.doesNotMatch(txt, /example\.test/);
+});
+
+test("옛 웰컴 크레딧 100 글 주소는 지금의 지급 중단 공지로 보낸다", () => {
+  const slug = "welcome-credit-pause";
+  const row = { ...fixtureRows[0], __type: "notice", Slug: slug, Title: "웰컴 크레딧 지급 일시 중단" };
+  const translations = { en: { entries: { [`notice/${slug}`]: { title: "Welcome credits paused", summary: "New welcome credits are paused." } } } };
+  const { files } = renderSeoSite({ rows: [row], template: TEMPLATE, siteUrl: SITE, translations, localeBases: { en: "https://www.xconda.ai/hub/" } });
+  const ko = files.get("post/xconda-open-100-credits/index.html");
+  assert.ok(ko, "한국어 옛 글 주소 이동 페이지가 없습니다");
+  assert.ok(ko.includes(`0; url=${SITE}notice/${slug}/`), ko);
+  const en = files.get("en/post/xconda-open-100-credits/index.html");
+  assert.ok(en, "영어 옛 글 주소 이동 페이지가 없습니다");
+  assert.ok(en.includes(`0; url=https://www.xconda.ai/hub/notice/${slug}/`), en);
+  assert.match(en, /name="robots" content="noindex"/);
+  assert.doesNotMatch(files.get("sitemap.xml"), /xconda-open-100-credits/);
+  assert.doesNotMatch(files.get("en/sitemap.xml"), /xconda-open-100-credits/);
+});
+
 /* ---------------------------------------------------------------------------
  * 언어별 주소 — 2026-10-25 B
  *   번역이 있는 글만 /en/ 주소를 만들고, ko ↔ en 을 hreflang 으로 묶습니다.
@@ -1169,6 +1221,13 @@ test("번역이 있으면 /en/ 페이지가 만들어지고, ko 쪽과 hreflang 
   assert.match(en, /hreflang="ko" href="https:\/\/example\.test\/XCONDA_info\/qna\/refund-policy\/"/);
   assert.match(en, /hreflang="en" href="https:\/\/example\.test\/XCONDA_info\/en\/qna\/refund-policy\/"/);
   assert.match(en, /How do refunds work\?/);
+  // 구조화 데이터의 사이트 언어도 영어 — 전에는 영어 페이지까지 WebSite inLanguage 가 ko-KR 이었습니다(2026-12-02)
+  const enLd = JSON.parse(en.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  const enSite = enLd["@graph"].find((n) => n["@type"] === "WebSite");
+  assert.equal(enSite.inLanguage, "en");
+  assert.equal(enSite.name, "Xconda Hub");
+  const koLd = JSON.parse(out.files.get("qna/refund-policy/index.html").match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+  assert.equal(koLd["@graph"].find((n) => n["@type"] === "WebSite").inLanguage, "ko-KR");
   // 앱 번들은 영어 페이지에 넣지 않습니다(React 가 정적 번역문을 지우고 한국어 화면을 그리는 것 방지)
   assert.doesNotMatch(en, /assets\/app\.js/);
   // 정적 언어 전환 목록도 영어가 먼저, 한국어가 두 번째입니다(2026-11-15 대표 결정).

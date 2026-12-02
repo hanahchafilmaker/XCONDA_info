@@ -144,6 +144,7 @@ export function skipInSitemap(loc, siteUrl = DEFAULT_SITE_URL, code = "") {
  */
 export const REDIRECTS = {
   "notice/welcome-credits-500/": "notice/welcome-credit-pause/", // 지급 공지 비공개 후에는 현재 정책으로 안내
+  "post/xconda-open-100-credits/": "notice/welcome-credit-pause/", // 옛 '웰컴 크레딧 100' 글 주소 — 현재는 지급 중단 정책으로 안내
   "post/xconda-production-map/": "post/scenario-to-final-video/", // 2026-11-02 중복 글 통합
   "post/flexboard-storyboard-7-steps/": "guide/flexboard-storyboard-guide/", // 2026-11-02 가이드로 통합 (SNS 배포 글)
 };
@@ -1047,6 +1048,48 @@ export function localizedPages({ site, translations = {}, template, pageRecords 
     // 원본 주소(hub.xconda.ai/en/)면 예전처럼 같은 출처의 앱 루트로 넘깁니다.
     const entryHead = appHome ? `${head}${movedHead(homeUrl)}` : `${head}${movedHead(homeUrl)}${entryScript("")}`;
     files.set(`${lang.prefix}index.html`, applyHtmlLang(injectRoot(applyHead(homeTemplate, entryHead), body), lang.htmlLang));
+    // AI 도우미용 안내문 (`en/llms.txt`) — 영어 허브에는 없어서 `/hub/llms.txt` 가 404 였습니다(2026-12-02).
+    // 한국어 llms.txt 와 같은 출처(검토된 번역 항목·사이트맵)로 만들고, 목록·기준일도 같은 규칙을 씁니다.
+    // 지금은 영어만 — 일본어·중국어는 번역 검수가 끝난 뒤 같은 방식으로 붙입니다.
+    if (code === "en") {
+      const llmsSections = [
+        { heading: `${siteNameFor(code)} home`, url: homeUrl, description: homeDescription },
+        ...prefixes.map((prefix) => {
+          const sec = t.sections?.[prefix] ?? {};
+          return {
+            heading: sec.title ?? `${prefix} · ${homeTitle}`,
+            url: localizedUrl(site, code, `${prefix}/`),
+            description: sec.description ?? "",
+          };
+        }),
+      ];
+      const llmsPages = items
+        .filter((i) => !i.record.ended)
+        .map((i) => ({
+          type: i.record.type,
+          title: i.tr.title ?? i.record.title,
+          url: localizedUrl(site, code, `${i.prefix}/${i.record.slug}/`),
+          summary: i.tr.summary ?? i.record.description ?? "",
+        }));
+      const llmsDate = items.reduce((newest, i) => {
+        const date = String(i.record.modified || i.record.date || "");
+        return date > newest ? date : newest;
+      }, "");
+      files.set(
+        `${lang.prefix}llms.txt`,
+        llmsTxt({
+          // 프록시(/hub/) 아래에서는 "… 더 보기" 링크도 공개 주소(www.xconda.ai/hub/sitemap.xml)로 적습니다.
+          siteUrl: moved ? localeBaseUrl(code) : site,
+          title: homeTitle,
+          description: homeDescription,
+          sections: llmsSections,
+          pages: llmsPages,
+          referenceDate: llmsDate,
+          sourceUrl: localizedUrl(site, code, "sitemap.xml"),
+          lang: "en",
+        }),
+      );
+    }
     // 앱의 언어 전환기가 홈에서도 그 언어 주소로 보낼 수 있게 빈 경로를 넣어 둡니다.
     (paths[code] ??= []).unshift("");
     urls.push({ loc: homeUrl, code, section: "" });
