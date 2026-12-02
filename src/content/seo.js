@@ -865,28 +865,27 @@ export function robotsTxt(siteUrl) {
  * 기준일(`referenceDate`)과 출처(`sourceUrl`)를 머리말에 적습니다. 확정되지 않은 숫자는
  * 애초에 넣지 않고, 모르는 값은 0 으로 채우지 않습니다(요금·크레딧은 확정 전까지 대외 문구 금지).
  */
-export function llmsTxt({ siteUrl, title, description, sections = [], pages = [], perSection = 20, referenceDate = "", sourceUrl = "" }) {
+export function llmsTxt({ siteUrl, title, description, sections = [], pages = [], perSection = 20, referenceDate = "", sourceUrl = "", lang = "ko" }) {
   const bySection = new Map();
   for (const p of pages) {
     if (!bySection.has(p.type)) bySection.set(p.type, []);
     bySection.get(p.type).push(p);
   }
-  const LABEL = { guide: "툴 사용법", notice: "공지사항", news: "뉴스", blog: "블로그", faq: "Q&A" };
+  // 언어별 머리말·섹션 이름. 기본값(ko)은 기존 출력과 같아야 합니다 — 한국어 허브 llms.txt 회귀 방지.
+  const TEXT = LLMS_TEXT[lang] ?? LLMS_TEXT.ko;
+  const LABEL = TEXT.labels;
   const ORDER = ["guide", "notice", "news", "blog", "faq"];
   const lines = [`# ${title}`, "", `> ${description}`, ""];
   const meta = [
-    referenceDate ? `기준일: ${referenceDate}` : "",
-    sourceUrl ? `출처: ${sourceUrl}` : "",
+    referenceDate ? `${TEXT.reference}: ${referenceDate}` : "",
+    sourceUrl ? `${TEXT.source}: ${sourceUrl}` : "",
   ].filter(Boolean);
   if (meta.length) {
     lines.push(meta.join(" · "));
-    lines.push(
-      "이 파일의 목록은 위 기준일 빌드 결과입니다. 목록에 없는 글도 사이트맵에 있을 수 있고, 숫자·요금·크레딧처럼 바뀌는 값은 각 글의 본문과 요금 페이지가 기준입니다 — 확인할 수 없는 값은 0 이 아니라 \"확인 불가\" 로 다루세요.",
-      "",
-    );
+    lines.push(TEXT.note, "");
   }
   if (sections.length) {
-    lines.push("## 섹션", "");
+    lines.push(`## ${TEXT.sectionHeading}`, "");
     for (const s of sections) {
       lines.push(`- [${s.heading}](${s.url})${s.description ? `: ${s.description}` : ""}`);
     }
@@ -902,11 +901,31 @@ export function llmsTxt({ siteUrl, title, description, sections = [], pages = []
       const desc = full.length > 160 ? `${full.slice(0, 158).trimEnd()}…` : full;
       lines.push(`- [${p.title}](${p.url})${desc ? `: ${desc}` : ""}`);
     }
-    if (items.length > perSection) lines.push(`- … 외 ${items.length - perSection}건은 ${absoluteUrl(siteUrl, "sitemap.xml")} 참고`);
+    if (items.length > perSection) lines.push(TEXT.more(items.length - perSection, absoluteUrl(siteUrl, "sitemap.xml")));
     lines.push("");
   }
   return `${lines.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd()}\n`;
 }
+
+/** llms.txt 문구 — 언어별. `ko` 는 기존 한국어 허브 출력을 그대로 유지합니다. */
+const LLMS_TEXT = {
+  ko: {
+    labels: { guide: "툴 사용법", notice: "공지사항", news: "뉴스", blog: "블로그", faq: "Q&A" },
+    sectionHeading: "섹션",
+    reference: "기준일",
+    source: "출처",
+    note: "이 파일의 목록은 위 기준일 빌드 결과입니다. 목록에 없는 글도 사이트맵에 있을 수 있고, 숫자·요금·크레딧처럼 바뀌는 값은 각 글의 본문과 요금 페이지가 기준입니다 — 확인할 수 없는 값은 0 이 아니라 \"확인 불가\" 로 다루세요.",
+    more: (count, url) => `- … 외 ${count}건은 ${url} 참고`,
+  },
+  en: {
+    labels: { guide: "Guides", notice: "Notices", news: "News", blog: "Blog", faq: "Q&A" },
+    sectionHeading: "Sections",
+    reference: "Reference date",
+    source: "Source",
+    note: "The list below is the build as of the reference date. A post not listed here may still be in the sitemap, and values that change — numbers, prices, credits — follow each article and the pricing page. Treat anything you cannot confirm as \"not available\", not 0.",
+    more: (count, url) => `- … ${count} more: see ${url}`,
+  },
+};
 
 export function escapeHtml(value) {
   return String(value ?? "")
@@ -1034,7 +1053,9 @@ export function siteJsonLd(siteUrl = DEFAULT_SITE_URL, lang = "ko") {
       url: site,
       name: siteNameFor(lang),
       publisher: { "@id": ORG_ID },
-      inLanguage: "ko-KR",
+      // 페이지 언어를 그대로 선언합니다 — 영어·일본어·중국어 페이지가 계속 "ko-KR" 로 나가던 문제 수정(2026-12-02).
+      // 한국어(기본) 표기는 기존과 같게 "ko-KR" 을 유지합니다.
+      inLanguage: langByCode(lang) && lang !== "ko" ? langByCode(lang).hreflang : "ko-KR",
     },
   ];
 }
