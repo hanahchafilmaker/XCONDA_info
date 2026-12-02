@@ -86,6 +86,11 @@ export function hubAssetUrl(src: string | undefined, base?: string, pathname?: s
 /** `assets/i18n-paths.json` 을 지금 주소에서 읽히는 절대 경로로 풀어 줍니다. */
 export function i18nPathsUrl(pathname?: string): string;
 export function hubBaseFromPathname(pathname: string): string;
+/**
+ * 언어 접두사 별칭(`/ko/…` · `/kr/…` · `/hub/<코드>/…`)이 가리킬 실제 허브 주소.
+ * 별칭이 아니면 null. 404.html 에 인라인되므로 본문은 자기완결 · ES5 이어야 합니다.
+ */
+export function langAliasTarget(pathname: string, hubOrigin?: string, basePath?: string): string | null;
 /** 주소가 가리키는 번역 언어(`/en/` · `/hub/zh/`) — 없으면 null */
 export function pathLanguage(pathname: string): "en" | "ja" | "zh-CN" | null;
 export function absoluteUrl(siteUrl: string, relativePath?: string): string;
