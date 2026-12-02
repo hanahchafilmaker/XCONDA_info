@@ -105,7 +105,7 @@
       "no": 84,
       "title": "워크스페이스는 뭐예요?",
       "slug": "workspace-overview",
-      "seoDescription": "XCONDA 워크스페이스는 11월 17일 오후 베타로 열린 팀 공간으로 조직, 프로젝트, 공유 예산을 관리합니다. 가이드 No.25도 제공됩니다.",
+      "seoDescription": "Xconda 워크스페이스는 11월 17일 오후 베타로 열린 팀 공간으로 조직, 프로젝트, 공유 예산을 관리합니다. 가이드 No.25도 제공됩니다.",
       "category": "가입·요금·크레딧",
       "priority": 2,
       "status": "초안 완료",
@@ -118,16 +118,16 @@
       "internalNote": "요청: 큐브베리원 (2026-11-17 오후 9:03)",
       "translations": {
         "en": {
-          "title": "What is the XCONDA Workspace and which guide covers it?",
-          "summary": "The XCONDA Workspace is a new team area that opened in beta on the afternoon of 11/17. It manages organizations, projects and shared budgets, and guide No.25 is available for setup."
+          "title": "What is the Xconda Workspace and which guide covers it?",
+          "summary": "The Xconda Workspace is a new team area that opened in beta on the afternoon of 11/17. It manages organizations, projects and shared budgets, and guide No.25 is available for setup."
         },
         "ja": {
-          "title": "XCONDAワークスペースとは何ですか？",
-          "summary": "XCONDAワークスペースは11/17午後にベータ公開された新しいチーム空間です。組織、プロジェクト、共有予算を管理し、設定用のガイドNo.25も用意されています。"
+          "title": "Xcondaワークスペースとは何ですか？",
+          "summary": "Xcondaワークスペースは11/17午後にベータ公開された新しいチーム空間です。組織、プロジェクト、共有予算を管理し、設定用のガイドNo.25も用意されています。"
         },
         "zh": {
-          "title": "什么是 XCONDA 工作区？",
-          "summary": "XCONDA 工作区是 11/17 下午开启测试的新团队空间，可管理组织、项目与共享预算，并提供指南 No.25 帮助完成初始设置。"
+          "title": "什么是 Xconda 工作区？",
+          "summary": "Xconda 工作区是 11/17 下午开启测试的新团队空间，可管理组织、项目与共享预算，并提供指南 No.25 帮助完成初始设置。"
         }
       }
     },
@@ -260,7 +260,7 @@
       "no": 89,
       "title": "크레딧은 점수예요?",
       "slug": "credits-are-tokens-not-points",
-      "seoDescription": "XCONDA 크레딧은 점수가 아니라 서비스에서 사용하는 토큰입니다.",
+      "seoDescription": "Xconda 크레딧은 점수가 아니라 서비스에서 사용하는 토큰입니다.",
       "category": "가입·요금·크레딧",
       "priority": 2,
       "status": "초안 완료",
@@ -273,16 +273,16 @@
       "internalNote": "요청: 큐브베리원 (2026-11-17 오후 9:03)",
       "translations": {
         "en": {
-          "title": "Are XCONDA credits points or service tokens?",
-          "summary": "No. XCONDA credits are service tokens used inside the platform, not score points. They are spent when a tool or model runs and the cost is shown before generation, so they are not a loyalty or ranking score."
+          "title": "Are Xconda credits points or service tokens?",
+          "summary": "No. Xconda credits are service tokens used inside the platform, not score points. They are spent when a tool or model runs and the cost is shown before generation, so they are not a loyalty or ranking score."
         },
         "ja": {
-          "title": "XCONDAクレジットは点数ですか？",
-          "summary": "いいえ。XCONDAクレジットはサービス内で使うトークンであり、点数ではありません。ツールやモデルの実行時に消費され、生成前に必要量が表示されます。ランキングや評価点ではありません。"
+          "title": "Xcondaクレジットは点数ですか？",
+          "summary": "いいえ。Xcondaクレジットはサービス内で使うトークンであり、点数ではありません。ツールやモデルの実行時に消費され、生成前に必要量が表示されます。ランキングや評価点ではありません。"
         },
         "zh": {
-          "title": "XCONDA 额度是积分吗？",
-          "summary": "不是。XCONDA 额度是平台内使用的服务令牌，而不是积分或分数。运行工具或模型时会消耗，生成前会显示所需数量，因此它不是等级分或评价分。"
+          "title": "Xconda 额度是积分吗？",
+          "summary": "不是。Xconda 额度是平台内使用的服务令牌，而不是积分或分数。运行工具或模型时会消耗，生成前会显示所需数量，因此它不是等级分或评价分。"
         }
       }
     },
@@ -300,7 +300,7 @@
       "createdTime": "2026-11-18T08:08:00.000Z",
       "lastEditedTime": "2026-11-18T08:08:00.000Z",
       "answer": "14일이에요. 이 기한은 1080p로 바꿀 수 있는 시간이고, 초안 영상 자체는 결과물로 남아요.",
-      "source": "출처: XCONDA 뉴스 「Seedance 2.5 Draft Mode 업데이트: 초안 보관 기간 최대 14일로 연장」(2026-11-02)",
+      "source": "출처: Xconda 뉴스 「Seedance 2.5 Draft Mode 업데이트: 초안 보관 기간 최대 14일로 연장」(2026-11-02)",
       "internalNote": "요청: 큐브베리원 (2026-11-17 오후 9:03)",
       "translations": {
         "en": {
@@ -308,7 +308,7 @@
           "summary": "The 14-day window is the time allowed to convert a Seedance 2.5 Draft to 1080p. After that window, the draft video itself remains available as a completed result and is not removed.",
           "blocks": [
             { "type": "h2", "text": "Source" },
-            { "type": "p", "text": "Source: XCONDA News, “Seedance 2.5 Draft Mode update: draft retention extended to 14 days” (2026-11-02)" }
+            { "type": "p", "text": "Source: Xconda News, “Seedance 2.5 Draft Mode update: draft retention extended to 14 days” (2026-11-02)" }
           ]
         },
         "ja": {
@@ -316,7 +316,7 @@
           "summary": "14日間とは、Seedance 2.5 の Draft を 1080p に変換できる期間です。この期間を過ぎても、Draft 動画そのものは結果物として残り、自動的に消えることはありません。",
           "blocks": [
             { "type": "h2", "text": "出典" },
-            { "type": "p", "text": "出典：XCONDAニュース「Seedance 2.5 Draft Mode アップデート：初案の保存期間を最大14日間に延長」（2026-11-02）" }
+            { "type": "p", "text": "出典：Xcondaニュース「Seedance 2.5 Draft Mode アップデート：初案の保存期間を最大14日間に延長」（2026-11-02）" }
           ]
         },
         "zh": {
@@ -324,7 +324,7 @@
           "summary": "14 天是 Seedance 2.5 的 Draft 转换为 1080p 的可用期限。期限结束后，Draft 视频本身仍会作为结果保留，不会自动删除，转换按钮只是不再开放。",
           "blocks": [
             { "type": "h2", "text": "来源" },
-            { "type": "p", "text": "来源：XCONDA 新闻《Seedance 2.5 Draft Mode 更新：初稿保存期限延长至 14 天》（2026-11-02）" }
+            { "type": "p", "text": "来源：Xconda 新闻《Seedance 2.5 Draft Mode 更新：初稿保存期限延长至 14 天》（2026-11-02）" }
           ]
         }
       }
@@ -343,7 +343,7 @@
       "createdTime": "2026-11-18T08:08:00.000Z",
       "lastEditedTime": "2026-11-18T08:08:00.000Z",
       "answer": "아니요. 기한 없이 저장돼요. 14일 기준은 Draft 초안을 1080p로 전환할 수 있는 기간이에요.",
-      "source": "출처: XCONDA 뉴스 「Seedance 2.5 Draft Mode 업데이트: 초안 보관 기간 최대 14일로 연장」(2026-11-02)",
+      "source": "출처: Xconda 뉴스 「Seedance 2.5 Draft Mode 업데이트: 초안 보관 기간 최대 14일로 연장」(2026-11-02)",
       "internalNote": "요청: 큐브베리원 (2026-11-17 오후 9:03)",
       "translations": {
         "en": {
@@ -351,7 +351,7 @@
           "summary": "No. Completed videos are stored without an expiry date and are not deleted after 14 days. That 14-day period applies only to converting a Seedance 2.5 Draft into 1080p.",
           "blocks": [
             { "type": "h2", "text": "Source" },
-            { "type": "p", "text": "Source: XCONDA News, “Seedance 2.5 Draft Mode update: draft retention extended to 14 days” (2026-11-02)" }
+            { "type": "p", "text": "Source: Xconda News, “Seedance 2.5 Draft Mode update: draft retention extended to 14 days” (2026-11-02)" }
           ]
         },
         "ja": {
@@ -359,7 +359,7 @@
           "summary": "いいえ。完成動画に有効期限はなく、14日後に削除されることはありません。14日間という基準は、Seedance 2.5 の Draft を 1080p に変換できる期間だけを指します。",
           "blocks": [
             { "type": "h2", "text": "出典" },
-            { "type": "p", "text": "出典：XCONDAニュース「Seedance 2.5 Draft Mode アップデート：初案の保存期間を最大14日間に延長」（2026-11-02）" }
+            { "type": "p", "text": "出典：Xcondaニュース「Seedance 2.5 Draft Mode アップデート：初案の保存期間を最大14日間に延長」（2026-11-02）" }
           ]
         },
         "zh": {
@@ -367,7 +367,7 @@
           "summary": "不会。完成视频没有到期日，也不会在 14 天后被删除。这个 14 天期限只适用于将 Seedance 2.5 的 Draft 转换为 1080p，和已完成视频的保存无关。",
           "blocks": [
             { "type": "h2", "text": "来源" },
-            { "type": "p", "text": "来源：XCONDA 新闻《Seedance 2.5 Draft Mode 更新：初稿保存期限延长至 14 天》（2026-11-02）" }
+            { "type": "p", "text": "来源：Xconda 新闻《Seedance 2.5 Draft Mode 更新：初稿保存期限延长至 14 天》（2026-11-02）" }
           ]
         }
       }

@@ -94,7 +94,7 @@ export function hasSpelledNumber(value, lower) {
 
 /** 브랜드 · 모델명 — 번역하지 않고 그대로 쓰는 고유명사 */
 export const BRAND_TOKENS = [
-  "XCONDA",
+  "Xconda",
   "FLEXBOARD",
   "Turn",
   "Blocking Board",
@@ -367,7 +367,7 @@ export function qcLanguage(lang, dict, sources, allow = {}) {
     .replace(/https?:\/\/\S+/g, " ")
     .replace(/[\w.+-]+@[\w-]+\.[\w.-]+/g, " ")
     .replace(/\b[a-z0-9-]+\.(ai|kr|com|net|io)\b/gi, " ");
-  for (const brand of ["FLEXBOARD", "Turn", "Blocking Board", "Seedance", "XCONDA"]) {
+  for (const brand of ["FLEXBOARD", "Turn", "Blocking Board", "Seedance", "Xconda"]) {
     const escaped = brand.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
     // 단어 경계로 봐야 합니다 — "returned" 안의 "turn" 을 브랜드로 오인하지 않도록.
     const variants = new Set((corpus.match(new RegExp(`\\b${escaped}\\b`, "gi")) ?? []).map((m) => m));
@@ -383,7 +383,7 @@ export function qcLanguage(lang, dict, sources, allow = {}) {
 /** 마크다운 리포트 */
 export function reportMarkdown(results, { date, dicts, notes = "" }) {
   const lines = [`# 번역 품질 점검 (i18n QC) — ${date}`, ""];
-  lines.push("> 대상: XCONDA허브 Q&A 번역 초안. 사람이 원어민 검수하기 전에 **기계적으로 확인 가능한 사실·표기**만 검사합니다.", "");
+  lines.push("> 대상: Xconda허브 Q&A 번역 초안. 사람이 원어민 검수하기 전에 **기계적으로 확인 가능한 사실·표기**만 검사합니다.", "");
   if (notes) lines.push(notes.trim(), "");
   lines.push("## 요약", "", "| 언어 | 항목 | 오류(연락처) | 경고 |", "|---|---|---|---|");
   for (const [lang, r] of Object.entries(results)) {

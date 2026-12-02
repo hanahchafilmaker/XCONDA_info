@@ -302,9 +302,10 @@ test("loadHubQna: 게시 대상만 행으로 만들고, 내부 근거는 본문�
   assert.equal(result.report.dataSourceId, FAQ_DATA_SOURCE_ID);
   assert.equal(result.report.viewBlockId, FAQ_PAGE_ID);
   assert.equal(result.report.collectionId, COLLECTION_ID);
+  // 입력 원문은 옛 표기(XCONDA)지만, 스냅샷에 쓰이는 사이트 행은 공식 표기로 맞춥니다.
   assert.deepEqual(
     result.rows.map((r) => r.Title),
-    ["엑스콘다(XCONDA)는 어떤 서비스인가요?", "문의는 어디로 하나요?"]
+    ["엑스콘다(Xconda)는 어떤 서비스인가요?", "문의는 어디로 하나요?"]
   );
   assert.deepEqual(
     result.report.excluded.map((e) => [e.title, e.reason.includes("강제 숨김")]),

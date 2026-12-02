@@ -1,5 +1,5 @@
 /**
- * XCONDA AI 가이드 이용 지표 (QA 10 · §06).
+ * Xconda AI 가이드 이용 지표 (QA 10 · §06).
  *
  * 기록 이벤트 (3종):
  *   1. ai_guide_open           — 닫힌 상태에서 열릴 때 1회 (entry_point · lang)

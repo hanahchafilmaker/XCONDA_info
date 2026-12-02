@@ -195,10 +195,10 @@ test("SEO 준비됨 칸 자체가 없으면 모든 섹션이 Slug 만으로 주�
 
 test("제목: SEO 제목이 우선, 없으면 Title, 그래도 없으면 사이트 이름", () => {
   const a = resolveArticleMeta({ title: "원래 제목", seoTitle: "검색용 제목" });
-  assert.equal(a.title, "검색용 제목 | XCONDA허브");
+  assert.equal(a.title, "검색용 제목 | Xconda허브");
   assert.equal(a.ogTitle, "검색용 제목");
   assert.equal(resolveArticleMeta({ title: "원래 제목" }).pageTitle, "원래 제목");
-  assert.equal(resolveArticleMeta({}).pageTitle, "XCONDA허브");
+  assert.equal(resolveArticleMeta({}).pageTitle, "Xconda허브");
 });
 
 test("설명: SEO 설명 → Summary(120자 안팎) → 사이트 기본 설명", () => {
@@ -211,7 +211,7 @@ test("설명: SEO 설명 → Summary(120자 안팎) → 사이트 기본 설명"
 });
 
 test("요약 자르기는 단어 경계에서 끊는다", () => {
-  const text = "XCONDA의 FLEXBOARD로 AI 영상 스토리보드를 만드는 과정을 단계별로 설명합니다 ".repeat(3);
+  const text = "Xconda의 FLEXBOARD로 AI 영상 스토리보드를 만드는 과정을 단계별로 설명합니다 ".repeat(3);
   const cut = summarize(text, 40);
   assert.ok(cut.endsWith("…"));
   assert.ok(!cut.slice(0, -1).endsWith(" "));
@@ -411,16 +411,16 @@ test("글 파일의 head 는 글별 값이고, <title> 은 한 번만 나온다"
   const b = pageOf("post/opus-5-5-trending/index.html");
   assert.equal((a.match(/<title>/g) ?? []).length, 1);
   assert.equal((b.match(/<title>/g) ?? []).length, 1);
-  assert.match(a, /<title>DeepSeek 공식 하네스 공개, 모든 것이 플러그인 \| XCONDA허브<\/title>/);
+  assert.match(a, /<title>DeepSeek 공식 하네스 공개, 모든 것이 플러그인 \| Xconda허브<\/title>/);
   assert.match(a, /<link rel="canonical" href="https:\/\/example\.test\/XCONDA_info\/post\/deepseek-official-harness\/" \/>/);
   assert.match(a, /<meta property="og:type" content="article" \/>/);
   assert.match(a, /<meta property="og:url" content="https:\/\/example\.test\/XCONDA_info\/post\/deepseek-official-harness\/" \/>/);
   assert.match(a, /<meta name="twitter:card" content="summary_large_image" \/>/);
-  assert.match(a, /<meta property="og:site_name" content="XCONDA허브" \/>/);
+  assert.match(a, /<meta property="og:site_name" content="Xconda허브" \/>/);
   // 언어 신호 — 자기 참조 hreflang(ko · x-default)
   assert.match(a, /<link rel="alternate" hreflang="ko" href="https:\/\/example\.test\/XCONDA_info\/post\/deepseek-official-harness\/" \/>/);
   assert.match(a, /<link rel="alternate" hreflang="x-default" href="https:\/\/example\.test\/XCONDA_info\/post\/deepseek-official-harness\/" \/>/);
-  assert.match(b, /<title>Opus 5\.5 공개 일주일, GitHub 트렌딩 \| XCONDA허브<\/title>/);
+  assert.match(b, /<title>Opus 5\.5 공개 일주일, GitHub 트렌딩 \| Xconda허브<\/title>/);
   assert.match(b, /<meta property="og:image" content="https:\/\/www\.notion\.so\/image\/cover\.png" \/>/);
   assert.notEqual(a.match(/<link rel="canonical"[^>]*>/)[0], b.match(/<link rel="canonical"[^>]*>/)[0]);
 });
@@ -437,7 +437,7 @@ test("글 본문이 HTML 에 들어 있고, $ 기호와 HTML 특수문자는 안
 
 test("Q&A 는 요약(답변)을 본문 유무와 관계없이 싣는다 (본문에는 답변이 빠져 있으므로)", () => {
   const q = pageOf("qna/refund-policy/index.html");
-  assert.match(q, /<title>환불은 어떻게 하나요\? \| XCONDA허브<\/title>/);
+  assert.match(q, /<title>환불은 어떻게 하나요\? \| Xconda허브<\/title>/);
   assert.match(q, /<meta name="description" content="환불 요청 방법과 기간을 안내합니다\." \/>/);
   assert.match(q, /답변 본문입니다\./);
   assert.match(q, /마이페이지에서 요청할 수 있습니다/);
@@ -476,12 +476,12 @@ test("사이트맵은 조건을 통과한 글과 홈만 담고, robots.txt 는 �
 test("홈 index.html 은 한국어 기본 메타를 한 번만 갖고, 크롤러용 글 목록을 정적 HTML 로 담는다", () => {
   const home = pageOf("index.html");
   assert.equal((home.match(/<title>/g) ?? []).length, 1);
-  assert.match(home, /<meta name="description" content="XCONDA허브에서 공지사항, 타 SNS 뉴스, 툴 사용법, 블로그, Q&amp;A를 한곳에 확인하세요\." \/>/);
+  assert.match(home, /<meta name="description" content="Xconda허브에서 공지사항, 타 SNS 뉴스, 툴 사용법, 블로그, Q&amp;A를 한곳에 확인하세요\." \/>/);
   assert.match(home, /<link rel="canonical" href="https:\/\/example\.test\/XCONDA_info\/" \/>/);
   // 자바스크립트 없이도 목록이 보여야 합니다(빈 껍데기 금지)
   assert.doesNotMatch(home, /<div id="root"><\/div>/);
   assert.match(home, /<div id="root"><main class="seo-article seo-home">/);
-  assert.match(home, /<h1>XCONDA허브/);
+  assert.match(home, /<h1>Xconda허브/);
   assert.match(home, /<h2>뉴스 /);
   assert.match(home, /href="post\/deepseek-official-harness\/"/);
   assert.match(home, /href="qna\/refund-policy\/"/);
@@ -533,7 +533,7 @@ test("구조화 데이터: 전 페이지에 운영사·사이트 명찰이 들�
     assert.ok(org, rel);
     assert.equal(org["@id"], "https://www.cuberry.kr/#organization");
     assert.ok(org.sameAs.includes("https://www.xconda.ai"), rel);
-    // 회사와 제품을 분리 — AI 가 "XCONDA" 를 제품 엔터티로 인식하게 합니다
+    // 회사와 제품을 분리 — AI 가 "Xconda" 를 제품 엔터티로 인식하게 합니다
     assert.equal(org.brand["@type"], "Brand");
     assert.equal(org.brand.name, "Xconda");
     // 구글 로고 규격은 래스터 112px 이상입니다 (SVG 는 표시되지 않음)
@@ -646,7 +646,7 @@ test("목록 주소(/post/ 등)는 정적 목록 페이지가 되고, 홈·목�
   // 목록에서 글 주소로 바로 갈 수 있어야 합니다(홈 → 목록 → 글)
   assert.match(post, /href="\.\.\/post\/deepseek-official-harness\/"/);
   assert.match(post, /href="\.\.\/post\/opus-5-5-trending\/"/);
-  assert.match(post, /href="\.\.\/">XCONDA허브<\/a>/);
+  assert.match(post, /href="\.\.\/">Xconda허브<\/a>/);
 
   const postLd = ldJsonOf(post)["@graph"];
   const collection = postLd.find((n) => n["@type"] === "CollectionPage");
@@ -797,7 +797,7 @@ test("dev.html 의 noindex 는 빌드 결과(index.html)로 넘어가지 않는�
   assert.equal(home.includes("DEV-ONLY"), false, "DEV-ONLY 주석이 배포본에 남았습니다");
   assert.equal(home.includes("data-dev-only"), false);
   // 제목·canonical 등 일반 head 는 정상적으로 들어갑니다.
-  assert.match(home, /<title>XCONDA허브/);
+  assert.match(home, /<title>Xconda허브/);
   assert.match(home, /<link rel="canonical"/);
 });
 
@@ -1011,7 +1011,7 @@ test("llms.txt — 사이트 요약 · 섹션 · 대표 글 링크를 절대 주
   const out = renderSeoSite({ rows: fixtureRows, pages: pagesFixture, template: TEMPLATE, siteUrl: SITE, ogManifest: {} });
   const txt = out.files.get("llms.txt");
   assert.ok(txt, "llms.txt 가 생성되지 않았습니다");
-  assert.match(txt, /^# XCONDA허브/);
+  assert.match(txt, /^# Xconda허브/);
   assert.match(txt, /^> /m);
   // 모든 링크는 절대 주소
   for (const m of txt.matchAll(/\]\(([^)]+)\)/g)) assert.match(m[1], /^https:\/\/example\.test\//);
@@ -1047,9 +1047,9 @@ test("llms.txt — 사이트 요약 · 섹션 · 대표 글 링크를 절대 주
 const EN_FIXTURE = {
   en: {
     lang: "en",
-    site: { title: "XCONDA Hub", description: "English answers." },
-    ui: { home: "Home", brand: "XCONDA Hub" },
-    sections: { qna: { title: "XCONDA Q&A (English)", description: "Reviewed English answers." } },
+    site: { title: "Xconda Hub", description: "English answers." },
+    ui: { home: "Home", brand: "Xconda Hub" },
+    sections: { qna: { title: "Xconda Q&A (English)", description: "Reviewed English answers." } },
     entries: {
       "qna/refund-policy": { title: "How do refunds work?", summary: "Ask within 7 days for unused credits." },
     },
@@ -1419,7 +1419,7 @@ test("번역 페이지 — 날짜·글쓴이·소제목·제품 링크·문의 �
     translations: {
       en: {
         ...EN_FIXTURE.en,
-        ui: { ...EN_FIXTURE.en.ui, note: "Questions about XCONDA? Contact the developer and operator, Cubeberry Co., Ltd. (Korea): info@cubeberry.ai" },
+        ui: { ...EN_FIXTURE.en.ui, note: "Questions about Xconda? Contact the developer and operator, Cubeberry Co., Ltd. (Korea): info@cubeberry.ai" },
         entries: {
           "qna/refund-policy": {
             title: "How do refunds work?",
@@ -1442,7 +1442,7 @@ test("번역 페이지 — 날짜·글쓴이·소제목·제품 링크·문의 �
   // 한글 글쓴이를 그대로 내보내지 않는다 — 표기가 없으면 팀 이름
   const meta = en.match(/<p class="seo-meta">(.*?)<\/p>/)[1];
   assert.doesNotMatch(meta, /[가-힣]/);
-  assert.match(meta, /XCONDA Team$/);
+  assert.match(meta, /Xconda Team$/);
   // 하단 문구 — "primary source" 표현 없음, 문의처는 mailto
   assert.doesNotMatch(en, /primary source/i);
   assert.match(en, /<a href="mailto:info@cubeberry\.ai">info@cubeberry\.ai<\/a>/);
@@ -1468,7 +1468,7 @@ test("회사 명찰 — Cubeberry 표기, 한국 법인 = 개발·운영사, 미
   const [org, reseller] = siteJsonLd("https://hub.example.test/");
   assert.equal(org["@id"], "https://www.cuberry.kr/#organization"); // 회사 번호는 cuberry.kr 유지
   assert.equal(org.name, "Cubeberry");
-  assert.match(org.description, /Developer and operator of XCONDA/);
+  assert.match(org.description, /Xconda is an AI video and image production platform developed by Cubeberry/);
   assert.equal(org.contactPoint.email, "cubeberry@cuberry.kr"); // 기본(한국어) = 한국 법인(cuberry.kr)
   assert.equal(org.email, SUPPORT_EMAIL_KR, "한국 법인의 공개 메일은 cuberry.kr 주소입니다");
   assert.equal(siteJsonLd("https://hub.example.test/", "en")[0].contactPoint.email, "product@cubeberry.ai"); // 영어 = 글로벌(cubeberry.ai, 2026-11-27)
@@ -1934,7 +1934,7 @@ test("사이트맵에서 빼는 번역 주소는 일본어·중국어 Q&A 뿐이
 const BILINGUAL_FIXTURE = {
   en: {
     ...EN_FIXTURE.en,
-    sections: { qna: { title: "XCONDA Q&A (English)" }, post: { title: "Blog (English)" } },
+    sections: { qna: { title: "Xconda Q&A (English)" }, post: { title: "Blog (English)" } },
     entries: {
       "qna/refund-policy": { title: "How do refunds work?", summary: "Ask within 7 days for unused credits." },
       "post/deepseek-official-harness": { title: "DeepSeek official harness", summary: "A plugin-first harness." },

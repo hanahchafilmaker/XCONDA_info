@@ -2,7 +2,7 @@
  * 이미지 생성부터 시작하는 챗봇 기반 단계별 초보자 가이드 (KO · EN · JA · ZH-CN).
  *
  * 허브 챗봇(src/components/ChatBot.tsx)에서 버튼 클릭 또는 자연어 질문으로 진입하며,
- * 실제 XCONDA 스튜디오 도구(Image Generator → Upscaler/Asset Library → Video Generator → Turn/FlexBoard)와
+ * 실제 Xconda 스튜디오 도구(Image Generator → Upscaler/Asset Library → Video Generator → Turn/FlexBoard)와
  * 허브의 최신 가이드(assets/guides/current/{lang}/)를 5단계로 연결합니다.
  */
 
@@ -38,7 +38,7 @@ const GUIDE_DATA = {
           : `${stepNum}단계: ${shortTitle}`,
       followUpTitle: "가이드 다음으로 자주 묻는 질문",
       followUps: [
-        "XCONDA 가격이 얼마예요?",
+        "Xconda 가격이 얼마예요?",
         "시댄스 1080p 몇 크레딧?",
         "문의는 어디로 하나요?",
       ],
@@ -51,7 +51,7 @@ const GUIDE_DATA = {
         title: "1단계. Image Generator로 첫 이미지 만들기",
         intro: "영상부터 바로 돌리면 크레딧이 빠르게 소모됩니다. 먼저 Image Generator에서 원하는 인물·배경 이미지 1장을 가볍게 만들어 보세요.",
         actions: [
-          "XCONDA 스튜디오에 로그인한 뒤 왼쪽 세로 사이드바 맨 위 1번째 아이콘(Image Generator)을 엽니다.",
+          "Xconda 스튜디오에 로그인한 뒤 왼쪽 세로 사이드바 맨 위 1번째 아이콘(Image Generator)을 엽니다.",
           "처음이라면 범용성과 텍스트 정확도가 가장 안정적인 Nano Banana 2 모델을 선택해 보세요. (높은 디테일은 Nano Banana Pro, 부드러운 톤은 Seedream 5.0 Lite)",
           "Prompt 칸에 원하는 장면(인물·배경·조명·분위기)을 영어로 적고, 1K 해상도·1장으로 설정한 뒤 버튼의 크레딧을 확인하고 Generate를 누릅니다.",
         ],
@@ -102,7 +102,7 @@ const GUIDE_DATA = {
         id: "storyboard-consistency",
         shortTitle: "스토리보드",
         title: "4단계. 여러 컷을 한 편으로 잇기 (Turn · FlexBoard)",
-        intro: "클립 하나를 넘어 여러 컷이 이어지는 영상을 만들 때는 XCONDA의 핵심 원칙인 ‘연출 먼저, 생성은 나중’ 흐름을 씁니다.",
+        intro: "클립 하나를 넘어 여러 컷이 이어지는 영상을 만들 때는 Xconda의 핵심 원칙인 ‘연출 먼저, 생성은 나중’ 흐름을 씁니다.",
         actions: [
           "배경이 컷마다 바뀌지 않게 Turn에서 사진 1~4장(또는 글 설명)으로 360° 가상 공간을 만들고, 원하는 앵글을 Freeze Frame으로 저장합니다.",
           "FlexBoard에 시나리오와 레퍼런스를 넣어 3×3(9컷) 스토리보드를 뽑고, 어색한 컷만 골라 개별 재생성(Regenerate)으로 다듬습니다.",
@@ -129,7 +129,7 @@ const GUIDE_DATA = {
         ],
         tip: "작업 중 궁금한 점은 언제든 채팅창에 바로 물어보시거나, 계정·결제 문의는 고객센터(cubeberry@cuberry.kr)로 연락해 주세요.",
         guideDocSlug: "website-manual",
-        guideDocName: "XCONDA 웹사이트 사용설명서",
+        guideDocName: "Xconda 웹사이트 사용설명서",
         secondaryGuideDocSlug: "web-drama-beginners",
         secondaryGuideDocName: "AI 웹드라마 입문 가이드",
         studioPath: "/studio/image",
@@ -171,7 +171,7 @@ const GUIDE_DATA = {
         title: "Step 1. Create your first image in Image Generator",
         intro: "Start with a single still image before rendering video — it uses fewer credits and lets you lock in your look first.",
         actions: [
-          "Sign in to XCONDA Studio and click the 1st icon at the top of the left vertical sidebar to open Image Generator.",
+          "Sign in to Xconda Studio and click the 1st icon at the top of the left vertical sidebar to open Image Generator.",
           "Choose a beginner-friendly model: Nano Banana 2 is the most reliable all-rounder (try Nano Banana Pro for finer detail, or Seedream 5.0 Lite for softer tones).",
           "Describe your subject, scene, and lighting in the Prompt box, start with 1K resolution and 1 image, check the credit cost on the button, and click Generate.",
         ],
@@ -222,7 +222,7 @@ const GUIDE_DATA = {
         id: "storyboard-consistency",
         shortTitle: "Storyboard",
         title: "Step 4. Connect multiple shots consistently (Turn & FlexBoard)",
-        intro: "When you are ready to build a multi-cut scene, follow XCONDA’s core workflow: direct first, then generate.",
+        intro: "When you are ready to build a multi-cut scene, follow Xconda’s core workflow: direct first, then generate.",
         actions: [
           "Lock your environment with Turn: upload 1–4 photos (or a text description) to build a 360° virtual set and save matching angles with Freeze Frame.",
           "Use FlexBoard to turn a short script into a 3×3 (9-cut) storyboard, then selectively regenerate only the cuts that need fixing.",
@@ -245,7 +245,7 @@ const GUIDE_DATA = {
         actions: [
           "Test light, render heavy: validate composition with 1K images and Draft video mode before spending credits on final high-res renders.",
           "Build your Asset Library: keeping character sheets, backgrounds, and Turn sets organized speeds up every next project.",
-          "Ready for a deeper walkthrough? Open the full XCONDA Website User Manual or the AI Web Drama for Beginners guide below.",
+          "Ready for a deeper walkthrough? Open the full Xconda Website User Manual or the AI Web Drama for Beginners guide below.",
         ],
         tip: "Have a question anytime? Ask right here in chat, or email international support at product@cubeberry.ai.",
         guideDocSlug: "website-manual",
@@ -291,7 +291,7 @@ const GUIDE_DATA = {
         title: "ステップ 1. Image Generator で最初の画像を作る",
         intro: "いきなり動画を作るより、まず 1 枚の画像から始めるとクレジットを抑えつつ理想の画風を固められます。",
         actions: [
-          "XCONDA スタジオにログインし、左側の縦メニュー一番上の 1 番目のアイコン（Image Generator）を開きます。",
+          "Xconda スタジオにログインし、左側の縦メニュー一番上の 1 番目のアイコン（Image Generator）を開きます。",
           "最初は汎用性と安定性に優れた Nano Banana 2 がおすすめです（高精細なら Nano Banana Pro、柔らかいトーンなら Seedream 5.0 Lite）。",
           "Prompt 欄に作りたいシーンを英語で入力し、1K・1 枚を選んで消費クレジットを確認してから Generate を押します。",
         ],
@@ -342,7 +342,7 @@ const GUIDE_DATA = {
         id: "storyboard-consistency",
         shortTitle: "絵コンテ",
         title: "ステップ 4. 複数カットを自然につなぐ（Turn・FlexBoard）",
-        intro: "複数カットで 1 本の映像を作るときは、空間と構図を先に決める XCONDA のワークフローが役立ちます。",
+        intro: "複数カットで 1 本の映像を作るときは、空間と構図を先に決める Xconda のワークフローが役立ちます。",
         actions: [
           "Turn で写真 1〜4 枚（またはテキスト）から 360° 空間を作り、必要なアングルを Freeze Frame で保存して背景を固定します。",
           "FlexBoard にシナリオを入れて 3×3（9 カット）の絵コンテを作り、気になるカットだけ個別再生成（Regenerate）で直します。",
@@ -411,7 +411,7 @@ const GUIDE_DATA = {
         title: "第 1 步：用 Image Generator 生成第一张图",
         intro: "先从单张图片起步，比直接生成视频更省点数，也更容易先锁定理想的人物与画面风格。",
         actions: [
-          "登录 XCONDA 工作室后，点击左侧竖排菜单最上方第 1 个图标打开 Image Generator。",
+          "登录 Xconda 工作室后，点击左侧竖排菜单最上方第 1 个图标打开 Image Generator。",
           "新手推荐先用稳定通用的 Nano Banana 2 模型（需要更高细节可选 Nano Banana Pro，柔和电影质感可选 Seedream 5.0 Lite）。",
           "在 Prompt 栏用英文描述人物、场景和光线，先选 1K 分辨率与 1 张，确认按钮上的点数消耗后点击 Generate。",
         ],
@@ -462,7 +462,7 @@ const GUIDE_DATA = {
         id: "storyboard-consistency",
         shortTitle: "分镜连贯",
         title: "第 4 步：串联多镜头保持一致（Turn · FlexBoard）",
-        intro: "想把单个片段扩展为完整多镜头短片时，按 XCONDA 的核心流程「先导演规划，再生成」效果最好。",
+        intro: "想把单个片段扩展为完整多镜头短片时，按 Xconda 的核心流程「先导演规划，再生成」效果最好。",
         actions: [
           "用 Turn 上传 1~4 张照片（或文字描述）建立 360° 虚拟空间，并用 Freeze Frame 保存不同角度锁定背景。",
           "在 FlexBoard 中输入剧本生成 3×3（9 格）分镜，仅对不满意的单格点击 Regenerate 局部重绘。",

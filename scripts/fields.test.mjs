@@ -85,7 +85,7 @@ test("personNames: 사람(Person) 셀은 이름만 — 계정 자리 표시자(�
   assert.equal(personNames([["‣"], [["u", "abc-123", "김하나"]]]), "김하나");
   assert.equal(personNames([["‣"], [["u", "abc-123"], ["u", "def-456", "이도현"]]]), "이도현");
   assert.equal(personNames([["‣"], [["u", "abc-123"]]]), ""); // 이름을 알 수 없으면 빈 값
-  assert.equal(personNames("XCONDA 팀"), "XCONDA 팀"); // 텍스트 속성도 그대로 통과
+  assert.equal(personNames("Xconda 팀"), "Xconda 팀"); // 텍스트 속성도 그대로 통과
 });
 
 test("속성 이름 표는 사이트와 동기화 스크립트가 같은 것을 씁니다", () => {

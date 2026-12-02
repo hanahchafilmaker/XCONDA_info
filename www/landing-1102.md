@@ -51,7 +51,7 @@
 ```
 
 - `og:image`는 **실제 메인 히어로 스토리보드**를 1200×630으로 만든 공개 이미지의 절대 URL로 지정하고, `twitter:image`도 같은 이미지로 맞춥니다. 실제 원본이 이 저장소에 없으므로 임의 이미지나 가짜 경로를 넣지 않았습니다.
-- 파비콘 후보 [`assets/xconda-favicon-96.png`](./assets/xconda-favicon-96.png)는 이 저장소의 기존 XCONDA 512px 로고에서 만든 96×96 정사각형 PNG입니다. 브랜드 이미지 확인 후 www의 공개 루트에 `favicon-96.png`로 복사하고 아래 태그를 추가합니다.
+- 파비콘 후보 [`assets/xconda-favicon-96.png`](./assets/xconda-favicon-96.png)는 이 저장소의 기존 Xconda 512px 로고에서 만든 96×96 정사각형 PNG입니다. 브랜드 이미지 확인 후 www의 공개 루트에 `favicon-96.png`로 복사하고 아래 태그를 추가합니다.
 
 ```html
 <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">

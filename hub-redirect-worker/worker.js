@@ -1,5 +1,5 @@
 /**
- * XCONDA허브 · 영어 예전 주소 301 (Cloudflare Worker)
+ * Xconda허브 · 영어 예전 주소 301 (Cloudflare Worker)
  * ---------------------------------------------------------------
  *   hub.xconda.ai/en/*  →  301  →  www.xconda.ai/hub/*
  *

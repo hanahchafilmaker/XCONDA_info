@@ -4,7 +4,7 @@
 @import "tailwindcss" source("../src");
 
 /* ─────────────────────────────────────────────────────────────
-   XCONDA허브 (XCONDA Hub) — design tokens
+   Xconda허브 (Xconda Hub) — design tokens
    Neutral light surfaces · editorial hub
    ───────────────────────────────────────────────────────────── */
 
@@ -23,7 +23,7 @@
   /* Muted copy must remain readable on ivory panels and selected rows. */
   --color-neutral-500: #626262;
 
-  /* XCONDA's signature yellow, paired with a darker ochre for readable text. */
+  /* Xconda's signature yellow, paired with a darker ochre for readable text. */
   --color-volt-200: #fff0b8;
   --color-volt-300: #806000;
   --color-volt-400: #806000;

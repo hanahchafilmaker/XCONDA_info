@@ -1,5 +1,5 @@
 /**
- * XCONDA허브 다국어(i18n) 사전.
+ * Xconda허브 다국어(i18n) 사전.
  *
  * - UI "크롬"(내비게이션, 섹션 제목, 버튼, 안내 문구 등)의 한/영 문구를 한곳에서 관리합니다.
  * - 샘플·툴 콘텐츠는 별도 영문 번역을 제공하며, Notion 콘텐츠는 Title EN 등
@@ -29,7 +29,7 @@ export const DICT: Dict = {
   "common.all": { ko: "전체", en: "All" },
   "common.contact": { ko: "문의하기", en: "Contact" },
   "common.openStudio": { ko: "스튜디오에서 열기", en: "Open in Studio" },
-  "common.openStudioTop": { ko: "XCONDA 스튜디오 열기", en: "Open XCONDA Studio" },
+  "common.openStudioTop": { ko: "Xconda 스튜디오 열기", en: "Open Xconda Studio" },
   "common.viewFullGuide": { ko: "전체 가이드 보기", en: "View full guide" },
   "common.howto": { ko: "사용법", en: "How-to" },
   "common.readMore": { ko: "자세히 보기", en: "Read more" },
@@ -51,12 +51,12 @@ export const DICT: Dict = {
   /* --------------------------- 접근성 --------------------------- */
   "a11y.skip": { ko: "본문으로 건너뛰기", en: "Skip to content" },
   "meta.title": {
-    ko: "XCONDA허브 — 공지사항 · 뉴스 · 툴 사용법 · 블로그 · Q&A",
-    en: "XCONDA Hub — Notices, News, Tool Guides, Blog & Q&A",
+    ko: "Xconda허브 — 공지사항 · 뉴스 · 툴 사용법 · 블로그 · Q&A",
+    en: "Xconda Hub — Notices, News, Tool Guides, Blog & Q&A",
   },
   "meta.description": {
-    ko: "XCONDA허브에서 공지사항, 타 SNS 뉴스, 툴 사용법, 블로그, Q&A를 한곳에서 확인하세요.",
-    en: "XCONDA Hub gathers notices, social news, tool guides, blog posts and Q&A in one place.",
+    ko: "Xconda허브에서 공지사항, 타 SNS 뉴스, 툴 사용법, 블로그, Q&A를 한곳에서 확인하세요.",
+    en: "Xconda Hub gathers notices, social news, tool guides, blog posts and Q&A in one place.",
   },
 
   /* -------------------------- 내비게이션 -------------------------- */
@@ -68,7 +68,7 @@ export const DICT: Dict = {
   "nav.blog": { ko: "블로그", en: "Blog" },
   "nav.qna": { ko: "Q&A", en: "Q&A" },
   "nav.openStudioShort": { ko: "스튜디오 열기", en: "Open Studio" },
-  "nav.home": { ko: "XCONDA허브 홈", en: "XCONDA Hub home" },
+  "nav.home": { ko: "Xconda허브 홈", en: "Xconda Hub home" },
   "nav.search": { ko: "검색", en: "Search" },
   "nav.openMenu": { ko: "메뉴 열기", en: "Open menu" },
   "nav.closeMenu": { ko: "메뉴 닫기", en: "Close menu" },
@@ -81,8 +81,8 @@ export const DICT: Dict = {
   /* ---------------------------- 히어로 ---------------------------- */
   "hero.title2": { ko: "가장 빠른 소식, 가장 쉬운 사용법", en: "The fastest news, the simplest how-tos" },
   "hero.subtitle": {
-    ko: "매일 새로워지는 XCONDA의 공지사항과 뉴스, 툴별 사용법, 블로그를 한곳에 모았습니다. 궁금한 기능을 검색해 보세요.",
-    en: "Notices, news, per-tool guides and blog posts for the ever-evolving XCONDA — all in one place. Search for any feature you're curious about.",
+    ko: "매일 새로워지는 Xconda의 공지사항과 뉴스, 툴별 사용법, 블로그를 한곳에 모았습니다. 궁금한 기능을 검색해 보세요.",
+    en: "Notices, news, per-tool guides and blog posts for the ever-evolving Xconda — all in one place. Search for any feature you're curious about.",
   },
   "hero.searchLabel": { ko: "가이드 검색", en: "Search the guide" },
   "hero.searchPlaceholder": {
@@ -121,8 +121,8 @@ export const DICT: Dict = {
   /* --------------------- 뉴스(타 SNS 정보) · 블로그 --------------------- */
   "news.titleKo": { ko: "뉴스", en: "News from" },
   "news.desc": {
-    ko: "XCONDA의 SNS·외부 채널 소식과 릴리스 노트를 한곳에서 확인하세요.",
-    en: "XCONDA social channel stories and release notes, all in one place.",
+    ko: "Xconda의 SNS·외부 채널 소식과 릴리스 노트를 한곳에서 확인하세요.",
+    en: "Xconda social channel stories and release notes, all in one place.",
   },
   "blog.titleKo": { ko: "블로그", en: "From the" },
   "blog.desc": {
@@ -138,8 +138,8 @@ export const DICT: Dict = {
   },
   "guides.coreTitleKo": { ko: "핵심 스튜디오", en: "Core studios" },
   "guides.coreDesc": {
-    ko: "XCONDA의 세 가지 핵심 스튜디오를 단계별로 익혀 보세요.",
-    en: "Master XCONDA's three core studios step by step.",
+    ko: "Xconda의 세 가지 핵심 스튜디오를 단계별로 익혀 보세요.",
+    en: "Master Xconda's three core studios step by step.",
   },
   "guides.coreTabAria": { ko: "핵심 스튜디오", en: "Core studios" },
   "guides.articles": { ko: "활용 가이드", en: "How-to articles" },
@@ -205,8 +205,8 @@ export const DICT: Dict = {
 
   /* ----------------------------- 푸터 ----------------------------- */
   "footer.tagline": {
-    ko: "Directing Tools for AI Video — Storyboard & Blocking. Xconda의 모든 소식과 사용법을 가장 빠르게 전합니다.",
-    en: "Directing Tools for AI Video — Storyboard & Blocking. The fastest way to get all Xconda news and how-tos.",
+    ko: "Plan, direct, and generate AI video and images in one place. Xconda의 모든 소식과 사용법을 가장 빠르게 전합니다.",
+    en: "Plan, direct, and generate AI video and images in one place.",
   },
   "footer.navAria": { ko: "푸터", en: "Footer" },
   "footer.poweredNotion": { ko: "Powered by Notion", en: "Powered by Notion" },
@@ -229,7 +229,7 @@ export const DICT: Dict = {
   "modal.pinnedNotice": { ko: "고정 공지", en: "Pinned notice" },
   "modal.related": { ko: "관련 글", en: "Related" },
   "modal.tryInStudio": { ko: "스튜디오에서 바로 해보기", en: "Try it in the studio" },
-  "modal.visitXconda": { ko: "XCONDA 바로가기", en: "Visit XCONDA" },
+  "modal.visitXconda": { ko: "Xconda 바로가기", en: "Visit Xconda" },
   "modal.loadingAria": { ko: "본문 불러오는 중", en: "Loading content" },
 
   /* ------------------------- 툴 가이드 본문 ------------------------- */
@@ -243,7 +243,7 @@ export const DICT: Dict = {
    * volt 리디자인 — 섹션/카피
    * ================================================================== */
   "v.nav.search": { ko: "통합 검색", en: "Search" },
-  "v.nav.open": { ko: "XCONDA 열기", en: "Open XCONDA" },
+  "v.nav.open": { ko: "Xconda 열기", en: "Open Xconda" },
   "v.nav.menu": { ko: "메뉴", en: "Menu" },
   "v.lang.ko": { ko: "한국어", en: "Korean" },
   "v.lang.en": { ko: "English", en: "English" },
@@ -252,11 +252,11 @@ export const DICT: Dict = {
   /* Neutral editorial resource hub — visible home-page copy. */
   "home.title": { ko: "더 잘 만들기 위한,", en: "Make your next" },
   "home.titleTail": { ko: "모든 가이드.", en: "idea happen." },
-  "home.description": { ko: "첫 장면부터 마지막 컷까지. XCONDA의 사용법과 새로운 소식, 제작에 필요한 답을 한곳에서 만나보세요.", en: "From your first scene to the final cut. Explore XCONDA guides, discover what’s new, and find the answers you need." },
+  "home.description": { ko: "Xconda는 Cubeberry가 개발한 AI 비디오·이미지 제작 플랫폼입니다. 첫 장면부터 마지막 컷까지, 사용법과 새로운 소식, 제작에 필요한 답을 한곳에서 만나보세요.", en: "Xconda is an AI video and image production platform developed by Cubeberry. From your first scene to the final cut, find the guides, news and answers you need in one place." },
   "home.searchPlaceholder": { ko: "공지·뉴스·가이드·블로그 검색", en: "Search notices, news, guides and blog posts" },
   "home.searchHint": {
     ko: "검색창은 허브 글(공지·뉴스·가이드·블로그) 전용입니다. 제작 질문은 위 AI 가이드에게 물어보세요.",
-    en: "Search is for hub posts (notices, news, guides, blog). For production questions, ask XCONDA AI above.",
+    en: "Search is for hub posts (notices, news, guides, blog). For production questions, ask Xconda AI above.",
   },
   "home.quickSearch": { ko: "빠른 검색", en: "Quick search" },
   "home.startHere": { ko: "시작 가이드", en: "START HERE" },
@@ -274,12 +274,12 @@ export const DICT: Dict = {
   "home.noticesLess": { ko: "공지 접기", en: "Fewer announcements" },
   "home.footerEyebrow": { ko: "이제, 직접 만들어볼 차례", en: "YOUR NEXT CHAPTER" },
 
-  "v.hero.badge": { ko: "XCONDA허브", en: "XCONDA Hub" },
+  "v.hero.badge": { ko: "Xconda허브", en: "Xconda Hub" },
   "v.hero.lead": { ko: "아이디어가 있으면,", en: "Have an idea?" },
   "v.hero.accent": { ko: "나머지는 여기서.", en: "Find the rest here." },
   "v.hero.desc": {
-    ko: "공지사항, 타 SNS 뉴스, 툴 사용법, 블로그, Q&A까지 XCONDA의 모든 정보를 한 곳에 모았습니다. 검색으로 시간을 쓰지 말고, 이 페이지에서 답을 찾으세요.",
-    en: "Notices, social news, tool guides, blog posts and Q&A — every XCONDA resource in one place. Stop searching elsewhere; the answer is on this page.",
+    ko: "공지사항, 타 SNS 뉴스, 툴 사용법, 블로그, Q&A까지 Xconda의 모든 정보를 한 곳에 모았습니다. 검색으로 시간을 쓰지 말고, 이 페이지에서 답을 찾으세요.",
+    en: "Notices, social news, tool guides, blog posts and Q&A — every Xconda resource in one place. Stop searching elsewhere; the answer is on this page.",
   },
   "v.hero.cta1": { ko: "툴 사용법 바로 보기", en: "Browse tool guides" },
   "v.hero.cta2": { ko: "통합 검색으로 찾기", en: "Search everything" },
@@ -330,16 +330,16 @@ export const DICT: Dict = {
   "v.news.kicker": { ko: "외부 채널 소식", en: "From our channels" },
   "v.news.readMore": { ko: "전문 보기", en: "Open story" },
   "v.news.empty": {
-    ko: "아직 등록된 뉴스가 없습니다. 오른쪽 XCONDA 채널에서 최신 소식을 먼저 확인해 보세요.",
-    en: "No news published yet. Check the XCONDA channels on the right for the latest.",
+    ko: "아직 등록된 뉴스가 없습니다. 오른쪽 Xconda 채널에서 최신 소식을 먼저 확인해 보세요.",
+    en: "No news published yet. Check the Xconda channels on the right for the latest.",
   },
   "v.news.more": { ko: "더 보기", en: "Show more" },
   "v.news.less": { ko: "접기", en: "Show less" },
   "v.news.soon": { ko: "준비 중", en: "Coming soon" },
-  "v.news.channels": { ko: "XCONDA 채널", en: "XCONDA channels" },
+  "v.news.channels": { ko: "Xconda 채널", en: "Xconda channels" },
   "v.news.channelsSub": {
-    ko: "한국 공식 SNS에서 XCONDA의 최신 소식을 만나보세요. 각 채널은 새 창에서 열립니다.",
-    en: "Follow our English-language accounts for the latest XCONDA news. Each channel opens in a new tab.",
+    ko: "한국 공식 SNS에서 Xconda의 최신 소식을 만나보세요. 각 채널은 새 창에서 열립니다.",
+    en: "Follow our English-language accounts for the latest Xconda news. Each channel opens in a new tab.",
   },
   "v.news.ch.x": { ko: "짧은 소식과 릴리스 안내", en: "Short updates and release notes" },
   "v.news.ch.threads": { ko: "실시간 대화와 커뮤니티 소식", en: "Real-time discussions and updates" },
@@ -374,15 +374,15 @@ export const DICT: Dict = {
   "v.faq.more": { ko: "더 보기", en: "Show more" },
   "v.faq.less": { ko: "접기", en: "Show less" },
 
-  /* --------------------- XCONDA AI 가이드 (ChatBot.tsx) --------------------- */
-  "chat.open": { ko: "XCONDA AI에 물어보기", en: "Ask XCONDA AI" },
+  /* --------------------- Xconda AI 가이드 (ChatBot.tsx) --------------------- */
+  "chat.open": { ko: "Xconda AI에 물어보기", en: "Ask Xconda AI" },
   "chat.launcherHint": { ko: "도구 추천 · 제작 순서 · Q&A", en: "Tool picks · Next steps · Q&A" },
   "chat.heroExample": {
     ko: "15초 대화 장면, 어떤 도구부터 쓰면 좋을까요?",
     en: "Which tool should I start with for a 15-second dialogue scene?",
   },
-  "chat.title": { ko: "XCONDA AI 가이드", en: "XCONDA AI Guide" },
-  "chat.sub": { ko: "공식 가이드·공지·Q&A를 바탕으로 안내해요", en: "Guided by official XCONDA guides, notices and Q&A" },
+  "chat.title": { ko: "Xconda AI 가이드", en: "Xconda AI Guide" },
+  "chat.sub": { ko: "공식 가이드·공지·Q&A를 바탕으로 안내해요", en: "Guided by official Xconda guides, notices and Q&A" },
   "chat.close": { ko: "챗봇 닫기", en: "Close chat" },
   "chat.hello": {
     ko: "만들고 싶은 장면을 설명해 주세요. 어떤 도구부터 쓰면 좋을지, 다음 작업 순서와 관련 가이드를 안내해 드립니다.",
@@ -401,8 +401,8 @@ export const DICT: Dict = {
   },
   "chat.send": { ko: "보내기", en: "Send" },
   "chat.disclaimer": { ko: "공식 가이드·공지를 기준으로 답합니다. 가격·크레딧은 바뀔 수 있으니 원문을 확인하세요.", en: "Answers follow official guides and notices. Prices and credits can change, so check the full article." },
-  "chat.ai": { ko: "XCONDA AI 가이드", en: "XCONDA AI Guide" },
-  "chat.aiPending": { ko: "공식 가이드를 확인하고 있어요.", en: "Checking XCONDA’s official guides…" },
+  "chat.ai": { ko: "Xconda AI 가이드", en: "Xconda AI Guide" },
+  "chat.aiPending": { ko: "공식 가이드를 확인하고 있어요.", en: "Checking Xconda’s official guides…" },
   "chat.aiStep1": { ko: "장면을 분석하고 있어요", en: "Reading your scene" },
   "chat.aiStep2": { ko: "맞는 도구를 고르고 있어요", en: "Picking the right tool" },
   "chat.aiStep3": { ko: "공식 가이드를 연결하고 있어요", en: "Linking the official guide" },
@@ -508,7 +508,7 @@ export const DICT: Dict = {
   },
   "v.faq.sub": { ko: "원하는 답이 없다면 메일로 문의해 주세요. 영업일 기준 1일 내 답변드립니다.", en: "Can’t find an answer? Email us — we reply within one business day." },
 
-  "v.ticker.brand": { ko: "XCONDA허브", en: "XCONDA Hub" },
+  "v.ticker.brand": { ko: "Xconda허브", en: "Xconda Hub" },
 };
 
 export function translate(key: string, lang: Lang): string {

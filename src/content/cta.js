@@ -42,10 +42,10 @@ export const TOOL_LINKS = [
 ];
 
 const LABELS = {
-  ko: { pricing: "요금 보기", tool: (n) => `${n} 써 보기`, aria: "XCONDA 바로가기" },
-  en: { pricing: "See pricing", tool: (n) => `Try ${n}`, aria: "Go to XCONDA" },
-  ja: { pricing: "料金を見る", tool: (n) => `${n} を試す`, aria: "XCONDA へ" },
-  zh: { pricing: "查看价格", tool: (n) => `试用 ${n}`, aria: "前往 XCONDA" },
+  ko: { pricing: "요금 보기", tool: (n) => `${n} 써 보기`, aria: "Xconda 바로가기" },
+  en: { pricing: "See pricing", tool: (n) => `Try ${n}`, aria: "Go to Xconda" },
+  ja: { pricing: "料金を見る", tool: (n) => `${n} を試す`, aria: "Xconda へ" },
+  zh: { pricing: "查看价格", tool: (n) => `试用 ${n}`, aria: "前往 Xconda" },
 };
 
 /** 언어별 랜딩. 한국어 랜딩(`/ko`)만 확인돼 있어 다른 언어는 기본(영어) 랜딩으로 보냅니다. */

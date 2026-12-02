@@ -7,7 +7,7 @@ const callout = (text: string, icon = "💡"): Block => ({ type: "callout", icon
 const toggle = (title: string, children: Block[]): Block => ({ type: "toggle", text: title, children });
 
 /**
- * 2026 product manuals supplied by the XCONDA team.
+ * 2026 product manuals supplied by the Xconda team.
  *
  * Keep these guides separate from the short card copy in tools.ts: cards need a
  * scannable workflow, while the article modal can hold the model matrices,
@@ -16,8 +16,8 @@ const toggle = (title: string, children: Block[]): Block => ({ type: "toggle", t
 export const TOOL_GUIDES: Partial<Record<string, LocalizedGuide>> = {
   flexboard: {
     ko: [
-      { type: "p", text: "시나리오를 입력해 3×3 구성의 9컷 시네마틱 스토리보드를 생성하고, 원하는 컷만 선택 재생성(Selective Regeneration)하여 완성도를 높이는 XCONDA의 핵심 스토리보드 도구입니다." },
-      callout("XCONDA 핵심 워크플로우 · 시나리오 → 9컷 보드 생성 → 개별 컷 선택 재생성 → Seedance 2.5 / Kling 영상화 연계", "🎬"),
+      { type: "p", text: "시나리오를 입력해 3×3 구성의 9컷 시네마틱 스토리보드를 생성하고, 원하는 컷만 선택 재생성(Selective Regeneration)하여 완성도를 높이는 Xconda의 핵심 스토리보드 도구입니다." },
+      callout("Xconda 핵심 워크플로우 · 시나리오 → 9컷 보드 생성 → 개별 컷 선택 재생성 → Seedance 2.5 / Kling 영상화 연계", "🎬"),
       { type: "h2", text: "빠른 시작" },
       {
         type: "ol",
@@ -46,7 +46,7 @@ export const TOOL_GUIDES: Partial<Record<string, LocalizedGuide>> = {
       { type: "p", text: "완성된 9컷 보드는 Claude 프롬프트 스킬(xconda-new-prompt)과 연계하여 10블록 프롬프트로 변환되며, Seedance 2.5/2.0 엔진으로 즉시 렌더링할 수 있습니다." },
     ],
     en: [
-      { type: "p", text: "XCONDA's core storyboard tool that generates a 3×3 nine-frame cinematic storyboard from a scenario, allowing individual frame selective regeneration for seamless production." },
+      { type: "p", text: "Xconda's core storyboard tool that generates a 3×3 nine-frame cinematic storyboard from a scenario, allowing individual frame selective regeneration for seamless production." },
       callout("Core Workflow · Scenario → 9-Cut Board → Selective Regeneration → Seedance 2.5 / Kling Video Rendering", "🎬"),
       { type: "h2", text: "Quick Start" },
       {
@@ -70,7 +70,7 @@ export const TOOL_GUIDES: Partial<Record<string, LocalizedGuide>> = {
   "blocking-board": {
     ko: [
       { type: "p", text: "Turn에서 생성된 360° 가상 공간 위에 인물의 위치, 시선 방향, 카메라 이동 경로를 배치하여 씬 간 시각적 연속성과 연출 동선을 설계하는 도구입니다." },
-      callout("XCONDA 핵심 워크플로우 · Turn으로 공간 고정 → Blocking Board로 공간 연출 → FlexBoard로 컷 생성", "🧭"),
+      callout("Xconda 핵심 워크플로우 · Turn으로 공간 고정 → Blocking Board로 공간 연출 → FlexBoard로 컷 생성", "🧭"),
       { type: "h2", text: "빠른 시작" },
       {
         type: "ol",

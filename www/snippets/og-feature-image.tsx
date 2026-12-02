@@ -17,13 +17,13 @@ import featureData from "@/content/feature-pages.json";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = "XCONDA feature";
+export const alt = "Xconda feature";
 
 export default async function Image({ params }: { params: Promise<{ lang: string; slug: string }> }) {
   const { slug, lang } = await params;
   const page = (featureData.pages as any[]).find((p) => p.slug === slug);
-  const copy = page?.[lang === "ko" ? "ko" : "en"] ?? { h1: page?.name ?? "XCONDA", intro: "" };
-  const kicker = lang === "ko" ? "XCONDA 기능" : "XCONDA feature";
+  const copy = page?.[lang === "ko" ? "ko" : "en"] ?? { h1: page?.name ?? "Xconda", intro: "" };
+  const kicker = lang === "ko" ? "Xconda 기능" : "Xconda feature";
 
   return new ImageResponse(
     (
@@ -40,7 +40,7 @@ export default async function Image({ params }: { params: Promise<{ lang: string
         }}
       >
         <div style={{ display: "flex", alignItems: "center", gap: 16, fontSize: 30, color: "#facc15" }}>
-          <span style={{ fontWeight: 800 }}>XCONDA</span>
+          <span style={{ fontWeight: 800 }}>Xconda</span>
           <span style={{ color: "#71717a" }}>·</span>
           <span style={{ color: "#a1a1aa" }}>{kicker}</span>
         </div>

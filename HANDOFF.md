@@ -1,4 +1,4 @@
-# XCONDA허브 · 개발자 핸드오프 문서
+# Xconda허브 · 개발자 핸드오프 문서
 
 > **이 문서는 저장소를 처음 인수받는 개발자를 위한 단일 진입점입니다.**
 > 여기만 읽으면 "무엇을 만드는 서비스인지 → 어떻게 돌아가는지 → 어디를 고치면 되는지 → 사고가 났을 때 무엇을 해야 하는지"까지 판단할 수 있도록 작성했습니다.
@@ -6,7 +6,7 @@
 | 항목 | 값 |
 |---|---|
 | 문서 작성일 | 2026-10-10 |
-| 대상 | XCONDA허브(`XCONDA_info`)를 이어받는 프런트엔드/풀스택 개발자 |
+| 대상 | Xconda허브(`XCONDA_info`)를 이어받는 프런트엔드/풀스택 개발자 |
 | 저장소 | https://github.com/hanahchafilmaker/XCONDA_info |
 | 운영 사이트 | https://hub.xconda.ai/ — Pages 커스텀 도메인 **등록 완료**(2026-10-12) · ⚠️ **DNS 연결 대기 중**. 등록 이후 저장소 주소 https://hanahchafilmaker.github.io/XCONDA_info/ 도 hub.xconda.ai 로 넘어가므로, DNS 가 연결되기 전에는 두 주소 모두 열리지 않습니다 → 「10.3 배포」 |
 | 기본 브랜치 | `main` |
@@ -91,7 +91,7 @@ npm run build      # dist/dev.html 생성 → postbuild 가 루트 index.html �
 
 ## 3. 서비스 개요
 
-**XCONDA허브**는 AI 영상 제작 스튜디오 [XCONDA](https://www.xconda.ai)의 **공지 · 뉴스 · 툴 사용법 · 블로그 · Q&A를 한 페이지에 모아 보여주는 허브**입니다.
+**Xconda허브**는 AI 영상 제작 스튜디오 [Xconda](https://www.xconda.ai)의 **공지 · 뉴스 · 툴 사용법 · 블로그 · Q&A를 한 페이지에 모아 보여주는 허브**입니다.
 
 - **사용자**: 공지 확인, 툴별 사용법(스토리보드·카메라·편집 등 19개 툴) 조회, 검색, 한/영 전환
 - **운영자**: 노션 데이터베이스에 글 작성 → 사이트 자동 반영 (개발자 개입 0)
@@ -276,7 +276,7 @@ XCONDA_info/
 | 공용 번들 `assets/app.js` · `assets/app.css` | `build-seo.mjs` › `externalizeAssets` | 글마다 500KB 를 복사하던 인라인 번들을 **한 벌**로 분리(2026-10-25 A2). 홈 592→68KB·글 553→30KB. 산출물은 `build-site.yml` 이 `assets` 로 커밋합니다 |
 | 공유 이미지(OG) 로컬 사본 `assets/img/og/posts/` | `scripts/localize-og-images.mjs` + `manifest.json` | 노션 프록시(`www.notion.so/image/...`)는 만료 위험. 동기화(`notion-sync.yml`)가 이미지를 내려받아 우리 도메인 주소를 씁니다. 우선순위: **로컬 사본 → OG 이미지 속성 → Cover → 기본 이미지**(2026-10-25 A3). 손으로 받으려면 `npm run og:localize` |
 | 뉴스 원문 미리보기 `assets/img/og/link/` | `scripts/link-preview.mjs` + `manifest.json` (URL → 파일) | 뉴스 행의 `Link`(원문 기사)에서 og:image 를 내려받아 행의 `__linkImage`(루트 상대 경로)에 적습니다. 이미지가 없는 뉴스만 받고, 목록 썸네일 · SEO 공유 메타(`coverRaw` 가 절대 주소로 변환) · 상세 커버로 씁니다. 주소 키 manifest 로 재다운로드 없이 멱등. **실패해도 빌드는 계속**(실패 행은 채널 아이콘 타일). 동기화(`notion-sync.yml`)가 `localize-og-images` 다음에 실행하며, `snapshotContentKey` 는 이 필드를 내용 지문에서 제외해 빈 커밋을 만들지 않습니다. 이미지를 못 받은 행은 `__linkImage` 가 남지 않으므로 스냅샷이 되돌아가지 않습니다 |
-| 언어별 공유 카드 `assets/img/og/lang/` | `scripts/og/build-og-cards.mjs` + `manifest.json` (`npm run og:cards`) | 커버가 없는 글 · 언어 홈(`/en/` …) · 언어 목록(`/ja/qna/`)은 모두 같은 기본 카드를 써서 공유 미리보기에 **언어도 제목도 없었습니다**. 이 스크립트가 그 언어의 제목·요약으로 1200×630 카드를 그려(상단 `XCONDA HUB · Q&A`, 하단 `hub.xconda.ai/ja/…` + 언어 이름) PNG 로 저장하고 manifest 를 갱신합니다. 빌드 우선순위: **언어별 카드 → 글 커버 → 기본 카드**(2026-10-26 ①-5). 카드는 커밋되는 산출물이라 CI 에 Pillow·폰트가 필요 없습니다 |
+| 언어별 공유 카드 `assets/img/og/lang/` | `scripts/og/build-og-cards.mjs` + `manifest.json` (`npm run og:cards`) | 커버가 없는 글 · 언어 홈(`/en/` …) · 언어 목록(`/ja/qna/`)은 모두 같은 기본 카드를 써서 공유 미리보기에 **언어도 제목도 없었습니다**. 이 스크립트가 그 언어의 제목·요약으로 1200×630 카드를 그려(상단 `Xconda HUB · Q&A`, 하단 `hub.xconda.ai/ja/…` + 언어 이름) PNG 로 저장하고 manifest 를 갱신합니다. 빌드 우선순위: **언어별 카드 → 글 커버 → 기본 카드**(2026-10-26 ①-5). 카드는 커밋되는 산출물이라 CI 에 Pillow·폰트가 필요 없습니다 |
 | 관련 글 (`aria-label="관련 글"`) | `seo.js` › `relatedArticles` | 노션 `Category`(+6) · `Tool`(+4) · `Tags`(+4) · 제목 2-gram(+1, 최대 4) 점수로 최대 4건. Q&A 는 같은 Q&A 를 뒤로 미룹니다. 후보가 없으면 같은 섹션 최신 글로 채워 **막다른 문서를 만들지 않습니다**(2026-10-25 A5) |
 | 현재 가이드 `assets/guides/current/` (96문서 + 65영상) | `scripts/import-current-guides.mjs` · `scripts/refresh-current-guides.mjs` · `src/content/currentGuides.js` | **2026-11-30 — 색인 대상으로 전환.** 2026-11-18 PR #150 이 넣은 `noindex, follow` 를 되돌렸습니다(그때는 "기존 색인 가이드가 있으니 검수 전까지 방문용" 이었지만, 11-30 현재판이 올라와 그 판단의 전제가 사라졌고 검색 색인 점검 보고서도 "의도 아님" 으로 지적). 이제 문서마다 **자기 참조 canonical + hreflang ko · en · ja · zh-Hans · x-default(ko) + description(표지 부제/본문 첫 문단) + 공유 카드 + Article·HowTo JSON-LD** 가 있고, 사이트맵에 101개(96문서 + 언어별 색인 4 + 루트 색인), `llms.txt` 툴 사용법 섹션에 한국어 문서가 섹션 상한(20건)까지 들어갑니다. **주소는 언어 접두사 없는 허브 자산 경로**(`https://hub.xconda.ai/assets/guides/current/<lang>/<slug>.html`)입니다 — `/en/assets/...` 는 저장소에 없고, `www.xconda.ai/hub/assets/*` 프록시도 아직 앱 셸을 돌려줍니다. 프록시가 열리면 `currentGuideUrl()` 한 곳만 고치면 됩니다. `manuals/` 는 **날짜별 보관본**이라 계속 `noindex, follow` 입니다(점검 보고서에서 "의도" 판정) |
 | `llms.txt` | `seo.js` › `llmsTxt` | AI 도우미용 요약 + 섹션/대표 글 링크(절대 주소, 요약 160자). 사이트맵과 같은 목록에서 만들어 서로 어긋나지 않습니다(2026-10-25 A6). 번역 언어가 있으면 `<언어> hub` 항목(`/en/`·`/ja/`·`/zh/`)이 자동으로 붙습니다. **2026-11-26 — 머리말에 `기준일:` · `출처:` (사이트맵 주소)를 적고, "확인할 수 없는 값은 0 이 아니라 확인 불가" 규칙을 본문에 넣었습니다**(데이터 신뢰 규칙) |
@@ -803,7 +803,7 @@ git checkout <정상 커밋> -- index.html notion-content.json
 ### 18.4 확인해야 할 미기재 사항 (인계자에게 물어볼 것)
 
 - [ ] 제품/콘텐츠 의사결정자 연락처(공지 내용·툴 매뉴얼 승인권자)
-- [x] XCONDA 공식 SNS 계정 — 2026-11-15 갱신: EN은 Instagram·Threads·YouTube의 `xconda_official` 및 영어 Facebook, KO는 `xconda_korea` 및 한국 Facebook·X. JA/ZH는 기존 언어/문의처 정책과 같이 한국 계정으로 연결합니다. 정확한 이름·URL은 `src/content/socialAccounts.js`에서 관리합니다. 목록에 없는 네이버 블로그는 공개 채널 바로가기에서 제외하되 과거 뉴스의 채널 분류는 유지합니다.
+- [x] Xconda 공식 SNS 계정 — 2026-11-15 갱신: EN은 Instagram·Threads·YouTube의 `xconda_official` 및 영어 Facebook, KO는 `xconda_korea` 및 한국 Facebook·X. JA/ZH는 기존 언어/문의처 정책과 같이 한국 계정으로 연결합니다. 정확한 이름·URL은 `src/content/socialAccounts.js`에서 관리합니다. 목록에 없는 네이버 블로그는 공개 채널 바로가기에서 제외하되 과거 뉴스의 채널 분류는 유지합니다.
 - [ ] 현재 가이드 자산 재생성이 필요할 때만 원본 Drive 다운로드 권한 확인(커밋에는 원본 폴더를 넣지 않음)
 - [ ] 커스텀 도메인 `hub.xconda.ai` 연결 확인 — ✅ Pages 커스텀 도메인 등록(2026-10-12) · ☐ DNS CNAME · ☐ HTTPS 강제 · ☐ 도메인 인증(권장) → 「10.3 배포」
 - [ ] `xconda.ai` DNS(AWS Route 53) 관리 담당자 — 허브 레코드 변경 · 인증서 문제 시 연락처

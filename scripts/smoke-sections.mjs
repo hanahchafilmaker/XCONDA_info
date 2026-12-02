@@ -164,7 +164,7 @@ const thumbs = await sectionsOf(
       id: "with-cover",
       Title: "Cover 속성을 채운 블로그 글",
       Type: "블로그",
-      Author: "XCONDA 팀",
+      Author: "Xconda 팀",
       Cover: [{ name: "cover.png", url: "https://cdn.example.com/cover.png", rawUrl: "https://cdn.example.com/cover.png" }],
     }),
   ],
@@ -179,7 +179,7 @@ check("첨부 이미지는 폴백 주소(attachment 프록시)도 함께 가진�
 check("Cover 속성이 있으면 그것을 우선한다", byTitle("Cover 속성을 채운 블로그 글")?.cover, "https://cdn.example.com/cover.png");
 check("이미지가 아예 없으면 썸네일은 비어 있다(자리 표시자)", byTitle("이미지가 없는 블로그 글")?.cover, undefined);
 check("`작성자` 속성 → Entry.author", byTitle("본문에 이미지만 있는 블로그 글")?.author, "김하나 PD");
-check("`Author` 속성 → Entry.author", byTitle("Cover 속성을 채운 블로그 글")?.author, "XCONDA 팀");
+check("`Author` 속성 → Entry.author", byTitle("Cover 속성을 채운 블로그 글")?.author, "Xconda 팀");
 
 // 동기화가 받아 둔 뉴스 링크 og:image(scripts/link-preview.mjs → 행.__linkImage) → 목록 썸네일
 const linkThumb = await sectionsOf([

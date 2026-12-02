@@ -9,16 +9,16 @@ const BASE_SAMPLE_ENTRIES: Entry[] = [
   {
     id: "notice-kbs",
     type: "notice",
-    title: "XCONDA, KBS Production 검증 완료 안내",
+    title: "Xconda, KBS Production 검증 완료 안내",
     summary: "인과관계 기반(Causality-Driven) AI 스토리보드가 KBS Production 제작 워크플로우 검증을 통과했습니다.",
     category: "공지",
     date: daysAgo(1),
-    author: "XCONDA 팀",
+    author: "Xconda 팀",
     tags: ["KBS", "Verified"],
     pinned: true,
     important: true,
     blocks: [
-      { type: "p", text: "안녕하세요, XCONDA 팀입니다. XCONDA ADP가 KBS Production의 실제 제작 워크플로우 검증을 완료했음을 알려드립니다." },
+      { type: "p", text: "안녕하세요, Xconda 팀입니다. Xconda ADP가 KBS Production의 실제 제작 워크플로우 검증을 완료했음을 알려드립니다." },
       { type: "h2", text: "검증 항목" },
       { type: "ul", items: ["9컷 스토리보드의 컷 간 연속성(감정선·소품·의상)", "캐릭터 얼굴 일관성", "피드백 반영 후 맥락 유지"] },
       { type: "callout", icon: "🎬", text: "앞으로도 현업 프로덕션 기준에 맞춘 기능을 빠르게 업데이트하겠습니다." },
@@ -79,12 +79,12 @@ const BASE_SAMPLE_ENTRIES: Entry[] = [
   {
     id: "notice-welcome",
     type: "notice",
-    title: "XCONDA허브 오픈",
-    summary: "공지사항, 뉴스, 툴 사용법, 블로그, Q&A를 한곳에서 확인할 수 있는 XCONDA허브를 오픈했습니다.",
+    title: "Xconda허브 오픈",
+    summary: "공지사항, 뉴스, 툴 사용법, 블로그, Q&A를 한곳에서 확인할 수 있는 Xconda허브를 오픈했습니다.",
     category: "공지",
     date: daysAgo(24),
     tags: ["Guide"],
-    blocks: [{ type: "p", text: "XCONDA허브의 모든 콘텐츠는 Notion과 실시간으로 연동되어, 새로운 소식을 가장 빠르게 전해드립니다." }],
+    blocks: [{ type: "p", text: "Xconda허브의 모든 콘텐츠는 Notion과 실시간으로 연동되어, 새로운 소식을 가장 빠르게 전해드립니다." }],
   },
 
   /* ========================= 뉴스 (타 SNS 정보) ========================= */
@@ -105,7 +105,7 @@ const BASE_SAMPLE_ENTRIES: Entry[] = [
       { kind: "Improved", text: "3D 시점 Freeze Frame 및 Production 렌더 품질 향상" },
     ],
     blocks: [
-      { type: "p", text: "XCONDA 공식 YouTube 채널에 Turn 360 공간 고정 워크플로우 영상이 올라왔습니다. 큐브맵 생성부터 마스크 편집까지 6분 분량으로 담았습니다." },
+      { type: "p", text: "Xconda 공식 YouTube 채널에 Turn 360 공간 고정 워크플로우 영상이 올라왔습니다. 큐브맵 생성부터 마스크 편집까지 6분 분량으로 담았습니다." },
       { type: "callout", icon: "🎬", text: "영상 링크는 Notion 글의 Link(URL) 속성에 넣으면 상세 모달의 버튼으로 노출됩니다." },
     ],
   },
@@ -202,7 +202,7 @@ const BASE_SAMPLE_ENTRIES: Entry[] = [
       { type: "ol", items: ["시나리오 작성", "감독 연출 및 아트 스타일 선택", "Generate로 9컷 일괄 생성", "필요한 컷만 개별 재생성(Selective Regeneration)"] },
       { type: "h2", text: "3. 영상화 렌더링" },
       { type: "p", text: "완성된 9컷 보드를 Seedance 2.5 또는 Kling 영상 모델로 전달해 최종 비디오를 제작합니다." },
-      { type: "callout", icon: "💡", text: "Turn → FlexBoard → Blocking Board → Seedance 2.5가 XCONDA의 정식 프로덕션 파이프라인입니다." },
+      { type: "callout", icon: "💡", text: "Turn → FlexBoard → Blocking Board → Seedance 2.5가 Xconda의 정식 프로덕션 파이프라인입니다." },
     ],
   },
   {
@@ -215,7 +215,7 @@ const BASE_SAMPLE_ENTRIES: Entry[] = [
     tags: ["Prompt", "FlexBoard"],
     order: 2,
     blocks: [
-      { type: "p", text: "XCONDA는 인과관계 기반 AI입니다. 사건의 원인과 결과가 드러나도록 쓰면 컷 간 흐름이 자연스러워집니다." },
+      { type: "p", text: "Xconda는 인과관계 기반 AI입니다. 사건의 원인과 결과가 드러나도록 쓰면 컷 간 흐름이 자연스러워집니다." },
       { type: "h3", text: "체크리스트" },
       { type: "todo", items: [
         { text: "인물의 이름을 명시했나요? (Art Director Pro 연결에 필요)", checked: true },
@@ -248,10 +248,10 @@ const BASE_SAMPLE_ENTRIES: Entry[] = [
     id: "blog-pipeline",
     type: "blog",
     title: "Turn → FlexBoard → Blocking Board → Seedance 2.5, 9컷 영상 만드는 순서",
-    summary: "공간을 먼저 고정하고 컷을 만든 뒤 영상으로 넘기는 XCONDA 정식 프로덕션 파이프라인을 순서대로 정리했습니다.",
+    summary: "공간을 먼저 고정하고 컷을 만든 뒤 영상으로 넘기는 Xconda 정식 프로덕션 파이프라인을 순서대로 정리했습니다.",
     category: "워크플로우",
     date: daysAgo(4),
-    author: "XCONDA 프로덕션 팀",
+    author: "Xconda 프로덕션 팀",
     tags: ["Turn", "FlexBoard", "Pipeline"],
     order: 1,
     cover: FLOW_GIFS.storyboard,

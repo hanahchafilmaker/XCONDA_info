@@ -1,6 +1,6 @@
 {
   "_readme": [
-    "XCONDA허브 zh 번역본. 이 파일에 있는 글만 /zh/ 주소가 만들어집니다(빌드: scripts/build-seo.mjs).",
+    "Xconda허브 zh 번역본. 이 파일에 있는 글만 /zh/ 주소가 만들어집니다(빌드: scripts/build-seo.mjs).",
     "번역은 사람이 검수해 넣습니다. 기계번역을 그대로 넣지 마세요.",
     "키 규칙: entries 의 키는 `주소/슬러그`(예: qna/contact-inquiry). 원문 글이 사라지면 빌드가 경고하고 그 주소는 만들지 않습니다.",
     "summary 는 그 글의 답변 전문입니다(Q&A 는 Summary 가 곧 답변)."
@@ -8,33 +8,33 @@
   "lang": "zh",
   "updated": "2026-11-29",
   "site": {
-    "title": "XCONDA Hub — 问答、指南与公告",
-    "description": "关于 XCONDA 的中文解答：价格与退款、隐私与支付，以及 FLEXBOARD、Turn、Blocking Board 工具的使用方法。由 Cubeberry 发布。"
+    "title": "Xconda Hub — 问答、指南与公告",
+    "description": "关于 Xconda 的中文解答：价格与退款、隐私与支付，以及 FLEXBOARD、Turn、Blocking Board 工具的使用方法。由 Cubeberry 发布。"
   },
   "ui": {
     "home": "首页",
-    "hubHome": "XCONDA Hub 首页",
+    "hubHome": "Xconda Hub 首页",
     "koreanOriginal": "查看韩语原文",
     "allSections": "全部主题",
-    "note": "有关 XCONDA 的咨询，产品问题请联系 product@cubeberry.ai，付款与合同请联系 info@cubeberry.ai（Cubeberry Co., Ltd.）。",
+    "note": "有关 Xconda 的咨询，产品问题请联系 product@cubeberry.ai，付款与合同请联系 info@cubeberry.ai（Cubeberry Co., Ltd.）。",
     "articleCount": "篇文章"
   },
   "sections": {
     "qna": {
-      "title": "XCONDA 问答（中文）",
-      "description": "针对 XCONDA 用户最常提出的问题的中文解答：价格与取消、隐私与支付、工具与制作流程。"
+      "title": "Xconda 问答（中文）",
+      "description": "针对 Xconda 用户最常提出的问题的中文解答：价格与取消、隐私与支付、工具与制作流程。"
     },
     "notice": {
-      "title": "XCONDA 公告",
-      "description": "XCONDA 团队发布的产品更新、上线与活动公告。"
+      "title": "Xconda 公告",
+      "description": "Xconda 团队发布的产品更新、上线与活动公告。"
     },
     "post": {
-      "title": "XCONDA 博客",
-      "description": "使用 XCONDA 制作 AI 故事板与视频的工作流程、案例与资讯。"
+      "title": "Xconda 博客",
+      "description": "使用 Xconda 制作 AI 故事板与视频的工作流程、案例与资讯。"
     },
     "guide": {
-      "title": "XCONDA 使用指南",
-      "description": "FLEXBOARD、Turn、Blocking Board 等 XCONDA 工具的分步指南。"
+      "title": "Xconda 使用指南",
+      "description": "FLEXBOARD、Turn、Blocking Board 等 Xconda 工具的分步指南。"
     }
   },
   "entries": {
@@ -52,15 +52,15 @@
         },
         {
           "type": "quote",
-          "text": "**需要准备**：XCONDA 账号和积分、剧本中的一个场面，以及（如果有的话）用 Turn 做的背景图。生成和重新生成按钮上会显示所需积分。"
+          "text": "**需要准备**：Xconda 账号和积分、剧本中的一个场面，以及（如果有的话）用 Turn 做的背景图。生成和重新生成按钮上会显示所需积分。"
         },
         {
           "type": "p",
-          "text": "本文是「AI 视频制作流程」系列的 storyboard 篇。这里会用到上一篇《用 XCONDA Turn 搭建 360 度场景》做好的背景和关键图。"
+          "text": "本文是「AI 视频制作流程」系列的 storyboard 篇。这里会用到上一篇《用 Xconda Turn 搭建 360 度场景》做好的背景和关键图。"
         },
         {
           "type": "p",
-          "text": "**FLEXBOARD 在哪里**\n\n在 XCONDA 左侧菜单进入 Studio，打开 Storyboard，就能看到 FLEXBOARD 卡片——标着「为 Seedance 2.5 优化的故事板工具」的那张。点开卡片并选择 New Project 即可开始。"
+          "text": "**FLEXBOARD 在哪里**\n\n在 Xconda 左侧菜单进入 Studio，打开 Storyboard，就能看到 FLEXBOARD 卡片——标着「为 Seedance 2.5 优化的故事板工具」的那张。点开卡片并选择 New Project 即可开始。"
         },
         {
           "type": "h3",
@@ -353,7 +353,7 @@
           "type": "ul",
           "items": [
             "EP.00 全貌：一篇剧本如何变成成片",
-            "EP.02 参考：用 XCONDA Turn 搭建 360 度场景",
+            "EP.02 参考：用 Xconda Turn 搭建 360 度场景",
             "EP.03 故事板：用 FLEXBOARD 做逐分镜故事板（正在阅读）",
             "EP.04 走位：用 Blocking Board 定动线（预定）",
             "EP.05 视频生成：交给 Seedance 的四件事（预定）"
@@ -365,11 +365,11 @@
         },
         {
           "type": "p",
-          "text": "庆祝 FLEXBOARD 上线的 Seedance 2.5 优惠活动于 2026 年 10 月 7 日上午 11 点开始，已于 11 月 6 日上午 11 点结束（韩国时间）。当时韩国的使用折扣为 30%，加上 10% 的价格折扣，合计最高 40%；美国以美元计费，使用折扣最高为 30%。\n\nDirect first, then generate. 请在 XCONDA 新闻中查看最新优惠。"
+          "text": "庆祝 FLEXBOARD 上线的 Seedance 2.5 优惠活动于 2026 年 10 月 7 日上午 11 点开始，已于 11 月 6 日上午 11 点结束（韩国时间）。当时韩国的使用折扣为 30%，加上 10% 的价格折扣，合计最高 40%；美国以美元计费，使用折扣最高为 30%。\n\nDirect first, then generate. 请在 Xconda 新闻中查看最新优惠。"
         },
         {
           "type": "p",
-          "text": "前往 XCONDA：https://www.xconda.ai/"
+          "text": "前往 Xconda：https://www.xconda.ai/"
         },
         {
           "type": "p",
@@ -425,11 +425,11 @@
     },
     "notice/seedance-2-5-promotion-30-off": {
       "title": "Seedance 2.5 活动 —— 最高 30% 折扣（10/7〜11/6，已结束）",
-      "summary": "XCONDA 曾开展 Seedance 2.5 活动：2026 年 10 月 7 日 11 点至 11 月 6 日 11 点（KST）最高 30% 折扣，已于 11 月 6 日结束。该活动为纪念 36 画面故事板引擎 FLEXBOARD 上线。",
+      "summary": "Xconda 曾开展 Seedance 2.5 活动：2026 年 10 月 7 日 11 点至 11 月 6 日 11 点（KST）最高 30% 折扣，已于 11 月 6 日结束。该活动为纪念 36 画面故事板引擎 FLEXBOARD 上线。",
       "blocks": [
         {
           "type": "p",
-          "text": "XCONDA 的 Seedance 2.5 活动开始了。"
+          "text": "Xconda 的 Seedance 2.5 活动开始了。"
         },
         {
           "type": "h2",
@@ -474,7 +474,7 @@
         },
         {
           "type": "quote",
-          "text": "Seedance 2.5 promotion begins today at 11 AM (KST) on XCONDA. 🎉"
+          "text": "Seedance 2.5 promotion begins today at 11 AM (KST) on Xconda. 🎉"
         },
         {
           "type": "quote",
@@ -508,11 +508,11 @@
     },
     "notice/seedance-2-5-update": {
       "title": "Seedance 2.5 更新 —— 生成 30 秒视频、视频与音频同时生成等 5 项功能",
-      "summary": "Seedance 2.5 API 在 XCONDA 正式提供。介绍最长 30 秒视频生成、视频与音频同时生成、最多 50 个参考等 5 项功能。",
+      "summary": "Seedance 2.5 API 在 Xconda 正式提供。介绍最长 30 秒视频生成、视频与音频同时生成、最多 50 个参考等 5 项功能。",
       "blocks": [
         {
           "type": "p",
-          "text": "Seedance 2.5 API 正式提供（Generally Available）。可在 XCONDA 直接使用。🚀"
+          "text": "Seedance 2.5 API 正式提供（Generally Available）。可在 Xconda 直接使用。🚀"
         },
         {
           "type": "h2",
@@ -591,7 +591,7 @@
     },
     "notice/seedance-25-draft-480p-preview": {
       "title": "Seedance 2.5 新增 Draft 功能 —— 用 480p 预览，再以 1080p 完成",
-      "summary": "XCONDA 的 Seedance 2.5 新增 Draft 功能。可多次生成 480p 草稿确认效果，只把满意的草稿做成 1080p 最终版，节省点数。",
+      "summary": "Xconda 的 Seedance 2.5 新增 Draft 功能。可多次生成 480p 草稿确认效果，只把满意的草稿做成 1080p 最终版，节省点数。",
       "blocks": [
         {
           "type": "p",
@@ -755,7 +755,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "你好，我是做 XCONDA 的 Cubeberry 代表李珍瑞。"
+          "text": "你好，我是做 Xconda 的 Cubeberry 代表李珍瑞。"
         },
         {
           "type": "p",
@@ -763,7 +763,7 @@
         },
         {
           "type": "p",
-          "text": "**先说结论。** 视频 AI 不记得上一个镜头。所以不要让它来记，而要由人确定、每个镜头重新告诉它。空间用 Turn 固定，脸和构图用 FLEXBOARD 固定，必须延续的状态用参考图和提示词固定。本文整理成只用手头 XCONDA 工具就能照着做的顺序。"
+          "text": "**先说结论。** 视频 AI 不记得上一个镜头。所以不要让它来记，而要由人确定、每个镜头重新告诉它。空间用 Turn 固定，脸和构图用 FLEXBOARD 固定，必须延续的状态用参考图和提示词固定。本文整理成只用手头 Xconda 工具就能照着做的顺序。"
         },
         {
           "type": "h3",
@@ -779,7 +779,7 @@
         },
         {
           "type": "p",
-          "text": "AI 视频也需要这个角色。下面五个步骤，就是把场记的工作分给 XCONDA 里的各个环节。"
+          "text": "AI 视频也需要这个角色。下面五个步骤，就是把场记的工作分给 Xconda 里的各个环节。"
         },
         {
           "type": "h3",
@@ -799,7 +799,7 @@
         },
         {
           "type": "p",
-          "text": "<XCONDA「TURN」预览画面>"
+          "text": "<Xconda「TURN」预览画面>"
         },
         {
           "type": "p",
@@ -906,7 +906,7 @@
         },
         {
           "type": "p",
-          "text": "关键图定下来后，在 XCONDA 的视频生成（Video Generator）里用 Seedance 2.5。这里的关键不是只放「人物照片」，而是放入**「把状态画进去的图」**。在《零号部门》里我们不放贤宇一个人的脸照，而是放上白衬衫、黑领带、黑色防弹背心、战术灯亮着的步枪全都齐备的全身板。"
+          "text": "关键图定下来后，在 Xconda 的视频生成（Video Generator）里用 Seedance 2.5。这里的关键不是只放「人物照片」，而是放入**「把状态画进去的图」**。在《零号部门》里我们不放贤宇一个人的脸照，而是放上白衬衫、黑领带、黑色防弹背心、战术灯亮着的步枪全都齐备的全身板。"
         },
         {
           "type": "ul",
@@ -933,7 +933,7 @@
         },
         {
           "type": "p",
-          "text": "用 XCONDA 的提示词技能，可以根据关键图搭出 Seedance 提示词，还能把韩语和英语并排修改。用韩语写好台账，只确认英语有没有正确对应就行。"
+          "text": "用 Xconda 的提示词技能，可以根据关键图搭出 Seedance 提示词，还能把韩语和英语并排修改。用韩语写好台账，只确认英语有没有正确对应就行。"
         },
         {
           "type": "p",
@@ -954,7 +954,7 @@
         },
         {
           "type": "p",
-          "text": "动线复杂的场景，比如多个人物交错移动的场景，最好先用 Blocking Board 定好人物位置和移动路径。Blocking Board 现在可以在 XCONDA 网页上使用。详细用法会在下一篇单独介绍。"
+          "text": "动线复杂的场景，比如多个人物交错移动的场景，最好先用 Blocking Board 定好人物位置和移动路径。Blocking Board 现在可以在 Xconda 网页上使用。详细用法会在下一篇单独介绍。"
         },
         {
           "type": "h3",
@@ -1026,11 +1026,11 @@
         },
         {
           "type": "p",
-          "text": "Direct first, then generate. 请在 XCONDA 新闻中查看最新优惠。 庆祝 FLEXBOARD 上线的 Seedance 折扣活动已于 11 月 6 日上午 11 点（韩国时间）结束。当时韩国的使用折扣为 30%，加上 10% 的价格折扣，合计最高 40%。 第 5 步介绍的 XCONDA 提示词技能也正在准备上线 XCONDA 枢纽供下载。"
+          "text": "Direct first, then generate. 请在 Xconda 新闻中查看最新优惠。 庆祝 FLEXBOARD 上线的 Seedance 折扣活动已于 11 月 6 日上午 11 点（韩国时间）结束。当时韩国的使用折扣为 30%，加上 10% 的价格折扣，合计最高 40%。 第 5 步介绍的 Xconda 提示词技能也正在准备上线 Xconda 枢纽供下载。"
         },
         {
           "type": "p",
-          "text": "前往 XCONDA"
+          "text": "前往 Xconda"
         },
         {
           "type": "ul",
@@ -1047,7 +1047,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "大家好，这里是 XCONDA。"
+          "text": "大家好，这里是 Xconda。"
         },
         {
           "type": "p",
@@ -1091,7 +1091,7 @@
         },
         {
           "type": "p",
-          "text": "Cubeberry 作为本次活动的官方赞助商参与，通过 XCONDA 平台向与会者提供 **Seedance 2.0 点数**，并准备好让大家在现场直接动手体验。"
+          "text": "Cubeberry 作为本次活动的官方赞助商参与，通过 Xconda 平台向与会者提供 **Seedance 2.0 点数**，并准备好让大家在现场直接动手体验。"
         },
         {
           "type": "p",
@@ -1134,7 +1134,7 @@
           "items": [
             "**Seedance 2.0:** ByteDance 的高性能 AI 模型",
             "**TURN & FLEXBOARD:** Cubeberry 自研的基于因果律的演出引擎",
-            "内容以工作坊当时的 Seedance 2.0 为准，目前 XCONDA 提供 Seedance 2.5。"
+            "内容以工作坊当时的 Seedance 2.0 为准，目前 Xconda 提供 Seedance 2.5。"
           ]
         },
         {
@@ -1242,19 +1242,19 @@
         },
         {
           "type": "h3",
-          "text": "寻找与 Cubeberry & XCONDA 同行的伙伴！"
+          "text": "寻找与 Cubeberry & Xconda 同行的伙伴！"
         },
         {
           "type": "p",
-          "text": "** CPP 宣传与营销计划:** 与 XCONDA 合作的 AI 内容影响者与创作者"
+          "text": "** CPP 宣传与营销计划:** 与 Xconda 合作的 AI 内容影响者与创作者"
         },
         {
           "type": "p",
-          "text": "可以在官网直接体验 XCONDA 的制作流水线。"
+          "text": "可以在官网直接体验 Xconda 的制作流水线。"
         },
         {
           "type": "p",
-          "text": "👉 **前往 XCONDA 官网**"
+          "text": "👉 **前往 Xconda 官网**"
         },
         {
           "type": "ul",
@@ -1269,7 +1269,7 @@
         },
         {
           "type": "p",
-          "text": "**标签:** `#AI视频制作` `#AI电视剧` `#镜头一致性` `#AI背景` `#Seedance` `#AI虚拟场景` `#AI故事板` `#XCONDA` `#Cubeberry` `#AI长片电影` `#AI网剧` `#ByteDance` `#生成式AI`"
+          "text": "**标签:** `#AI视频制作` `#AI电视剧` `#镜头一致性` `#AI背景` `#Seedance` `#AI虚拟场景` `#AI故事板` `#Xconda` `#Cubeberry` `#AI长片电影` `#AI网剧` `#ByteDance` `#生成式AI`"
         }
       ]
     },
@@ -1325,12 +1325,12 @@
       "blocks": [
         {
           "type": "p",
-          "text": "你好，我是做 XCONDA 的 Cubeberry 代表李珍瑞。"
+          "text": "你好，我是做 Xconda 的 Cubeberry 代表李珍瑞。"
         },
         {
           "type": "callout",
           "icon": "📌",
-          "text": "**要点** 构图错了还去跑视频，在视频阶段就得反复重生成。FLEXBOARD 是 XCONDA 的故事板工具，把剧本切成镜头，并为每个镜头预先展示文字和图片。本文按真实画面顺序，从创建项目到只挑有问题的镜头修改、再到交给 Seedance 前的检查，整理成七个步骤。"
+          "text": "**要点** 构图错了还去跑视频，在视频阶段就得反复重生成。FLEXBOARD 是 Xconda 的故事板工具，把剧本切成镜头，并为每个镜头预先展示文字和图片。本文按真实画面顺序，从创建项目到只挑有问题的镜头修改、再到交给 Seedance 前的检查，整理成七个步骤。"
         },
         {
           "type": "p",
@@ -1338,7 +1338,7 @@
         },
         {
           "type": "p",
-          "text": "**需要准备**：XCONDA 账号和积分、剧本中的一个场面，有的话再准备人物脸部图和背景图。生成与重新生成按钮上会显示所需积分。"
+          "text": "**需要准备**：Xconda 账号和积分、剧本中的一个场面，有的话再准备人物脸部图和背景图。生成与重新生成按钮上会显示所需积分。"
         },
         {
           "type": "h3",
@@ -1358,7 +1358,7 @@
         },
         {
           "type": "p",
-          "text": "在 XCONDA 左侧边栏打开 **Storyboard**，工具列表里就有 **Flex Board** 卡片，标着「为 Seedance 2.5 优化的故事板工具」。点开卡片，在工作画面选择 **New Project**，就会打开项目选择窗口。"
+          "text": "在 Xconda 左侧边栏打开 **Storyboard**，工具列表里就有 **Flex Board** 卡片，标着「为 Seedance 2.5 优化的故事板工具」。点开卡片，在工作画面选择 **New Project**，就会打开项目选择窗口。"
         },
         {
           "type": "h3",
@@ -1633,7 +1633,7 @@
         },
         {
           "type": "p",
-          "text": "在这里确认过的镜头图会成为视频提示词的依据。把确定的关键图作为 Seedance 2.5 的参考放进 XCONDA 视频生成的方法，会在下面的连载文章里继续。改构图的成本在这个阶段最小，因为进入视频之后再改构图，往往要反复重跑视频。"
+          "text": "在这里确认过的镜头图会成为视频提示词的依据。把确定的关键图作为 Seedance 2.5 的参考放进 Xconda 视频生成的方法，会在下面的连载文章里继续。改构图的成本在这个阶段最小，因为进入视频之后再改构图，往往要反复重跑视频。"
         },
         {
           "type": "h3",
@@ -1659,7 +1659,7 @@
           "items": [
             "全貌：一篇剧本如何变成成片",
             "为什么跑视频前要先出分镜：提高 Seedance 命中率，先做分镜",
-            "减少镜头跳动：九镜头诅咒，现在就用 XCONDA 减少它",
+            "减少镜头跳动：九镜头诅咒，现在就用 Xconda 减少它",
             "界面顺序指南：用 FLEXBOARD 制作逐镜头故事板的 7 个步骤（AI 视频制作流程 EP.03）"
           ]
         },
@@ -1681,7 +1681,7 @@
         },
         {
           "type": "p",
-          "text": "前往 XCONDA"
+          "text": "前往 Xconda"
         },
         {
           "type": "p",
@@ -1705,8 +1705,8 @@
       "summary": "Black Forest Labs 发布了 FLUX 3 Image，支持只修改指定区域的精确编辑、用边界框指定位置，并可组合最多 10 张参考图像。"
     },
     "post/kbs-documentary-seongmul-xconda": {
-      "title": "KBS 纪录片《圣物》「邀请」，用 XCONDA 制作",
-      "summary": "收录都灵大教堂圣衣与视障修女告白的 KBS 纪录片《圣物》「邀请」篇已公开。该片使用一体化 AI 视频制作平台 XCONDA 制作。",
+      "title": "KBS 纪录片《圣物》「邀请」，用 Xconda 制作",
+      "summary": "收录都灵大教堂圣衣与视障修女告白的 KBS 纪录片《圣物》「邀请」篇已公开。该片使用一体化 AI 视频制作平台 Xconda 制作。",
       "blocks": [
         {
           "type": "quote",
@@ -1718,7 +1718,7 @@
         },
         {
           "type": "p",
-          "text": "该片使用一体化 AI 视频制作平台 **XCONDA** 制作。"
+          "text": "该片使用一体化 AI 视频制作平台 **Xconda** 制作。"
         },
         {
           "type": "h2",
@@ -1730,7 +1730,7 @@
         },
         {
           "type": "h2",
-          "text": "开始使用 XCONDA"
+          "text": "开始使用 Xconda"
         },
         {
           "type": "ul",
@@ -1761,7 +1761,7 @@
         },
         {
           "type": "quote",
-          "text": "该片使用一体化 AI 视频制作平台 XCONDA 制作。"
+          "text": "该片使用一体化 AI 视频制作平台 Xconda 制作。"
         },
         {
           "type": "quote",
@@ -1783,7 +1783,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "大家好，这里是 XCONDA。"
+          "text": "大家好，这里是 Xconda。"
         },
         {
           "type": "callout",
@@ -1841,7 +1841,7 @@
         },
         {
           "type": "p",
-          "text": "打造 XCONDA 的 Cubeberry 李珍瑞代表，作为电视剧 PD 执导了 20 年。在现场最小心的事情之一就是衔接。"
+          "text": "打造 Xconda 的 Cubeberry 李珍瑞代表，作为电视剧 PD 执导了 20 年。在现场最小心的事情之一就是衔接。"
         },
         {
           "type": "p",
@@ -1956,7 +1956,7 @@
             ],
             [
               "传给提示词",
-              "把确定的状态表经 XCONDA 提示词技能传到 Seedance 2.5 提示词",
+              "把确定的状态表经 Xconda 提示词技能传到 Seedance 2.5 提示词",
               "开发计划"
             ]
           ]
@@ -1996,7 +1996,7 @@
             [
               "5",
               "制作 Seedance 提示词",
-              "XCONDA 提示词技能"
+              "Xconda 提示词技能"
             ],
             [
               "6",
@@ -2076,11 +2076,11 @@
         },
         {
           "type": "p",
-          "text": "庆祝 FLEXBOARD 上线的 Seedance 2.5 优惠活动于 2026 年 10 月 7 日上午 11 点开始，已于 11 月 6 日上午 11 点结束（韩国时间）。当时韩国的使用折扣为 30%，加上 10% 的价格折扣，合计最高 40%；美国以美元计费，使用折扣最高为 30%。\n\nDirect first, then generate. 请在 XCONDA 新闻中查看最新优惠。"
+          "text": "庆祝 FLEXBOARD 上线的 Seedance 2.5 优惠活动于 2026 年 10 月 7 日上午 11 点开始，已于 11 月 6 日上午 11 点结束（韩国时间）。当时韩国的使用折扣为 30%，加上 10% 的价格折扣，合计最高 40%；美国以美元计费，使用折扣最高为 30%。\n\nDirect first, then generate. 请在 Xconda 新闻中查看最新优惠。"
         },
         {
           "type": "p",
-          "text": "👉 前往 XCONDA: https://www.xconda.ai/"
+          "text": "👉 前往 Xconda: https://www.xconda.ai/"
         },
         {
           "type": "p",
@@ -2153,7 +2153,7 @@
         },
         {
           "type": "quote",
-          "text": "💡 XCONDA 提示：可以把「按风格把演出代码化」的做法，以及 98 种画风参考，用作 XCONDA 视频生成工作流的参考资料。"
+          "text": "💡 Xconda 提示：可以把「按风格把演出代码化」的做法，以及 98 种画风参考，用作 Xconda 视频生成工作流的参考资料。"
         }
       ]
     },
@@ -2163,17 +2163,17 @@
       "blocks": [
         {
           "type": "p",
-          "text": "大家好，这里是 XCONDA。"
+          "text": "大家好，这里是 Xconda。"
         },
         {
           "type": "callout",
           "icon": "📌",
-          "text": "**要点** AI 视频做十个，能用的只有一两个，其余丢掉重跑的状況很常见。Cubeberry 把「生成前两次检查，发现问题后把哪里、错到什么程度重新告知 AI」的方法注册为专利（第 10-3002930 号）。本文整理专利的原理与在 XCONDA 的应用计划。"
+          "text": "**要点** AI 视频做十个，能用的只有一两个，其余丢掉重跑的状況很常见。Cubeberry 把「生成前两次检查，发现问题后把哪里、错到什么程度重新告知 AI」的方法注册为专利（第 10-3002930 号）。本文整理专利的原理与在 Xconda 的应用计划。"
         },
         {
           "type": "callout",
           "icon": "🛠️",
-          "text": "**先说明一下** 本文介绍的验证与校正功能属于开发计划，目前尚未应用到 XCONDA，上线时间也未确定。"
+          "text": "**先说明一下** 本文介绍的验证与校正功能属于开发计划，目前尚未应用到 Xconda，上线时间也未确定。"
         },
         {
           "type": "p",
@@ -2357,11 +2357,11 @@
         },
         {
           "type": "h3",
-          "text": "应用到 XCONDA 的计划"
+          "text": "应用到 Xconda 的计划"
         },
         {
           "type": "p",
-          "text": "Cubeberry 的目标是把这项技术发展成熟，在 XCONDA 中实现商用。作为第一步，计划朝扩展 Blocking Board 的方向开发。Blocking Board 是先确定多个人物交错移动场景走位的工具，与「检查动作为否在物理上说得通」的这项专利十分契合。"
+          "text": "Cubeberry 的目标是把这项技术发展成熟，在 Xconda 中实现商用。作为第一步，计划朝扩展 Blocking Board 的方向开发。Blocking Board 是先确定多个人物交错移动场景走位的工具，与「检查动作为否在物理上说得通」的这项专利十分契合。"
         },
         {
           "type": "table",
@@ -2431,11 +2431,11 @@
         },
         {
           "type": "p",
-          "text": "庆祝 FLEXBOARD 上线的 Seedance 2.5 优惠活动于 2026 年 10 月 7 日上午 11 点开始，已于 11 月 6 日上午 11 点结束（韩国时间）。当时韩国的使用折扣为 30%，加上 10% 的价格折扣，合计最高 40%；美国以美元计费，使用折扣最高为 30%。\n\nDirect first, then generate. 请在 XCONDA 新闻中查看最新优惠。"
+          "text": "庆祝 FLEXBOARD 上线的 Seedance 2.5 优惠活动于 2026 年 10 月 7 日上午 11 点开始，已于 11 月 6 日上午 11 点结束（韩国时间）。当时韩国的使用折扣为 30%，加上 10% 的价格折扣，合计最高 40%；美国以美元计费，使用折扣最高为 30%。\n\nDirect first, then generate. 请在 Xconda 新闻中查看最新优惠。"
         },
         {
           "type": "p",
-          "text": "👉 前往 XCONDA: https://www.xconda.ai/"
+          "text": "👉 前往 Xconda: https://www.xconda.ai/"
         },
         {
           "type": "p",
@@ -2455,8 +2455,8 @@
       ]
     },
     "post/scenario-to-final-video": {
-      "title": "从剧本到成片：XCONDA 制作七步",
-      "summary": "Cubeberry 的 AI 视频从剧本出发，在 XCONDA 生成视频，用 Suno 加上声音，在 Premiere Pro 收尾。本文用一张地图和七个阶段展示全流程。",
+      "title": "从剧本到成片：Xconda 制作七步",
+      "summary": "Cubeberry 的 AI 视频从剧本出发，在 Xconda 生成视频，用 Suno 加上声音，在 Premiere Pro 收尾。本文用一张地图和七个阶段展示全流程。",
       "blocks": [
         {
           "type": "p",
@@ -2464,7 +2464,7 @@
         },
         {
           "type": "p",
-          "text": "你好，这里是 XCONDA。Cubeberry 的 AI 视频从剧本出发，在 XCONDA 生成视频，用 Suno 加上声音，最后在 Premiere Pro 收尾。本文用一张地图加分段说明，展示整个顺序。每个阶段的详细做法会在连载里继续。"
+          "text": "你好，这里是 Xconda。Cubeberry 的 AI 视频从剧本出发，在 Xconda 生成视频，用 Suno 加上声音，最后在 Premiere Pro 收尾。本文用一张地图加分段说明，展示整个顺序。每个阶段的详细做法会在连载里继续。"
         },
         {
           "type": "callout",
@@ -2502,7 +2502,7 @@
               "准备",
               "02 准备参考图",
               "做出人物与空间的基准图（角色设定图、背景设定图）",
-              "Claude、Flexboard 技能、GPT 图像、XCONDA Turn"
+              "Claude、Flexboard 技能、GPT 图像、Xconda Turn"
             ],
             [
               "准备",
@@ -2514,13 +2514,13 @@
               "准备",
               "04 故事板与走位视频",
               "确认每个镜头的关键图，用视频定下人物动线",
-              "XCONDA FLEXBOARD、XCONDA Blocking Board"
+              "Xconda FLEXBOARD、Xconda Blocking Board"
             ],
             [
               "视频",
               "05 Seedance 提示词与视频生成",
               "把前面所有成果放进去并生成视频",
-              "Claude、Seedance 提示词技能、提示词编辑器、XCONDA"
+              "Claude、Seedance 提示词技能、提示词编辑器、Xconda"
             ],
             [
               "后期",
@@ -2609,7 +2609,7 @@
         {
           "type": "ul",
           "items": [
-            "**使用的工具**：Claude、XCONDA Flexboard 技能、GPT 图像、XCONDA Turn",
+            "**使用的工具**：Claude、Xconda Flexboard 技能、GPT 图像、Xconda Turn",
             "**输入**：剧本",
             "**产出**：每个人物的脸部图（角色设定图）、地点图（背景设定图），必要时用 Turn 做的镜头图",
             "**确认**：每个人物都有脸部图吗、有地点图吗、难实现的镜头用 Turn 做了吗"
@@ -2622,7 +2622,7 @@
         {
           "type": "callout",
           "icon": "📌",
-          "text": "**活用 XCONDA Turn：用 360 度虚拟场景做两件事**\nTurn 是能用一张照片或一段文字说明做出可 360 度环视的虚拟场景的工具。先建好一个空间，在里面转动相机挑选角度，所以换镜头时门、窗、道具的位置都能保持。\n\n**方法 A. 做背景设定图**\n1. 把背景设定图的一面（正面图）放进 Turn。\n2. 以那一面为基准做出左、右、背面。\n3. 把四面合起来当作背景参考。这个结果会进入 05 视频生成的背景参考。\n\n**方法 B. 做故事板镜头图**\n1. 做出 360 度虚拟场景。\n2. 在场景里放置人物和道具。\n3. 转到想要的角度取出镜头图。这个结果会直接作为镜头图进入 04 故事板。"
+          "text": "**活用 Xconda Turn：用 360 度虚拟场景做两件事**\nTurn 是能用一张照片或一段文字说明做出可 360 度环视的虚拟场景的工具。先建好一个空间，在里面转动相机挑选角度，所以换镜头时门、窗、道具的位置都能保持。\n\n**方法 A. 做背景设定图**\n1. 把背景设定图的一面（正面图）放进 Turn。\n2. 以那一面为基准做出左、右、背面。\n3. 把四面合起来当作背景参考。这个结果会进入 05 视频生成的背景参考。\n\n**方法 B. 做故事板镜头图**\n1. 做出 360 度虚拟场景。\n2. 在场景里放置人物和道具。\n3. 转到想要的角度取出镜头图。这个结果会直接作为镜头图进入 04 故事板。"
         },
         {
           "type": "p",
@@ -2640,7 +2640,7 @@
         {
           "type": "ul",
           "items": [
-            "**使用的工具**：Claude、XCONDA Flexboard 技能",
+            "**使用的工具**：Claude、Xconda Flexboard 技能",
             "**输入**：剧本、02 做好的参考图",
             "**产出**：文字分镜（每个镜头的时长、机位、动作、台词、音效）、Flexboard 用提示词",
             "**确认**：每个镜头都写了起始动作和结束动作吗"
@@ -2657,7 +2657,7 @@
         {
           "type": "ul",
           "items": [
-            "**使用的工具**：XCONDA FLEXBOARD、XCONDA Blocking Board",
+            "**使用的工具**：Xconda FLEXBOARD、Xconda Blocking Board",
             "**输入**：03 的 Flexboard 提示词、02 用 Turn 做的镜头图（难实现的镜头）",
             "**产出**：逐镜头关键图（故事板图片）、走位玩偶视频",
             "**确认**：每个镜头的关键帧是想要的构图吗、玩偶视频的动线符合意图吗"
@@ -2670,7 +2670,7 @@
         {
           "type": "callout",
           "icon": "📌",
-          "text": "**XCONDA Blocking Board：用视频展示人物动线**\n「从左门进来，绕过桌子站到窗边」这类移动，只写成文字，模型可能走错方向。多个人物同时移动的场面尤其容易乱。Blocking Board 会做出一段灰色人偶（玩偶）在空间里移动的视频，生成时把这段视频一起放进去，Seedance 就会把动线当视频来读，而不是当文字读。\n\n这就是分工：脸和服装交给参考图，移动路径和节奏交给玩偶视频。"
+          "text": "**Xconda Blocking Board：用视频展示人物动线**\n「从左门进来，绕过桌子站到窗边」这类移动，只写成文字，模型可能走错方向。多个人物同时移动的场面尤其容易乱。Blocking Board 会做出一段灰色人偶（玩偶）在空间里移动的视频，生成时把这段视频一起放进去，Seedance 就会把动线当视频来读，而不是当文字读。\n\n这就是分工：脸和服装交给参考图，移动路径和节奏交给玩偶视频。"
         },
         {
           "type": "p",
@@ -2692,20 +2692,20 @@
         {
           "type": "ul",
           "items": [
-            "**使用的工具**：Claude、Seedance 提示词技能、提示词编辑器、XCONDA",
+            "**使用的工具**：Claude、Seedance 提示词技能、提示词编辑器、Xconda",
             "**输入**：Flexboard 提示词与文字分镜、参考图、故事板、04 的走位玩偶视频，必要时加音频参考",
-            "**产出**：韩语与英语并排的两栏提示词编辑器、在 XCONDA 生成的视频",
+            "**产出**：韩语与英语并排的两栏提示词编辑器、在 Xconda 生成的视频",
             "**修改方式**：看完结果用对话提出要改的地方，编辑器修改后再生成。反复这个循环直到满意。"
           ]
         },
         {
           "type": "p",
-          "text": "Seedance 提示词技能会根据关键图搭出 Seedance 2.5 的提示词。用四位导演系统和十个区块结构整理，可以把韩语和英语并排修改。改韩语时英语会同步重写，不必单独改英语。这个技能正在准备上线 XCONDA 枢纽供下载。"
+          "text": "Seedance 提示词技能会根据关键图搭出 Seedance 2.5 的提示词。用四位导演系统和十个区块结构整理，可以把韩语和英语并排修改。改韩语时英语会同步重写，不必单独改英语。这个技能正在准备上线 Xconda 枢纽供下载。"
         },
         {
           "type": "callout",
           "icon": "📌",
-          "text": "**放进 XCONDA 视频生成画面的四样，缺一不可**\n\n① **参考图**（角色设定图、背景设定图、Turn 设定图、道具）：固定脸、服装、空间。\n② **故事板**（04 做的逐镜头图片）：固定构图、动线、镜头顺序。\n③ **Seedance 提示词**（在编辑器里完成）：指示运动、节奏、机位。\n④ **走位玩偶视频**（04 Blocking Board 做的视频）：固定人物动线和移动路径。"
+          "text": "**放进 Xconda 视频生成画面的四样，缺一不可**\n\n① **参考图**（角色设定图、背景设定图、Turn 设定图、道具）：固定脸、服装、空间。\n② **故事板**（04 做的逐镜头图片）：固定构图、动线、镜头顺序。\n③ **Seedance 提示词**（在编辑器里完成）：指示运动、节奏、机位。\n④ **走位玩偶视频**（04 Blocking Board 做的视频）：固定人物动线和移动路径。"
         },
         {
           "type": "p",
@@ -2860,7 +2860,7 @@
             [
               "EP.02",
               "做参考图",
-              "角色设定图、XCONDA Turn 背景设定图与镜头图",
+              "角色设定图、Xconda Turn 背景设定图与镜头图",
               "准备中"
             ],
             [
@@ -2905,11 +2905,11 @@
         },
         {
           "type": "p",
-          "text": "庆祝 FLEXBOARD 上线的 Seedance 2.5 优惠活动于 2026 年 10 月 7 日上午 11 点开始，已于 11 月 6 日上午 11 点结束（韩国时间）。当时韩国的使用折扣为 30%，加上 10% 的价格折扣，合计最高 40%；美国以美元计费，使用折扣最高为 30%。\n\nDirect first, then generate. 请在 XCONDA 新闻中查看最新优惠。"
+          "text": "庆祝 FLEXBOARD 上线的 Seedance 2.5 优惠活动于 2026 年 10 月 7 日上午 11 点开始，已于 11 月 6 日上午 11 点结束（韩国时间）。当时韩国的使用折扣为 30%，加上 10% 的价格折扣，合计最高 40%；美国以美元计费，使用折扣最高为 30%。\n\nDirect first, then generate. 请在 Xconda 新闻中查看最新优惠。"
         },
         {
           "type": "p",
-          "text": "前往 XCONDA"
+          "text": "前往 Xconda"
         },
         {
           "type": "p",
@@ -2930,16 +2930,16 @@
     },
     "post/seedance-storyboard-before-render": {
       "title": "提高 Seedance 命中率：先做分镜，再跑视频",
-      "summary": "Seedance 每跑一次都要花积分。跑之前先用 FLEXBOARD 确认 36 个镜头的分镜，再用两个 Claude 技能做出提示词——XCONDA 的制作流程。",
+      "summary": "Seedance 每跑一次都要花积分。跑之前先用 FLEXBOARD 确认 36 个镜头的分镜，再用两个 Claude 技能做出提示词——Xconda 的制作流程。",
       "blocks": [
         {
           "type": "p",
-          "text": "你好，这里是 XCONDA。"
+          "text": "你好，这里是 Xconda。"
         },
         {
           "type": "callout",
           "icon": "📌",
-          "text": "**要点** Seedance 2.5 每跑一次视频都会消耗积分。所以建议在跑视频之前，先用 FLEXBOARD 做逐镜头分镜（关键图）确认。本文结合真实画面，讲清 FLEXBOARD 是什么、界面长什么样，以及从剧本到 Seedance 视频的 XCONDA 制作流程。"
+          "text": "**要点** Seedance 2.5 每跑一次视频都会消耗积分。所以建议在跑视频之前，先用 FLEXBOARD 做逐镜头分镜（关键图）确认。本文结合真实画面，讲清 FLEXBOARD 是什么、界面长什么样，以及从剧本到 Seedance 视频的 Xconda 制作流程。"
         },
         {
           "type": "p",
@@ -2947,7 +2947,7 @@
         },
         {
           "type": "quote",
-          "text": "本文开头的广告片也是用这个方法做的：在 FLEXBOARD 出关键图，用 XCONDA 技能生成提示词，再用 Seedance 2.5 一次生成。"
+          "text": "本文开头的广告片也是用这个方法做的：在 FLEXBOARD 出关键图，用 Xconda 技能生成提示词，再用 Seedance 2.5 一次生成。"
         },
         {
           "type": "h3",
@@ -3005,7 +3005,7 @@
         },
         {
           "type": "p",
-          "text": "在 XCONDA 左侧边栏打开 **Storyboard**，就能看到 **Flex Board** 卡片，标着「为 Seedance 2.5 优化的故事板工具」。点开卡片选择 **New Project** 即可开始。"
+          "text": "在 Xconda 左侧边栏打开 **Storyboard**，就能看到 **Flex Board** 卡片，标着「为 Seedance 2.5 优化的故事板工具」。点开卡片选择 **New Project** 即可开始。"
         },
         {
           "type": "p",
@@ -3106,7 +3106,7 @@
         },
         {
           "type": "p",
-          "text": "XCONDA 有两个在 Claude 里使用的技能。"
+          "text": "Xconda 有两个在 Claude 里使用的技能。"
         },
         {
           "type": "p",
@@ -3114,7 +3114,7 @@
         },
         {
           "type": "p",
-          "text": "**2. XCONDA 提示词技能**\n根据 FLEXBOARD 出的关键图，生成 Seedance 2.5 的提示词。用四位导演系统和十个区块结构整理提示词，可以把韩语和英语并排编辑。改韩语时英语会同步重写，不必单独改英语。"
+          "text": "**2. Xconda 提示词技能**\n根据 FLEXBOARD 出的关键图，生成 Seedance 2.5 的提示词。用四位导演系统和十个区块结构整理提示词，可以把韩语和英语并排编辑。改韩语时英语会同步重写，不必单独改英语。"
         },
         {
           "type": "h3",
@@ -3150,7 +3150,7 @@
             [
               "4",
               "生成 Seedance 用提示词",
-              "XCONDA 提示词技能",
+              "Xconda 提示词技能",
               "韩语·英语两栏提示词"
             ],
             [
@@ -3163,7 +3163,7 @@
         },
         {
           "type": "p",
-          "text": "更集中在生成前的阶段。把修改留在图片阶段而不是视频阶段，跑视频的次数就会减少。多个人物交错移动的场面，再在这里用 Blocking Board 先定好动线会更稳。从剧本到声音、剪辑的全貌，可以在《一篇剧本如何变成成片：XCONDA 制作地图 7 站》里用一张地图看清。"
+          "text": "更集中在生成前的阶段。把修改留在图片阶段而不是视频阶段，跑视频的次数就会减少。多个人物交错移动的场面，再在这里用 Blocking Board 先定好动线会更稳。从剧本到声音、剪辑的全貌，可以在《一篇剧本如何变成成片：Xconda 制作地图 7 站》里用一张地图看清。"
         },
         {
           "type": "h3",
@@ -3195,7 +3195,7 @@
         },
         {
           "type": "p",
-          "text": "空间用 Turn、脸和构图用 FLEXBOARD、必须延续的状态用参考图和提示词固定——这套方法整理在《九镜头诅咒：现在就用 XCONDA 减少它》的五个步骤里。"
+          "text": "空间用 Turn、脸和构图用 FLEXBOARD、必须延续的状态用参考图和提示词固定——这套方法整理在《九镜头诅咒：现在就用 Xconda 减少它》的五个步骤里。"
         },
         {
           "type": "h3",
@@ -3247,11 +3247,11 @@
         },
         {
           "type": "p",
-          "text": "**问：Seedance 2.5 能生成长度多少的视频？**\n按开发方 ByteDance Seed 的说明，一次最多可生成 30 秒带声音的视频。画幅、分辨率、时长在 XCONDA 视频生成画面的设置栏里选择，提示词最多可输入 30,000 字。"
+          "text": "**问：Seedance 2.5 能生成长度多少的视频？**\n按开发方 ByteDance Seed 的说明，一次最多可生成 30 秒带声音的视频。画幅、分辨率、时长在 Xconda 视频生成画面的设置栏里选择，提示词最多可输入 30,000 字。"
         },
         {
           "type": "p",
-          "text": "**问：技能在哪里下载？**\nFLEXBOARD 技能可以在《九镜头诅咒：现在就用 XCONDA 减少它》文末以 zip 文件下载，并在 Claude 的 Customize > Skills 里安装。XCONDA 提示词技能正在准备上线 XCONDA 枢纽供下载，开放后会另行通知。"
+          "text": "**问：技能在哪里下载？**\nFLEXBOARD 技能可以在《九镜头诅咒：现在就用 Xconda 减少它》文末以 zip 文件下载，并在 Claude 的 Customize > Skills 里安装。Xconda 提示词技能正在准备上线 Xconda 枢纽供下载，开放后会另行通知。"
         },
         {
           "type": "h3",
@@ -3260,9 +3260,9 @@
         {
           "type": "ul",
           "items": [
-            "全貌：一篇剧本如何变成成片——XCONDA 制作地图 7 站",
+            "全貌：一篇剧本如何变成成片——Xconda 制作地图 7 站",
             "界面顺序指南：跑视频前的最后检查，用 FLEXBOARD 制作逐镜头故事板的 7 个步骤",
-            "解决镜头跳动：九镜头诅咒，现在就用 XCONDA 减少它",
+            "解决镜头跳动：九镜头诅咒，现在就用 Xconda 减少它",
             "连载 EP.03：用 FLEXBOARD 制作逐镜头故事板的 7 个步骤（AI 视频制作流程 EP.03）"
           ]
         },
@@ -3272,11 +3272,11 @@
         },
         {
           "type": "p",
-          "text": "庆祝 FLEXBOARD 上线的 Seedance 2.5 优惠活动于 2026 年 10 月 7 日上午 11 点开始，已于 11 月 6 日上午 11 点结束（韩国时间）。当时韩国的使用折扣为 30%，加上 10% 的价格折扣，合计最高 40%；美国以美元计费，使用折扣最高为 30%。\n\nDirect first, then generate. 请在 XCONDA 新闻中查看最新优惠。"
+          "text": "庆祝 FLEXBOARD 上线的 Seedance 2.5 优惠活动于 2026 年 10 月 7 日上午 11 点开始，已于 11 月 6 日上午 11 点结束（韩国时间）。当时韩国的使用折扣为 30%，加上 10% 的价格折扣，合计最高 40%；美国以美元计费，使用折扣最高为 30%。\n\nDirect first, then generate. 请在 Xconda 新闻中查看最新优惠。"
         },
         {
           "type": "p",
-          "text": "前往 XCONDA：https://www.xconda.ai/"
+          "text": "前往 Xconda：https://www.xconda.ai/"
         },
         {
           "type": "p",
@@ -3353,7 +3353,7 @@
         },
         {
           "type": "quote",
-          "text": "💡 XCONDA 提示：参考喜欢作品的演出方式和提示词结构，在 XCONDA 的视频生成工作流中改造成适合自己品牌的版本。"
+          "text": "💡 Xconda 提示：参考喜欢作品的演出方式和提示词结构，在 Xconda 的视频生成工作流中改造成适合自己品牌的版本。"
         },
         {
           "type": "p",
@@ -3362,12 +3362,12 @@
       ]
     },
     "post/xconda-global-beta-launch": {
-      "title": "Cubeberry 推出 XCONDA —— AI 视频制作平台",
-      "summary": "Cubeberry 已启动 AI 视频制作 SaaS 平台 XCONDA 的全球测试服务。除 9 画面自动故事板「Director's Cut」外，还整合了自研的 8 款 AI 工具以及 Veo3、Kling 2.6 Pro、Runway Gen 4.5。",
+      "title": "Cubeberry 推出 Xconda —— AI 视频制作平台",
+      "summary": "Cubeberry 已启动 AI 视频制作 SaaS 平台 Xconda 的全球测试服务。除 9 画面自动故事板「Director's Cut」外，还整合了自研的 8 款 AI 工具以及 Veo3、Kling 2.6 Pro、Runway Gen 4.5。",
       "blocks": [
         {
           "type": "p",
-          "text": "AI 内容解决方案企业 **Cubeberry（代表 李珍瑞）** 已启动 AI 视频制作 SaaS 平台 **XCONDA** 的全球测试服务，TechWorld 报道。"
+          "text": "AI 内容解决方案企业 **Cubeberry（代表 李珍瑞）** 已启动 AI 视频制作 SaaS 平台 **Xconda** 的全球测试服务，TechWorld 报道。"
         },
         {
           "type": "h2",
@@ -3422,7 +3422,7 @@
         },
         {
           "type": "p",
-          "text": "李珍瑞代表表示，希望弥补现有全球工具的局限、实现现场所需的细节，并把在 KBS 担任 PD 28 年间积累的演出经验移植到 AI 技术中。他还表示，XCONDA 将成为「全球创作者可以在实务中使用的伙伴」。"
+          "text": "李珍瑞代表表示，希望弥补现有全球工具的局限、实现现场所需的细节，并把在 KBS 担任 PD 28 年间积累的演出经验移植到 AI 技术中。他还表示，Xconda 将成为「全球创作者可以在实务中使用的伙伴」。"
         },
         {
           "type": "h2",
@@ -3446,12 +3446,12 @@
       ]
     },
     "post/xconda-open-100-credits": {
-      "title": "XCONDA 于 2026 年 3 月上线时向新用户赠送了 100 点数",
-      "summary": "为纪念 AI 视频制作平台 XCONDA 上线，Cubeberry 当时向所有新注册用户免费提供了 100 点数。全球首个体现「基础因果律」的 9 画面自动故事板「Art Director Pro」也在当时正式上线。",
+      "title": "Xconda 于 2026 年 3 月上线时向新用户赠送了 100 点数",
+      "summary": "为纪念 AI 视频制作平台 Xconda 上线，Cubeberry 当时向所有新注册用户免费提供了 100 点数。全球首个体现「基础因果律」的 9 画面自动故事板「Art Director Pro」也在当时正式上线。",
       "blocks": [
         {
           "type": "p",
-          "text": "AI 内容解决方案企业 **Cubeberry（代表 李珍瑞）** 为庆祝 AI 视频制作平台 **「XCONDA」** 上线，当时向所有新注册用户免费提供了 100 点数。"
+          "text": "AI 内容解决方案企业 **Cubeberry（代表 李珍瑞）** 为庆祝 AI 视频制作平台 **「Xconda」** 上线，当时向所有新注册用户免费提供了 100 点数。"
         },
         {
           "type": "h2",
@@ -3515,7 +3515,7 @@
         },
         {
           "type": "p",
-          "text": "这是理解「故事逻辑」而非仅仅生成图像的 AI，目前商用服务中实现这一技术的只有 XCONDA。"
+          "text": "这是理解「故事逻辑」而非仅仅生成图像的 AI，目前商用服务中实现这一技术的只有 Xconda。"
         },
         {
           "type": "h2",
@@ -3544,8 +3544,8 @@
       ]
     },
     "post/xconda-production-map": {
-      "title": "从一份剧本到成片：XCONDA 制作地图 7 个步骤",
-      "summary": "Cubeberry 的 AI 视频从剧本出发，在 XCONDA 中制作画面，用 Suno 配上声音，最后在 Premiere Pro 中完成。本文用一张地图梳理整体顺序，并列出每一步的输入、成果与检查项；各步骤的详细做法将在连载中继续。",
+      "title": "从一份剧本到成片：Xconda 制作地图 7 个步骤",
+      "summary": "Cubeberry 的 AI 视频从剧本出发，在 Xconda 中制作画面，用 Suno 配上声音，最后在 Premiere Pro 中完成。本文用一张地图梳理整体顺序，并列出每一步的输入、成果与检查项；各步骤的详细做法将在连载中继续。",
       "blocks": [
         {
           "type": "p",
@@ -3553,7 +3553,7 @@
         },
         {
           "type": "p",
-          "text": "大家好，这里是 XCONDA。Cubeberry 的 AI 视频从剧本出发，在 XCONDA 中制作画面，用 Suno 配上声音，最后在 Premiere Pro 中完成。本文用一张地图和逐步说明展示整个过程。每一步的详细方法将在下方连载中继续。"
+          "text": "大家好，这里是 Xconda。Cubeberry 的 AI 视频从剧本出发，在 Xconda 中制作画面，用 Suno 配上声音，最后在 Premiere Pro 中完成。本文用一张地图和逐步说明展示整个过程。每一步的详细方法将在下方连载中继续。"
         },
         {
           "type": "callout",
@@ -3595,7 +3595,7 @@
               "准备",
               "02 准备参考图像",
               "制作人物与空间的基准图像（角色设定图、背景设定图）",
-              "Claude、FLEXBOARD 技能、GPT Image、XCONDA Turn"
+              "Claude、FLEXBOARD 技能、GPT Image、Xconda Turn"
             ],
             [
               "准备",
@@ -3607,13 +3607,13 @@
               "准备",
               "04 故事板与走位视频",
               "确认每个镜头的关键画面，用视频固定人物走位",
-              "XCONDA FLEXBOARD、XCONDA Blocking Board"
+              "Xconda FLEXBOARD、Xconda Blocking Board"
             ],
             [
               "视频",
               "05 Seedance 提示词与视频生成",
               "放入前面所有步骤的成果并生成视频",
-              "Claude、Seedance 提示词技能、提示词编辑器、XCONDA"
+              "Claude、Seedance 提示词技能、提示词编辑器、Xconda"
             ],
             [
               "后期",
@@ -3702,7 +3702,7 @@
         {
           "type": "ul",
           "items": [
-            "使用的工具：Claude、XCONDA FLEXBOARD 技能、GPT Image、XCONDA Turn",
+            "使用的工具：Claude、Xconda FLEXBOARD 技能、GPT Image、Xconda Turn",
             "输入：剧本",
             "成果：每个人物的脸部图像（角色设定图）、场景图像（背景设定图）、必要时用 Turn 制作的镜头图像",
             "进入下一步前的确认：每个人物是否都有脸部图像、是否有场景图像、难以实现的镜头是否用 Turn 制作"
@@ -3715,7 +3715,7 @@
         {
           "type": "callout",
           "icon": "🎥",
-          "text": "活用 XCONDA Turn：用 360 度虚拟场景完成两件事。Turn 是一款通过一张照片或一段文字描述生成可 360 度环视虚拟场景的工具。先建立一个空间，再在其中转动相机选取角度，因此即使切换镜头，门、窗和小道具的位置也能保持一致。方法 A — 制作背景设定图：1）把背景设定图的一个面（正面图像）放入 Turn。2）以该面为基准生成左侧、右侧和背面。3）把四个面合并作为背景参考使用，这个结果会进入 05 视频生成的背景参考。方法 B — 制作故事板镜头图像：1）创建 360 度虚拟场景。2）在场景中放置人物与道具。3）转到需要的角度导出镜头图像，这个结果会直接作为镜头图像进入 04 故事板。"
+          "text": "活用 Xconda Turn：用 360 度虚拟场景完成两件事。Turn 是一款通过一张照片或一段文字描述生成可 360 度环视虚拟场景的工具。先建立一个空间，再在其中转动相机选取角度，因此即使切换镜头，门、窗和小道具的位置也能保持一致。方法 A — 制作背景设定图：1）把背景设定图的一个面（正面图像）放入 Turn。2）以该面为基准生成左侧、右侧和背面。3）把四个面合并作为背景参考使用，这个结果会进入 05 视频生成的背景参考。方法 B — 制作故事板镜头图像：1）创建 360 度虚拟场景。2）在场景中放置人物与道具。3）转到需要的角度导出镜头图像，这个结果会直接作为镜头图像进入 04 故事板。"
         },
         {
           "type": "p",
@@ -3733,7 +3733,7 @@
         {
           "type": "ul",
           "items": [
-            "使用的工具：Claude、XCONDA FLEXBOARD 技能",
+            "使用的工具：Claude、Xconda FLEXBOARD 技能",
             "输入：剧本、02 中制作的参考图像",
             "成果：文字分镜（每个镜头的时长、机位、动作、台词、音效）以及 FLEXBOARD 用提示词",
             "进入下一步前的确认：每个镜头是否写明了起始动作与结束动作"
@@ -3750,7 +3750,7 @@
         {
           "type": "ul",
           "items": [
-            "使用的工具：XCONDA FLEXBOARD、XCONDA Blocking Board",
+            "使用的工具：Xconda FLEXBOARD、Xconda Blocking Board",
             "输入：03 的 FLEXBOARD 提示词、02 中用 Turn 制作的镜头图像（难以实现的镜头）",
             "成果：每个镜头的关键画面（故事板图像）、走位用 Puppet 视频",
             "进入下一步前的确认：每个镜头的关键帧是否符合预期构图、Puppet 视频的走位是否符合意图"
@@ -3763,7 +3763,7 @@
         {
           "type": "callout",
           "icon": "🎬",
-          "text": "XCONDA Blocking Board：用视频展示人物走位。像「从左边的门进入，绕过桌子站到窗边」这类动作，如果只写成文字，模型有时会走错方向，尤其是多个人物同时移动的场面更容易出错。Blocking Board 会生成灰色人体模型（Puppet）在空间中移动的视频，把这个视频放入视频生成时一起使用，Seedance 就会以视频而非文字来读取走位。分工是：脸部与服装由参考图像负责，移动路径与节奏由 Puppet 视频负责。"
+          "text": "Xconda Blocking Board：用视频展示人物走位。像「从左边的门进入，绕过桌子站到窗边」这类动作，如果只写成文字，模型有时会走错方向，尤其是多个人物同时移动的场面更容易出错。Blocking Board 会生成灰色人体模型（Puppet）在空间中移动的视频，把这个视频放入视频生成时一起使用，Seedance 就会以视频而非文字来读取走位。分工是：脸部与服装由参考图像负责，移动路径与节奏由 Puppet 视频负责。"
         },
         {
           "type": "p",
@@ -3785,20 +3785,20 @@
         {
           "type": "ul",
           "items": [
-            "使用的工具：Claude、Seedance 提示词技能、提示词编辑器、XCONDA",
+            "使用的工具：Claude、Seedance 提示词技能、提示词编辑器、Xconda",
             "输入：FLEXBOARD 提示词与文字分镜、参考图像、故事板、04 的走位 Puppet 视频、必要时的音频参考",
-            "成果：韩英并排的双栏提示词编辑器、在 XCONDA 中生成的视频",
+            "成果：韩英并排的双栏提示词编辑器、在 Xconda 中生成的视频",
             "修改方法：查看结果后用对话说明要修改的地方，编辑器会更新，然后再次生成。重复这一循环直到满意。"
           ]
         },
         {
           "type": "p",
-          "text": "Seedance 提示词技能以关键画面为基础，为 Seedance 2.5 编写提示词。它以四位导演体系和十个区块结构进行整理，并支持韩语与英语并排修改。用韩语修改后英语会随之重写，因此无需单独修改英语。该技能正在准备中，可从 XCONDA Hub 下载。"
+          "text": "Seedance 提示词技能以关键画面为基础，为 Seedance 2.5 编写提示词。它以四位导演体系和十个区块结构进行整理，并支持韩语与英语并排修改。用韩语修改后英语会随之重写，因此无需单独修改英语。该技能正在准备中，可从 Xconda Hub 下载。"
         },
         {
           "type": "callout",
           "icon": "✅",
-          "text": "在 XCONDA 视频生成界面中要放入的内容：四项缺一不可。① 参考图像（角色设定图、背景设定图、Turn 设定图、道具）：固定脸部、服装和空间。② 故事板（04 中制作的逐镜头图像）：固定构图、走位和镜头顺序。③ Seedance 用提示词（在编辑器中完成）：指示动作、节奏和机位。④ 走位 Puppet 视频（在 04 的 Blocking Board 中制作）：固定人物走位与移动路径。"
+          "text": "在 Xconda 视频生成界面中要放入的内容：四项缺一不可。① 参考图像（角色设定图、背景设定图、Turn 设定图、道具）：固定脸部、服装和空间。② 故事板（04 中制作的逐镜头图像）：固定构图、走位和镜头顺序。③ Seedance 用提示词（在编辑器中完成）：指示动作、节奏和机位。④ 走位 Puppet 视频（在 04 的 Blocking Board 中制作）：固定人物走位与移动路径。"
         },
         {
           "type": "p",
@@ -3953,7 +3953,7 @@
             [
               "EP.02",
               "制作参考",
-              "角色设定图、XCONDA Turn 背景设定图与镜头图像",
+              "角色设定图、Xconda Turn 背景设定图与镜头图像",
               "准备中"
             ],
             [
@@ -3998,7 +3998,7 @@
         },
         {
           "type": "p",
-          "text": "XCONDA 正在举办 FLEXBOARD 上线纪念活动，推出 Seedance 2.5 优惠。"
+          "text": "Xconda 正在举办 FLEXBOARD 上线纪念活动，推出 Seedance 2.5 优惠。"
         },
         {
           "type": "ul",
@@ -4010,7 +4010,7 @@
         },
         {
           "type": "p",
-          "text": "👉 前往 XCONDA（https://www.xconda.ai/）"
+          "text": "👉 前往 Xconda（https://www.xconda.ai/）"
         },
         {
           "type": "p",
@@ -4231,7 +4231,7 @@
     },
     "qna/current-discount-events": {
       "title": "目前有正在进行的优惠活动吗？",
-      "summary": "目前没有 Seedance 优惠活动。庆祝 Flex Board 上线的 Seedance 2.5 优惠活动于 2026 年 10 月 7 日上午 11 点开始，已于 11 月 6 日上午 11 点结束（韩国时间）。活动期间，韩国的使用折扣为 30%，加上 10% 的价格折扣，合计最高 40%；美国的使用折扣最高为 30%。新用户注册时的欢迎点数已暂停发放。用韩元购买点数包仍比原价低 5–10%。新活动将在 XCONDA 新闻中公布。\n\nDirect first, then generate.",
+      "summary": "目前没有 Seedance 优惠活动。庆祝 Flex Board 上线的 Seedance 2.5 优惠活动于 2026 年 10 月 7 日上午 11 点开始，已于 11 月 6 日上午 11 点结束（韩国时间）。活动期间，韩国的使用折扣为 30%，加上 10% 的价格折扣，合计最高 40%；美国的使用折扣最高为 30%。新用户注册时的欢迎点数已暂停发放。用韩元购买点数包仍比原价低 5–10%。新活动将在 Xconda 新闻中公布。\n\nDirect first, then generate.",
       "blocks": [
         {
           "type": "h2",
@@ -4881,7 +4881,7 @@
     },
     "qna/what-is-xconda": {
       "title": "Xconda 是什么服务？",
-      "summary": "Xconda 是 Cubeberry 运营的 AI 视频与图像制作平台（xconda.ai）。可在同一处使用多种生成式 AI 模型，并提供从剧本到故事板、再到视频生成的制作工具（Flex Board、Turn、Blocking Board 等）。它的重点不是生成单个片段，而是制作多个镜头以相同人物、相同空间连贯呈现的作品。",
+      "summary": "Xconda 是由 Cubeberry 开发的 AI 视频与图像制作平台（xconda.ai）。它把多种生成式 AI 模型和制作工具集中在一处，串联从剧本、故事板到视频生成的流程。它的差异在于前期制作的控制：用 Flex Board 制作逐镜头故事板，用 Blocking Board 排练人物与摄影机走位，用 Turn 固定 360 度场景，然后再生成视频。重点不是单个片段，而是让多个镜头保持同一人物、同一空间的连贯作品。",
       "blocks": [
         {
           "type": "h2",
@@ -4967,7 +4967,7 @@
     },
     "qna/xconda-vs-other-ai-video-tools": {
       "title": "与其他 AI 视频工具的区别是什么？",
-      "summary": "一般基于提示词的 AI 视频工具，往往很难在多个镜头之间保持人物外貌、服装、画面构图和摄像机角度的一致性。\n\nXCONDA 通过 Flex Board（逐镜头故事板）、Turn（虚拟场景）、Blocking Board（人物位置与走位设计）等专用工具，让创作者在生成视频之前先设定人物外貌、空间、构图与走位。XCONDA 的核心差异点在于将专业电影、电视制作现场的制作方式融入 AI 视频制作的独特工作流程，使创作者能在整个视频制作过程中获得更高水平的控制力与一致性。",
+      "summary": "Xconda 是由 Cubeberry 开发的 AI 视频与图像制作平台。一般的提示词 AI 视频工具很难在多个镜头之间保持人物外貌、服装、构图和摄影机角度的一致。Xconda 的差异在于前期制作的控制：Flex Board（逐镜头故事板）、Blocking Board（人物与摄影机走位排练）、Turn（360 度虚拟场景）让创作者在生成视频前先确定人物、空间、构图与走位，只修改有问题的镜头，从而在整段制作过程中获得更高的控制力与一致性。",
       "blocks": [
         {
           "type": "h2",
@@ -5045,11 +5045,11 @@
     },
     "notice/welcome-credit-pause": {
       "title": "暂停向新注册用户发放欢迎点数",
-      "summary": "由于近期出现大量异常注册，XCONDA 已暂停发放新的欢迎点数，并正在回收相关账户的点数、封禁这些账户。正常注册的现有会员使用服务不受影响。",
+      "summary": "由于近期出现大量异常注册，Xconda 已暂停发放新的欢迎点数，并正在回收相关账户的点数、封禁这些账户。正常注册的现有会员使用服务不受影响。",
       "blocks": [
         {
           "type": "p",
-          "text": "由于近期出现大量异常注册，XCONDA 已暂停发放新的欢迎点数，并正在回收相关账户的点数、封禁这些账户。"
+          "text": "由于近期出现大量异常注册，Xconda 已暂停发放新的欢迎点数，并正在回收相关账户的点数、封禁这些账户。"
         },
         {
           "type": "callout",
@@ -5062,7 +5062,7 @@
         },
         {
           "type": "p",
-          "text": "前往 XCONDA：https://www.xconda.ai/"
+          "text": "前往 Xconda：https://www.xconda.ai/"
         },
         {
           "type": "h3",
@@ -5083,7 +5083,7 @@
         },
         {
           "type": "p",
-          "text": "Go to XCONDA: https://www.xconda.ai/"
+          "text": "Go to Xconda: https://www.xconda.ai/"
         }
       ]
     }

@@ -31,13 +31,13 @@ test("QA 01 & 02: hero entry points, direct link, and starter examples fill inpu
   // 기존 검색창 placeholder 및 검색 동작 유지
   const heroInput = page.locator("#top input[name=query]");
   await expect(heroInput).toHaveAttribute("placeholder", "공지·뉴스·가이드·블로그 검색");
-  await expect(page.getByTestId("chat-open")).toContainText("XCONDA AI에 물어보기");
+  await expect(page.getByTestId("chat-open")).toContainText("Xconda AI에 물어보기");
 
   // 히어로 AI 버튼 클릭 → 빈 입력 상태로 패널 열림
   await page.getByTestId("hero-ai-open").click();
   const panel = page.getByTestId("chat-panel");
   await expect(panel).toBeVisible();
-  await expect(panel).toContainText("XCONDA AI 가이드");
+  await expect(panel).toContainText("Xconda AI 가이드");
   await expect(page.getByTestId("chat-input")).toHaveValue("");
 
   // 패널 안 4개 시작 질문 클릭 → 입력칸에만 채우고 자동 전송하지 않음
@@ -266,7 +266,7 @@ test("chat falls back to the dynamic viewport when visualViewport is unavailable
 
 test("QA 08 & 09: IME composition guard, Shift+Enter newline, Esc focus restoration, session draft persistence & WCAG A/AA @a11y", async ({ page }) => {
   await page.evaluate(() => {
-    (window as any).__XCONDA_QNA_AI__ = "";
+    (window as any).__Xconda_QNA_AI__ = "";
   });
 
   // 히어로 AI 버튼으로 열기 → Esc 닫기 시 히어로 AI 버튼으로 포커스 복귀
@@ -335,15 +335,15 @@ test("QA 05 & 09: English UI copy, welcome credit pause, international support e
     "placeholder",
     "Search notices, news, guides and blog posts",
   );
-  await expect(page.getByTestId("hero-ai-open")).toContainText("Ask XCONDA AI");
+  await expect(page.getByTestId("hero-ai-open")).toContainText("Ask Xconda AI");
   await expect(page.getByTestId("hero-ai-example")).toHaveText(
     "Which tool should I start with for a 15-second dialogue scene?",
   );
-  await expect(page.getByTestId("chat-open")).toContainText("Ask XCONDA AI");
+  await expect(page.getByTestId("chat-open")).toContainText("Ask Xconda AI");
 
   await page.getByTestId("chat-open").click();
   await expect(page.getByTestId("chat-panel")).toHaveAttribute("data-chat-lang", "en", { timeout: 15_000 });
-  await expect(page.getByTestId("chat-panel")).toContainText("XCONDA AI Guide");
+  await expect(page.getByTestId("chat-panel")).toContainText("Xconda AI Guide");
 
   // 500크레딧 신규 가입 질문 → 최신 중단 공지(welcome-credit-pause)가 전달됨
   await page.getByTestId("chat-input").fill("If I sign up today, do I get 500 credits?");

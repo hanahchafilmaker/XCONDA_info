@@ -240,11 +240,11 @@ if (result.counts.blogCards < 3) fail.push(`blog cards missing: ${result.counts.
 if (!result.counts.blogThumbnails) fail.push("blog cards render no thumbnail <img>");
 if (result.counts.blogBylines < 3) fail.push(`blog cards missing author byline: ${result.counts.blogBylines}`);
 if (!modalByline) fail.push("article modal did not show the author byline");
-if (!modalProductLink) fail.push("article modal did not link back to XCONDA");
+if (!modalProductLink) fail.push("article modal did not link back to Xconda");
 if (ytFrameSrc !== "https://www.youtube.com/embed/xconda360cm") {
   fail.push(`news modal did not embed the YouTube player: ${ytFrameSrc}`);
 }
-if (!result.headerLogoProductLink) fail.push("header logo did not link to XCONDA");
+if (!result.headerLogoProductLink) fail.push("header logo did not link to Xconda");
 if (!result.voltPaletteActive) fail.push("volt palette not applied");
 if (result.legacyPaletteLeft > 0) fail.push("legacy palette classes still present");
 if (!result.footer) fail.push("footer missing");

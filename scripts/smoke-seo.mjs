@@ -22,7 +22,7 @@ const bundle = fs.readFileSync(bundlePath, "utf8");
 const PAGE_ID = "3e72ebc0-17ad-8024-a3f5-ef8fb9f8c6dd"; // src/notion.ts DEFAULT_ENDPOINT 와 동일
 const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 const BASE = "/XCONDA_info/";
-const SITE_TITLE_KO = "XCONDA허브 — 공지사항 · 뉴스 · 툴 사용법 · 블로그 · Q&A";
+const SITE_TITLE_KO = "Xconda허브 — 공지사항 · 뉴스 · 툴 사용법 · 블로그 · Q&A";
 
 const eligible = {
   id: "3ed2ebc0-17ad-810d-9a48-e1f3860cfccf",
@@ -137,7 +137,7 @@ const checkTrue = (name, actual) => results.push({ name, ok: !!actual, actual, e
   const { window, doc, problems, copied } = await openPage(`${BASE}post/deepseek-official-harness/`);
   const dialog = doc.querySelector('[role="dialog"]');
   checkTrue("주소로 직접 열면 글 상세가 열린다", dialog && dialog.textContent.includes("DeepSeek의 공식 하네스가 발표됐습니다!"));
-  check("글 제목 탭 제목 = SEO 제목 | XCONDA허브", doc.title, "DeepSeek 공식 하네스 공개, 모든 것이 플러그인 | XCONDA허브");
+  check("글 제목 탭 제목 = SEO 제목 | Xconda허브", doc.title, "DeepSeek 공식 하네스 공개, 모든 것이 플러그인 | Xconda허브");
   check(
     "메타 설명 = SEO 설명",
     doc.querySelector('meta[name="description"]')?.getAttribute("content"),

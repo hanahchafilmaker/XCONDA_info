@@ -29,6 +29,8 @@
  *   (섹션 제목을 못 찾은 페이지는 본문 전체를 공개하고, Actions 요약에 경고를 남깁니다)
  * ========================================================================== */
 
+import { normalizeBrandLegacyBlock, normalizeBrandText } from "./brand.js";
+
 /** 이 글은 허브 Q&A 표에서 왔다는 표시 (스냅샷 행의 `__source`) */
 export const HUB_QNA_SOURCE = "hub-qna";
 
@@ -111,9 +113,14 @@ export function richPlain(value) {
     .join("");
 }
 
-/** 행에서 문자열 값 (별칭 → 평문 → trim) */
+/**
+ * 행에서 문자열 값 (별칭 → 평문 → trim).
+ * 질문·카테고리·SEO 설명 등 사용자에게 보이는 값은 여기서 표기를 맞춥니다.
+ * Slug·상태 같은 판정값은 호출부에서 원문을 유지해야 하므로 이 함수로도
+ * 보호 식별자·주소·파일 이름이 바뀌지 않게 정규화 함수가 보존합니다.
+ */
 export function hubQnaText(row, names) {
-  return richPlain(pickProperty(row, names)).trim();
+  return normalizeBrandText(richPlain(pickProperty(row, names)).trim());
 }
 
 /** 행에서 숫자 값 (별칭 → Number, 숫자가 아니면 undefined) */
@@ -248,8 +255,8 @@ export function blockRich(block) {
   return undefined;
 }
 
-/** 블록의 평문 텍스트 */
-export const blockText = (block) => richPlain(blockRich(block)).trim();
+/** 블록의 평문 텍스트 (사용자 노출 문구는 표기 정규화) */
+export const blockText = (block) => normalizeBrandText(richPlain(blockRich(block)).trim());
 
 export const isHeadingBlock = (block) => isRecord(block) && HEADING_TYPES.has(String(block.type));
 
@@ -403,7 +410,7 @@ export function hubPublicPageMap(pageMap, rootId) {
       if (!block || out[id]) continue;
       const key = block.id ?? id;
       if (!isHeadingBlock(block) && isInternalNoteText(blockText(block))) continue; // 내부 메모 문단 제외
-      out[key] = { value: block };
+      out[key] = { value: normalizeBrandLegacyBlock(block) };
       if (Array.isArray(block.content)) keepIds(block.content);
     }
   };
@@ -414,7 +421,7 @@ export function hubPublicPageMap(pageMap, rootId) {
       for (const id of section.ids) contentIds.push(id);
       keepIds(section.ids);
     }
-    out[root.key] = { value: { ...root.block, content: contentIds } };
+    out[root.key] = { value: normalizeBrandLegacyBlock({ ...root.block, content: contentIds }) };
   }
 
   const note = labelled ? null : "섹션 제목(답변 · 게시용 출처 · 내부 근거)이 없어 본문 전체를 공개했습니다";
@@ -432,7 +439,7 @@ export function hubQnaSiteRow(row, { summary = "", dateFallback = "" } = {}) {
   return {
     id: row?.id,
     Title: hubQnaTitle(row),
-    Summary: summary,
+    Summary: normalizeBrandText(summary),
     Category: hubQnaCategory(row),
     Date: dateFallback || new Date().toISOString().slice(0, 10),
     Order: hubQnaOrder(row),
@@ -448,7 +455,8 @@ export function hubQnaSiteRow(row, { summary = "", dateFallback = "" } = {}) {
     "우선순위": hubQnaPriority(row),
     "카테고리": hubQnaCategory(row),
     // 글 주소 · 검색 설명 (노션 Q&A 표의 `Slug` · `SEO 설명`) — src/content/seo.js 규칙
-    Slug: hubQnaText(row, ["Slug"]),
+    // ⚠️ Slug 는 주소 식별자이므로 표기 정규화를 적용하지 않습니다(원문 그대로).
+    Slug: richPlain(pickProperty(row, ["Slug"])).trim(),
     "SEO 설명": hubQnaText(row, ["SEO 설명"]),
     __decision: decision.reason,
   };

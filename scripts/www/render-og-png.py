@@ -115,9 +115,9 @@ def render(out_dir: str) -> int:
 
             img = Image.new("RGB", (W, H), BG)
             d = ImageDraw.Draw(img)
-            kicker = "XCONDA 기능" if lang == "ko" else "XCONDA FEATURE"
-            d.text((72, 64), "XCONDA", font=font_kicker, fill=VOLT)
-            d.text((72 + d.textlength("XCONDA", font=font_kicker) + 22, 64), f"· {kicker}", font=font_sm, fill=MUTED)
+            kicker = "Xconda 기능" if lang == "ko" else "Xconda FEATURE"
+            d.text((72, 64), "Xconda", font=font_kicker, fill=VOLT)
+            d.text((72 + d.textlength("Xconda", font=font_kicker) + 22, 64), f"· {kicker}", font=font_sm, fill=MUTED)
 
             title = copy.get("h1") or page.get("name", "")
             d.text((72, 200), title, font=font_lg, fill=FG)
@@ -141,9 +141,9 @@ def render(out_dir: str) -> int:
         os.makedirs(path, exist_ok=True)
         img = Image.new("RGB", (W, H), BG)
         d = ImageDraw.Draw(img)
-        d.text((72, 64), "XCONDA", font=font_kicker, fill=VOLT)
-        d.text((72 + d.textlength("XCONDA", font=font_kicker) + 22, 64), "· FEATURES", font=font_sm, fill=MUTED)
-        title = "XCONDA 기능" if lang == "ko" else "XCONDA features"
+        d.text((72, 64), "Xconda", font=font_kicker, fill=VOLT)
+        d.text((72 + d.textlength("Xconda", font=font_kicker) + 22, 64), "· FEATURES", font=font_sm, fill=MUTED)
+        title = "Xconda 기능" if lang == "ko" else "Xconda features"
         d.text((72, 220), title, font=font_lg, fill=FG)
         sub = "AI 스토리보드부터 영상 생성까지, 제작 도구 20가지" if lang == "ko" else "20 production tools, from AI storyboards to video"
         d.text((72, 330), sub, font=font_md, fill=MUTED)

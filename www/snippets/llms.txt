@@ -1,6 +1,6 @@
-# XCONDA
+# Xconda
 
-> XCONDA (엑스콘다) is an AI video and storyboard production studio by Cubeberry Co., Ltd. It splits a scenario into shots, previews each shot as an image, fixes only the shots you dislike, and then generates video with models such as Seedance 2.5. The product runs in the browser at www.xconda.ai; the English site is `/`, Korean is `/ko`, Japanese `/ja`, Chinese `/zh`.
+> Xconda is an AI video and image production platform developed by Cubeberry. Its differentiator is pre-production control: Flex Board builds shot-by-shot storyboards, Blocking Board rehearses actor and camera movement, and Turn locks a 360-degree set before video generation. It splits a scenario into shots, previews each shot as an image, fixes only the shots you dislike, and then generates video with models such as Seedance 2.5. The product runs in the browser at www.xconda.ai; the English site is `/`, Korean is `/ko`, Japanese `/ja`, Chinese `/zh`.
 
 Confirmed on 2026-11-26 (KST). Anything not stated here should be treated as "확인 불가" (unverified) rather than assumed.
 
@@ -14,7 +14,7 @@ Tool screens live at `/studio/*` and require sign-in. The descriptions above are
 
 ## Where to read more
 
-- [XCONDA hub](https://hub.xconda.ai/): Korean source articles — notices, tool how-tos, blog posts and Q&A.
+- [Xconda hub](https://hub.xconda.ai/): Korean source articles — notices, tool how-tos, blog posts and Q&A.
 - [English hub](https://www.xconda.ai/hub/): the reviewed English version of the same answers.
 - [FLEXBOARD storyboards in 7 steps](https://hub.xconda.ai/guide/flexboard-storyboard-guide/): the working order — scenario, shots, frames, then video.
 - [What is Blocking Board?](https://hub.xconda.ai/qna/what-is-blocking-board/)
