@@ -62,6 +62,7 @@ import {
   siteMetaFor,
   hubAssetUrl,
   isProxiedLocalePath,
+  langAliasTarget,
   summarize,
 } from "../src/content/seo.js";
 import { blocksToHtml, cleanFaqBlocks, parseLegacyRecordMap } from "../src/content/body.js";
@@ -86,6 +87,7 @@ import {
   flattenBlocks,
   needsTranslation,
   LOCALIZED_BLOCK_TYPES,
+  langAliasScript,
 } from "./build-seo.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -590,6 +592,62 @@ test("404.html 은 앱 번들을 실행하지 않는다 — 없는 JSON 경로�
   assert.match(notFound, /llms\.txt/);
   // 다른 페이지(홈·글)는 앱을 계속 실행해야 합니다 — 정적 본문만으로는 언어 전환이 안 됩니다.
   assert.match(pageOf("index.html"), /assets\/app\.js/);
+});
+
+/* ------------------------------ 8-1) 언어 접두사 별칭(/ko/ · /kr/ · /hub/ja/) ------------------------------ */
+/* 2026-12-02: 제품 사이트처럼 언어 코드를 붙여 들어온 주소가 404 라는 제기.
+ * 한국어 허브는 접두사 없는 루트, 영어 허브 프록시는 en/ 폴더만 넘기므로 폴더가 없습니다.
+ * 404.html 이 사람만 실제 주소로 보내고, 검색엔진에는 계속 404 를 돌려줍니다. */
+const HUB = "https://hub.xconda.ai";
+
+test("언어 별칭: /ko/ · /kr/ 은 접두사 없는 한국어 허브로, 뒤쪽 경로는 유지한다", () => {
+  assert.equal(langAliasTarget("/ko/", HUB, "/"), "/");
+  assert.equal(langAliasTarget("/ko", HUB, "/"), "/");
+  assert.equal(langAliasTarget("/kr/", HUB, "/"), "/");
+  assert.equal(langAliasTarget("/ko/qna/refund/", HUB, "/"), "/qna/refund/");
+  assert.equal(langAliasTarget("/kr/post/abc/", HUB, "/"), "/post/abc/");
+  // 저장소 접두사(GitHub Pages 미리보기)에서도 같은 규칙
+  assert.equal(langAliasTarget("/XCONDA_info/ko/", HUB, "/XCONDA_info/"), "/XCONDA_info/");
+  assert.equal(langAliasTarget("/XCONDA_info/ko/qna/x/", HUB, "/XCONDA_info/"), "/XCONDA_info/qna/x/");
+});
+
+test("언어 별칭: /hub/<코드>/… 는 각 언어의 실제 허브 주소로 보낸다 (프록시는 en/ 만 넘김)", () => {
+  assert.equal(langAliasTarget("/hub/en/", HUB, "/"), "/hub/");
+  assert.equal(langAliasTarget("/hub/en/qna/x/", HUB, "/"), "/hub/qna/x/");
+  assert.equal(langAliasTarget("/hub/ko/", HUB, "/"), "https://hub.xconda.ai/");
+  assert.equal(langAliasTarget("/hub/kr/qna/x/", HUB, "/"), "https://hub.xconda.ai/qna/x/");
+  assert.equal(langAliasTarget("/hub/ja/", HUB, "/"), "https://hub.xconda.ai/ja/");
+  assert.equal(langAliasTarget("/hub/ja/qna/x/", HUB, "/"), "https://hub.xconda.ai/ja/qna/x/");
+  assert.equal(langAliasTarget("/hub/zh/", HUB, "/"), "https://hub.xconda.ai/zh/");
+  // hubOrigin 끝의 / 는 붙어도 같습니다
+  assert.equal(langAliasTarget("/hub/ja/", `${HUB}/`, "/"), "https://hub.xconda.ai/ja/");
+});
+
+test("언어 별칭: 실제로 있는 주소와 비슷한 이름은 건드리지 않는다", () => {
+  for (const p of ["/", "/qna/refund/", "/en/qna/x/", "/ja/", "/zh/", "/korea/", "/ko-KR/", "/hub/", "/hub/qna/x/", "/hub/zh-CN/", "/XCONDA_info/ja/"]) {
+    assert.equal(langAliasTarget(p, HUB, "/"), null, p);
+  }
+});
+
+test("언어 별칭: 404.html 맨 앞에 인라인 스크립트가 있고, 본문은 모듈 없이 자기완결로 돈다", () => {
+  const notFound = pageOf("404.html");
+  // 별칭 스크립트는 외부 파일 없이 인라인(src= 없음) — 404.html 은 앱 번들을 실행하지 않으므로.
+  const aliasTag = /<script\b[^>]*data-hub-alias[^>]*>/.exec(notFound)?.[0];
+  assert.ok(aliasTag, "data-hub-alias 스크립트가 있어야 합니다");
+  assert.doesNotMatch(aliasTag, /\bsrc=/);
+  assert.ok(notFound.indexOf("data-hub-alias") < notFound.indexOf("data-404-ko"), "안내문을 그리기 전에 먼저 보냅니다");
+  // 인라인된 함수를 **아무 것도 import 하지 않은 맥락**에서 다시 실행해 자기완결을 확인합니다.
+  const m = /var t=\((function [\s\S]*?)\)\(location\.pathname,"https:\/\/example\.test","\/XCONDA_info\/"\)/.exec(notFound);
+  assert.ok(m, "404.html 에 langAliasTarget 본문이 인라인되어 있어야 합니다");
+  const inlined = new Function(`return (${m[1]})`)();
+  assert.equal(inlined("/ko/qna/refund/", "https://hub.xconda.ai", "/"), "/qna/refund/");
+  assert.equal(inlined("/hub/ja/", "https://hub.xconda.ai", "/"), "https://hub.xconda.ai/ja/");
+  assert.equal(inlined("/qna/refund/", "https://hub.xconda.ai", "/"), null);
+  // 별칭 주소는 여전히 404 + noindex — 검색엔진이 별칭을 색인하지 않게(중복 페이지 방지)
+  assert.match(notFound, /<meta name="robots" content="noindex" \/>/);
+  // 사이트 기준 경로(운영 `/` · 미리보기 `/XCONDA_info/`)와 hub origin 이 스크립트에 박혀 있습니다
+  assert.match(langAliasScript("https://hub.xconda.ai/"), /location\.pathname,"https:\/\/hub\.xconda\.ai","\/"/);
+  assert.match(langAliasScript("https://example.test/XCONDA_info/"), /location\.pathname,"https:\/\/example\.test","\/XCONDA_info\/"/);
 });
 
 test("robots.txt 는 AI 검색 크롤러만 이름으로 허용하고, 학습 크롤러는 차단한다 (2026-11-26 결정)", () => {

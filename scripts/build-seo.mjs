@@ -59,6 +59,7 @@ import {
   SITE_LANGS,
   hreflangAlternates,
   isEndedTitle,
+  langAliasTarget,
   langByCode,
   localeBaseUrl,
   setLocaleBaseUrls,
@@ -689,6 +690,27 @@ export function localizedHubEntry(site, code, anchor = "") {
   const target = code === "zh" ? "zh-CN" : code;
   const config = JSON.stringify({ basePath, target, anchor }).replace(/</g, "\\u003c");
   return `<script data-hub-entry>(function(){var c=${config};var u=new URL(location.href);u.pathname=c.basePath;u.searchParams.set("lang",c.target);if(!u.hash&&c.anchor)u.hash=c.anchor;location.replace(u.href)})();</script>`;
+}
+
+/**
+ * 언어 접두사 **별칭** 이동 스크립트 — 404.html 의 맨 앞에 넣습니다.
+ * ----------------------------------------------------------------------------- *
+ * 제품 사이트처럼 언어 코드를 붙여 들어온 주소(`/ko/` · `/kr/` · `/hub/ja/` …)는 저장소에
+ * 폴더가 없어 404 입니다(2026-12-02 실측). GitHub Pages 는 없는 주소마다 이 404.html 을
+ * 주므로, 여기서 `langAliasTarget`(src/content/seo.js)으로 **사람만** 실제 주소로 보냅니다.
+ *   · 검색엔진: 상태 404 + noindex 그대로 → 별칭 주소가 색인되지 않습니다(중복 페이지 없음).
+ *   · 사람: 새 주소로 즉시 이동(쿼리·해시 유지 — UTM·앵커가 사라지지 않게).
+ *   · 서버 301 로 격상할 때는 hub-redirect-worker/ 에 규칙을 더합니다(DNS 이전 뒤).
+ * 함수 본문은 `toString()` 으로 그대로 인라인됩니다(자기완결 · ES5 — seo.js 주석 참고).
+ */
+export function langAliasScript(site) {
+  const u = new URL(site);
+  const hubOrigin = u.origin;
+  const basePath = u.pathname.replace(/\/?$/, "/");
+  const fnSource = langAliasTarget.toString();
+  // 인라인 스크립트를 일찍 닫아 버리는 문자열만 막습니다(`<`·`>` 자체는 script 안에서 무해).
+  if (/<\/script|<!--/i.test(fnSource)) throw new Error("langAliasTarget 본문에 </script 또는 <!-- 가 있어 인라인할 수 없습니다");
+  return `<script data-hub-alias>(function(){try{var t=(${fnSource})(location.pathname,${JSON.stringify(hubOrigin)},${JSON.stringify(basePath)});if(t)location.replace(t+location.search+location.hash)}catch(_){}})();</script>`;
 }
 
 /**
@@ -1899,6 +1921,8 @@ function renderSeoSiteWith({ rows, pages = {}, template: inputTemplate, siteUrl 
       ? `<h2>${heading}</h2><ul>${recent.map((p) => `<li><a href="${escapeHtml(p.url)}">${escapeHtml(p.title)}</a></li>`).join("")}</ul>`
       : "";
   const notFoundBody = [
+    // 언어 별칭(/ko/ · /kr/ · /hub/ja/ …)은 안내문을 그리기 전에 먼저 실제 주소로 보냅니다.
+    langAliasScript(site),
     `<div id="root"><main class="seo-article">`,
     // 영어 주소(/en/ · /hub/en/ · ?lang=en)에서 온 방문자에게는 영어 404를 보여 줍니다.
     `<div data-404-ko>`,

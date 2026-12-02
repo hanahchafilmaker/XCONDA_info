@@ -655,6 +655,53 @@ export function hubBaseFromPathname(pathname) {
   return base.startsWith("/") ? base : `/${base}`;
 }
 
+/**
+ * 언어 접두사 **별칭** — 제품 사이트처럼 언어 코드를 붙여 들어온 주소를 실제 허브 주소로.
+ * ----------------------------------------------------------------------------- *
+ * 아래 주소들은 저장소에 폴더가 없어 GitHub Pages 가 404 를 돌려줍니다
+ * (2026-12-02 실측 · "언어별 주소 확인 시 404" 제기). 한국어 허브는 접두사 없는 루트이고,
+ * 영어 허브 프록시(`/hub/*`)는 `en/` 폴더만 넘기기 때문입니다.
+ *
+ *   hub.xconda.ai/ko/… · /kr/…            →  /…                 한국어 허브(접두사 없음)
+ *   www.xconda.ai/hub/ko/… · /hub/kr/…    →  {hubOrigin}/…       영어 허브 프록시 아래의 한국어
+ *   www.xconda.ai/hub/en/…                →  /hub/…             영어 허브는 /hub/ 자체
+ *   www.xconda.ai/hub/ja/… · /hub/zh/…    →  {hubOrigin}/ja/…    프록시는 영어 폴더만 넘김
+ *
+ * `build-seo.mjs` › `notFoundBody` 가 이 함수를 **인라인**으로 넣어 404.html 이 **사람만**
+ * 바로 보냅니다. 검색엔진은 계속 404(+noindex)를 받으므로 별칭 주소가 색인되지 않습니다.
+ * 번역이 **없는** 글의 `/ja/…` 주소는 여기서 다루지 않습니다 — 그건 "번역 페이지가 없다"는
+ * 의도된 404 입니다(번역 사전에 넣고 빌드하면 페이지가 생깁니다).
+ *
+ * ⚠️ 본문은 `Function.prototype.toString()` 으로 404.html 에 들어갑니다 —
+ *    모듈 범위 상수·다른 함수를 참조하지 말고(자기완결) ES5 문법만 쓰세요.
+ *    `scripts/seo.test.mjs` › 「언어 별칭」이 두 조건을 함께 검사합니다.
+ *
+ * @param {string} pathname  현재 주소의 경로(`location.pathname`)
+ * @param {string} hubOrigin 허브 원본 origin(`https://hub.xconda.ai`) — 교차 origin 이동용
+ * @param {string} basePath  허브가 놓인 기본 경로(운영 `/` · Pages 미리보기 `/XCONDA_info/`)
+ * @returns {string | null} 이동할 주소(같은 origin 상대 경로 또는 절대 주소). 별칭이 아니면 null
+ */
+export function langAliasTarget(pathname, hubOrigin, basePath) {
+  var p = String(pathname || "/");
+  var bp = String(basePath || "/");
+  if (bp.charAt(bp.length - 1) !== "/") bp += "/";
+  var origin = String(hubOrigin || "").replace(/\/+$/, "");
+  var m;
+  // 제품 사이트 프록시 아래 — /hub/{코드}/…  (프록시 host 에서만 생기는 모양)
+  if ((m = /^\/hub\/(en|ja|zh|ko|kr)(\/.*)?$/.exec(p))) {
+    var rest = m[2] && m[2] !== "/" ? m[2] : "/";
+    if (m[1] === "en") return "/hub" + rest;
+    if (m[1] === "ko" || m[1] === "kr") return origin + rest;
+    return origin + "/" + m[1] + rest;
+  }
+  // 허브 루트(또는 저장소 접두사) 바로 아래의 한국어 별칭 — /ko/… · /kr/…
+  var esc = bp.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  if ((m = new RegExp("^" + esc + "(ko|kr)(/.*)?$").exec(p))) {
+    return m[2] && m[2] !== "/" ? bp + m[2].slice(1) : bp;
+  }
+  return null;
+}
+
 /** 사이트 주소 + 상대 경로 → 절대 주소 */
 export function absoluteUrl(siteUrl, relativePath = "") {
   const base = String(siteUrl || DEFAULT_SITE_URL);
