@@ -126,3 +126,17 @@ test("chat.spec.ts 가 부제·모서리 여백을 실제로 검사한다 (계�
   assert.match(SPEC, /toBeCloseTo\(16, 0\)/);
   assert.match(SPEC, /getByTestId\("chat-open"\)/);
 });
+
+/* ── 6) 런처 마크 (2026-12-02) ──
+ * 제보: "챗봇 로고 이상하다" — 노란 원 위에 X 의 **노란 획 하나**만 그려서 획이 배경에 묻히고
+ * 검은 대각선 하나만 남았습니다. 공식 마크는 어두운 바탕 + 노란 획 + 흰 획이므로,
+ * 런처도 상단 검색 카드 배지와 같은 다크 판(.xconda-ai-badge) 위의 brand 마크를 씁니다. */
+test("런처 마크는 다크 판 위 흰+노랑 두 획이다", () => {
+  const launcher = SRC.slice(SRC.indexOf("function ChatLauncher({"));
+  assert.match(launcher, /\$\{LAUNCHER_PLATE\}/, "런처가 공통 마크 판을 쓰지 않습니다");
+  assert.match(SRC, /const LAUNCHER_PLATE = "xconda-ai-badge/, "마크 판이 다크 배지(#0b0b0b)가 아닙니다");
+  assert.match(launcher, /<LogoMark variant="brand"/, "공식 brand 마크(흰+노랑)를 쓰지 않습니다");
+  // 한 획짜리 인라인 SVG 로 되돌아가지 않게 — 예전 구현은 markFill + 단일 path 였습니다.
+  assert.doesNotMatch(launcher, /fill=\{markFill\}/, "한 획짜리 마크가 다시 들어갔습니다");
+  assert.match(SRC, /import \{[^}]*\bLogoMark\b[^}]*\} from "\.\/volt"/, "LogoMark 를 import 하지 않습니다");
+});
