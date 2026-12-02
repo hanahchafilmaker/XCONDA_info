@@ -4976,8 +4976,8 @@
       ]
     },
     "qna/xconda-vs-other-ai-video-tools": {
-      "title": "How is Xconda different from other AI video tools?",
-      "summary": "Xconda puts more weight on the stage before generation. Give a video model text alone and faces, wardrobe and framing drift from shot to shot. Xconda's workflow pins faces, space, framing and blocking first — with Flex Board (per-shot storyboard), Turn (360° virtual set) and Blocking Board (movement paths) — and then generates video. It is broadcast drama practice transferred to AI video.",
+      "title": "What makes XCONDA different from other AI video tools?",
+      "summary": "With conventional prompt-based AI video tools, maintaining consistency in character appearance, clothing, framing, and camera angles across multiple shots can be challenging.\n\nXCONDA addresses this challenge through specialized tools such as Flex Board (shot-by-shot storyboarding), Turn (virtual sets), and Blocking Board (character positioning and movement). These tools allow creators to establish character appearance, spatial layout, framing, and movement before generating video.\n\nXCONDA's key differentiator is its distinctive production workflow, which brings professional film and television production methods into AI video creation, giving creators greater control and consistency throughout the production process.",
       "blocks": [
         {
           "type": "h2",
