@@ -49,7 +49,7 @@ import {
   RotateCcw,
   Video,
 } from "lucide-react";
-import { IconArrow, IconClose, Pill, XcondaAiAvatar } from "./volt";
+import { IconArrow, IconClose, LogoMark, Pill, XcondaAiAvatar } from "./volt";
 
 /**
  * XCONDA AI 가이드 패널 (ChatBot.tsx).
@@ -129,11 +129,11 @@ type NewMsg = Msg extends infer M ? (M extends Msg ? Omit<M, "id"> : never) : ne
  *   채널 차이 14(0~255) — 사실상 같은 색이라 그림자만으로 버티던 상태.
  *
  * 다섯 가지를 **실제 컴포넌트에** 넣고 화면에서 바로 바꿔 볼 수 있게 했습니다.
- *   1 브랜드 채움   진한 황토(#806000) + 노란 마크
+ *   1 브랜드 채움   진한 황토(#806000) + 공식 마크(다크 판 위 흰/노랑 X)
  *   2 아이콘만      52px 원형, 텍스트 없음
  *   3 브랜드 외곽선 흰 바탕 + 2px 테두리
- *   4 노랑 강조     로고색(#FFD60A) + 검정
- *   5 잉크 채움     #1c1c1a + 노란 마크
+ *   4 노랑 강조     로고색(#FFD60A) + 공식 마크
+ *   5 잉크 채움     #1c1c1a + 공식 마크
  *
  * 전환 방법 (배포 없이 확인):
  *   브라우저 콘솔  localStorage.setItem("xconda-launcher", "4")  → 새로고침
@@ -431,18 +431,17 @@ const LAUNCHER_SKIN: Record<LauncherVariant, string> = {
   3: "rounded-full gap-2.5 border-2 border-[#806000] bg-white px-3.5 py-1.5 text-[#1c1c1a] shadow-[0_10px_26px_-12px_rgba(20,20,18,0.25)] hover:bg-[#fffaf0]",
   // 4 노랑 강조 — 로고 실제 색(#FFD60A). 가장 눈에 띔
   4: "rounded-full gap-2.5 bg-[#FFD60A] px-3.5 py-2 text-[#1c1c1a] shadow-[0_12px_30px_-8px_rgba(255,214,10,0.7)] hover:bg-[#ffde3d]",
-  // 5 잉크 채움 — 검정 + 노란 마크
+  // 5 잉크 채움 — 검정 + 공식 마크
   5: "rounded-full gap-2.5 bg-[#1c1c1a] px-3.5 py-2 text-white shadow-[0_12px_30px_-10px_rgba(20,20,18,0.5)] hover:bg-[#33322f]",
 };
 
-/** 변형별 아바타 타일 색 (마크는 항상 노란 SVG 라 대비를 맞춥니다). */
-const LAUNCHER_AVATAR: Record<LauncherVariant, string> = {
-  1: "bg-[#FFD60A]",
-  2: "bg-[#FFD60A]",
-  3: "bg-[#fff0b8]",
-  4: "bg-[#1c1c1a]",
-  5: "bg-[#FFD60A]",
-};
+/* 마크 판(plate) — 2026-12-02 수정.
+ * 예전에는 노란 원 위에 X 의 노란 획 하나만 그려서, 획이 배경에 묻히고 검은 대각선만 남았습니다
+ * ("챗봇 로고 이상하다" 제보). 공식 XCONDA 마크는 **어두운 바탕 + 노란 획(＼) + 흰 획(／)**
+ * 조합이라(대표 제공 워드마크 assets/img/logo/xconda-wordmark-official.png),
+ * 상단 검색 카드의 배지와 같은 `.xconda-ai-badge`(#0b0b0b) 판 위에 `LogoMark variant="brand"`
+ * (= 노란 + 흰 두 획)를 그립니다. 다섯 변형 모두 같은 판을 씁니다. */
+const LAUNCHER_PLATE = "xconda-ai-badge rounded-full";
 
 function ChatLauncher({
   variant,
@@ -460,9 +459,6 @@ function ChatLauncher({
   panelId: string;
 }) {
   const iconOnly = variant === 2;
-  // 마크 색 — 어두운 타일 위에는 노랑, 노란 타일 위에는 검정.
-  const markFill = variant === 4 ? "#FFD60A" : variant === 1 || variant === 2 || variant === 5 ? "#1c1c1a" : "#806000";
-  const tile = LAUNCHER_AVATAR[variant];
 
   return (
     <button
@@ -476,11 +472,9 @@ function ChatLauncher({
       aria-label={iconOnly ? label : undefined}
       className={`chat-launcher group fixed z-[60] inline-flex items-center text-left transition-all active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#806000] ${LAUNCHER_SKIN[variant]}`}
     >
-      {/* 아바타 타일 — 2번에서도 유지(아이콘 역할) */}
-      <span className={`grid size-8 shrink-0 place-items-center rounded-full ${tile}`} aria-hidden>
-        <svg viewBox="0 0 27 32" className="h-4 w-auto" aria-hidden>
-          <path d="M0.25 0H8.75L26.75 32H18.25Z" fill={markFill} />
-        </svg>
+      {/* 마크 판 — 2번에서도 유지(아이콘 역할). 상단 검색 카드 배지와 같은 다크 판 + 흰/노랑 두 획 */}
+      <span className={`grid size-8 shrink-0 place-items-center overflow-hidden ${LAUNCHER_PLATE}`} aria-hidden>
+        <LogoMark variant="brand" className="h-4 w-auto" />
       </span>
 
       {iconOnly ? (
