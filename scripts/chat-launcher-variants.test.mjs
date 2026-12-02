@@ -23,9 +23,9 @@ const CSS = fs.readFileSync(path.join(ROOT, "src/index.css"), "utf8");
 const SPEC = fs.readFileSync(path.join(ROOT, "scripts/ui/chat.spec.ts"), "utf8");
 
 /* ── 1) 변형 정의 ── */
-test("변형은 1~5 이고 기본값은 1번이다", () => {
+test("변형은 1~5 이고 기본값은 선명한 옐로 4번이다", () => {
   assert.match(SRC, /export const LAUNCHER_VARIANTS = \[1, 2, 3, 4, 5\] as const/);
-  assert.match(SRC, /const DEFAULT_LAUNCHER: LauncherVariant = 1;/);
+  assert.match(SRC, /const DEFAULT_LAUNCHER: LauncherVariant = 4;/);
 });
 
 test("잘못된 저장값은 기본값으로 떨어진다", () => {
