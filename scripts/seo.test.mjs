@@ -2272,12 +2272,15 @@ test("영어 글 본문은 시장별 창구를 지킨다 (다른 글에 미국 �
   const dict = JSON.parse(fs.readFileSync(path.join(here, "..", "content/i18n/en.json"), "utf8"));
   for (const [slug, e] of Object.entries(dict.entries)) {
     const body = JSON.stringify(e);
-    // 문의처 안내 글은 세 창구를 함께 적습니다.
+    // 문의처 안내 글은 창구를 함께 적습니다 — 글로벌 제품 문의 · 미국 법인 결제/계약.
+    //   2026-12-02 MHW 글로벌팀 요청 · 대표 승인: 영어 화면의 고객센터는 글로벌 창구 한 곳으로 안내하고,
+    //   한국 주소(cubeberry@cuberry.kr)와 한국 전화번호(+82-70-8095-2302)는 영어 답변에 두지 않습니다.
+    //   한국어 응대 · 한국 법인 결제는 한국 허브 문의 페이지로 넘깁니다.
     if (slug === "qna/contact-inquiry") {
-      assert.match(body, /cubeberry@cuberry\.kr/);
       assert.match(body, /product@cubeberry\.ai/);
       assert.match(body, /info@cubeberry\.ai/);
-      assert.match(body, /\+82-70-8095-2302/);
+      assert.equal(body.includes("cubeberry@cuberry.kr"), false, "영어 문의처 글에 한국 주소가 남았습니다");
+      assert.equal(body.includes("+82-70-8095-2302"), false, "영어 문의처 글에 한국 전화번호가 남았습니다");
       continue;
     }
     assert.equal(body.includes("info@cubeberry.ai"), false, `${slug}: 영어 글에 미국 법인 메일이 남았습니다`);

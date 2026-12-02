@@ -26,6 +26,9 @@ const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(here, "..");
 export const LANGS = ["en", "ja", "zh"];
 
+/** 글로벌·미국 제품 문의 창구 — 번역 화면의 고객센터 주소(2026-12-02 MHW 요청으로 통일). */
+export const SUPPORT_EMAIL_GLOBAL = "product@cubeberry.ai";
+
 /** 번역 대상 글의 한국어 원문 (notion-content.json) → `qna/slug` 키 */
 export function koSources(snapshot) {
   const prefixOf = { faq: "qna", blog: "post", news: "post", notice: "notice", guide: "guide" };
@@ -240,8 +243,9 @@ function ratioFlag(ko, tr, lang) {
  * 문의처는 시장(도메인)을 따릅니다(2026-11-27 도메인·메일 분리).
  *   한국어 원문(cuberry.kr) → cubeberry@cuberry.kr
  *   번역(en·ja·zh, cubeberry.ai) → product@cubeberry.ai(제품)·info@cubeberry.ai(결제·계약)
- * 번역이 원문의 연락처를 그대로 옮겨야 하는 규칙은 그대로입니다 — 원문에 있는 주소가
- * 빠지면 오류입니다. 언어별 창구를 번역에 덧붙이는 것은 허용됩니다(product@cubeberry.ai).
+ * 번역문에 글로벌 제품 창구(product@cubeberry.ai)가 있으면, 한국 주소·전화가 빠진 것은
+ * 의도된 교체입니다(2026-12-02 MHW 글로벌팀 요청 · 대표 승인 — 영어·일본어·중국어 고객센터를
+ * 글로벌 창구로 통일). 글로벌 창구가 없는 번역에서 원문 연락처가 빠지면 그대로 오류입니다.
  */
 
 export function qcLanguage(lang, dict, sources, allow = {}) {
@@ -261,11 +265,12 @@ export function qcLanguage(lang, dict, sources, allow = {}) {
     //    시장별 문의처(2026-11-27 도메인·메일 분리)는 위 qcLanguage 주석을 보세요.
     const koContact = contactTokens(koText);
     const trContact = contactTokens(text);
+    const hasGlobalDesk = trContact.emails.includes(SUPPORT_EMAIL_GLOBAL);
     for (const email of koContact.emails) {
-      if (!trContact.emails.includes(email)) errors.push({ key, kind: "email-missing", detail: email });
+      if (!trContact.emails.includes(email) && !hasGlobalDesk) errors.push({ key, kind: "email-missing", detail: email });
     }
     for (const phone of koContact.phones) {
-      if (!trContact.phones.includes(phone)) errors.push({ key, kind: "phone-missing", detail: phone });
+      if (!trContact.phones.includes(phone) && !hasGlobalDesk) errors.push({ key, kind: "phone-missing", detail: phone });
     }
     for (const url of koContact.urls) {
       if (!trContact.urls.some((u) => u.replace(/\/$/, "") === url.replace(/\/$/, "")))
