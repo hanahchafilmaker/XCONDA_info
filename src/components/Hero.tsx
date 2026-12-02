@@ -45,7 +45,7 @@ export default function Hero({
               {/* 상단: Xconda AI 코파일럿 프롬프트 영역 */}
               <div
                 data-testid="hero-ai-row"
-                className="rounded-xl border border-black/[0.05] bg-[#fffdf8] bg-gradient-to-br from-[#fffdf4] via-white to-[#fafaf8] p-2.5"
+                className="rounded-xl border border-black/[0.07] bg-white p-2.5"
               >
                 <div className="flex items-center justify-between gap-2">
                   <button
@@ -74,7 +74,7 @@ export default function Hero({
                       opener: event.currentTarget,
                     })
                   }
-                  className="group mt-2 flex w-full items-center justify-between gap-2.5 rounded-xl border border-black/[0.07] bg-white px-3 py-2 text-left text-[13px] font-medium leading-snug text-neutral-700 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition hover:border-neutral-900/25 hover:text-neutral-950 hover:shadow-[0_4px_12px_-6px_rgba(20,20,18,0.14)]"
+                  className="group mt-2 flex w-full items-center justify-between gap-2.5 rounded-xl border border-black/[0.07] bg-white px-3 py-2 text-left text-[13px] font-medium leading-snug text-neutral-700 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition hover:border-[#D8AC00] hover:text-neutral-950 hover:shadow-[0_4px_12px_-6px_rgba(217,165,0,0.25)]"
                 >
                   <span className="min-w-0 flex-1 break-words">{t("chat.heroExample")}</span>
                   <ArrowUpRight className="size-3.5 shrink-0 text-neutral-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-neutral-950" aria-hidden />

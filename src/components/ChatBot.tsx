@@ -129,7 +129,7 @@ type NewMsg = Msg extends infer M ? (M extends Msg ? Omit<M, "id"> : never) : ne
  *   채널 차이 14(0~255) — 사실상 같은 색이라 그림자만으로 버티던 상태.
  *
  * 다섯 가지를 **실제 컴포넌트에** 넣고 화면에서 바로 바꿔 볼 수 있게 했습니다.
- *   1 브랜드 채움   진한 황토(#806000) + 공식 마크(다크 판 위 흰/노랑 X)
+ *   1 브랜드 채움   선명한 옐로(#FFD60A) + 공식 마크(다크 판 위 흰/노랑 X)
  *   2 아이콘만      52px 원형, 텍스트 없음
  *   3 브랜드 외곽선 흰 바탕 + 2px 테두리
  *   4 노랑 강조     로고색(#FFD60A) + 공식 마크
@@ -138,12 +138,12 @@ type NewMsg = Msg extends infer M ? (M extends Msg ? Omit<M, "id"> : never) : ne
  * 전환 방법 (배포 없이 확인):
  *   브라우저 콘솔  localStorage.setItem("xconda-launcher", "4")  → 새로고침
  *   주소에 ?launcher=4 를 붙여도 됩니다.  지우기: removeItem(...)
- * 기본값은 1번입니다(DEFAULT_LAUNCHER). 5안 모두 16px 모서리 여백과
+ * 기본값은 4번입니다(DEFAULT_LAUNCHER). 5안 모두 16px 모서리 여백과
  * 부제 텍스트·aria 를 그대로 유지해 기존 UI 테스트와 어긋나지 않습니다.
  * ─────────────────────────────────────────────────────────────────────────── */
 export const LAUNCHER_VARIANTS = [1, 2, 3, 4, 5] as const;
 export type LauncherVariant = (typeof LAUNCHER_VARIANTS)[number];
-const DEFAULT_LAUNCHER: LauncherVariant = 1;
+const DEFAULT_LAUNCHER: LauncherVariant = 4;
 
 /** 저장된 선택 → 적용할 변형. 잘못된 값이면 기본값. */
 export function resolveLauncherVariant(raw?: string | null): LauncherVariant {
@@ -258,7 +258,7 @@ function ThinkingProgressCard({
       data-testid="chat-pending"
       role="status"
       aria-busy="true"
-      className="min-w-0 flex-1 rounded-2xl border border-black/[0.05] bg-neutral-50/75 px-3.5 py-3"
+      className="min-w-0 flex-1 rounded-2xl border border-black/[0.07] bg-white px-3.5 py-3"
     >
       <div className="flex items-center gap-2">
         <span className="inline-flex items-center gap-1" aria-hidden>
@@ -280,7 +280,7 @@ function ThinkingProgressCard({
                 </span>
               ) : active ? (
                 <span className="grid size-4 shrink-0 place-items-center" aria-hidden>
-                  <span className="size-2 rounded-full bg-volt-500 ring-2 ring-volt-500/35 animate-pulse" />
+                  <span className="size-2 rounded-full bg-[#FFD60A] ring-2 ring-[#FFE680] animate-pulse" />
                 </span>
               ) : (
                 <span className="grid size-4 shrink-0 place-items-center" aria-hidden>
@@ -319,12 +319,12 @@ function AiAnswerBody({
             {block.text}
           </p>
         ) : (
-          <div key={idx} data-testid="chat-ai-steps" className="border-l-2 border-volt-500/55 py-0.5 pl-3">
+          <div key={idx} data-testid="chat-ai-steps" className="border-l-2 border-[#FFD60A] py-0.5 pl-3">
             <p className="mb-2 text-[11px] font-semibold tracking-tight text-neutral-600">{stepsLabel}</p>
             <ol className="space-y-2">
               {block.items.map((item, sIdx) => (
                 <li key={sIdx} className="flex items-start gap-2 text-[13px] leading-relaxed text-neutral-900">
-                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-volt-500/30 text-[11px] font-bold text-neutral-950">
+                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#FFF0A6] text-[11px] font-bold text-neutral-950">
                     {sIdx + 1}
                   </span>
                   <span className="min-w-0 flex-1 text-pretty">{item}</span>
@@ -421,8 +421,8 @@ function buildFollowUpsFor(question: string, docs: Doc[], lang: "ko" | "en"): st
 
 /** 변형별 버튼 껍데기. 글자·아바타 색은 여기서 정해집니다. */
 const LAUNCHER_SKIN: Record<LauncherVariant, string> = {
-  // 1 브랜드 채움 — 진한 황토. 사이트 톤 유지 + 확실히 도드라짐
-  1: "rounded-full gap-2.5 bg-[#806000] px-3.5 py-2 text-white shadow-[0_12px_30px_-10px_rgba(128,96,0,0.55)] hover:bg-[#6b5000] hover:shadow-[0_16px_36px_-12px_rgba(128,96,0,0.6)]",
+  // 1 브랜드 채움 — 로고와 같은 선명한 옐로 + 잉크 텍스트
+  1: "rounded-full gap-2.5 bg-[#FFD60A] px-3.5 py-2 text-[#1c1c1a] shadow-[0_12px_30px_-10px_rgba(217,165,0,0.45)] hover:bg-[#FFE033] hover:shadow-[0_16px_36px_-12px_rgba(217,165,0,0.5)]",
   // 2 아이콘만 — 52px 원형. 텍스트는 sr-only
   // 크기(width/height)는 index.css 의 [data-launcher="2"] 규칙이 정합니다.
   // size-13 은 Tailwind 기본 스케일에 없어 클래스가 무효입니다 — 넣지 마세요.
@@ -430,7 +430,7 @@ const LAUNCHER_SKIN: Record<LauncherVariant, string> = {
   // 3 브랜드 외곽선 — 흰 바탕 + 2px 테두리
   3: "rounded-full gap-2.5 border-2 border-[#806000] bg-white px-3.5 py-1.5 text-[#1c1c1a] shadow-[0_10px_26px_-12px_rgba(20,20,18,0.25)] hover:bg-[#fffaf0]",
   // 4 노랑 강조 — 로고 실제 색(#FFD60A). 가장 눈에 띔
-  4: "rounded-full gap-2.5 bg-[#FFD60A] px-3.5 py-2 text-[#1c1c1a] shadow-[0_12px_30px_-8px_rgba(255,214,10,0.7)] hover:bg-[#ffde3d]",
+  4: "rounded-full gap-2.5 bg-[#FFD60A] px-3.5 py-2 text-[#1c1c1a] shadow-[0_12px_30px_-8px_rgba(217,165,0,0.5)] hover:bg-[#FFE033]",
   // 5 잉크 채움 — 검정 + 공식 마크
   5: "rounded-full gap-2.5 bg-[#1c1c1a] px-3.5 py-2 text-white shadow-[0_12px_30px_-10px_rgba(20,20,18,0.5)] hover:bg-[#33322f]",
 };
@@ -489,7 +489,7 @@ function ChatLauncher({
             className={`mt-0.5 text-[11px] font-medium leading-tight ${
               // 11px 작은 글씨는 AA 4.5:1 이 필요합니다. white/75 는 3.20:1 이라 미달 →
               // 흰색 100%(5.85:1)로 올렸습니다. 노랑 바탕은 70% 검정도 5.99:1 로 충분합니다.
-              variant === 1 || variant === 5 ? "text-white" : variant === 4 ? "text-[#1c1c1a]/70" : "text-neutral-600"
+              variant === 5 ? "text-white" : variant === 1 || variant === 4 ? "text-[#1c1c1a]/70" : "text-neutral-600"
             }`}
           >
             {hint}
@@ -1055,9 +1055,9 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
           data-testid="chat-source-link"
           data-source-slug={primary.slug}
           onClick={() => openSource(primary)}
-          className="group flex w-full items-center gap-2.5 rounded-xl border border-black/[0.09] bg-neutral-50/70 px-3 py-2.5 text-left transition hover:border-neutral-900/30 hover:bg-white hover:shadow-[0_6px_16px_-10px_rgba(20,20,18,0.18)] active:scale-[0.99]"
+          className="group flex w-full items-center gap-2.5 rounded-xl border border-black/[0.08] bg-white px-3 py-2.5 text-left transition hover:border-[#D8AC00] hover:shadow-[0_6px_18px_-10px_rgba(217,165,0,0.35)] active:scale-[0.99]"
         >
-          <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-volt-500/25 text-neutral-950 transition-colors group-hover:bg-volt-500" aria-hidden>
+          <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[#FFF0A6] text-neutral-950 transition-colors group-hover:bg-[#FFD60A]" aria-hidden>
             <BookOpen className="size-3.5" />
           </span>
           <span className="min-w-0 flex-1">
@@ -1090,9 +1090,9 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                   data-testid="chat-source-link"
                   data-source-slug={src.slug}
                   onClick={() => openSource(src)}
-                  className="group inline-flex max-w-full items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-2.5 py-1 text-left text-[11px] font-medium text-neutral-700 transition hover:border-neutral-900/35 hover:text-neutral-950"
+                  className="group inline-flex max-w-full items-center gap-1.5 rounded-full border border-black/[0.08] bg-white px-2.5 py-1 text-left text-[11px] font-medium text-neutral-700 transition hover:border-[#D8AC00] hover:text-neutral-950"
                 >
-                  <span className="grid size-4 shrink-0 place-items-center rounded-full bg-neutral-100 text-[10px] font-bold text-neutral-700 group-hover:bg-volt-500/35 group-hover:text-neutral-950">
+                  <span className="grid size-4 shrink-0 place-items-center rounded-full bg-neutral-100 text-[10px] font-bold text-neutral-700 group-hover:bg-[#FFE066] group-hover:text-neutral-950">
                     {idx + 2}
                   </span>
                   <span
@@ -1122,7 +1122,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
   /** 미니멀 헤어라인 보조 참고 푸터 (AI 에디토리얼 본문이 주인공이 되도록 조용한 2줄 참조 형태) */
   const FaqCard = ({ doc }: { doc: Doc }) => (
     <div className="pl-8">
-      <article data-testid="chat-answer" className="rounded-xl border border-black/[0.06] bg-neutral-50/50 px-3 py-2">
+      <article data-testid="chat-answer" className="rounded-xl border border-black/[0.06] bg-white px-3 py-2">
         <div className="flex items-center justify-between gap-2">
           <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-neutral-600">
             <BookOpen className="size-3" aria-hidden />
@@ -1179,7 +1179,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
           aria-label={t("chat.title")}
           data-testid="chat-panel"
           data-chat-lang={trMap && trMap.size ? target : "ko"}
-          className="chat-panel ai-panel-in fixed z-[70] flex flex-col overflow-hidden bg-white text-neutral-950 outline-none sm:w-[400px] sm:rounded-[22px] sm:border sm:border-black/[0.08] sm:bg-white/96 sm:shadow-[0_28px_72px_-16px_rgba(18,18,16,0.22),0_2px_8px_-2px_rgba(18,18,16,0.05)] sm:backdrop-blur-2xl"
+          className="chat-panel ai-panel-in fixed z-[70] flex flex-col overflow-hidden bg-white text-neutral-950 outline-none sm:w-[400px] sm:rounded-[22px] sm:border sm:border-black/[0.08] sm:bg-white sm:shadow-[0_28px_72px_-16px_rgba(18,18,16,0.22),0_2px_8px_-2px_rgba(18,18,16,0.05)]"
         >
           {/* 스크린 리더 상태 안내 (생성 중 · 완료 · 오류) */}
           <div role="status" aria-live="polite" aria-atomic="true" className="sr-only" data-testid="chat-live-status">
@@ -1187,7 +1187,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
           </div>
 
           {/* 미니멀 반투명 라이트 글래스 헤더 — Xconda 공식 X 로고 적용 */}
-          <header className="relative flex shrink-0 items-center justify-between gap-2 border-b border-black/[0.06] bg-white/88 px-4 py-3 backdrop-blur-xl [background-image:radial-gradient(65%_140%_at_0%_0%,rgba(243,201,40,0.12),transparent_68%)]">
+          <header className="relative flex shrink-0 items-center justify-between gap-2 border-b border-black/[0.07] bg-white px-4 py-3">
             <div className="flex min-w-0 items-center gap-2.5">
               <XcondaAiAvatar size="sm" animated={false} />
               <p className="truncate text-[13.5px] font-semibold tracking-[-0.02em] text-neutral-950">{t("chat.title")}</p>
@@ -1197,7 +1197,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                 type="button"
                 onClick={() => showGuideStep(0, undefined, "beginner_guide")}
                 data-testid="chat-header-guide"
-                className={`inline-flex items-center gap-1 rounded-full border border-black/[0.08] bg-neutral-50/90 px-2.5 py-1 text-[11px] font-semibold text-neutral-800 transition hover:border-neutral-400 hover:bg-white hover:text-neutral-950${target === "ko" ? "" : " notranslate"}`}
+                className={`inline-flex items-center gap-1 rounded-full border border-black/[0.08] bg-white px-2.5 py-1 text-[11px] font-semibold text-neutral-800 transition hover:border-[#D8AC00] hover:text-neutral-950${target === "ko" ? "" : " notranslate"}`}
                 lang={target === "ko" ? undefined : target}
               >
                 <BookOpen className="size-3 text-neutral-700" aria-hidden />
@@ -1223,7 +1223,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                     key={m.id}
                     data-msg={m.id}
                     data-testid="chat-user-msg"
-                    className="ai-msg-in max-w-[84%] self-end break-words whitespace-pre-line rounded-[18px] rounded-br-sm bg-neutral-100 px-3.5 py-2.5 text-[13.5px] font-medium leading-relaxed text-neutral-950"
+                    className="ai-msg-in max-w-[84%] self-end break-words whitespace-pre-line rounded-[18px] rounded-br-sm border border-[#F2D53A] bg-[#FFF3BF] px-3.5 py-2.5 text-[13.5px] font-medium leading-relaxed text-[#1c1c1a]"
                   >
                     {m.text}
                   </p>
@@ -1264,7 +1264,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                                   type="button"
                                   disabled={isGenerating}
                                   onClick={() => ask(opt, "follow_up_chip")}
-                                  className="group flex w-full items-center justify-between gap-2 rounded-xl border border-black/[0.08] bg-neutral-50/70 px-3 py-2 text-left text-xs font-medium text-neutral-900 transition hover:border-neutral-900/30 hover:bg-white hover:shadow-sm disabled:opacity-50"
+                                  className="group flex w-full items-center justify-between gap-2 rounded-xl border border-black/[0.08] bg-white px-3 py-2 text-left text-xs font-medium text-neutral-900 transition hover:border-[#D8AC00] hover:bg-[#FFFEF5] hover:shadow-sm disabled:opacity-50"
                                 >
                                   <span className="min-w-0 flex-1 break-words">{opt}</span>
                                   <ArrowRight className="size-3.5 shrink-0 text-neutral-500 transition-transform group-hover:translate-x-0.5 group-hover:text-neutral-950" aria-hidden />
@@ -1305,12 +1305,12 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                               data-notice-highlight={isNoticePrimary ? "true" : undefined}
                               className={
                                 isNoticePrimary
-                                  ? "min-w-0 flex-1 rounded-2xl border border-volt-500/55 bg-[#fffdf2]/90 px-3.5 py-3"
+                                  ? "min-w-0 flex-1 rounded-2xl border border-[#F2D53A] bg-[#FFFCEC] px-3.5 py-3"
                                   : "min-w-0 flex-1 pt-0.5"
                               }
                             >
                               {isNoticePrimary && (
-                                <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-volt-500/30 px-2.5 py-0.5 text-[10.5px] font-semibold text-neutral-950">
+                                <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#FFE066] px-2.5 py-0.5 text-[10.5px] font-semibold text-neutral-950">
                                   <span className="size-1.5 rounded-full bg-neutral-950" aria-hidden />
                                   {t("chat.noticeBadge")}
                                 </span>
@@ -1583,12 +1583,12 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                         key={key}
                         type="button"
                         onClick={() => fillInputOnly(text, "example_chip")}
-                        className="group flex flex-col justify-between gap-2.5 rounded-2xl border border-black/[0.07] bg-neutral-50/60 p-3 text-left transition-all hover:border-black/[0.2] hover:bg-white hover:shadow-[0_8px_22px_-12px_rgba(20,20,18,0.18)]"
+                        className="group flex flex-col justify-between gap-2.5 rounded-2xl border border-black/[0.07] bg-white p-3 text-left transition-all hover:border-[#D8AC00] hover:shadow-[0_8px_22px_-12px_rgba(217,165,0,0.35)]"
                       >
                         <span className="flex w-full items-center justify-between" aria-hidden>
                           <span
                             className={`grid size-6 place-items-center rounded-lg transition-colors group-hover:bg-neutral-950 group-hover:text-volt-500 ${
-                              isMake ? "bg-volt-500/25 text-neutral-900" : "bg-neutral-200/75 text-neutral-800"
+                              isMake ? "bg-[#FFF0A6] text-neutral-900" : "bg-neutral-100 text-neutral-800"
                             }`}
                           >
                             <Icon className="size-3.5" />
@@ -1606,11 +1606,11 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                   type="button"
                   onClick={() => showGuideStep(0, undefined, "beginner_guide")}
                   data-testid="chat-beginner-start"
-                  className={`group flex w-full items-center justify-between gap-2 rounded-2xl border border-volt-500/45 bg-[#fffdf6] bg-gradient-to-r from-[#fffdf2] via-[#fffef8] to-white px-3.5 py-2.5 text-left text-xs font-semibold text-neutral-950 transition hover:border-volt-500 hover:shadow-[0_6px_18px_-10px_rgba(217,155,8,0.3)]${target === "ko" ? "" : " notranslate"}`}
+                  className={`group flex w-full items-center justify-between gap-2 rounded-2xl border border-[#F2D53A] bg-white px-3.5 py-2.5 text-left text-xs font-semibold text-neutral-950 transition hover:border-[#D8AC00] hover:bg-[#FFFEF5] hover:shadow-[0_6px_18px_-10px_rgba(217,165,0,0.3)]${target === "ko" ? "" : " notranslate"}`}
                   lang={target === "ko" ? undefined : target}
                 >
                   <span className="inline-flex min-w-0 items-center gap-2">
-                    <span className="grid size-6 shrink-0 place-items-center rounded-lg bg-volt-500/25 text-neutral-950" aria-hidden>
+                    <span className="grid size-6 shrink-0 place-items-center rounded-lg bg-[#FFF0A6] text-neutral-950" aria-hidden>
                       <BookOpen className="size-3.5" />
                     </span>
                     <span className="truncate">{beginnerGuide.ui.chip}</span>
@@ -1622,10 +1622,10 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
           </div>
 
           {/* 플로팅 라이트 글래스 AI 컴포저 (Claude · ChatGPT 스타일) */}
-          <div className="chat-composer flex shrink-0 flex-col gap-1.5 bg-white/95 px-3.5 pt-2 pb-[calc(12px+env(safe-area-inset-bottom,0px))] backdrop-blur-xl sm:pb-3">
+          <div className="chat-composer flex shrink-0 flex-col gap-1.5 border-t border-black/[0.06] bg-white px-3.5 pt-2 pb-[calc(12px+env(safe-area-inset-bottom,0px))] sm:pb-3">
             <form
               onSubmit={submit}
-              className="flex items-end gap-2 rounded-[20px] border border-black/[0.11] bg-white py-1.5 pl-4 pr-1.5 shadow-[0_4px_20px_-8px_rgba(20,20,18,0.12)] transition focus-within:border-neutral-900/35 focus-within:shadow-[0_6px_24px_-8px_rgba(20,20,18,0.16),0_0_0_3px_rgba(243,201,40,0.18)]"
+              className="flex items-end gap-2 rounded-[20px] border border-black/[0.11] bg-white py-1.5 pl-4 pr-1.5 shadow-[0_4px_20px_-8px_rgba(20,20,18,0.12)] transition focus-within:border-[#B78B00] focus-within:shadow-[0_6px_24px_-8px_rgba(20,20,18,0.16),0_0_0_3px_rgba(255,214,10,0.28)]"
             >
               <textarea
                 ref={inputRef}
@@ -1652,7 +1652,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                 disabled={isGenerating || !q.trim()}
                 aria-label={t("chat.send")}
                 data-testid="chat-send"
-                className="grid size-8 shrink-0 place-items-center rounded-full bg-neutral-950 text-white shadow-sm transition hover:bg-neutral-800 disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-500 disabled:shadow-none"
+                className="grid size-8 shrink-0 place-items-center rounded-full bg-[#FFD60A] text-[#1c1c1a] shadow-sm transition hover:bg-[#FFE033] disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-500 disabled:shadow-none"
               >
                 {isGenerating ? (
                   <Loader2 className="size-4 animate-spin" aria-hidden />
