@@ -19,32 +19,24 @@ routes = [
 ]
 
 [vars]
-# 2026-12-01 태윤 님이 대시보드에서 MODE=on 으로 배포 완료 (3·4번 확인 정상).
+# 2026-12-01 태윤 님이 wrangler deploy 로 MODE=on 배포 완료 (3·4번 확인 정상).
 # 이 파일이 observe 인 채로 두면 다음 배포 때 301 이 꺼집니다 — 그래서 맞춰 둡니다.
 # 되돌리기: "off"
 MODE = "on"
 # 프록시가 x-hub-origin-key 를 붙일 수 없을 때만: "www.xconda.ai"
 BYPASS_FORWARDED_HOSTS = ""
 
-# ── QNA_STATE KV 바인딩: id 를 일부러 적지 않았습니다 ─────────────────────────
+# ── QNA_STATE KV 바인딩 ──────────────────────────────────────────────────────
 #
-# 이 Worker 는 Cloudflare 계정 a38a2345… (존 xconda.ai) 에 있습니다.
-# `dc29279a…` 는 **다른 계정**(5f880e91…, xconda-qna-bot 이 있는 곳)의 KV 입니다.
-# KV 네임스페이스는 계정을 넘을 수 없으므로 그 id 를 여기 적으면 배포가 실패합니다.
+# 2026-12-02: 태윤 님이 생성해 주신 계정 내 `QNA_STATE` KV id 반영 완료.
+# 이 Worker 는 Cloudflare 계정 a38a2345… (존 xconda.ai) 에 있고, 아래 id 도 그 계정의 것입니다.
 #
-# 2026-12-01 에 제가 이 id 를 잘못 넣었다가 되돌렸습니다. (PR #212)
-# 지금은 태윤 님이 대시보드에서 QNA_STATE 를 붙여 둔 상태로 동작합니다.
+# ★ 이 선언이 없으면 wrangler deploy 때 KV 검사가 꺼지고(바인딩 없으면 건너뜀)
+#   301 무한 반복 위험이 되살아납니다 — 그래서 대시보드가 아니라 파일에 적어 둡니다.
 #
-# ★ wrangler 로 배포하면 **대시보드에만 있는 바인딩은 사라집니다.**
-#   그러면 worker.js 의 KV 검사가 꺼지고(바인딩 없으면 건너뜀) 301 무한 반복
-#   위험이 되살아납니다. 배포 전에 아래 중 하나를 먼저 하세요.
-#
-#   (a) 이 계정에서 KV 를 만들고 그 id 를 아래에 적는다
-#         npx wrangler kv namespace create QNA_STATE
-#         → 나온 id 를 `[[kv_namespaces]]` 블록에 넣는다
-#   (b) 대시보드 배포만 쓴다 (wrangler deploy 를 쓰지 않는다)
-#
-# 형식 (주석을 풀고 (a) 의 id 를 넣으세요):
-# [[kv_namespaces]]
-# binding = "QNA_STATE"
-# id = "<이 계정에서 만든 KV id>"
+# 주의: KV 네임스페이스는 계정을 넘을 수 없습니다. `dc29279a…` 는 다른 계정
+#       (5f880e91…, xconda-qna-bot 이 있는 곳)의 KV 라 여기에 적으면 배포가 실패합니다.
+#       (2026-12-01 PR #212 에서 잘못 넣었다가 되돌린 이력 — scripts/hub-redirect-worker.test.mjs 가 막습니다)
+[[kv_namespaces]]
+binding = "QNA_STATE"
+id = "22726bcb4caa47d680ee02546eaca86f"
