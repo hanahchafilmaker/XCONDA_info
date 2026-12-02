@@ -2,12 +2,13 @@
 
 `hub.xconda.ai/en/*` → `www.xconda.ai/hub/*` 301 리다이렉트 Worker.
 
-## 현재 상태 (2026-12-01)
+## 현재 상태 (2026-12-02)
 
 대시보드에 `MODE=on`, `ORIGIN_KEY`, KV `QNA_STATE` 가 모두 붙어 있고
 태윤 님이 3·4번 검증(리다이렉트 정상 · www/hub/ 정상)을 마쳤습니다.
 
-`wrangler.toml` 도 같은 값을 갖도록 맞춰 두었습니다.
+`wrangler.toml` 도 같은 값을 갖도록 맞춰 두었습니다 — 2026-12-02 에 태윤 님이 생성해 주신
+계정 내 `QNA_STATE` KV id(`22726bcb…`)를 `[[kv_namespaces]]` 에 반영했습니다.
 
 ## ★ wrangler.toml 과 대시보드는 같이 움직여야 합니다
 
@@ -30,6 +31,7 @@
    다음 배포 때 301 이 조용히 꺼집니다. → `on` 으로 맞춤
 3. `QNA_STATE` 가 대시보드에만 있었습니다.
    다음 배포 때 KV 검사가 사라져 무한 반복 위험이 되살아납니다. → 파일에 선언 추가
+   (2026-12-02: 태윤 님이 생성해 주신 이 계정의 KV id 로 마무리)
 
 ## 왜 KV 가 필요한가
 
@@ -56,27 +58,15 @@ node --test scripts/check-301-sh.test.mjs
 
 브라우저만으로 확인: `check-301.html` (터미널 불필요)
 
-## KV 바인딩이 파일에 없는 이유 (2026-12-01)
+## KV 바인딩 (2026-12-02 파일에 반영)
 
-`wrangler.toml` 의 `[[kv_namespaces]]` 는 **주석 처리**되어 있습니다. 실수가 아니라 의도입니다.
+`wrangler.toml` 의 `[[kv_namespaces]]` 에 `QNA_STATE` 가 선언되어 있습니다.
 
 - 이 Worker 는 **계정 `a38a2345…`** (존 `xconda.ai`) 에 있습니다.
+- `id = "22726bcb…"` 는 **같은 계정**에서 태윤 님이 생성해 공유해 주신 네임스페이스입니다.
+  대시보드가 아니라 파일에 적어 두었으므로 `wrangler deploy` 를 해도 바인딩이 사라지지 않습니다.
 - `dc29279a…` 는 **다른 계정 `5f880e91…`** (`xconda-qna-bot` 이 있는 곳)의 KV 입니다.
-- KV 네임스페이스는 **계정을 넘을 수 없습니다.** 그 id 를 적으면 배포가 실패합니다.
+  KV 네임스페이스는 **계정을 넘을 수 없습니다.** 그 id 를 적으면 배포가 실패합니다.
 
-지금은 태윤 님이 **대시보드에서** `QNA_STATE` 를 붙여 둔 상태로 동작합니다.
-
-### ⚠️ `wrangler deploy` 를 쓰기 전에
-
-대시보드에만 있는 바인딩은 `wrangler deploy` 때 **사라집니다.** 그러면 `worker.js` 의
-KV 검사가 꺼지고(바인딩 없으면 건너뜀) **301 무한 반복 위험이 되살아납니다.**
-
-둘 중 하나를 먼저 하세요.
-
-| 선택 | 방법 |
-|---|---|
-| (a) KV 를 이 계정에 만든다 | `npx wrangler kv namespace create QNA_STATE` → 나온 id 를 `wrangler.toml` 에 넣고 주석 해제 |
-| (b) 대시보드 배포만 쓴다 | `wrangler deploy` 를 쓰지 않는다 |
-
-`scripts/hub-redirect-worker.test.mjs` 가 이 상태를 지킵니다 — 선언이 없으면
-위 설명이 주석으로 남아 있는지 검사하고, 다른 계정의 KV id 가 들어오면 실패합니다.
+`scripts/hub-redirect-worker.test.mjs` 가 이 상태를 지킵니다 — 선언이 있으면 id 가 실제 KV id
+형식(32자 hex)인지 보고, 다른 계정의 KV id 가 들어오면 실패합니다.
