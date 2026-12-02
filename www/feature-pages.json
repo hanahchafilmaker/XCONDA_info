@@ -20,7 +20,7 @@
       "hub": "flexboard-storyboard-guide",
       "hubSection": "guide",
       "ko": {
-        "title": "플렉스보드(FLEXBOARD) — 컷별 AI 스토리보드 제작 도구 | XCONDA",
+        "title": "플렉스보드(FLEXBOARD) — 컷별 AI 스토리보드 제작 도구 | Xconda",
         "description": "시나리오를 컷으로 나누고 컷마다 이미지·대사·효과음을 붙이는 AI 스토리보드 도구. 마음에 안 드는 컷만 골라 고친 뒤 Seedance 2.5로 영상을 만듭니다.",
         "h1": "플렉스보드(FLEXBOARD)",
         "intro": "플렉스보드는 시나리오를 컷으로 나누고, 컷마다 구도·인물·대사를 미리 확인하는 스토리보드 도구입니다. 영상을 생성하기 전에 문제 컷을 걸러내기 때문에 재생성 횟수와 크레딧 소모가 줄어듭니다.",
@@ -79,7 +79,7 @@
       "hub": "why-puppet-video",
       "hubSection": "qna",
       "ko": {
-        "title": "블로킹 보드 — 카메라·동선을 미리 짜는 디지털 리허설 | XCONDA",
+        "title": "블로킹 보드 — 카메라·동선을 미리 짜는 디지털 리허설 | Xconda",
         "description": "평면도에 인물 위치와 이동 경로를 그리고 3D 무대에서 재생해 시선·180도 축·충돌을 점검합니다. 퍼펙 영상과 샷 리스트까지 내보냅니다.",
         "h1": "블로킹 보드(Blocking Board)",
         "intro": "블로킹 보드는 영상을 생성하기 전에 인물·공간·카메라가 서로 부딪히지 않는지 확인하는 디지털 리허설 도구입니다. 움직임을 글로만 지시할 때 생기는 엉뚱한 동선을 미리 잡습니다.",
@@ -138,7 +138,7 @@
       "hub": "what-is-turn",
       "hubSection": "qna",
       "ko": {
-        "title": "360 Turn Studio — 사진 1장부터 360° 가상 세트 | XCONDA",
+        "title": "360 Turn Studio — 사진 1장부터 360° 가상 세트 | Xconda",
         "description": "사진 1장이면 충분, 방향별로 최대 4장까지. 글 설명만으로도 360도 공간을 만들고, 원하는 각도에서 인물을 넣어 일관된 키 이미지를 뽑습니다.",
         "h1": "360 Turn Studio",
         "intro": "Turn은 사진 1장이면 충분하고 방향별로 최대 4장까지 사용할 수 있으며, 글 설명만으로도 360도 회전하는 가상 세트를 만듭니다. 한 공간을 만들어 두고 그 안에서 카메라만 돌리기 때문에, 컷이 바뀌어도 문·창문·소품 위치가 그대로 유지됩니다.",
@@ -197,7 +197,7 @@
       "hub": "ai-video-9-cut-curse-fix",
       "hubSection": "post",
       "ko": {
-        "title": "디렉터스 컷 — 감독 스타일로 9컷 광고 영상 만들기 | XCONDA",
+        "title": "디렉터스 컷 — 감독 스타일로 9컷 광고 영상 만들기 | Xconda",
         "description": "연도와 장소, 시나리오를 넣고 감독 스타일과 아트 분위기를 고르면 9컷 스토리보드를 만듭니다. 마음에 안 드는 컷만 프롬프트를 고쳐 다시 만듭니다.",
         "h1": "디렉터스 컷(Director's Cut)",
         "intro": "디렉터스 컷은 시나리오에 연출을 입혀 9컷 광고·웹드라마 스토리보드로 만들어 주는 도구입니다. 감독 스타일과 아트 분위기를 지정하면 컷마다 카메라와 조명이 그 방향으로 통일됩니다.",
@@ -256,7 +256,7 @@
       "hub": "skillry-ai-video-prompt-reference",
       "hubSection": "post",
       "ko": {
-        "title": "AI 이미지 생성 — Grok·Seedream·Nano Banana Pro 한곳에서 | XCONDA",
+        "title": "AI 이미지 생성 — Grok·Seedream·Nano Banana Pro 한곳에서 | Xconda",
         "description": "Grok Imagine, Seedream Lite, Z Image, Nano Banana Pro 등 모델을 골라 이미지를 만듭니다. 모델사 고유 파라미터까지 워크스페이스 안에서 그대로 씁니다.",
         "h1": "AI 이미지 생성",
         "intro": "여러 모델사에서 제공하는 이미지 생성 모델을 한 화면에서 비교하며 쓸 수 있습니다. 모델을 바꿔도 프롬프트와 참조 이미지가 그대로 유지되어, 같은 장면을 모델만 바꿔 뽑아보기 쉽습니다.",
@@ -315,7 +315,7 @@
       "hub": "seedance-2-5-length-resolution",
       "hubSection": "qna",
       "ko": {
-        "title": "AI 영상 생성 — Seedance 2.5·Kling 4.0·Veo 3.1 등 | XCONDA",
+        "title": "AI 영상 생성 — Seedance 2.5·Kling 4.0·Veo 3.1 등 | Xconda",
         "description": "글, 이미지, 시작·끝 프레임, 레퍼런스로 영상을 만듭니다. Seedance 2.5는 최대 30초까지 소리와 함께 생성하고, 컷마다 길이와 화면비를 직접 정합니다.",
         "h1": "AI 영상 생성",
         "intro": "글·이미지·레퍼런스 어느 방식으로도 영상을 만들 수 있고, 시작과 끝 프레임을 지정해 장면 전환을 통제할 수 있습니다. 생성된 영상에는 해상도·화면비·길이가 함께 기록됩니다.",
@@ -374,7 +374,7 @@
       "hub": "seedance-storyboard-before-render",
       "hubSection": "post",
       "ko": {
-        "title": "업스케일러 — 이미지를 6K 화질로 | XCONDA",
+        "title": "업스케일러 — 이미지를 6K 화질로 | Xconda",
         "description": " 낮은 해상도의 컷 이미지나 사진을 6K까지 끌어올립니다. 스토리보드 시트를 인쇄하거나 큰 화면에 띄울 때 유용하며, 결과를 다시 영상 생성 입력으로 쓸 수 있습니다.",
         "h1": "업스케일러(Upscaler)",
         "intro": "생성한 이미지를 더 큰 화면이나 인쇄에 쓰려면 해상도가 부족합니다. 업스케일러는 디테일을 살린 채 6K까지 키워 스토리보드 시트나 포스터에 바로 쓸 수 있게 합니다.",
@@ -433,7 +433,7 @@
       "hub": "real-person-celebrity-reference",
       "hubSection": "qna",
       "ko": {
-        "title": "페이스 스왑 — 원하는 얼굴로 자연스럽게 교체 | XCONDA",
+        "title": "페이스 스왑 — 원하는 얼굴로 자연스럽게 교체 | Xconda",
         "description": " 인물 사진의 얼굴을 다른 얼굴로 교체합니다. 표정과 조명은 유지하면서 캐릭터만 바꿔야 할 때 쓰이며, 컷마다 다른 인물을 넣어 비교할 수 있습니다.",
         "h1": "페이스 스왑(Face Swap)",
         "intro": "같은 구도·조명에서 얼굴만 바꾸고 싶을 때 쓰는 도구입니다. 스토리보드에서 캐릭터를 교체하거나, 컷마다 다른 인물을 넣어 비교할 때 유용합니다.",
@@ -492,7 +492,7 @@
       "hub": "ai-video-background-consistency",
       "hubSection": "post",
       "ko": {
-        "title": "클로스 스왑 — 컷마다 의상을 일정하게 유지 | XCONDA",
+        "title": "클로스 스왑 — 컷마다 의상을 일정하게 유지 | Xconda",
         "description": "교체할 의상 영역을 브러시로 칠하고 원하는 의상 이미지를 올리면 그 부분만 바뀝니다. 컷이 이어져도 의상이 흔들리지 않게 맞춥니다.",
         "h1": "클로스 스왑(ClothSwap)",
         "intro": "컷마다 의상이 달라지면 같은 장면으로 보이지 않습니다. 클로스 스왑은 바꾸려는 영역만 칠해 지정한 의상으로 교체하므로, 여러 컷에 같은 의상을 유지할 수 있습니다.",
@@ -551,7 +551,7 @@
       "hub": "scenario-to-final-video",
       "hubSection": "post",
       "ko": {
-        "title": "씬 스냅 — 이미지 한 장으로 6키프레임 스토리보드 | XCONDA",
+        "title": "씬 스냅 — 이미지 한 장으로 6키프레임 스토리보드 | Xconda",
         "description": " 이미지를 올리면 영화 같은 6키프레임 스토리보드로 확장합니다. 장면 전환과 카메라 흐름을 빠르게 잡고, 결과를 FLEXBOARD에서 다시 편집할 수 있습니다.",
         "h1": "씬 스냅(Scene Snap)",
         "intro": "한 장의 이미지에서 시작해 6개의 키프레임으로 장면을 확장합니다. 시나리오가 아직 없을 때 이미지 하나로 컷 흐름을 빠르게 잡는 용도입니다. 시나리오가 아직 없어도 이미지 한 장으로 컷 흐름을 먼저 잡고, 이후 FLEXBOARD에서 대사와 컷 길이를 다듬으면 됩니다.",
@@ -610,7 +610,7 @@
       "hub": "ai-video-motion-ideas",
       "hubSection": "post",
       "ko": {
-        "title": "유튜브 레퍼런스 — 영상 링크로 9컷 스토리보드 | XCONDA",
+        "title": "유튜브 레퍼런스 — 영상 링크로 9컷 스토리보드 | Xconda",
         "description": "유튜브 링크를 붙여넣으면 9컷 스토리보드를 만들고, 필요하면 캐릭터 레퍼런스를 더해 내 캐릭터와 톤으로 다시 만듭니다. 구성만 참고하고 컷은 새로 생성됩니다.",
         "h1": "유튜브 레퍼런스(YouTube Ref)",
         "intro": "잘 만든 영상의 구성과 카메라 흐름을 참고하고 싶을 때, 링크만 붙여넣으면 9컷 스토리보드로 정리해 줍니다. 참고용 구조를 그대로 배우는 대신 내 캐릭터와 톤으로 다시 만듭니다.",
@@ -669,7 +669,7 @@
       "hub": "physics-inversion-patent-verify-before-render",
       "hubSection": "post",
       "ko": {
-        "title": "스핀 앵글 — 원을 그려 카메라 위치 지정 | XCONDA",
+        "title": "스핀 앵글 — 원을 그려 카메라 위치 지정 | Xconda",
         "description": "이미지 위에 원을 그려 카메라 위치를, 화살표로 방향을 지정하면 그 시점에서 본 장면을 생성합니다. 3D 모델링 없이 앵글을 바꿉니다.",
         "h1": "스핀 앵글(SpinAngle)",
         "intro": "같은 공간을 다른 각도에서 보고 싶을 때, 원을 그려 카메라 위치를 지정하면 그 시점에서의 뷰를 만들어 줍니다. 컷마다 배경이 바뀌지 않도록 공간을 유지하는 데 유용합니다.",
@@ -728,7 +728,7 @@
       "hub": "kbs-documentary-seongmul-xconda",
       "hubSection": "post",
       "ko": {
-        "title": "시네그레이드 AI — 영화 스틸로 색보정 | XCONDA",
+        "title": "시네그레이드 AI — 영화 스틸로 색보정 | Xconda",
         "description": " 영화 스틸 이미지를 참조로 올리면 색보정·대비·분위기를 내 사진에 즉시 적용합니다. 컷 전체 톤을 한 번에 맞출 때 쓰는 도구입니다.",
         "h1": "시네그레이드 AI(CineGrade AI)",
         "intro": "컷마다 색이 다르면 한 영상으로 보이지 않습니다. 시네그레이드 AI는 참조 스틸의 색감을 그대로 옮겨 컷 전체 톤을 통일합니다. 참조 스틸만 바꾸면 같은 장면을 다른 영화 톤으로 비교할 수 있어, 클라이언트 취향을 맞출 때 시간이 줄어듭니다.",
@@ -787,7 +787,7 @@
       "hub": "ai-video-background-consistency",
       "hubSection": "post",
       "ko": {
-        "title": "시네마틱 이미지 블렌더 — 인물과 배경 합성 | XCONDA",
+        "title": "시네마틱 이미지 블렌더 — 인물과 배경 합성 | Xconda",
         "description": "인물 사진과 배경 사진을 올리면 자연스럽게 합성해 영화 같은 장면을 만듭니다. 촬영 없이 원하는 배경에 인물을 세울 때 씁니다.",
         "h1": "시네마틱 이미지 블렌더(Cinematic Image Blender)",
         "intro": "인물과 배경을 따로 준비해 한 장면으로 합칩니다. 조명 방향과 색온도를 맞춰 붙이기 때문에 티가 덜 나고, 같은 인물을 여러 배경에 세울 수 있습니다.",
@@ -846,7 +846,7 @@
       "hub": "ai-video-9-cut-curse-fix",
       "hubSection": "post",
       "ko": {
-        "title": "오토 앵글 제너레이터 — 샷을 자동으로 바꿔 생성 | XCONDA",
+        "title": "오토 앵글 제너레이터 — 샷을 자동으로 바꿔 생성 | Xconda",
         "description": " 한 장면을 다양한 샷 사이즈와 앵글로 자동 변환합니다. 같은 장면을 여러 컷으로 나눌 때 카메라 변화를 빠르게 확보할 수 있습니다.",
         "h1": "오토 앵글 제너레이터(Auto Angle Generator)",
         "intro": "장면 하나를 클로즈업·미디엄·와이드 등 여러 샷으로 나눠 뽑아 줍니다. 같은 공간에서 카메라만 바꾼 컷이 필요할 때 유용합니다. 한 장면을 클로즈업·미디엄·와이드로 나눠 뽑으면, 같은 공간에서 카메라만 움직인 것처럼 컷이 자연스럽게 이어집니다.",
@@ -905,7 +905,7 @@
       "hub": "ai-video-background-consistency",
       "hubSection": "post",
       "ko": {
-        "title": "표정 변환 — 얼굴은 그대로, 표정만 바꾸기 | XCONDA",
+        "title": "표정 변환 — 얼굴은 그대로, 표정만 바꾸기 | Xconda",
         "description": "텍스트 한 줄로 인물의 표정을 바꿉니다. 얼굴 정체성은 유지하면서 웃음·놀람·슬픔 등 감정만 바꿀 때 쓰는 도구입니다. 감정선이 이어지는 컷을 만들 수 있습니다.",
         "h1": "표정 변환(Expression Transformer)",
         "intro": "같은 인물이 컷마다 다른 감정을 보여야 할 때, 얼굴을 다시 만들지 않고 표정만 바꿉니다. 캐릭터가 흔들리지 않으면서 감정선을 이어갈 수 있습니다.",
@@ -964,7 +964,7 @@
       "hub": "scenario-to-final-video",
       "hubSection": "post",
       "ko": {
-        "title": "디렉터스 시퀀스 — 키프레임 한 장으로 8연속 장면 | XCONDA",
+        "title": "디렉터스 시퀀스 — 키프레임 한 장으로 8연속 장면 | Xconda",
         "description": " 키프레임 한 장을 올리면 이어지는 8개 장면을 자동으로 만듭니다. 시간 흐름이 있는 시퀀스를 빠르게 확보하고 필요한 컷만 다시 만듭니다.",
         "h1": "디렉터스 시퀀스(Director's Sequence)",
         "intro": "한 장면에서 시작해 시간이 흐르는 8개의 연속 장면을 만듭니다. 짧은 시퀀스를 빠르게 구성하고, 필요한 컷만 다시 만드는 방식으로 다듬습니다. 짧은 시퀀스를 먼저 만들고 마음에 드는 컷만 남기는 방식이, 처음부터 한 컷씩 만드는 것보다 빠릅니다.",
@@ -1023,7 +1023,7 @@
       "hub": "physics-inversion-patent-verify-before-render",
       "hubSection": "post",
       "ko": {
-        "title": "애로우 뷰 — 화살표만 그려 카메라 시점 생성 | XCONDA",
+        "title": "애로우 뷰 — 화살표만 그려 카메라 시점 생성 | Xconda",
         "description": "이미지를 올리고 화살표로 카메라 방향을 지정하면 그 시점의 장면을 생성합니다. 3D 모델링 없이 컷마다 다른 방향을 확보합니다.",
         "h1": "애로우 뷰(Arrow View)",
         "intro": "이미지 위에 화살표를 그려 '이쪽에서 본다'를 지정하면 그 방향의 장면을 만들어 줍니다. 복잡한 설정 없이 컷마다 카메라 방향을 바꿀 때 씁니다.",
@@ -1082,10 +1082,10 @@
       "hub": "seedance-2-5-length-resolution",
       "hubSection": "qna",
       "ko": {
-        "title": "Seedance 2.5 — 30초 영상·오디오 동시 생성 | XCONDA",
-        "description": "ByteDance Seed의 Seedance 2.5를 XCONDA에서 제공합니다. 최대 30초, 영상·오디오 동시 생성, 레퍼런스 최대 50개, 타임스탬프 편집을 지원합니다.",
+        "title": "Seedance 2.5 — 30초 영상·오디오 동시 생성 | Xconda",
+        "description": "ByteDance Seed의 Seedance 2.5를 Xconda에서 제공합니다. 최대 30초, 영상·오디오 동시 생성, 레퍼런스 최대 50개, 타임스탬프 편집을 지원합니다.",
         "h1": "Seedance 2.5",
-        "intro": "Seedance 2.5는 한 번에 최대 30초 영상을 소리와 함께 만드는 모델입니다. 레퍼런스와 시작·끝 프레임을 조합해 장면을 통제할 수 있고, XCONDA에서는 모델 파라미터까지 그대로 노출합니다.",
+        "intro": "Seedance 2.5는 한 번에 최대 30초 영상을 소리와 함께 만드는 모델입니다. 레퍼런스와 시작·끝 프레임을 조합해 장면을 통제할 수 있고, Xconda에서는 모델 파라미터까지 그대로 노출합니다.",
         "features": [
           "최대 30초, 영상·오디오 동시 생성",
           "레퍼런스 최대 50개까지 참조",
@@ -1109,7 +1109,7 @@
       },
       "en": {
         "title": "Seedance 2.5 — 30-second video with audio in one pass",
-        "description": "Seedance 2.5 on XCONDA: up to 30 seconds with simultaneous audio, up to 50 references, timestamp editing and green-screen replacement.",
+        "description": "Seedance 2.5 on Xconda: up to 30 seconds with simultaneous audio, up to 50 references, timestamp editing and green-screen replacement.",
         "h1": "Seedance 2.5",
         "intro": "Seedance 2.5, from ByteDance Seed, generates up to 30 seconds of video with audio in a single pass. Combine references with start and end frames to control the scene, with model parameters exposed rather than hidden.",
         "features": [
@@ -1141,8 +1141,8 @@
       "hub": "flux-3-image-release",
       "hubSection": "post",
       "ko": {
-        "title": "나노 바나나 프로 — 정밀한 이미지 생성·편집 | XCONDA",
-        "description": "나노 바나나 프로를 XCONDA 워크스페이스에서 그대로 씁니다. 참조 이미지와 프롬프트를 조합해 일관된 캐릭터·제품 이미지를 만듭니다.",
+        "title": "나노 바나나 프로 — 정밀한 이미지 생성·편집 | Xconda",
+        "description": "나노 바나나 프로를 Xconda 워크스페이스에서 그대로 씁니다. 참조 이미지와 프롬프트를 조합해 일관된 캐릭터·제품 이미지를 만듭니다.",
         "h1": "나노 바나나 프로(Nano Banana Pro)",
         "intro": "나노 바나나 프로는 참조를 정확히 따르는 이미지 생성·편집에 강한 모델입니다. 제품 사진을 유지하면서 배경만 바꾸거나, 캐릭터를 여러 컷에 일관되게 배치할 때 유용합니다.",
         "features": [
@@ -1168,7 +1168,7 @@
       },
       "en": {
         "title": "Nano Banana Pro — precise generation and editing",
-        "description": "Use Nano Banana Pro inside XCONDA to follow references closely, keeping products and characters consistent across shots.",
+        "description": "Use Nano Banana Pro inside Xconda to follow references closely, keeping products and characters consistent across shots.",
         "h1": "Nano Banana Pro",
         "intro": "Nano Banana Pro follows references closely for generation and editing. It is the model for keeping a product or a character intact while changing the world around it, and for placing that character consistently across shots.",
         "features": [

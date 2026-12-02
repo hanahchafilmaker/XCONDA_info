@@ -91,3 +91,18 @@ The Nov. 14 all-language Korean-support decision and the intermediate English `i
 - PR #219 metadata/body and current source at `c9b8aab`.
 
 **Verification note:** this pass was evidence reconciliation and documentation only. No build or test suite was run because no production source was changed.
+---
+
+## 6. Implementation addendum (2026-12-02, branch `arena/4ed497c8-xconda-info`)
+
+The user subsequently directed **“수정가능한거 싹 수정”** and supplied the approved wording, so the earlier “decision required / no change” gates in §2 are now resolved for repository-side copy by that direction:
+
+- **Naming:** user-facing prose now uses **Xconda** (capital X only). Technical identifiers were preserved: `XCONDA_info` paths, `XCONDA_NEWs` Notion database, `__XCONDA_QNA_AI__`, worker/user-agent strings, attachment/file names, `#XCONDA` hashtags, and historical reports.
+- **Tagline:** `footer.tagline` now uses exactly **“Plan, direct, and generate AI video and images in one place.”** (Korean footer keeps the approved English tagline plus the Korean hub description.)
+- **Homepage first product introduction:** `home.description` now opens with **“Xconda is an AI video and image production platform developed by Cubeberry.”** and explains pre-production control. The Organization JSON-LD description carries the same approved definition.
+- **Hub Q&A:** `qna/what-is-xconda` and `qna/xconda-vs-other-ai-video-tools` in `content/i18n/{en,ja,zh}.json` and the committed `notion-content.json` snapshot now use the developed-by-Cubeberry definition and name Flex Board, Blocking Board and Turn as the pre-production differentiator. The old mandatory “AI video pre-production” first-mention suffix was not retained.
+- **Scoped descriptor:** “AI-Powered Creative Production Platform” was **not** added to website surfaces; it is reserved for the Brand Book cover and brand-introduction materials.
+- **Generated outputs:** `npm run build` regenerated the static HTML, localized pages, `llms.txt`, sitemaps, chat translation assets, and `en/notion-content.json`; current-guide heads were refreshed with `scripts/refresh-current-guides.mjs`.
+- **Still external / not performed here:** Brand Book and Fact Sheet edits, Notion source-page edits and re-sync, MHW publishing operations, GEO question-list sharing/measurement, and any unpublish/noindex decision for the already-live Seedance or KBS pages.
+
+Verification: `npm run test:unit` and `npm run build` (see commit/PR description for final results).

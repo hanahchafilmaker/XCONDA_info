@@ -3,12 +3,12 @@ import type { EntryTranslation } from "./types";
 /** English copy translated from the Korean sample instructions. */
 export const SAMPLE_ENTRY_EN: Record<string, EntryTranslation> = {
   "notice-kbs": {
-    title: "XCONDA completes KBS Production validation",
-    summary: "XCONDA's causality-driven AI storyboard workflow has passed validation in the KBS Production pipeline.",
+    title: "Xconda completes KBS Production validation",
+    summary: "Xconda's causality-driven AI storyboard workflow has passed validation in the KBS Production pipeline.",
     category: "Notice",
-    author: "XCONDA Team",
+    author: "Xconda Team",
     blocks: [
-      { type: "p", text: "Hello from the XCONDA team. We are pleased to share that XCONDA ADP has completed validation in KBS Production's real-world production workflow." },
+      { type: "p", text: "Hello from the Xconda team. We are pleased to share that Xconda ADP has completed validation in KBS Production's real-world production workflow." },
       { type: "h2", text: "What was validated" },
       { type: "ul", items: ["Continuity across a nine-cut storyboard, including emotion, props, and wardrobe", "Consistent character faces", "Preserved context after feedback is applied"] },
       { type: "callout", icon: "🎬", text: "We will continue shipping rapid improvements that meet professional production standards." },
@@ -52,11 +52,11 @@ export const SAMPLE_ENTRY_EN: Record<string, EntryTranslation> = {
     ],
   },
   "notice-welcome": {
-    title: "Introducing XCONDA Hub",
+    title: "Introducing Xconda Hub",
     summary: "Find notices, news, per-tool guides, blog posts and Q&A together in one hub.",
     category: "Notice",
     blocks: [
-      { type: "p", text: "All XCONDA Hub content is synced with Notion so you can get the latest XCONDA news as quickly as possible." },
+      { type: "p", text: "All Xconda Hub content is synced with Notion so you can get the latest Xconda news as quickly as possible." },
     ],
   },
 
@@ -65,7 +65,7 @@ export const SAMPLE_ENTRY_EN: Record<string, EntryTranslation> = {
     summary: "A new walkthrough shows how to lock space with a 6-faced cube map from one photo and add or remove objects with mask tools.",
     category: "YouTube",
     blocks: [
-      { type: "p", text: "The official XCONDA YouTube channel now has a six-minute walkthrough of the Turn 360 space-locking workflow, from cube map creation to mask editing." },
+      { type: "p", text: "The official Xconda YouTube channel now has a six-minute walkthrough of the Turn 360 space-locking workflow, from cube map creation to mask editing." },
       { type: "callout", icon: "🎬", text: "Put a video or post URL into the Link property in Notion and it becomes the button in the detail modal." },
     ],
   },
@@ -104,9 +104,9 @@ export const SAMPLE_ENTRY_EN: Record<string, EntryTranslation> = {
 
   "blog-pipeline": {
     title: "Turn → FlexBoard → Blocking Board → Seedance 2.5: the order that produces nine cuts",
-    summary: "The official XCONDA production pipeline, step by step: lock space, build cuts, then render video.",
+    summary: "The official Xconda production pipeline, step by step: lock space, build cuts, then render video.",
     category: "Workflow",
-    author: "XCONDA Production Team",
+    author: "Xconda Production Team",
     blocks: [
       { type: "h2", text: "1. Lock space (Turn)" },
       { type: "p", text: "Create a 6-faced cube map from one photo and freeze the angle you want. Locking space first keeps the background stable across cuts." },
@@ -155,7 +155,7 @@ export const SAMPLE_ENTRY_EN: Record<string, EntryTranslation> = {
       { type: "ol", items: ["Write scenario", "Choose director and art styles", "Generate 9 cuts", "Selectively regenerate frames"] },
       { type: "h2", text: "3. Video rendering" },
       { type: "p", text: "Pass completed frames into Seedance 2.5 or Kling video models." },
-      { type: "callout", icon: "💡", text: "Turn → FlexBoard → Blocking Board → Seedance 2.5 is XCONDA's production pipeline." },
+      { type: "callout", icon: "💡", text: "Turn → FlexBoard → Blocking Board → Seedance 2.5 is Xconda's production pipeline." },
     ],
   },
   "guide-prompt": {
@@ -163,7 +163,7 @@ export const SAMPLE_ENTRY_EN: Record<string, EntryTranslation> = {
     summary: "Characters, location, emotional arc, and camera direction make every nine-cut storyboard stronger.",
     category: "Scenario",
     blocks: [
-      { type: "p", text: "XCONDA uses causality-driven AI. Make each event's cause and effect clear to create a natural flow between cuts." },
+      { type: "p", text: "Xconda uses causality-driven AI. Make each event's cause and effect clear to create a natural flow between cuts." },
       { type: "h3", text: "Checklist" },
       { type: "todo", items: [
         { text: "Did you name each character? This is required to connect Art Director Pro.", checked: true },

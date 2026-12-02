@@ -10,7 +10,7 @@ spec 형식:
     {
       "fonts": {"ko": {"regular": "...", "bold": "..."}, ...},
       "cards": [{"id": "ja/qna", "file": "ja-qna.png", "lang": "ja",
-                 "kicker": "XCONDA HUB ・ Q&A", "title": "…", "description": "…",
+                 "kicker": "Xconda HUB ・ Q&A", "title": "…", "description": "…",
                  "foot": "hub.xconda.ai/ja/qna/", "label": "日本語"}]
     }
 
@@ -117,7 +117,7 @@ def render_card(card, fonts, out_dir):
 
     # 왼쪽 위 짧은 노란 막대 — 허브의 강조색을 카드에서도 유지합니다.
     d.rectangle([PAD_X, 86, PAD_X + 84, 94], fill=VOLT)
-    d.text((PAD_X, 112), card.get("kicker", "XCONDA HUB"), font=font_kicker, fill=VOLT)
+    d.text((PAD_X, 112), card.get("kicker", "Xconda HUB"), font=font_kicker, fill=VOLT)
 
     y = 196
     line_height = int(title_size * 1.24)

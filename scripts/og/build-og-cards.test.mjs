@@ -25,13 +25,13 @@ test("언어 홈 · 목록 카드는 같은 키·파일로 다시 그린다(제�
   const home = planCard({ code: "ja", path: "" }, html(DEFAULT), opts());
   assert.equal(home.key, "ja");
   assert.equal(home.file, "ja-home.png");
-  assert.equal(home.kicker, "XCONDA HUB");
+  assert.equal(home.kicker, "Xconda HUB");
   assert.equal(home.label, "日本語");
   assert.equal(home.foot, "hub.xconda.ai/ja/");
 
-  const list = planCard({ code: "zh", path: "qna/" }, html(DEFAULT, "XCONDA 问答"), opts());
+  const list = planCard({ code: "zh", path: "qna/" }, html(DEFAULT, "Xconda 问答"), opts());
   assert.equal(list.key, "zh/qna");
-  assert.equal(list.kicker, "XCONDA HUB · Q&A");
+  assert.equal(list.kicker, "Xconda HUB · Q&A");
   assert.equal(list.foot, "hub.xconda.ai/zh/qna/");
 
   // 이미 언어별 카드를 쓰는 페이지도 **같은 키·파일**로 다시 그립니다.
@@ -48,7 +48,7 @@ test("커버 이미지가 있는 글은 카드를 만들지 않는다", () => {
   const card = planCard(page, html(DEFAULT, "Some post"), opts());
   assert.equal(card.key, "en/post/some-slug");
   assert.equal(card.file, "en-post-some-slug.png");
-  assert.equal(card.kicker, "XCONDA HUB · POST");
+  assert.equal(card.kicker, "Xconda HUB · POST");
 });
 
 test("Q&A 개별 글은 기본으로 만들지 않고 --include-qna 일 때만 만든다", () => {
@@ -57,7 +57,7 @@ test("Q&A 개별 글은 기본으로 만들지 않고 --include-qna 일 때만 �
   const card = planCard(page, html(DEFAULT, "환불은 어떻게 하나요?"), opts({ includeQna: true }));
   assert.equal(card.key, "ko/qna/refund-policy");
   assert.equal(card.file, "ko-qna-refund-policy.png");
-  assert.equal(card.kicker, "XCONDA HUB · Q&A");
+  assert.equal(card.kicker, "Xconda HUB · Q&A");
 });
 
 test("og:title 이 없으면 카드를 만들지 않는다(빈 카드 방지)", () => {

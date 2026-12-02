@@ -52,7 +52,7 @@ import {
 import { IconArrow, IconClose, LogoMark, Pill, XcondaAiAvatar } from "./volt";
 
 /**
- * XCONDA AI 가이드 패널 (ChatBot.tsx).
+ * Xconda AI 가이드 패널 (ChatBot.tsx).
  *
  * - 홈 검색창 아래 AI 진입 행, 우측 하단 버튼, 공유용 바로 체험 링크(?ai=1 / ?ask=...)로
  *   같은 채팅 패널을 엽니다.
@@ -413,7 +413,7 @@ function buildFollowUpsFor(question: string, docs: Doc[], lang: "ko" | "en"): st
 
 /* ───────────────────────── 런처 버튼 (5가지 변형) ─────────────────────────
  * 공통으로 지키는 것 — 기존 UI 테스트·접근성과 어긋나지 않게:
- *   · label("XCONDA AI에 물어보기") + hint("도구 추천 · 제작 순서 · Q&A") 를 항상 DOM 에 둡니다
+ *   · label("Xconda AI에 물어보기") + hint("도구 추천 · 제작 순서 · Q&A") 를 항상 DOM 에 둡니다
  *     (2번 아이콘 전용도 sr-only 로 텍스트를 남겨 스크린리더·테스트가 읽습니다)
  *   · 16px 모서리 여백은 .chat-launcher (index.css) 가 담당 — 변형과 무관하게 유지
  *   · z-[60], data-testid="chat-open", aria-expanded/controls 그대로
@@ -437,7 +437,7 @@ const LAUNCHER_SKIN: Record<LauncherVariant, string> = {
 
 /* 마크 판(plate) — 2026-12-02 수정.
  * 예전에는 노란 원 위에 X 의 노란 획 하나만 그려서, 획이 배경에 묻히고 검은 대각선만 남았습니다
- * ("챗봇 로고 이상하다" 제보). 공식 XCONDA 마크는 **어두운 바탕 + 노란 획(＼) + 흰 획(／)**
+ * ("챗봇 로고 이상하다" 제보). 공식 Xconda 마크는 **어두운 바탕 + 노란 획(＼) + 흰 획(／)**
  * 조합이라(대표 제공 워드마크 assets/img/logo/xconda-wordmark-official.png),
  * 상단 검색 카드의 배지와 같은 `.xconda-ai-badge`(#0b0b0b) 판 위에 `LogoMark variant="brand"`
  * (= 노란 + 흰 두 획)를 그립니다. 다섯 변형 모두 같은 판을 씁니다. */
@@ -1020,7 +1020,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
     submitQuestion();
   };
 
-  /** XCONDA 공식 X 로고 AI 화자 아바타 */
+  /** Xconda 공식 X 로고 AI 화자 아바타 */
   const AiAvatar = ({ pulse = false }: { pulse?: boolean }) => (
     <XcondaAiAvatar size="xs" speaking={pulse} className="mt-0.5" />
   );
@@ -1186,7 +1186,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
             {statusAnnouncement}
           </div>
 
-          {/* 미니멀 반투명 라이트 글래스 헤더 — XCONDA 공식 X 로고 적용 */}
+          {/* 미니멀 반투명 라이트 글래스 헤더 — Xconda 공식 X 로고 적용 */}
           <header className="relative flex shrink-0 items-center justify-between gap-2 border-b border-black/[0.06] bg-white/88 px-4 py-3 backdrop-blur-xl [background-image:radial-gradient(65%_140%_at_0%_0%,rgba(243,201,40,0.12),transparent_68%)]">
             <div className="flex min-w-0 items-center gap-2.5">
               <XcondaAiAvatar size="sm" animated={false} />
@@ -1229,11 +1229,11 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                   </p>
                 ) : m.who === "bot" ? (
                   msgs.length === 1 && idx === 0 && !m.clarify && !m.options?.length ? (
-                    /* 초기 웰컴 인사 — XCONDA 공식 X 로고가 직접 말을 거는 에디토리얼 스타일 */
+                    /* 초기 웰컴 인사 — Xconda 공식 X 로고가 직접 말을 거는 에디토리얼 스타일 */
                     <div key={m.id} data-msg={m.id} className="ai-msg-in flex items-start gap-3 px-0.5 pb-1 pt-2">
                       <XcondaAiAvatar size="md" className="mt-0.5" />
                       <div className="min-w-0 flex-1">
-                        <p className="text-[11px] font-semibold tracking-tight text-neutral-600">XCONDA AI</p>
+                        <p className="text-[11px] font-semibold tracking-tight text-neutral-600">Xconda AI</p>
                         <p className="mt-1 text-pretty text-[13.5px] font-medium leading-[1.68] tracking-[-0.015em] text-neutral-900">
                           {m.text}
                         </p>

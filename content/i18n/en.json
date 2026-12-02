@@ -1,41 +1,41 @@
 {
   "_readme": [
-    "XCONDA허브 영어판 원문. 이 파일에 있는 글만 /en/ 주소가 만들어집니다(빌드: scripts/build-seo.mjs).",
+    "Xconda허브 영어판 원문. 이 파일에 있는 글만 /en/ 주소가 만들어집니다(빌드: scripts/build-seo.mjs).",
     "번역은 **사람이 검수**해 넣습니다. 기계번역을 그대로 넣지 마세요 — 같은 내용을 두 주소로 내보내면 검색에서 중복으로 처리됩니다.",
     "키 규칙: entries 의 키는 `주소/슬러그`(예: qna/contact-inquiry). 원문 글이 사라지면 빌드가 경고하고 그 주소는 만들지 않습니다.",
-    "authors 는 한국어 글쓴이 표기 → 영어 표기 표입니다(예: \"이진서 대표\": \"Jinseo Lee, CEO\"). 표에 없고 노션 `Author EN` 도 비어 있으면 글쓴이는 \"XCONDA Team\" 으로 나갑니다 — 한글 이름을 영어 페이지에 그대로 내보내지 않습니다. 영문 철자는 본인 확인 후 넣으세요.",
+    "authors 는 한국어 글쓴이 표기 → 영어 표기 표입니다(예: \"이진서 대표\": \"Jinseo Lee, CEO\"). 표에 없고 노션 `Author EN` 도 비어 있으면 글쓴이는 \"Xconda Team\" 으로 나갑니다 — 한글 이름을 영어 페이지에 그대로 내보내지 않습니다. 영문 철자는 본인 확인 후 넣으세요.",
     "summary 는 그 글의 답변 전문입니다(Q&A 는 Summary 가 곧 답변). 블로그·가이드는 본문 번역(bodies)이 아직 없어 영어 주소를 만들지 않습니다."
   ],
   "lang": "en",
   "updated": "2026-11-29",
   "site": {
-    "title": "XCONDA Hub — Q&A, Guides and Notices",
-    "description": "English answers about XCONDA: pricing and refunds, privacy and payments, and the FLEXBOARD, Turn and Blocking Board tools. Published by Cubeberry."
+    "title": "Xconda Hub — Q&A, Guides and Notices",
+    "description": "Xconda is an AI video and image production platform developed by Cubeberry. English answers about pricing and refunds, privacy and payments, and FLEXBOARD, Turn and Blocking Board."
   },
   "ui": {
     "home": "Home",
-    "hubHome": "XCONDA Hub home",
+    "hubHome": "Xconda Hub home",
     "koreanOriginal": "Read this in Korean",
     "allSections": "All topics",
-    "note": "Questions about XCONDA? Product inquiries: product@cubeberry.ai · Payments and contracts: info@cubeberry.ai (Cubeberry Co., Ltd.)",
+    "note": "Questions about Xconda? Product inquiries: product@cubeberry.ai · Payments and contracts: info@cubeberry.ai (Cubeberry Co., Ltd.)",
     "articleCount": "articles"
   },
   "sections": {
     "qna": {
-      "title": "XCONDA Q&A (English)",
-      "description": "Reviewed English answers to the questions XCONDA users ask most: pricing and cancellation, privacy and payments, tools and workflows."
+      "title": "Xconda Q&A (English)",
+      "description": "Reviewed English answers to the questions Xconda users ask most: pricing and cancellation, privacy and payments, tools and workflows."
     },
     "notice": {
-      "title": "XCONDA Notices",
-      "description": "Product updates, releases and promotions from the XCONDA team."
+      "title": "Xconda Notices",
+      "description": "Product updates, releases and promotions from the Xconda team."
     },
     "post": {
-      "title": "XCONDA Blog",
-      "description": "Workflows, case studies and news about AI storyboard and video production with XCONDA."
+      "title": "Xconda Blog",
+      "description": "Workflows, case studies and news about AI video and image production with Xconda."
     },
     "guide": {
-      "title": "XCONDA Guides",
-      "description": "Step-by-step guides to the XCONDA tools: FLEXBOARD, Turn and Blocking Board."
+      "title": "Xconda Guides",
+      "description": "Step-by-step guides to the Xconda tools: FLEXBOARD, Turn and Blocking Board."
     }
   },
   "authors": {
@@ -62,15 +62,15 @@
         },
         {
           "type": "quote",
-          "text": "**What you need**: an XCONDA account with credits, one scene of your scenario and, if you have one, a background image made in Turn. The credit cost is shown on the image generation and regenerate buttons."
+          "text": "**What you need**: an Xconda account with credits, one scene of your scenario and, if you have one, a background image made in Turn. The credit cost is shown on the image generation and regenerate buttons."
         },
         {
           "type": "p",
-          "text": "This is the storyboard episode of the AI video production workflow series. It uses the backgrounds and key images made in the previous post, \"Building a 360-degree set with XCONDA Turn\"."
+          "text": "This is the storyboard episode of the AI video production workflow series. It uses the backgrounds and key images made in the previous post, \"Building a 360-degree set with Xconda Turn\"."
         },
         {
           "type": "p",
-          "text": "**Where is FLEXBOARD**\n\nIn XCONDA, open Studio then Storyboard from the left menu and the FLEXBOARD card appears — the one labelled \"a storyboard tool tuned for Seedance 2.5\". Click the card and choose New Project."
+          "text": "**Where is FLEXBOARD**\n\nIn Xconda, open Studio then Storyboard from the left menu and the FLEXBOARD card appears — the one labelled \"a storyboard tool tuned for Seedance 2.5\". Click the card and choose New Project."
         },
         {
           "type": "h3",
@@ -363,7 +363,7 @@
           "type": "ul",
           "items": [
             "EP.00 The whole map: from one scenario to a finished video",
-            "EP.02 References: building a 360-degree set with XCONDA Turn",
+            "EP.02 References: building a 360-degree set with Xconda Turn",
             "EP.03 Storyboard: cut-by-cut storyboards in FLEXBOARD (this article)",
             "EP.04 Blocking: fixing screen direction with the Blocking Board (upcoming)",
             "EP.05 Video generation: the four things you feed Seedance (upcoming)"
@@ -375,11 +375,11 @@
         },
         {
           "type": "p",
-          "text": "The Seedance 2.5 discount for the FLEXBOARD launch ran from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). In Korea it combined 30% off usage and 10% off price, up to 40% in total. In the US it offered up to 30% off usage in USD.\n\nDirect first, then generate. See XCONDA News for current promotions."
+          "text": "The Seedance 2.5 discount for the FLEXBOARD launch ran from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). In Korea it combined 30% off usage and 10% off price, up to 40% in total. In the US it offered up to 30% off usage in USD.\n\nDirect first, then generate. See Xconda News for current promotions."
         },
         {
           "type": "p",
-          "text": "Go to XCONDA: https://www.xconda.ai/"
+          "text": "Go to Xconda: https://www.xconda.ai/"
         },
         {
           "type": "p",
@@ -434,11 +434,11 @@
     },
     "notice/seedance-2-5-promotion-30-off": {
       "title": "Seedance 2.5 promotion: up to 30% off (10/7–11/6, ended)",
-      "summary": "XCONDA ran a Seedance 2.5 promotion with up to 30% off from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). It ended on 6 November. The promotion marked the launch of the 36-cut storyboard engine FLEXBOARD.",
+      "summary": "Xconda ran a Seedance 2.5 promotion with up to 30% off from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). It ended on 6 November. The promotion marked the launch of the 36-cut storyboard engine FLEXBOARD.",
       "blocks": [
         {
           "type": "p",
-          "text": "The XCONDA Seedance 2.5 promotion starts now."
+          "text": "The Xconda Seedance 2.5 promotion starts now."
         },
         {
           "type": "h2",
@@ -483,7 +483,7 @@
         },
         {
           "type": "quote",
-          "text": "Seedance 2.5 promotion begins today at 11 AM (KST) on XCONDA. 🎉"
+          "text": "Seedance 2.5 promotion begins today at 11 AM (KST) on Xconda. 🎉"
         },
         {
           "type": "quote",
@@ -517,11 +517,11 @@
     },
     "notice/seedance-2-5-update": {
       "title": "Seedance 2.5 update: 30-second video, simultaneous video and audio, and three more",
-      "summary": "The Seedance 2.5 API is now generally available on XCONDA: up to 30 seconds of video, simultaneous video and audio, up to 50 references, timestamp editing and green screen.",
+      "summary": "The Seedance 2.5 API is now generally available on Xconda: up to 30 seconds of video, simultaneous video and audio, up to 50 references, timestamp editing and green screen.",
       "blocks": [
         {
           "type": "p",
-          "text": "The Seedance 2.5 API is now generally available (GA). You can use it right away on XCONDA. 🚀"
+          "text": "The Seedance 2.5 API is now generally available (GA). You can use it right away on Xconda. 🚀"
         },
         {
           "type": "h2",
@@ -600,7 +600,7 @@
     },
     "notice/seedance-25-draft-480p-preview": {
       "title": "Seedance 2.5 Draft: check in 480p, finish in 1080p",
-      "summary": "Seedance 2.5 on XCONDA now has Draft. Generate as many 480p drafts as you like, then finish only the one you like in 1080p and save credits.",
+      "summary": "Seedance 2.5 on Xconda now has Draft. Generate as many 480p drafts as you like, then finish only the one you like in 1080p and save credits.",
       "blocks": [
         {
           "type": "p",
@@ -764,7 +764,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hello, this is Jinseo Lee, CEO of Cubeberry, the team building XCONDA."
+          "text": "Hello, this is Jinseo Lee, CEO of Cubeberry, the team building Xconda."
         },
         {
           "type": "p",
@@ -772,7 +772,7 @@
         },
         {
           "type": "p",
-          "text": "**Here is the short answer.** Video AI does not remember the previous cut. So do not leave memory to the AI: decide it yourself and restate it on every cut. Space is fixed in Turn, faces and framing in FLEXBOARD, and anything that has to stay consistent is pinned with references and prompts. Everything below can be done with the tools XCONDA already has."
+          "text": "**Here is the short answer.** Video AI does not remember the previous cut. So do not leave memory to the AI: decide it yourself and restate it on every cut. Space is fixed in Turn, faces and framing in FLEXBOARD, and anything that has to stay consistent is pinned with references and prompts. Everything below can be done with the tools Xconda already has."
         },
         {
           "type": "h3",
@@ -788,7 +788,7 @@
         },
         {
           "type": "p",
-          "text": "AI video needs that role too. The five steps below are a way to split the script supervisor's job across XCONDA."
+          "text": "AI video needs that role too. The five steps below are a way to split the script supervisor's job across Xconda."
         },
         {
           "type": "h3",
@@ -808,7 +808,7 @@
         },
         {
           "type": "p",
-          "text": "<XCONDA \"TURN\" preview screen>"
+          "text": "<Xconda \"TURN\" preview screen>"
         },
         {
           "type": "p",
@@ -915,7 +915,7 @@
         },
         {
           "type": "p",
-          "text": "Once the key images are final you move to video generation in XCONDA and use Seedance 2.5. What matters here is not feeding in \"a photo of the character\" but **\"an image that has the state drawn into it\"**. On Division Zero we do not just add Hyunwoo's face: we add the full-body board with the white shirt, black tie, black plate carrier vest and the rifle with its tactical light on."
+          "text": "Once the key images are final you move to video generation in Xconda and use Seedance 2.5. What matters here is not feeding in \"a photo of the character\" but **\"an image that has the state drawn into it\"**. On Division Zero we do not just add Hyunwoo's face: we add the full-body board with the white shirt, black tie, black plate carrier vest and the rifle with its tactical light on."
         },
         {
           "type": "ul",
@@ -942,7 +942,7 @@
         },
         {
           "type": "p",
-          "text": "With the XCONDA prompt skill you can build a Seedance prompt from the key image and edit Korean and English side by side. Write the ledger in Korean and just confirm that the English carried it over."
+          "text": "With the Xconda prompt skill you can build a Seedance prompt from the key image and edit Korean and English side by side. Write the ledger in Korean and just confirm that the English carried it over."
         },
         {
           "type": "p",
@@ -963,7 +963,7 @@
         },
         {
           "type": "p",
-          "text": "For scenes with complicated blocking - several characters crossing paths, for example - it helps to set the positions and paths first in the Blocking Board. The Blocking Board is now available on the web in XCONDA. We will cover how to use it in a separate post."
+          "text": "For scenes with complicated blocking - several characters crossing paths, for example - it helps to set the positions and paths first in the Blocking Board. The Blocking Board is now available on the web in Xconda. We will cover how to use it in a separate post."
         },
         {
           "type": "h3",
@@ -1035,11 +1035,11 @@
         },
         {
           "type": "p",
-          "text": "Direct first, then generate. See XCONDA News for current promotions. The FLEXBOARD launch discount on Seedance ended at 11:00 on 6 November (KST). In Korea it offered 30% off usage plus 10% off price, up to 40%. The XCONDA prompt skill from step 5 is also being prepared for download from the XCONDA Hub."
+          "text": "Direct first, then generate. See Xconda News for current promotions. The FLEXBOARD launch discount on Seedance ended at 11:00 on 6 November (KST). In Korea it offered 30% off usage plus 10% off price, up to 40%. The Xconda prompt skill from step 5 is also being prepared for download from the Xconda Hub."
         },
         {
           "type": "p",
-          "text": "Go to XCONDA"
+          "text": "Go to Xconda"
         },
         {
           "type": "ul",
@@ -1055,7 +1055,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hello, this is XCONDA."
+          "text": "Hello, this is Xconda."
         },
         {
           "type": "p",
@@ -1099,7 +1099,7 @@
         },
         {
           "type": "p",
-          "text": "Cubeberry took part as an official sponsor and provided attendees with **Seedance 2.0 credits** through the XCONDA platform, set up so people could try it hands-on on the spot."
+          "text": "Cubeberry took part as an official sponsor and provided attendees with **Seedance 2.0 credits** through the Xconda platform, set up so people could try it hands-on on the spot."
         },
         {
           "type": "p",
@@ -1142,7 +1142,7 @@
           "items": [
             "**Seedance 2.0:** ByteDance's high-performance AI model",
             "**TURN & FLEXBOARD:** Cubeberry's in-house causality-based directing engine",
-            "This was written against Seedance 2.0 at the time of the workshop; XCONDA now offers Seedance 2.5."
+            "This was written against Seedance 2.0 at the time of the workshop; Xconda now offers Seedance 2.5."
           ]
         },
         {
@@ -1250,19 +1250,19 @@
         },
         {
           "type": "h3",
-          "text": "Looking for partners to work with Cubeberry & XCONDA"
+          "text": "Looking for partners to work with Cubeberry & Xconda"
         },
         {
           "type": "p",
-          "text": "** CPP promotion and marketing programme:** AI content influencers and creators to work with XCONDA"
+          "text": "** CPP promotion and marketing programme:** AI content influencers and creators to work with Xconda"
         },
         {
           "type": "p",
-          "text": "You can try XCONDA's production pipeline yourself on the official site."
+          "text": "You can try Xconda's production pipeline yourself on the official site."
         },
         {
           "type": "p",
-          "text": "👉 **Go to the XCONDA official site**"
+          "text": "👉 **Go to the Xconda official site**"
         },
         {
           "type": "ul",
@@ -1276,7 +1276,7 @@
         },
         {
           "type": "p",
-          "text": "**Tags:** `#AIvideo` `#AIdrama` `#cutcontinuity` `#AIbackground` `#Seedance` `#virtualset` `#AIstoryboard` `#XCONDA` `#Cubeberry` `#AIfeaturefilm` `#AIwebdrama` `#ByteDance` `#generativeAI`"
+          "text": "**Tags:** `#AIvideo` `#AIdrama` `#cutcontinuity` `#AIbackground` `#Seedance` `#virtualset` `#AIstoryboard` `#Xconda` `#Cubeberry` `#AIfeaturefilm` `#AIwebdrama` `#ByteDance` `#generativeAI`"
         }
       ]
     },
@@ -1332,12 +1332,12 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hello, this is Jinseo Lee, CEO of Cubeberry, the team building XCONDA."
+          "text": "Hello, this is Jinseo Lee, CEO of Cubeberry, the team building Xconda."
         },
         {
           "type": "callout",
           "icon": "📌",
-          "text": "**In short** Generate video with the wrong framing and you will regenerate several times at the video stage. FLEXBOARD is XCONDA's storyboard tool: it splits a scenario into cuts and shows each cut as text and image before you make video. This article follows the real screens in seven steps, from creating a project to fixing only the cuts with problems and checking before handing over to Seedance."
+          "text": "**In short** Generate video with the wrong framing and you will regenerate several times at the video stage. FLEXBOARD is Xconda's storyboard tool: it splits a scenario into cuts and shows each cut as text and image before you make video. This article follows the real screens in seven steps, from creating a project to fixing only the cuts with problems and checking before handing over to Seedance."
         },
         {
           "type": "p",
@@ -1345,7 +1345,7 @@
         },
         {
           "type": "p",
-          "text": "**What you need**: an XCONDA account with credits, one scene of your scenario and, if you have them, face and background images for the cast. The credit cost is shown on the generate and regenerate buttons."
+          "text": "**What you need**: an Xconda account with credits, one scene of your scenario and, if you have them, face and background images for the cast. The credit cost is shown on the generate and regenerate buttons."
         },
         {
           "type": "h3",
@@ -1365,7 +1365,7 @@
         },
         {
           "type": "p",
-          "text": "Open **Storyboard** in the left sidebar of XCONDA and the **Flex Board** card appears in the tool list - the one labelled \"a storyboard tool tuned for Seedance 2.5\". Click the card, then choose **New Project** on the working screen and the project selection window opens."
+          "text": "Open **Storyboard** in the left sidebar of Xconda and the **Flex Board** card appears in the tool list - the one labelled \"a storyboard tool tuned for Seedance 2.5\". Click the card, then choose **New Project** on the working screen and the project selection window opens."
         },
         {
           "type": "h3",
@@ -1640,7 +1640,7 @@
         },
         {
           "type": "p",
-          "text": "The cut images you approve here become the reference for the video prompt. How to feed the final key images into Seedance 2.5 as references in XCONDA video generation continues in the series. Fixing composition is cheapest at this stage: once you are in video, a composition fix means re-running the video several times."
+          "text": "The cut images you approve here become the reference for the video prompt. How to feed the final key images into Seedance 2.5 as references in Xconda video generation continues in the series. Fixing composition is cheapest at this stage: once you are in video, a composition fix means re-running the video several times."
         },
         {
           "type": "h3",
@@ -1666,7 +1666,7 @@
           "items": [
             "The whole map: from one scenario to a finished video",
             "Why a storyboard comes before video: raise your Seedance hit rate and pull the storyboard first",
-            "Cutting down jumping cuts: nine cuts without the curse - how to cut it down with XCONDA today",
+            "Cutting down jumping cuts: nine cuts without the curse - how to cut it down with Xconda today",
             "Screen-by-screen guide: FLEXBOARD storyboards in 7 steps (AI video production workflow EP.03)"
           ]
         },
@@ -1688,7 +1688,7 @@
         },
         {
           "type": "p",
-          "text": "Go to XCONDA"
+          "text": "Go to Xconda"
         },
         {
           "type": "p",
@@ -1711,8 +1711,8 @@
       "summary": "Black Forest Labs has released FLUX 3 Image, with precise editing that changes only the part you want, bounding-box placement and combination of up to 10 reference images."
     },
     "post/kbs-documentary-seongmul-xconda": {
-      "title": "KBS documentary 'Seongmul — The Invitation', made with XCONDA",
-      "summary": "KBS documentary 'Seongmul' — The Invitation, on the Shroud of Turin and the confession of a blind nun, is out. The film was made with the all-in-one AI video platform XCONDA.",
+      "title": "KBS documentary 'Seongmul — The Invitation', made with Xconda",
+      "summary": "KBS documentary 'Seongmul' — The Invitation, on the Shroud of Turin and the confession of a blind nun, is out. The film was made with the all-in-one AI video platform Xconda.",
       "blocks": [
         {
           "type": "quote",
@@ -1724,7 +1724,7 @@
         },
         {
           "type": "p",
-          "text": "The film was made with **XCONDA**, the all-in-one AI video production platform."
+          "text": "The film was made with **Xconda**, the all-in-one AI video production platform."
         },
         {
           "type": "h2",
@@ -1736,7 +1736,7 @@
         },
         {
           "type": "h2",
-          "text": "Get started with XCONDA"
+          "text": "Get started with Xconda"
         },
         {
           "type": "ul",
@@ -1767,7 +1767,7 @@
         },
         {
           "type": "quote",
-          "text": "This film was made with XCONDA, the all-in-one AI video production platform."
+          "text": "This film was made with Xconda, the all-in-one AI video production platform."
         },
         {
           "type": "quote",
@@ -1789,7 +1789,7 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hello, this is XCONDA."
+          "text": "Hello, this is Xconda."
         },
         {
           "type": "callout",
@@ -1847,7 +1847,7 @@
         },
         {
           "type": "p",
-          "text": "Cubeberry CEO Jinseo Lee, who built XCONDA, directed dramas for 20 years as a PD. On set, continuity is one of the things you guard most carefully."
+          "text": "Cubeberry CEO Jinseo Lee, who built Xconda, directed dramas for 20 years as a PD. On set, continuity is one of the things you guard most carefully."
         },
         {
           "type": "p",
@@ -1962,7 +1962,7 @@
             ],
             [
               "Prompt hand-off",
-              "Carry the confirmed state table through the XCONDA prompt skill into Seedance 2.5 prompts",
+              "Carry the confirmed state table through the Xconda prompt skill into Seedance 2.5 prompts",
               "Planned"
             ]
           ]
@@ -2002,7 +2002,7 @@
             [
               "5",
               "Write the Seedance prompts",
-              "XCONDA prompt skill"
+              "Xconda prompt skill"
             ],
             [
               "6",
@@ -2082,11 +2082,11 @@
         },
         {
           "type": "p",
-          "text": "The Seedance 2.5 discount for the FLEXBOARD launch ran from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). In Korea it combined 30% off usage and 10% off price, up to 40% in total. In the US it offered up to 30% off usage in USD.\n\nDirect first, then generate. See XCONDA News for current promotions."
+          "text": "The Seedance 2.5 discount for the FLEXBOARD launch ran from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). In Korea it combined 30% off usage and 10% off price, up to 40% in total. In the US it offered up to 30% off usage in USD.\n\nDirect first, then generate. See Xconda News for current promotions."
         },
         {
           "type": "p",
-          "text": "👉 Go to XCONDA: https://www.xconda.ai/"
+          "text": "👉 Go to Xconda: https://www.xconda.ai/"
         },
         {
           "type": "p",
@@ -2158,7 +2158,7 @@
         },
         {
           "type": "quote",
-          "text": "💡 XCONDA tip: borrow the approach of encoding direction per style, and the 98 visual style references, as material for your own XCONDA video generation workflow."
+          "text": "💡 Xconda tip: borrow the approach of encoding direction per style, and the 98 visual style references, as material for your own Xconda video generation workflow."
         }
       ]
     },
@@ -2168,17 +2168,17 @@
       "blocks": [
         {
           "type": "p",
-          "text": "Hello, this is XCONDA."
+          "text": "Hello, this is Xconda."
         },
         {
           "type": "callout",
           "icon": "📌",
-          "text": "**Key summary** Generate ten AI videos and one or two are usable; the rest get thrown away and re-run. Cubeberry registered a patent (No. 10-3002930) for checking twice before rendering and telling the AI where, and by how much, something was wrong. This post covers the principle and the plan to bring it into XCONDA."
+          "text": "**Key summary** Generate ten AI videos and one or two are usable; the rest get thrown away and re-run. Cubeberry registered a patent (No. 10-3002930) for checking twice before rendering and telling the AI where, and by how much, something was wrong. This post covers the principle and the plan to bring it into Xconda."
         },
         {
           "type": "callout",
           "icon": "🛠️",
-          "text": "**Before we start** The verification and correction features described here are a development plan. They are not live in XCONDA yet and no release date is fixed."
+          "text": "**Before we start** The verification and correction features described here are a development plan. They are not live in Xconda yet and no release date is fixed."
         },
         {
           "type": "p",
@@ -2362,11 +2362,11 @@
         },
         {
           "type": "h3",
-          "text": "The plan for XCONDA"
+          "text": "The plan for Xconda"
         },
         {
           "type": "p",
-          "text": "Cubeberry aims to develop this technology into something usable in XCONDA. The first step planned is extending Blocking Board, because Blocking Board is the tool that sets the movement of several characters crossing paths first, which pairs naturally with a patent about checking whether movement makes physical sense."
+          "text": "Cubeberry aims to develop this technology into something usable in Xconda. The first step planned is extending Blocking Board, because Blocking Board is the tool that sets the movement of several characters crossing paths first, which pairs naturally with a patent about checking whether movement makes physical sense."
         },
         {
           "type": "table",
@@ -2436,11 +2436,11 @@
         },
         {
           "type": "p",
-          "text": "The Seedance 2.5 discount for the FLEXBOARD launch ran from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). In Korea it combined 30% off usage and 10% off price, up to 40% in total. In the US it offered up to 30% off usage in USD.\n\nDirect first, then generate. See XCONDA News for current promotions."
+          "text": "The Seedance 2.5 discount for the FLEXBOARD launch ran from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). In Korea it combined 30% off usage and 10% off price, up to 40% in total. In the US it offered up to 30% off usage in USD.\n\nDirect first, then generate. See Xconda News for current promotions."
         },
         {
           "type": "p",
-          "text": "👉 Go to XCONDA: https://www.xconda.ai/"
+          "text": "👉 Go to Xconda: https://www.xconda.ai/"
         },
         {
           "type": "p",
@@ -2459,8 +2459,8 @@
       ]
     },
     "post/scenario-to-final-video": {
-      "title": "From Scenario to Finished Video: XCONDA Production in 7 Steps",
-      "summary": "Cubeberry's AI video starts from a scenario, is generated in XCONDA, gets sound from Suno and is finished in Premiere Pro. One map plus the seven steps: what goes in, what comes out, what to check.",
+      "title": "From Scenario to Finished Video: Xconda Production in 7 Steps",
+      "summary": "Cubeberry's AI video starts from a scenario, is generated in Xconda, gets sound from Suno and is finished in Premiere Pro. One map plus the seven steps: what goes in, what comes out, what to check.",
       "blocks": [
         {
           "type": "p",
@@ -2468,7 +2468,7 @@
         },
         {
           "type": "p",
-          "text": "Hello, this is XCONDA. Cubeberry's AI video starts from a scenario, is generated in XCONDA, gets sound from Suno, and is finished in Premiere Pro. This article shows the whole order as one map plus a step-by-step explanation. The details of each step follow in the series."
+          "text": "Hello, this is Xconda. Cubeberry's AI video starts from a scenario, is generated in Xconda, gets sound from Suno, and is finished in Premiere Pro. This article shows the whole order as one map plus a step-by-step explanation. The details of each step follow in the series."
         },
         {
           "type": "callout",
@@ -2506,7 +2506,7 @@
               "Prep",
               "02 Reference images",
               "Make the reference images for cast and space (character sheets, background sheets)",
-              "Claude, Flexboard skill, GPT image, XCONDA Turn"
+              "Claude, Flexboard skill, GPT image, Xconda Turn"
             ],
             [
               "Prep",
@@ -2518,13 +2518,13 @@
               "Prep",
               "04 Storyboard and blocking video",
               "Check the key image for each cut and set the paths as video",
-              "XCONDA FLEXBOARD, XCONDA Blocking Board"
+              "Xconda FLEXBOARD, Xconda Blocking Board"
             ],
             [
               "Video",
               "05 Seedance prompt and video generation",
               "Feed in everything from the previous steps and generate",
-              "Claude, Seedance prompt skill, prompt editor, XCONDA"
+              "Claude, Seedance prompt skill, prompt editor, Xconda"
             ],
             [
               "Finish",
@@ -2613,7 +2613,7 @@
         {
           "type": "ul",
           "items": [
-            "**Tools**: Claude, the XCONDA Flexboard skill, GPT image, XCONDA Turn",
+            "**Tools**: Claude, the Xconda Flexboard skill, GPT image, Xconda Turn",
             "**Input**: the scenario",
             "**Output**: a face image per character (character sheet), location images (background sheets), and cut images made in Turn where needed",
             "**Check**: does every character have a face image, is there a location image, and were the hard cuts made in Turn?"
@@ -2626,7 +2626,7 @@
         {
           "type": "callout",
           "icon": "📌",
-          "text": "**Using XCONDA Turn: build two things from a 360-degree virtual set**\nTurn builds a virtual set you can look around in 360 degrees from one photo or a text description. You build the space once and pick angles by moving the camera inside it, so doors, windows and props keep their positions across cuts.\n\n**Method A. Make a background sheet**\n1. Put one face of the background sheet (the front image) into Turn.\n2. Build the left, right and back from that face.\n3. Use the four faces together as the background reference. The result goes into 05 video generation as a background reference.\n\n**Method B. Make storyboard cut images**\n1. Build a 360-degree virtual set.\n2. Place the cast and props inside the set.\n3. Rotate to the angles you want and pull the cut images. The result goes straight into the 04 storyboard as cut images."
+          "text": "**Using Xconda Turn: build two things from a 360-degree virtual set**\nTurn builds a virtual set you can look around in 360 degrees from one photo or a text description. You build the space once and pick angles by moving the camera inside it, so doors, windows and props keep their positions across cuts.\n\n**Method A. Make a background sheet**\n1. Put one face of the background sheet (the front image) into Turn.\n2. Build the left, right and back from that face.\n3. Use the four faces together as the background reference. The result goes into 05 video generation as a background reference.\n\n**Method B. Make storyboard cut images**\n1. Build a 360-degree virtual set.\n2. Place the cast and props inside the set.\n3. Rotate to the angles you want and pull the cut images. The result goes straight into the 04 storyboard as cut images."
         },
         {
           "type": "p",
@@ -2644,7 +2644,7 @@
         {
           "type": "ul",
           "items": [
-            "**Tools**: Claude, the XCONDA Flexboard skill",
+            "**Tools**: Claude, the Xconda Flexboard skill",
             "**Input**: the scenario and the reference images from 02",
             "**Output**: a written storyboard (length, camera, action, dialogue, sound effects per cut) and a Flexboard prompt",
             "**Check**: does every cut state a start action and an end action?"
@@ -2661,7 +2661,7 @@
         {
           "type": "ul",
           "items": [
-            "**Tools**: XCONDA FLEXBOARD, XCONDA Blocking Board",
+            "**Tools**: Xconda FLEXBOARD, Xconda Blocking Board",
             "**Input**: the Flexboard prompt from 03, the cut images made in Turn at 02 (for the hard cuts)",
             "**Output**: a key image per cut (storyboard images), a blocking puppet video",
             "**Check**: is the key frame of each cut the framing you intended, and does the puppet video match the paths you meant?"
@@ -2674,7 +2674,7 @@
         {
           "type": "callout",
           "icon": "📌",
-          "text": "**XCONDA Blocking Board: show the paths as video**\nA movement like \"enters from the left door, walks round the table and stands at the window\" written only in text can send the model walking in the wrong direction. Scenes with several characters moving at once go wrong especially easily. The Blocking Board makes a video of grey mannequins (puppets) moving inside the space, and when you feed that video into generation, Seedance reads the paths as video rather than text.\n\nThat is the division of labour: faces and costume come from reference images, path and timing from the puppet video."
+          "text": "**Xconda Blocking Board: show the paths as video**\nA movement like \"enters from the left door, walks round the table and stands at the window\" written only in text can send the model walking in the wrong direction. Scenes with several characters moving at once go wrong especially easily. The Blocking Board makes a video of grey mannequins (puppets) moving inside the space, and when you feed that video into generation, Seedance reads the paths as video rather than text.\n\nThat is the division of labour: faces and costume come from reference images, path and timing from the puppet video."
         },
         {
           "type": "p",
@@ -2696,20 +2696,20 @@
         {
           "type": "ul",
           "items": [
-            "**Tools**: Claude, the Seedance prompt skill, the prompt editor, XCONDA",
+            "**Tools**: Claude, the Seedance prompt skill, the prompt editor, Xconda",
             "**Input**: the Flexboard prompt and written storyboard, reference images, storyboard, the blocking puppet video from 04, and an audio reference if needed",
-            "**Output**: a two-column prompt editor with Korean and English side by side, and the video generated in XCONDA",
+            "**Output**: a two-column prompt editor with Korean and English side by side, and the video generated in Xconda",
             "**How to revise**: ask for the changes in conversation after seeing the result, let the editor revise, and generate again. Repeat until you are happy."
           ]
         },
         {
           "type": "p",
-          "text": "The Seedance prompt skill builds a Seedance 2.5 prompt from the key images. It organises it with a four-director system and a ten-block structure and lets you edit Korean and English side by side. Change the Korean and the English is rewritten to match, so you never edit English separately. This skill is being prepared for download from the XCONDA Hub."
+          "text": "The Seedance prompt skill builds a Seedance 2.5 prompt from the key images. It organises it with a four-director system and a ten-block structure and lets you edit Korean and English side by side. Change the Korean and the English is rewritten to match, so you never edit English separately. This skill is being prepared for download from the Xconda Hub."
         },
         {
           "type": "callout",
           "icon": "📌",
-          "text": "**What goes into the XCONDA video generation screen: all four are required**\n\n① **Reference images** (character sheets, background sheets, Turn sheets, props): they pin faces, costume and space.\n② **Storyboard** (the cut images made at 04): it pins framing, paths and cut order.\n③ **The Seedance prompt** (finished in the editor): it directs movement, timing and camera.\n④ **The blocking puppet video** (made in the 04 Blocking Board): it pins the paths and routes of the characters."
+          "text": "**What goes into the Xconda video generation screen: all four are required**\n\n① **Reference images** (character sheets, background sheets, Turn sheets, props): they pin faces, costume and space.\n② **Storyboard** (the cut images made at 04): it pins framing, paths and cut order.\n③ **The Seedance prompt** (finished in the editor): it directs movement, timing and camera.\n④ **The blocking puppet video** (made in the 04 Blocking Board): it pins the paths and routes of the characters."
         },
         {
           "type": "p",
@@ -2864,7 +2864,7 @@
             [
               "EP.02",
               "Making references",
-              "Character sheets, XCONDA Turn background sheets and cut images",
+              "Character sheets, Xconda Turn background sheets and cut images",
               "In preparation"
             ],
             [
@@ -2909,11 +2909,11 @@
         },
         {
           "type": "p",
-          "text": "The Seedance 2.5 discount for the FLEXBOARD launch ran from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). In Korea it combined 30% off usage and 10% off price, up to 40% in total. In the US it offered up to 30% off usage in USD.\n\nDirect first, then generate. See XCONDA News for current promotions."
+          "text": "The Seedance 2.5 discount for the FLEXBOARD launch ran from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). In Korea it combined 30% off usage and 10% off price, up to 40% in total. In the US it offered up to 30% off usage in USD.\n\nDirect first, then generate. See Xconda News for current promotions."
         },
         {
           "type": "p",
-          "text": "Go to XCONDA"
+          "text": "Go to Xconda"
         },
         {
           "type": "p",
@@ -2933,16 +2933,16 @@
     },
     "post/seedance-storyboard-before-render": {
       "title": "Raise Your Seedance Hit Rate: Storyboard Before You Render",
-      "summary": "Every Seedance run spends credits. Check a 36-cut storyboard in FLEXBOARD before rendering, then build the prompt with two Claude skills - the XCONDA production flow.",
+      "summary": "Every Seedance run spends credits. Check a 36-cut storyboard in FLEXBOARD before rendering, then build the prompt with two Claude skills - the Xconda production flow.",
       "blocks": [
         {
           "type": "p",
-          "text": "Hello, this is XCONDA."
+          "text": "Hello, this is Xconda."
         },
         {
           "type": "callout",
           "icon": "📌",
-          "text": "**In short** Seedance 2.5 spends credits every time you run a video. So before you run video, build a cut-by-cut storyboard (key images) in FLEXBOARD and check it first. This article covers what FLEXBOARD is, what the screens look like, and how a scenario becomes a Seedance video in XCONDA, with real screens throughout."
+          "text": "**In short** Seedance 2.5 spends credits every time you run a video. So before you run video, build a cut-by-cut storyboard (key images) in FLEXBOARD and check it first. This article covers what FLEXBOARD is, what the screens look like, and how a scenario becomes a Seedance video in Xconda, with real screens throughout."
         },
         {
           "type": "p",
@@ -2950,7 +2950,7 @@
         },
         {
           "type": "quote",
-          "text": "The advert at the top of this article was made this way: pull key images in FLEXBOARD, build the prompt with the XCONDA skill, then generate once in Seedance 2.5."
+          "text": "The advert at the top of this article was made this way: pull key images in FLEXBOARD, build the prompt with the Xconda skill, then generate once in Seedance 2.5."
         },
         {
           "type": "h3",
@@ -3008,7 +3008,7 @@
         },
         {
           "type": "p",
-          "text": "Open **Storyboard** in the left sidebar of XCONDA and the **Flex Board** card appears - the one labelled \"a storyboard tool tuned for Seedance 2.5\". Click it and choose **New Project**."
+          "text": "Open **Storyboard** in the left sidebar of Xconda and the **Flex Board** card appears - the one labelled \"a storyboard tool tuned for Seedance 2.5\". Click it and choose **New Project**."
         },
         {
           "type": "p",
@@ -3109,7 +3109,7 @@
         },
         {
           "type": "p",
-          "text": "XCONDA has two skills for Claude."
+          "text": "Xconda has two skills for Claude."
         },
         {
           "type": "p",
@@ -3117,7 +3117,7 @@
         },
         {
           "type": "p",
-          "text": "**2. XCONDA prompt skill**\nIt builds a Seedance 2.5 prompt from the key images you pulled in FLEXBOARD. It organises the prompt with a four-director system and a ten-block structure, and lets you edit Korean and English side by side. Fix the Korean and the English is rewritten to match, so you never have to edit English separately."
+          "text": "**2. Xconda prompt skill**\nIt builds a Seedance 2.5 prompt from the key images you pulled in FLEXBOARD. It organises the prompt with a four-director system and a ten-block structure, and lets you edit Korean and English side by side. Fix the Korean and the English is rewritten to match, so you never have to edit English separately."
         },
         {
           "type": "h3",
@@ -3153,7 +3153,7 @@
             [
               "4",
               "Build the Seedance prompt",
-              "XCONDA prompt skill",
+              "Xconda prompt skill",
               "Two-column Korean and English prompt"
             ],
             [
@@ -3166,7 +3166,7 @@
         },
         {
           "type": "p",
-          "text": "Put more of the effort before you generate. If you finish the fixing at the image stage rather than the video stage, you run video fewer times. For scenes where several characters cross paths, it is steadier to set the paths first in the Blocking Board. For the whole picture from scenario to sound and editing, see one scenario to a finished video: the XCONDA production map in 7 steps, which lays it out as a single map."
+          "text": "Put more of the effort before you generate. If you finish the fixing at the image stage rather than the video stage, you run video fewer times. For scenes where several characters cross paths, it is steadier to set the paths first in the Blocking Board. For the whole picture from scenario to sound and editing, see one scenario to a finished video: the Xconda production map in 7 steps, which lays it out as a single map."
         },
         {
           "type": "h3",
@@ -3198,7 +3198,7 @@
         },
         {
           "type": "p",
-          "text": "Space in Turn, faces and framing in FLEXBOARD, and everything that must stay consistent pinned with references and prompts - that is written up as five steps in Nine cuts without the curse: how to cut it down with XCONDA today."
+          "text": "Space in Turn, faces and framing in FLEXBOARD, and everything that must stay consistent pinned with references and prompts - that is written up as five steps in Nine cuts without the curse: how to cut it down with Xconda today."
         },
         {
           "type": "h3",
@@ -3250,11 +3250,11 @@
         },
         {
           "type": "p",
-          "text": "**Q. How long a video can Seedance 2.5 make?**\nPer the developer ByteDance Seed, up to 30 seconds of video with sound in one run. Aspect ratio, resolution and duration are chosen in the settings bar of the XCONDA video generation screen, and prompts can be up to 30,000 characters."
+          "text": "**Q. How long a video can Seedance 2.5 make?**\nPer the developer ByteDance Seed, up to 30 seconds of video with sound in one run. Aspect ratio, resolution and duration are chosen in the settings bar of the Xconda video generation screen, and prompts can be up to 30,000 characters."
         },
         {
           "type": "p",
-          "text": "**Q. Where do I get the skills?**\nThe FLEXBOARD skill can be downloaded as a zip from the bottom of Nine cuts without the curse: how to cut it down with XCONDA today, and installed in Claude under Customize > Skills. The XCONDA prompt skill is being prepared for download from the XCONDA Hub, which is opening soon; we will announce it separately when it opens."
+          "text": "**Q. Where do I get the skills?**\nThe FLEXBOARD skill can be downloaded as a zip from the bottom of Nine cuts without the curse: how to cut it down with Xconda today, and installed in Claude under Customize > Skills. The Xconda prompt skill is being prepared for download from the Xconda Hub, which is opening soon; we will announce it separately when it opens."
         },
         {
           "type": "h3",
@@ -3263,9 +3263,9 @@
         {
           "type": "ul",
           "items": [
-            "The whole map: from one scenario to a finished video - the XCONDA production map in 7 steps",
+            "The whole map: from one scenario to a finished video - the Xconda production map in 7 steps",
             "Screen-by-screen guide: the last check before you run video - FLEXBOARD storyboards in 7 steps",
-            "Fixing jumping cuts: nine cuts without the curse - how to cut it down with XCONDA today",
+            "Fixing jumping cuts: nine cuts without the curse - how to cut it down with Xconda today",
             "Series EP.03: cut-by-cut storyboards in FLEXBOARD (AI video production workflow EP.03)"
           ]
         },
@@ -3275,11 +3275,11 @@
         },
         {
           "type": "p",
-          "text": "The Seedance 2.5 discount for the FLEXBOARD launch ran from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). In Korea it combined 30% off usage and 10% off price, up to 40% in total. In the US it offered up to 30% off usage in USD.\n\nDirect first, then generate. See XCONDA News for current promotions."
+          "text": "The Seedance 2.5 discount for the FLEXBOARD launch ran from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). In Korea it combined 30% off usage and 10% off price, up to 40% in total. In the US it offered up to 30% off usage in USD.\n\nDirect first, then generate. See Xconda News for current promotions."
         },
         {
           "type": "p",
-          "text": "Go to XCONDA: https://www.xconda.ai/"
+          "text": "Go to Xconda: https://www.xconda.ai/"
         },
         {
           "type": "p",
@@ -3355,7 +3355,7 @@
         },
         {
           "type": "quote",
-          "text": "💡 XCONDA tip: study the direction and prompt structure of a reference you like, then adapt it to your own brand inside XCONDA's video generation workflow."
+          "text": "💡 Xconda tip: study the direction and prompt structure of a reference you like, then adapt it to your own brand inside Xconda's video generation workflow."
         },
         {
           "type": "p",
@@ -3364,12 +3364,12 @@
       ]
     },
     "post/xconda-global-beta-launch": {
-      "title": "Cubeberry launches XCONDA, an AI video production platform",
-      "summary": "Cubeberry has begun the global beta of its AI video production SaaS, XCONDA. It brings together eight of its own AI tools plus Veo3, Kling 2.6 Pro and Runway Gen 4.5, with the 9-cut auto storyboard 'Director's Cut'.",
+      "title": "Cubeberry launches Xconda, an AI video production platform",
+      "summary": "Cubeberry has begun the global beta of its AI video production SaaS, Xconda. It brings together eight of its own AI tools plus Veo3, Kling 2.6 Pro and Runway Gen 4.5, with the 9-cut auto storyboard 'Director's Cut'.",
       "blocks": [
         {
           "type": "p",
-          "text": "AI content company **Cubeberry (CEO Jinseo Lee)** has begun the global beta of **XCONDA**, its AI video production SaaS platform, TechWorld reported."
+          "text": "AI content company **Cubeberry (CEO Jinseo Lee)** has begun the global beta of **Xconda**, its AI video production SaaS platform, TechWorld reported."
         },
         {
           "type": "h2",
@@ -3424,7 +3424,7 @@
         },
         {
           "type": "p",
-          "text": "CEO Jinseo Lee said the aim was to fill the gaps left by existing global tools and deliver the detail working productions need, transplanting the directing know-how he gained over 28 years as a KBS PD into AI. He added that XCONDA would become \"a partner global creators can use in real work\"."
+          "text": "CEO Jinseo Lee said the aim was to fill the gaps left by existing global tools and deliver the detail working productions need, transplanting the directing know-how he gained over 28 years as a KBS PD into AI. He added that Xconda would become \"a partner global creators can use in real work\"."
         },
         {
           "type": "h2",
@@ -3448,12 +3448,12 @@
       ]
     },
     "post/xconda-open-100-credits": {
-      "title": "XCONDA’s March 2026 launch offer included 100 credits for new users",
-      "summary": "At the launch of its all-in-one AI video platform XCONDA, Cubeberry offered new users 100 free credits. The 9-cut auto storyboard 'Art Director Pro', the first to implement basic causality, also shipped officially.",
+      "title": "Xconda’s March 2026 launch offer included 100 credits for new users",
+      "summary": "At the launch of its all-in-one AI video platform Xconda, Cubeberry offered new users 100 free credits. The 9-cut auto storyboard 'Art Director Pro', the first to implement basic causality, also shipped officially.",
       "blocks": [
         {
           "type": "p",
-          "text": "At the launch of **XCONDA**, its all-in-one AI video production platform, AI content company **Cubeberry (CEO Jinseo Lee)** offered 100 free credits to new users."
+          "text": "At the launch of **Xconda**, its all-in-one AI video production platform, AI content company **Cubeberry (CEO Jinseo Lee)** offered 100 free credits to new users."
         },
         {
           "type": "h2",
@@ -3517,7 +3517,7 @@
         },
         {
           "type": "p",
-          "text": "This is AI that understands the logic of a story rather than just generating images, and XCONDA is the only commercially available service that implements it."
+          "text": "This is AI that understands the logic of a story rather than just generating images, and Xconda is the only commercially available service that implements it."
         },
         {
           "type": "h2",
@@ -3546,8 +3546,8 @@
       ]
     },
     "post/xconda-production-map": {
-      "title": "From one scenario to a finished video: the XCONDA production map in 7 steps",
-      "summary": "Cubeberry's AI video starts with a scenario, is produced in XCONDA, gets its sound in Suno and is finished in Premiere Pro. This post lays the whole order out as a single map, with the input, deliverable and checks for each step; the detailed how-tos continue in the series.",
+      "title": "From one scenario to a finished video: the Xconda production map in 7 steps",
+      "summary": "Cubeberry's AI video starts with a scenario, is produced in Xconda, gets its sound in Suno and is finished in Premiere Pro. This post lays the whole order out as a single map, with the input, deliverable and checks for each step; the detailed how-tos continue in the series.",
       "blocks": [
         {
           "type": "p",
@@ -3555,7 +3555,7 @@
         },
         {
           "type": "p",
-          "text": "Hello, this is XCONDA. Cubeberry's AI video starts with a scenario, is produced in XCONDA, gets its sound in Suno, and is finished in Premiere Pro. This post shows the whole sequence as one map, with an explanation for each step. The detailed method for every step continues in the series below."
+          "text": "Hello, this is Xconda. Cubeberry's AI video starts with a scenario, is produced in Xconda, gets its sound in Suno, and is finished in Premiere Pro. This post shows the whole sequence as one map, with an explanation for each step. The detailed method for every step continues in the series below."
         },
         {
           "type": "callout",
@@ -3597,7 +3597,7 @@
               "Prep",
               "02 References",
               "Build the reference images for characters and spaces (character sheet, background sheet)",
-              "Claude, FLEXBOARD skill, GPT Image, XCONDA Turn"
+              "Claude, FLEXBOARD skill, GPT Image, Xconda Turn"
             ],
             [
               "Prep",
@@ -3609,13 +3609,13 @@
               "Prep",
               "04 Storyboard and blocking video",
               "Check the key image per cut and set the movement as video",
-              "XCONDA FLEXBOARD, XCONDA Blocking Board"
+              "Xconda FLEXBOARD, Xconda Blocking Board"
             ],
             [
               "Video",
               "05 Seedance prompts and video generation",
               "Feed in every earlier output and generate the video",
-              "Claude, Seedance prompt skill, prompt editor, XCONDA"
+              "Claude, Seedance prompt skill, prompt editor, Xconda"
             ],
             [
               "Post",
@@ -3704,7 +3704,7 @@
         {
           "type": "ul",
           "items": [
-            "Tools: Claude, the XCONDA FLEXBOARD skill, GPT Image, XCONDA Turn",
+            "Tools: Claude, the Xconda FLEXBOARD skill, GPT Image, Xconda Turn",
             "Input: the scenario",
             "Deliverable: a face image per character (character sheet), location images (background sheets), and cut images made in Turn where needed",
             "Check before moving on: does every character have a face image, do you have the location images, and did you build the hard-to-shoot cuts in Turn?"
@@ -3717,7 +3717,7 @@
         {
           "type": "callout",
           "icon": "🎥",
-          "text": "Using XCONDA Turn: two things from a 360° virtual set. Turn builds a virtual set you can look around 360° from a single photo or a text description. Because you build one space first and then turn the camera inside it to pick angles, doors, windows and props stay in place as the cuts change. Method A — build a background sheet: 1) put one face of the background sheet (the front image) into Turn. 2) Build the left, right and back sides from it. 3) Use the four sides together as the background reference; this feeds the background reference for 05 video generation. Method B — build storyboard cut images: 1) create the 360° virtual set. 2) Place characters and props inside it. 3) Turn to the angle you want and pull the cut image; this goes straight into the 04 storyboard as a cut image."
+          "text": "Using Xconda Turn: two things from a 360° virtual set. Turn builds a virtual set you can look around 360° from a single photo or a text description. Because you build one space first and then turn the camera inside it to pick angles, doors, windows and props stay in place as the cuts change. Method A — build a background sheet: 1) put one face of the background sheet (the front image) into Turn. 2) Build the left, right and back sides from it. 3) Use the four sides together as the background reference; this feeds the background reference for 05 video generation. Method B — build storyboard cut images: 1) create the 360° virtual set. 2) Place characters and props inside it. 3) Turn to the angle you want and pull the cut image; this goes straight into the 04 storyboard as a cut image."
         },
         {
           "type": "p",
@@ -3735,7 +3735,7 @@
         {
           "type": "ul",
           "items": [
-            "Tools: Claude, the XCONDA FLEXBOARD skill",
+            "Tools: Claude, the Xconda FLEXBOARD skill",
             "Input: the scenario and the reference images from 02",
             "Deliverable: a text storyboard (length, camera, action, dialogue and sound effects per cut) and the prompts for FLEXBOARD",
             "Check before moving on: does every cut state a start action and an end action?"
@@ -3752,7 +3752,7 @@
         {
           "type": "ul",
           "items": [
-            "Tools: XCONDA FLEXBOARD, XCONDA Blocking Board",
+            "Tools: Xconda FLEXBOARD, Xconda Blocking Board",
             "Input: the FLEXBOARD prompts from 03, and the cut images made in Turn at 02 (the hard-to-shoot cuts)",
             "Deliverable: a key image per cut (storyboard images) and a blocking puppet video",
             "Check before moving on: is each cut's key frame the composition you intended, and does the puppet video's movement match your intent?"
@@ -3765,7 +3765,7 @@
         {
           "type": "callout",
           "icon": "🎬",
-          "text": "XCONDA Blocking Board: showing character movement as video. Movement like \"enters through the left door, walks around the table and stops at the window\" invites the model to walk the wrong way when it is only written down, and scenes with several characters moving at once drift easily. Blocking Board produces a video of grey mannequins (puppets) moving inside the space; add that video to video generation and Seedance reads the movement from video rather than text. The division of labour: reference images handle faces and costumes, the puppet video handles paths and timing."
+          "text": "Xconda Blocking Board: showing character movement as video. Movement like \"enters through the left door, walks around the table and stops at the window\" invites the model to walk the wrong way when it is only written down, and scenes with several characters moving at once drift easily. Blocking Board produces a video of grey mannequins (puppets) moving inside the space; add that video to video generation and Seedance reads the movement from video rather than text. The division of labour: reference images handle faces and costumes, the puppet video handles paths and timing."
         },
         {
           "type": "p",
@@ -3787,20 +3787,20 @@
         {
           "type": "ul",
           "items": [
-            "Tools: Claude, the Seedance prompt skill, the prompt editor, XCONDA",
+            "Tools: Claude, the Seedance prompt skill, the prompt editor, Xconda",
             "Input: the FLEXBOARD prompts and text storyboard, reference images, the storyboard, the blocking puppet video from 04, and audio references if needed",
-            "Deliverable: a two-column prompt editor with Korean and English side by side, and the video generated in XCONDA",
+            "Deliverable: a two-column prompt editor with Korean and English side by side, and the video generated in Xconda",
             "How to revise: tell the editor in conversation what to fix, it updates the prompt, and you generate again. Repeat the loop until you are happy."
           ]
         },
         {
           "type": "p",
-          "text": "The Seedance prompt skill builds prompts for Seedance 2.5 from the key images. It organises them with a four-director system and a ten-block structure, and lets you revise with Korean and English side by side. Revise in Korean and the English is rewritten to match, so you never have to edit the English separately. The skill is being prepared for download from the XCONDA hub."
+          "text": "The Seedance prompt skill builds prompts for Seedance 2.5 from the key images. It organises them with a four-director system and a ten-block structure, and lets you revise with Korean and English side by side. Revise in Korean and the English is rewritten to match, so you never have to edit the English separately. The skill is being prepared for download from the Xconda hub."
         },
         {
           "type": "callout",
           "icon": "✅",
-          "text": "What goes into the XCONDA video generation screen: all four are required. ① Reference images (character sheets, background sheets, Turn sheets, props): they fix faces, costumes and spaces. ② The storyboard (the per-cut images made at 04): it fixes composition, movement and cut order. ③ The Seedance prompt (finished in the editor): it directs movement, timing and camera. ④ The blocking puppet video (made in Blocking Board at 04): it fixes the character's path and travel route."
+          "text": "What goes into the Xconda video generation screen: all four are required. ① Reference images (character sheets, background sheets, Turn sheets, props): they fix faces, costumes and spaces. ② The storyboard (the per-cut images made at 04): it fixes composition, movement and cut order. ③ The Seedance prompt (finished in the editor): it directs movement, timing and camera. ④ The blocking puppet video (made in Blocking Board at 04): it fixes the character's path and travel route."
         },
         {
           "type": "p",
@@ -3955,7 +3955,7 @@
             [
               "EP.02",
               "Building references",
-              "Character sheets, XCONDA Turn background sheets and cut images",
+              "Character sheets, Xconda Turn background sheets and cut images",
               "In preparation"
             ],
             [
@@ -4000,7 +4000,7 @@
         },
         {
           "type": "p",
-          "text": "XCONDA is running a Seedance 2.5 promotion for the FLEXBOARD launch."
+          "text": "Xconda is running a Seedance 2.5 promotion for the FLEXBOARD launch."
         },
         {
           "type": "ul",
@@ -4012,7 +4012,7 @@
         },
         {
           "type": "p",
-          "text": "👉 Go to XCONDA (https://www.xconda.ai/)"
+          "text": "👉 Go to Xconda (https://www.xconda.ai/)"
         },
         {
           "type": "p",
@@ -4232,7 +4232,7 @@
     },
     "qna/current-discount-events": {
       "title": "Are there any discounts running now?",
-      "summary": "There is no current Seedance promotion. The Seedance 2.5 promotion for the Flex Board launch ended at 11:00 on 6 November 2026 (KST). Welcome credits for new sign-ups are temporarily suspended. Credit packs bought in Korean won are 5–10% below list price. New promotions are announced in XCONDA News.\n\nDirect first, then generate.",
+      "summary": "There is no current Seedance promotion. The Seedance 2.5 promotion for the Flex Board launch ended at 11:00 on 6 November 2026 (KST). Welcome credits for new sign-ups are temporarily suspended. Credit packs bought in Korean won are 5–10% below list price. New promotions are announced in Xconda News.\n\nDirect first, then generate.",
       "blocks": [
         {
           "type": "h2",
@@ -4882,7 +4882,7 @@
     },
     "qna/what-is-xconda": {
       "title": "What is Xconda?",
-      "summary": "Xconda is an AI video and image production platform run by Cubeberry (xconda.ai). It gives you several generative models in one place plus production tools — Flex Board, Turn, Blocking Board and others — that carry a project from scenario to storyboard to generated video. The focus is not a single clip but work in which many shots hold the same characters in the same space. The top menu is divided into Studio (one film, step by step) and Image and Video (generate one item right away), with Community for example videos.",
+      "summary": "Xconda is an AI video and image production platform developed by Cubeberry (xconda.ai). It brings multiple generative AI models and production tools together in one place. Its differentiator is pre-production control: Flex Board builds shot-by-shot storyboards, Blocking Board rehearses actor and camera movement, and Turn locks a 360-degree set, so characters, space and composition stay consistent before video is generated. The top menu is divided into Studio (one film, step by step) and Image and Video (generate one item right away), with Community for example videos.",
       "blocks": [
         {
           "type": "h2",
@@ -4967,8 +4967,8 @@
       ]
     },
     "qna/xconda-vs-other-ai-video-tools": {
-      "title": "What makes XCONDA different from other AI video tools?",
-      "summary": "With conventional prompt-based AI video tools, maintaining consistency in character appearance, clothing, framing, and camera angles across multiple shots can be challenging.\n\nXCONDA addresses this challenge through specialized tools such as Flex Board (shot-by-shot storyboarding), Turn (virtual sets), and Blocking Board (character positioning and movement). These tools allow creators to establish character appearance, spatial layout, framing, and movement before generating video.\n\nXCONDA's key differentiator is its distinctive production workflow, which brings professional film and television production methods into AI video creation, giving creators greater control and consistency throughout the production process.",
+      "title": "What makes Xconda different from other AI video tools?",
+      "summary": "Xconda is an AI video and image production platform developed by Cubeberry. With conventional prompt-based AI video tools, keeping a character's face, wardrobe, framing and camera angle consistent across multiple shots is difficult. Xconda's differentiator is pre-production control: Flex Board builds shot-by-shot storyboards, Blocking Board rehearses actor and camera movement, and Turn locks a 360-degree set before generation. Creators can fix the shots that need work first, then generate video with greater control and consistency.",
       "blocks": [
         {
           "type": "h2",
@@ -5046,11 +5046,11 @@
     },
     "notice/welcome-credit-pause": {
       "title": "Welcome credits for new sign-ups are temporarily suspended",
-      "summary": "Following a surge in abnormal bulk sign-ups, XCONDA has temporarily suspended new welcome credits. Credits are being recovered and the affected accounts blocked. Existing members who signed up normally are not affected.",
+      "summary": "Following a surge in abnormal bulk sign-ups, Xconda has temporarily suspended new welcome credits. Credits are being recovered and the affected accounts blocked. Existing members who signed up normally are not affected.",
       "blocks": [
         {
           "type": "p",
-          "text": "Following a surge in abnormal bulk sign-ups, XCONDA has temporarily suspended new welcome credits. Credits are being recovered and the affected accounts blocked."
+          "text": "Following a surge in abnormal bulk sign-ups, Xconda has temporarily suspended new welcome credits. Credits are being recovered and the affected accounts blocked."
         },
         {
           "type": "callout",
@@ -5063,7 +5063,7 @@
         },
         {
           "type": "p",
-          "text": "Go to XCONDA: https://www.xconda.ai/"
+          "text": "Go to Xconda: https://www.xconda.ai/"
         },
         {
           "type": "h3",
@@ -5084,7 +5084,7 @@
         },
         {
           "type": "p",
-          "text": "Go to XCONDA: https://www.xconda.ai/"
+          "text": "Go to Xconda: https://www.xconda.ai/"
         }
       ]
     }

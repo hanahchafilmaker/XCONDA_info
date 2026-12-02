@@ -29,16 +29,17 @@
  * ========================================================================== */
 
 import { OFFICIAL_SOCIAL_URLS } from "./socialAccounts.js";
+import { normalizeBrandText } from "./brand.js";
 
 /** 사이트 이름 (페이지 제목 접미사 · og:site_name) */
-export const SITE_NAME = "XCONDA허브";
+export const SITE_NAME = "Xconda허브";
 
 /**
  * 언어 코드 → 사이트 이름(og:site_name · WebSite 명찰).
- * 영어 페이지는 "XCONDA Hub"를 씁니다(2026-11-19 점검 A3).
+ * 영어 페이지는 "Xconda Hub"를 씁니다(2026-11-19 점검 A3).
  */
 export function siteNameFor(lang) {
-  return String(lang ?? "").slice(0, 2) === "en" ? "XCONDA Hub" : SITE_NAME;
+  return String(lang ?? "").slice(0, 2) === "en" ? "Xconda Hub" : SITE_NAME;
 }
 
 /**
@@ -140,7 +141,7 @@ export function relatedArticles(current, pool, { limit = 4, minScore = 4, skipTy
 
 /**
  * 노션 글이 아니지만 검색에 노출할 정적 페이지(저장소 루트의 html 파일).
- *  - `user-guide.html`: XCONDA 스튜디오 19개 툴 완전 가이드 — 공개용이라 색인 대상입니다.
+ *  - `user-guide.html`: Xconda 스튜디오 19개 툴 완전 가이드 — 공개용이라 색인 대상입니다.
  *  - `admin-guide.html`: 노션 운영 매뉴얼 — 내부용이라 색인하지 않습니다(noindex). 그래서 여기 없습니다.
  * 사이트맵 lastmod 는 넣지 않습니다: 파일 수정 시각은 체크아웃마다 달라져 빌드가 흔들립니다.
  */
@@ -213,20 +214,20 @@ export function localizedOgImageUrl(manifest, code, path = "", siteUrl = DEFAULT
  */
 export const SITE_META = {
   ko: {
-    title: "XCONDA허브 — 공지사항 · 뉴스 · 툴 사용법 · 블로그 · Q&A",
-    description: "XCONDA허브에서 공지사항, 타 SNS 뉴스, 툴 사용법, 블로그, Q&A를 한곳에 확인하세요.",
+    title: "Xconda허브 — 공지사항 · 뉴스 · 툴 사용법 · 블로그 · Q&A",
+    description: "Xconda허브에서 공지사항, 타 SNS 뉴스, 툴 사용법, 블로그, Q&A를 한곳에 확인하세요.",
   },
   en: {
-    title: "XCONDA Hub — Notices, News, Tool Guides, Blog & Q&A",
-    description: "XCONDA Hub gathers notices, social news, tool guides, blog posts and Q&A in one place.",
+    title: "Xconda Hub — Notices, News, Tool Guides, Blog & Q&A",
+    description: "Xconda Hub gathers notices, social news, tool guides, blog posts and Q&A in one place.",
   },
   ja: {
-    title: "XCONDAハブ — お知らせ · ニュース · ツール使い方 · ブログ · Q&A",
-    description: "XCONDAの通知、SNSニュース、ツールガイド、ブログ、Q&Aを1ページで確認できます。",
+    title: "Xcondaハブ — お知らせ · ニュース · ツール使い方 · ブログ · Q&A",
+    description: "Xcondaの通知、SNSニュース、ツールガイド、ブログ、Q&Aを1ページで確認できます。",
   },
   "zh-CN": {
-    title: "XCONDA中心 — 公告 · 新闻 · 工具使用指南 · 博客 · Q&A",
-    description: "在 XCONDA 中心一站式查看公告、社媒新闻、工具使用指南、博客与 Q&A。",
+    title: "Xconda中心 — 公告 · 新闻 · 工具使用指南 · 博客 · Q&A",
+    description: "在 Xconda 中心一站式查看公告、社媒新闻、工具使用指南、博客与 Q&A。",
   },
 };
 
@@ -384,34 +385,34 @@ export const SECTION_PAGES = [
     anchor: "news",
     types: ["news", "blog"],
     heading: "뉴스 · 블로그",
-    title: "뉴스 · 블로그 | XCONDA허브",
+    title: "뉴스 · 블로그 | Xconda허브",
     description:
-      "XCONDA(엑스콘다)의 새 AI 모델 소식, 영상 제작 워크플로우, 컷 연결·캐릭터 일관성 같은 제작 심화 글을 모았습니다.",
+      "Xconda(엑스콘다)의 새 AI 모델 소식, 영상 제작 워크플로우, 컷 연결·캐릭터 일관성 같은 제작 심화 글을 모았습니다.",
   },
   {
     prefix: "notice",
     anchor: "notices",
     types: ["notice"],
     heading: "공지사항",
-    title: "공지사항 | XCONDA허브",
-    description: "XCONDA(엑스콘다)의 서비스 변경, 점검, 요금·정책 업데이트와 프로모션 소식을 모았습니다.",
+    title: "공지사항 | Xconda허브",
+    description: "Xconda(엑스콘다)의 서비스 변경, 점검, 요금·정책 업데이트와 프로모션 소식을 모았습니다.",
   },
   {
     prefix: "qna",
     anchor: "faq",
     types: ["faq"],
     heading: "Q&A",
-    title: "Q&A | XCONDA허브",
+    title: "Q&A | Xconda허브",
     description:
-      "XCONDA(엑스콘다) 사용 중 자주 묻는 질문과 답변 — 요금·크레딧·환불, FLEXBOARD·Turn·블로킹 보드 사용법, 저작권·개인정보까지 정리했습니다.",
+      "Xconda(엑스콘다) 사용 중 자주 묻는 질문과 답변 — 요금·크레딧·환불, FLEXBOARD·Turn·블로킹 보드 사용법, 저작권·개인정보까지 정리했습니다.",
   },
   {
     prefix: "guide",
     anchor: "guides",
     types: ["guide"],
     heading: "툴 사용법",
-    title: "툴 사용법 | XCONDA허브",
-    description: "XCONDA(엑스콘다)의 FLEXBOARD·Turn·블로킹 보드를 실제 화면 순서대로 따라 하는 사용 가이드입니다.",
+    title: "툴 사용법 | Xconda허브",
+    description: "Xconda(엑스콘다)의 FLEXBOARD·Turn·블로킹 보드를 실제 화면 순서대로 따라 하는 사용 가이드입니다.",
   },
 ];
 
@@ -665,7 +666,7 @@ export function absoluteUrl(siteUrl, relativePath = "") {
  * 본문 요약을 검색 설명용 길이로 자릅니다. 단어 경계에서 끊고 말줄임표(…)를 붙입니다.
  */
 export function summarize(raw, max = SUMMARY_MAX) {
-  const s = String(raw ?? "").replace(/\s+/g, " ").trim();
+  const s = normalizeBrandText(String(raw ?? "").replace(/\s+/g, " ").trim());
   if (s.length <= max) return s;
   const cut = s.slice(0, max);
   const space = cut.lastIndexOf(" ");
@@ -697,8 +698,10 @@ export function seoEligibility(row, type) {
 /** 행에서 SEO 관련 값만 꺼냅니다. (없는 값은 빈 문자열) */
 export function seoFieldsOf(row) {
   return {
-    seoTitle: textOf(pickProp(row, SEO_TITLE_KEYS)),
-    seoDescription: textOf(pickProp(row, SEO_DESCRIPTION_KEYS)),
+    // SEO 문구는 화면·메타·구조화 데이터에 그대로 나가므로 표기를 한 번 맞춥니다.
+    // OG 이미지는 파일 주소이므로 건드리지 않습니다.
+    seoTitle: normalizeBrandText(textOf(pickProp(row, SEO_TITLE_KEYS))),
+    seoDescription: normalizeBrandText(textOf(pickProp(row, SEO_DESCRIPTION_KEYS))),
     ogImage: fileUrlOf(pickProp(row, OG_IMAGE_KEYS)),
   };
 }
@@ -710,9 +713,9 @@ export function seoFieldsOf(row) {
  * @param {{ defaultImageUrl?: string }} [options] 기본 공유 이미지 주소(절대)
  */
 export function resolveArticleMeta(entry, { defaultImageUrl = "" } = {}) {
-  const pageTitle = textOf(entry.seoTitle) || textOf(entry.title) || SITE_NAME;
+  const pageTitle = normalizeBrandText(textOf(entry.seoTitle)) || normalizeBrandText(textOf(entry.title)) || SITE_NAME;
   const description =
-    textOf(entry.seoDescription) || summarize(entry.summary) || SITE_META.ko.description;
+    normalizeBrandText(textOf(entry.seoDescription)) || summarize(entry.summary) || SITE_META.ko.description;
   const image = textOf(entry.ogImage) || textOf(entry.cover) || defaultImageUrl;
   const published = /^\d{4}-\d{2}-\d{2}/.test(textOf(entry.date)) ? textOf(entry.date).slice(0, 10) : "";
   return {
@@ -938,7 +941,7 @@ export const SUPPORT_EMAIL = SUPPORT_EMAIL_KR;
  * 전 페이지 공통 명찰: 운영사(Organization) + 공인 리셀러(Organization) + 이 사이트(WebSite)
  *
  * 두 법인의 역할은 사이트 푸터와 같게 적습니다.
- *   - 주식회사 큐브베리(한국) = XCONDA 개발·운영사 → 허브·제품의 publisher, 문의처
+ *   - 주식회사 큐브베리(한국) = Xconda 개발·운영사 → 허브·제품의 publisher, 문의처
  *   - Cubeberry Co., Ltd(Delaware) = Stripe 결제를 자기 명의로 판매·청구하는 공인 리셀러
  * 회사 번호(@id)는 cuberry.kr 것을 유지합니다 — cuberry.kr · www 와 같은 값이어야 한 회사로 묶입니다.
  */
@@ -952,7 +955,7 @@ export function siteJsonLd(siteUrl = DEFAULT_SITE_URL, lang = "ko") {
       name: "Cubeberry",
       alternateName: "큐브베리",
       legalName: "주식회사 큐브베리",
-      description: "Developer and operator of XCONDA, the AI storyboard and video production platform.",
+      description: "Xconda is an AI video and image production platform developed by Cubeberry.",
       url: "https://www.cuberry.kr/",
       logo: "https://www.cuberry.kr/images/logo-512.png",
       foundingDate: "2023-08",
@@ -964,8 +967,8 @@ export function siteJsonLd(siteUrl = DEFAULT_SITE_URL, lang = "ko") {
         email: supportEmailFor(lang),
         availableLanguage: ["ko", "en", "ja", "zh"],
       },
-      // 회사(큐브베리)와 제품(XCONDA)을 분리해 선언합니다. 이게 없으면 AI 는
-      // "XCONDA" 라는 이름을 회사 별칭으로만 보고, 제품 엔터티로 인식하지 못합니다.
+      // 회사(큐브베리)와 제품(Xconda)을 분리해 선언합니다. 이게 없으면 AI 는
+      // "Xconda" 라는 이름을 회사 별칭으로만 보고, 제품 엔터티로 인식하지 못합니다.
       brand: { "@type": "Brand", name: BRAND_NAME, alternateName: ["엑스콘다"] },
       sameAs: [WWW_URL, site.replace(/\/$/, ""), ...OFFICIAL_SAME_AS],
     },
@@ -974,7 +977,7 @@ export function siteJsonLd(siteUrl = DEFAULT_SITE_URL, lang = "ko") {
       "@id": RESELLER_ID,
       name: "Cubeberry Co., Ltd",
       description:
-        "Authorized reseller of XCONDA. Sells and bills XCONDA purchases paid through Stripe under its own name; payments and contracts: info@cubeberry.ai. XCONDA is developed and operated by Cubeberry Co., Ltd. (Korea).",
+        "Authorized reseller of Xconda. Sells and bills Xconda purchases paid through Stripe under its own name; payments and contracts: info@cubeberry.ai. Xconda is developed and operated by Cubeberry Co., Ltd. (Korea).",
       email: SUPPORT_EMAIL_US,
       address: { "@type": "PostalAddress", addressRegion: "DE", addressCountry: "US" },
     },
@@ -1023,15 +1026,15 @@ export function appJsonLd() {
 
 /**
  * 목록형 페이지 명찰 (홈·섹션 인덱스). `ItemList` 로 "이 페이지에 어떤 글이 있는지"를
- * 기계가 순서대로 읽게 합니다 — AI 가 "XCONDA 허브에 무슨 자료가 있나"를 한 번에 파악합니다.
+ * 기계가 순서대로 읽게 합니다 — AI 가 "Xconda 허브에 무슨 자료가 있나"를 한 번에 파악합니다.
  */
 export function listJsonLd({ url, name, description, items = [], siteUrl = DEFAULT_SITE_URL }) {
   return {
     "@type": "CollectionPage",
     "@id": `${url}#collection`,
     url,
-    name: textOf(name),
-    description: textOf(description),
+    name: normalizeBrandText(textOf(name)),
+    description: normalizeBrandText(textOf(description)),
     inLanguage: "ko-KR",
     isPartOf: { "@id": `${absoluteUrl(siteUrl, "")}#website` },
     publisher: { "@id": ORG_ID },
@@ -1042,7 +1045,7 @@ export function listJsonLd({ url, name, description, items = [], siteUrl = DEFAU
         "@type": "ListItem",
         position: i + 1,
         url: item.url,
-        name: textOf(item.name),
+        name: normalizeBrandText(textOf(item.name)),
       })),
     },
   };
@@ -1064,8 +1067,11 @@ export function articleJsonLd({ type, url, headline, description, image, date, d
       mainEntity: [
         {
           "@type": "Question",
-          name: textOf(headline),
-          acceptedAnswer: { "@type": "Answer", text: textOf(answerText) || textOf(description) },
+          name: normalizeBrandText(textOf(headline)),
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: normalizeBrandText(textOf(answerText)) || normalizeBrandText(textOf(description)),
+          },
         },
       ],
     };
@@ -1074,8 +1080,8 @@ export function articleJsonLd({ type, url, headline, description, image, date, d
     "@type": type === "blog" ? "BlogPosting" : type === "news" ? "NewsArticle" : "Article",
     "@id": `${url}#article`,
     ...base,
-    headline: textOf(headline),
-    description: textOf(description),
+    headline: normalizeBrandText(textOf(headline)),
+    description: normalizeBrandText(textOf(description)),
     mainEntityOfPage: { "@type": "WebPage", "@id": url },
     // 사이트(@graph)와 글을 같은 개체 묶음으로 연결 — 다른 스크립트에 있어도 @id 로 이어집니다.
     isPartOf: { "@id": `${absoluteUrl(siteUrl, "")}#website` },
@@ -1084,7 +1090,7 @@ export function articleJsonLd({ type, url, headline, description, image, date, d
   if (/^\d{4}-\d{2}-\d{2}/.test(textOf(date))) article.datePublished = textOf(date).slice(0, 10);
   // 최신성 신호 — 없으면 AI 가 "이 글이 언제 고쳐졌는지" 판단하지 못합니다.
   if (/^\d{4}-\d{2}-\d{2}/.test(textOf(dateModified))) article.dateModified = textOf(dateModified).slice(0, 10);
-  article.author = textOf(author) ? { "@type": "Person", name: textOf(author) } : { "@id": ORG_ID };
+  article.author = textOf(author) ? { "@type": "Person", name: normalizeBrandText(textOf(author)) } : { "@id": ORG_ID };
   return article;
 }
 
@@ -1113,10 +1119,10 @@ export function howToJsonLd({ url, name, description, image, date, author, steps
       ...(s.text ? { text: s.text } : {}),
     })),
   };
-  if (textOf(description)) howTo.description = textOf(description);
+  if (textOf(description)) howTo.description = normalizeBrandText(textOf(description));
   if (textOf(image)) howTo.image = textOf(image);
   if (/^\d{4}-\d{2}-\d{2}/.test(textOf(date))) howTo.datePublished = textOf(date).slice(0, 10);
-  if (textOf(author)) howTo.author = { "@type": "Person", name: textOf(author) };
+  if (textOf(author)) howTo.author = { "@type": "Person", name: normalizeBrandText(textOf(author)) };
   return howTo;
 }
 

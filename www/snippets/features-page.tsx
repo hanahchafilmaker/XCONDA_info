@@ -48,7 +48,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const path = `${featureData.basePath}/${page.slug}/`;
 
   return {
-    // 사이트 공통 title template(`%s | XCONDA`)을 쓴다면 여기서 접미사를 붙이지 마세요.
+    // 사이트 공통 title template(`%s | Xconda`)을 쓴다면 여기서 접미사를 붙이지 마세요.
     title: copy.title,
     description: copy.description,
     alternates: {
@@ -57,7 +57,7 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
     },
     openGraph: {
       type: "website",
-      siteName: "XCONDA",
+      siteName: "Xconda",
       locale: lang === "ko" ? "ko_KR" : "en_US",
       title: copy.title,
       description: copy.description,
@@ -86,7 +86,7 @@ export default async function FeaturePage({ params }: Params) {
       <JsonLd data={faqPageJsonLd({ faq: copy.faq, url })} />
       <JsonLd
         data={breadcrumbJsonLd([
-          { name: "XCONDA", url: `${SITE}${lang === "ko" ? "/ko" : ""}/` },
+          { name: "Xconda", url: `${SITE}${lang === "ko" ? "/ko" : ""}/` },
           { name: lang === "ko" ? "기능" : "Features", url: `${SITE}${lang === "ko" ? "/ko" : ""}/${featureData.basePath}/` },
           { name: page.name, url },
         ])}

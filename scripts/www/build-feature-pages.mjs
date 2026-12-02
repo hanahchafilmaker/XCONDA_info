@@ -69,8 +69,8 @@ const LABELS = {
     faq: "자주 묻는 질문",
     more: "다른 기능 보기",
     hub: "허브에서 제작 방법 보기",
-    allFeatures: "XCONDA 기능 전체",
-    listIntro: "XCONDA의 제작 도구를 기능별로 정리했습니다. 각 페이지에서 쓰임새와 자주 묻는 질문을 확인하세요.",
+    allFeatures: "Xconda 기능 전체",
+    listIntro: "Xconda의 제작 도구를 기능별로 정리했습니다. 각 페이지에서 쓰임새와 자주 묻는 질문을 확인하세요.",
   },
   en: {
     features: "Features",
@@ -79,8 +79,8 @@ const LABELS = {
     faq: "FAQ",
     more: "Other features",
     hub: "Read the workflow on the hub",
-    allFeatures: "All XCONDA features",
-    listIntro: "Every XCONDA production tool, one page each — what it does and the questions people ask before using it.",
+    allFeatures: "All Xconda features",
+    listIntro: "Every Xconda production tool, one page each — what it does and the questions people ask before using it.",
   },
 };
 
@@ -120,7 +120,7 @@ function pageHtml({ lang, title, description, url, alt, body, extraHead = "" }) 
     <link rel="canonical" href="${escapeHtml(url)}" />
     ${alt.map((a) => `<link rel="alternate" hreflang="${a.hreflang}" href="${escapeHtml(a.href)}" />`).join("\n    ")}
     <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="XCONDA" />
+    <meta property="og:site_name" content="Xconda" />
     <meta property="og:locale" content="${lang === "ko" ? "ko_KR" : "en_US"}" />
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
@@ -134,7 +134,7 @@ function pageHtml({ lang, title, description, url, alt, body, extraHead = "" }) 
 ${body}
 <footer>
       <a href="${escapeHtml(urlFor(lang, base))}">${escapeHtml(LABELS[lang].allFeatures)}</a> · 
-      <a href="https://hub.xconda.ai/${lang === "ko" ? "" : "en/"}">XCONDA Hub</a> · 
+      <a href="https://hub.xconda.ai/${lang === "ko" ? "" : "en/"}">Xconda Hub</a> ·
       <a href="${escapeHtml(urlFor(lang, "pricing"))}">Pricing</a>
 </footer>
 </main>
@@ -147,10 +147,10 @@ ${body}
 function ogSvg({ lang, name, copy, slug }) {
   const title = escapeHtml(name);
   const sub = escapeHtml((copy.intro ?? "").slice(0, 96));
-  const kicker = lang === "ko" ? "XCONDA 기능" : "XCONDA feature";
+  const kicker = lang === "ko" ? "Xconda 기능" : "Xconda feature";
   return `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="${title}">
   <rect width="1200" height="630" fill="#0b0b0b"/>
-  <text x="72" y="96" fill="#facc15" font-family="Pretendard, Arial, sans-serif" font-size="30" font-weight="700">XCONDA</text>
+  <text x="72" y="96" fill="#facc15" font-family="Pretendard, Arial, sans-serif" font-size="30" font-weight="700">Xconda</text>
   <text x="220" y="96" fill="#a1a1aa" font-family="Pretendard, Arial, sans-serif" font-size="30">· ${kicker}</text>
   <text x="72" y="270" fill="#ffffff" font-family="Pretendard, Arial, sans-serif" font-size="76" font-weight="800">${title}</text>
   <text x="72" y="350" fill="#a1a1aa" font-family="Pretendard, Arial, sans-serif" font-size="32">${sub}</text>
@@ -232,7 +232,7 @@ for (const page of pages) {
       "@context": "https://schema.org",
       "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "XCONDA", item: urlFor(lang, "") },
+        { "@type": "ListItem", position: 1, name: "Xconda", item: urlFor(lang, "") },
         { "@type": "ListItem", position: 2, name: LABELS[lang].features, item: urlFor(lang, base) },
         { "@type": "ListItem", position: 3, name: page.name, item: url },
       ],
@@ -266,11 +266,11 @@ if (process.env.WWW_NO_PNG === "1") {
 
 /* 목록 페이지 공유 카드(SVG 폴백) — 파이썬/Pillow 가 없으면 이 파일을 씁니다 */
 for (const lang of ["ko", "en"]) {
-  const title = lang === "ko" ? "XCONDA 기능" : "XCONDA features";
+  const title = lang === "ko" ? "Xconda 기능" : "Xconda features";
   const sub = lang === "ko" ? "AI 스토리보드부터 영상 생성까지, 제작 도구 20가지" : "20 production tools, from AI storyboards to video";
   const card = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="${escapeHtml(title)}">
   <rect width="1200" height="630" fill="#0b0b0b"/>
-  <text x="72" y="96" fill="#facc15" font-family="Pretendard, Arial, sans-serif" font-size="30" font-weight="700">XCONDA</text>
+  <text x="72" y="96" fill="#facc15" font-family="Pretendard, Arial, sans-serif" font-size="30" font-weight="700">Xconda</text>
   <text x="220" y="96" fill="#a1a1aa" font-family="Pretendard, Arial, sans-serif" font-size="30">· FEATURES</text>
   <text x="72" y="270" fill="#ffffff" font-family="Pretendard, Arial, sans-serif" font-size="76" font-weight="800">${escapeHtml(title)}</text>
   <text x="72" y="350" fill="#a1a1aa" font-family="Pretendard, Arial, sans-serif" font-size="32">${escapeHtml(sub)}</text>
@@ -298,11 +298,11 @@ for (const lang of ["ko", "en"]) {
     `${lang === "ko" ? "ko/" : ""}${base}/index.html`,
     pageHtml({
       lang,
-      title: lang === "ko" ? "XCONDA 기능 — 제작 도구 20가지" : "XCONDA features — 20 production tools",
+      title: lang === "ko" ? "Xconda 기능 — 제작 도구 20가지" : "Xconda features — 20 production tools",
       description:
         lang === "ko"
-          ? "스토리보드(FLEXBOARD), 블로킹 보드, 360 Turn Studio, 이미지·영상 생성까지 XCONDA 제작 도구 20가지를 한눈에."
-          : "FLEXBOARD storyboards, Blocking Board, 360 Turn Studio, image and video generation — all 20 XCONDA production tools.",
+          ? "스토리보드(FLEXBOARD), 블로킹 보드, 360 Turn Studio, 이미지·영상 생성까지 Xconda 제작 도구 20가지를 한눈에."
+          : "FLEXBOARD storyboards, Blocking Board, 360 Turn Studio, image and video generation — all 20 Xconda production tools.",
       url,
       alt: alternates(`${base}/`),
       body,

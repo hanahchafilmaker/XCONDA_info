@@ -1,6 +1,6 @@
-# XCONDA허브 (XCONDA_info)
+# Xconda허브 (XCONDA_info)
 
-XCONDA(엑스콘다)의 **공지 · 뉴스 · 툴 사용법 · 블로그 · Q&A** 를 한곳에 모은 정적 사이트입니다.
+Xconda(엑스콘다)의 **공지 · 뉴스 · 툴 사용법 · 블로그 · Q&A** 를 한곳에 모은 정적 사이트입니다.
 운영: https://hub.xconda.ai/ · 한국어 원문 + `/en/` · `/ja/` · `/zh/` 번역 주소
 
 ## 10초 요약
@@ -27,7 +27,7 @@ npm run build        # dist/dev.html → index.html + 글별 페이지 · sitema
 
 ## UI 컴포넌트 · 접근성 검사
 
-- `src/components/ui/`: shadcn/ui에서 가져와 기존 XCONDA 테마에 맞춘 Button · Dialog · Command · Sonner 래퍼. 원본 MIT 고지는 같은 폴더의 `LICENSE.shadcn.md`에 있습니다.
+- `src/components/ui/`: shadcn/ui에서 가져와 기존 Xconda 테마에 맞춘 Button · Dialog · Command · Sonner 래퍼. 원본 MIT 고지는 같은 폴더의 `LICENSE.shadcn.md`에 있습니다.
 - 통합검색은 cmdk로 키보드 탐색을 제공하며, 콘텐츠 검색·정렬은 `SearchOverlay.tsx`에서 처리합니다. React/Vite 앱이므로 Next.js나 서버는 필요하지 않습니다.
 - 새 UI를 추가할 때 `components.json`의 경로를 사용하되, CLI의 `--overwrite`로 기존 커스텀 스타일을 덮어쓰지 마세요.
 - PR에서 `.github/workflows/ui-checks.yml`이 UI 상호작용·axe-core 검사를 실행합니다. 상세 범위와 제한은 [UI 개선 검증 기록](./reports/ui-ux-2026-11-15.md)을 참고하세요.

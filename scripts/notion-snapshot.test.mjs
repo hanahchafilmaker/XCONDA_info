@@ -147,7 +147,7 @@ const reportWith = (overrides = {}) => ({
   viewCount: 1,
   columns: ["Title(title)", "Type(select)", "Published(checkbox)"],
   included: [
-    { title: "서버 점검 안내", type: "notice", rawType: "공지", source: "type", reason: "Type '공지'", category: "점검", cover: "page_cover", author: "XCONDA 팀" },
+    { title: "서버 점검 안내", type: "notice", rawType: "공지", source: "type", reason: "Type '공지'", category: "점검", cover: "page_cover", author: "Xconda 팀" },
     { title: "X 바이럴 영상 모음", type: "news", rawType: "뉴스", source: "type", reason: "Type '뉴스'", category: "X", cover: "body_image", author: "" },
   ],
   excluded: [],

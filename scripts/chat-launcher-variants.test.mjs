@@ -5,7 +5,7 @@
  *   사이트 배경 #f4f3f0  vs  기존 버튼 white/90 → #fefefe (채널 차이 14)
  *
  * 지켜야 할 계약(기존 UI 테스트가 고정):
- *   · label "XCONDA AI에 물어보기" / hint "도구 추천 · 제작 순서 · Q&A" 가 DOM 에 있어야 함
+ *   · label "Xconda AI에 물어보기" / hint "도구 추천 · 제작 순서 · Q&A" 가 DOM 에 있어야 함
  *     → 아이콘 전용(2번)도 sr-only 로 남깁니다. 안 그러면 chat.spec.ts:34,404 가 깨집니다.
  *   · 16px 모서리 여백 (chat.spec.ts:430-431)
  *   · data-testid="chat-open", aria-expanded, aria-controls

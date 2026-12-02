@@ -1,5 +1,5 @@
 /**
- * XCONDA허브 · Q&A 도우미 Claude LLM 프록시 (Cloudflare Worker)
+ * Xconda허브 · Q&A 도우미 Claude LLM 프록시 (Cloudflare Worker)
  * ---------------------------------------------------------------
  * 정적 사이트(hub.xconda.ai)에 API 키를 노출하지 않고 Claude API를 연결합니다.
  * 브라우저가 BM25로 고른 허브 문서만 근거로 Claude가 답합니다.
@@ -320,7 +320,7 @@ export function buildMessages(question, docs, lang = "ko", history = []) {
     : "5. 질문에 대한 답이 [참고 문서]에 없으면 추측하지 말고, 허브 문서에서 확인되지 않으니 글로벌 고객센터 이메일(product@cubeberry.ai)로 문의해 달라고 짧게 안내하세요.";
 
   const system = [
-    "당신은 XCONDA(엑스콘다) 공식 허브(hub.xconda.ai)의 AI 가이드입니다.",
+    "당신은 Xconda(엑스콘다) 공식 허브(hub.xconda.ai)의 AI 가이드입니다.",
     "반드시 아래 규칙을 지키세요:",
     "1. 오직 제공된 [참고 문서]와 [이전 대화]에 적힌 사실만 근거로 답하세요. 문서에 없는 기능·가격·일정·정책을 절대 추측하거나 지어내지 마세요.",
     contactRule,

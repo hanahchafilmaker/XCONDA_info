@@ -200,7 +200,7 @@ function addNav(doc, lang, slug) {
   const brand = doc.createElement("a");
   brand.className = "xconda-manual-brand";
   brand.href = "../../../../#guides";
-  brand.textContent = "XCONDA HUB";
+  brand.textContent = "Xconda HUB";
   const home = doc.createElement("a");
   home.href = "../../../../#guides";
   home.textContent = "Back to the hub";
@@ -312,7 +312,7 @@ function sanitize(doc, lang, docMeta) {
   cleanStyles(doc);
   if (!doc.body) throw new Error("원본에 body가 없습니다.");
   doc.documentElement.lang = lang.html;
-  if (!String(doc.title ?? "").trim()) doc.title = `${docMeta.name} | XCONDA HUB`;
+  if (!String(doc.title ?? "").trim()) doc.title = `${docMeta.name} | Xconda HUB`;
   doc.body.setAttribute("data-current-guide-slug", docMeta.slug);
   doc.body.setAttribute("data-current-guide-lang", lang.code);
   doc.body.setAttribute("data-current-guide-updated", CATALOG.updated);
@@ -327,7 +327,7 @@ function createIndex(lang) {
   const dom = new JSDOM('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body></body></html>');
   const { document: doc } = dom.window;
   doc.documentElement.lang = lang.html;
-  doc.title = `${lang.title} | XCONDA HUB`;
+  doc.title = `${lang.title} | Xconda HUB`;
   setPolicy(doc);
   addStylesheet(doc, "../navigation.css");
   addStylesheet(doc, "../index.css");
@@ -338,7 +338,7 @@ function createIndex(lang) {
   const header = doc.createElement("header");
   const eyebrow = doc.createElement("p");
   eyebrow.className = "eyebrow";
-  eyebrow.textContent = `XCONDA / CURRENT GUIDE LIBRARY · ${UPDATED}`;
+  eyebrow.textContent = `Xconda / CURRENT GUIDE LIBRARY · ${UPDATED}`;
   const h1 = doc.createElement("h1");
   h1.textContent = lang.title;
   const intro = doc.createElement("p");
@@ -389,7 +389,7 @@ function createIndex(lang) {
 function createRootIndex() {
   const dom = new JSDOM('<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body></body></html>');
   const { document: doc } = dom.window;
-  doc.title = `${UPDATED} Current guides | XCONDA HUB`;
+  doc.title = `${UPDATED} Current guides | Xconda HUB`;
   setPolicy(doc);
   addStylesheet(doc, "navigation.css");
   addStylesheet(doc, "index.css");

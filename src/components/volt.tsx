@@ -139,7 +139,7 @@ const LOGO_WHITE = "M18.75 0H26.25L7.75 32H0.25Z";
 const LOGO_GAP = 4.8;
 
 /**
- * XCONDA 공식 마크 — 옐로(＼) 획과 화이트(／) 획이 교차하며 X 를 만듭니다.
+ * Xconda 공식 마크 — 옐로(＼) 획과 화이트(／) 획이 교차하며 X 를 만듭니다.
  * 화이트 획은 마스크로 잘라내 배경색과 무관하게 틈이 보입니다.
  * 에셋 원본: assets/img/logo/xconda-mark.svg (단일 파일 빌드를 위해 인라인으로도 유지)
  */
@@ -186,7 +186,7 @@ const AI_AVATAR_SIZES = {
 } as const;
 
 /**
- * 공식 XCONDA X 로고 애니메이션 — 챗봇 시안("XCONDA AI 가이드 챗봇 시안 (2).html")에
+ * 공식 Xconda X 로고 애니메이션 — 챗봇 시안("Xconda AI 가이드 챗봇 시안 (2).html")에
  * 쓰인 것과 동일한 파일입니다 (3초 · 160×160 · 블랙 배경 · 페이드 인/아웃, 18KB).
  * 아바타 타일(`.xconda-ai-badge`, #0b0b0b)에 object-fit: cover 로 꽉 채워 씁니다.
  */
@@ -207,7 +207,7 @@ function usePrefersReducedMotion(): boolean {
 }
 
 /**
- * XCONDA AI 화자 마크 — 공식 XCONDA X 로고(애니메이션 WebM)가 직접 대화하는 아바타 배지.
+ * Xconda AI 화자 마크 — 공식 Xconda X 로고(애니메이션 WebM)가 직접 대화하는 아바타 배지.
  * (헤더·푸터 워드마크 검증 `[data-brand-logo]` 와 분리되어 장식용 화자 아이콘으로만 쓰입니다)
  *
  * 영상은 장식용이라 `aria-hidden` 이고, `prefers-reduced-motion: reduce` 이거나

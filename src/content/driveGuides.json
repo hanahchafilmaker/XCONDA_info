@@ -265,7 +265,7 @@
     {
       "no": "23",
       "slug": "website-manual",
-      "name": "XCONDA Website User Manual",
+      "name": "Xconda Website User Manual",
       "group": "assets",
       "files": {
         "ko": "1W2fI2L1nyfwxEBIz_feCQmkgk08M7KL4",
@@ -289,7 +289,7 @@
     {
       "no": "25",
       "slug": "workspace",
-      "name": "XCONDA Workspace Guide",
+      "name": "Xconda Workspace Guide",
       "group": "assets",
       "files": {
         "ko": "1hkTXop3JF6GhZ1KDAQPOB-so5fBHGkYR",
@@ -602,7 +602,7 @@
     },
     {
       "no": "25",
-      "name": "XCONDA Workspace Guide",
+      "name": "Xconda Workspace Guide",
       "files": {
         "ko": "1AOsJQMoAn2qDajQWZGPbjktC8_5ApA_x",
         "en": "1aVTiAyjIb_KdJ1f7l6dfud0n-bqLXB95"

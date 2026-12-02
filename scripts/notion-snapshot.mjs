@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* =============================================================================
- * XCONDA허브 · 공개 Notion 스냅샷 생성기
+ * Xconda허브 · 공개 Notion 스냅샷 생성기
  * -----------------------------------------------------------------------------
  * 웹에 게시(Publish)된 Notion 페이지/데이터베이스를 서버(깃허브 액션)에서 읽어
  * 사이트와 같은 도메인에 놓이는 `notion-content.json` 으로 저장합니다.
@@ -21,6 +21,12 @@
 
 import { SECTION_LABELS, TYPE_CHOICES, classifyType, pickRow } from "../src/content/classify.js";
 import { AUTHOR_KEYS, COVER_KEYS, COVER_SOURCE_LABELS, coverFromPageMap, personNames, signNotionImage } from "../src/content/fields.js";
+import {
+  normalizeBrandLegacyBlock,
+  normalizeBrandPageMap,
+  normalizeBrandRow,
+  normalizeBrandText,
+} from "../src/content/brand.js";
 import {
   HUB_QNA_SOURCE,
   hubAnswerFromPage,
@@ -171,7 +177,7 @@ async function loadBlockMap(pageId) {
     const chunk = data?.recordMap?.block ?? {};
     for (const [id, entry] of Object.entries(chunk)) {
       const value = unwrap(entry);
-      if (value?.id && value?.type) blocks[id] = { value: slimBlock(value) };
+      if (value?.id && value?.type) blocks[id] = { value: normalizeBrandLegacyBlock(slimBlock(value)) };
     }
     const next = data?.cursor;
     if (!next || !Array.isArray(next.stack) || next.stack.length === 0) break;
@@ -375,7 +381,9 @@ function rowToObject(block, schema) {
     row.__cover = signNotionImage(String(block.format.page_cover), block.id);
     row.__coverFrom = "page_cover";
   }
-  return row;
+  // 사용자에게 보이는 속성(제목·요약·SEO·카테고리 등)만 표기를 맞춥니다.
+  // 첨부 파일 이름 · Slug · Link · __cover* 는 그대로 둡니다.
+  return normalizeBrandRow(row);
 }
 
 /**
@@ -557,8 +565,8 @@ export async function loadHubQna({ pageId, databaseId, dataSourceId, previous } 
     const modified = msToDate(block.last_edited_time);
     const cached = cachedQnaRow(previous, row.id, modified);
     if (cached) {
-      result.rows.push(cached);
-      if (isRecord(previous.pages?.[row.id])) result.pages[row.id] = previous.pages[row.id];
+      result.rows.push(normalizeBrandRow(cached));
+      if (isRecord(previous.pages?.[row.id])) result.pages[row.id] = normalizeBrandPageMap(previous.pages[row.id]);
       info.answerLength = String(cached.Summary ?? "").length;
       info.answerFrom = "cache";
       if (!info.answerLength) report.missingAnswer.push(info);
@@ -579,8 +587,8 @@ export async function loadHubQna({ pageId, databaseId, dataSourceId, previous } 
       // (빈 답변이 게시되면 사이트에는 "답변 없는 Q&A"가 잠깐 보이고, 다음 실행에서 되돌아오는 요동 커밋이 생깁니다.)
       const fallback = previousQnaRow(previous, row.id);
       if (fallback?.body) {
-        result.rows.push(fallback.row);
-        result.pages[row.id] = fallback.body;
+        result.rows.push(normalizeBrandRow(fallback.row));
+        result.pages[row.id] = normalizeBrandPageMap(fallback.body);
         info.answerLength = String(fallback.row.Summary ?? "").length;
         info.answerFrom = "cache";
         if (!info.answerLength) report.missingAnswer.push(info);
@@ -743,7 +751,7 @@ export async function buildSnapshot({ pageId, databaseId, previous } = {}) {
   for (const row of rows) {
     const cachedBody = reusableBody(previous, row);
     if (cachedBody) {
-      pages[row.id] = cachedBody;
+      pages[row.id] = normalizeBrandPageMap(cachedBody);
       reusedBodies += 1;
     } else {
       try {
@@ -754,7 +762,7 @@ export async function buildSnapshot({ pageId, databaseId, previous } = {}) {
         // (빈 본문을 쓰면 사이트에서 글이 잠깐 사라지고, 다음 실행에서 되돌아오는 요동 커밋이 생깁니다.)
         const fallback = previousBodyOf(previous, row.id);
         if (fallback) {
-          pages[row.id] = fallback;
+          pages[row.id] = normalizeBrandPageMap(fallback);
           keptBodies += 1;
           console.warn(`  └ 이전 스냅샷 본문 유지 (${row.id}) — 빈 본문 게시 방지`);
         }

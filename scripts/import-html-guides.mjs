@@ -122,7 +122,7 @@ function addNav(doc, lang, slug) {
   const brand = doc.createElement("a");
   brand.className = "xconda-manual-brand";
   brand.href = "../../#guides";
-  brand.textContent = "XCONDA HUB";
+  brand.textContent = "Xconda HUB";
   const home = doc.createElement("a");
   home.href = "../../#guides";
   home.textContent = lang.home;
@@ -214,7 +214,7 @@ function createIndex(lang) {
   const dom = new JSDOM('<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"></head><body></body></html>');
   const { document: doc } = dom.window;
   doc.documentElement.lang = lang.html;
-  doc.title = `${lang.title} | XCONDA HUB`;
+  doc.title = `${lang.title} | Xconda HUB`;
   setPolicy(doc);
   addStylesheet(doc, "../assets/navigation.css");
   addStylesheet(doc, "../assets/index.css");
@@ -223,7 +223,7 @@ function createIndex(lang) {
   const header = doc.createElement("header");
   const eyebrow = doc.createElement("p");
   eyebrow.className = "eyebrow";
-  eyebrow.textContent = "XCONDA / GUIDE LIBRARY";
+  eyebrow.textContent = "Xconda / GUIDE LIBRARY";
   const h1 = doc.createElement("h1");
   h1.textContent = lang.title;
   const intro = doc.createElement("p");

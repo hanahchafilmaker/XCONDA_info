@@ -20,6 +20,12 @@ import { HUB_QNA_SOURCE, includeHubQnaRow } from "./content/hubQna";
 import { extractPageId, firstParagraphText, parseLegacyRecordMap } from "./content/body";
 import { mentionIndex } from "./content/mentions";
 import { seoEligibility, seoFieldsOf, summarize } from "./content/seo";
+import {
+  normalizeBrandBlocks,
+  normalizeBrandEntry,
+  normalizeBrandPageMap,
+  normalizeBrandRow,
+} from "./content/brand";
 
 export { extractPageId };
 import { parseChanges } from "./notion";
@@ -265,10 +271,12 @@ function mapRow(row: R, requirePublished: boolean, snapshot?: NotionSnapshot | n
   const seo = seoFieldsOf(row);
   const summary = asText(pick(row, ["Summary", "요약", "설명", "답변", "Answer"]));
   const sourcePage = snapshot ? snapshotPageMap(snapshot, String(row.id ?? "")) : undefined;
-  const firstParagraph = !seo.seoDescription && !summary && sourcePage ? firstParagraphText(parseLegacyRecordMap(sourcePage, String(row.id ?? ""))) : "";
+  // 스냅샷 본문은 정규화된 사본으로 읽습니다(원본 스냅샷 파일은 그대로 유지).
+  const normalizedPage = sourcePage ? normalizeBrandPageMap(sourcePage) : undefined;
+  const firstParagraph = !seo.seoDescription && !summary && normalizedPage ? firstParagraphText(parseLegacyRecordMap(normalizedPage, String(row.id ?? ""))) : "";
   const eligibility = seoEligibility(row, type);
 
-  return {
+  return normalizeBrandEntry({
     id: row.id,
     type,
     title,
@@ -295,7 +303,7 @@ function mapRow(row: R, requirePublished: boolean, snapshot?: NotionSnapshot | n
     changes: changesRaw ? parseChanges(changesRaw) : undefined,
     remote: true,
     translations: hasEnglish ? { en: english } : undefined,
-  };
+  });
 }
 
 /**
@@ -306,7 +314,7 @@ function rowsToEntries(data: R[], snapshot?: NotionSnapshot | null): Entry[] {
   // Published 열이 하나라도 있으면 체크된 행만, 아예 없으면 전부 노출
   const hasPublishedCol = hasPublishedColumn(data);
   return data
-    .map((row) => mapRow(row, hasPublishedCol, snapshot))
+    .map((row) => mapRow(normalizeBrandRow(row), hasPublishedCol, snapshot))
     .filter((entry): entry is Entry => entry !== null);
 }
 
@@ -421,7 +429,7 @@ export async function fetchPublicBlocks(pageId: string): Promise<Block[]> {
   const snapshot = await loadSnapshot();
   const embedded = snapshot ? snapshotPageMap(snapshot, pageId) : undefined;
   const mentions = mentionIndex(snapshot?.rows ?? [], `${window.location.origin}${hubBaseFromPathname(window.location.pathname)}`);
-  if (embedded) return parseLegacyRecordMap(embedded, pageId, { mentions });
+  if (embedded) return normalizeBrandBlocks(parseLegacyRecordMap(normalizeBrandPageMap(embedded), pageId, { mentions }));
 
   // 스냅샷에 없는 글(예: ?notion= 으로 연 다른 페이지)만 실시간으로 시도합니다.
   try {
@@ -429,7 +437,10 @@ export async function fetchPublicBlocks(pageId: string): Promise<Block[]> {
       signal: withTimeout(),
       headers: { Accept: "application/json" },
     });
-    if (res.ok) return parseLegacyRecordMap((await res.json()) as R, pageId, { mentions });
+    if (res.ok) {
+      const pageMap = normalizeBrandPageMap((await res.json()) as R);
+      return normalizeBrandBlocks(parseLegacyRecordMap(pageMap, pageId, { mentions }));
+    }
   } catch {
     /* 공개 프록시 장애 — 모달이 빈 본문으로 처리 */
   }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /* =============================================================================
- * XCONDA허브 · 글별 정적 페이지 · 사이트맵 · robots.txt 생성기
+ * Xconda허브 · 글별 정적 페이지 · 사이트맵 · robots.txt 생성기
  * -----------------------------------------------------------------------------
  * GitHub Pages 는 글 주소(/post/{slug}/)마다 서버 처리를 할 수 없으므로,
  * 노션 스냅샷(notion-content.json)을 읽어 **글마다 HTML 파일을 미리 만듭니다**.
@@ -29,6 +29,12 @@ import { fileURLToPath } from "node:url";
 import { SECTION_LABELS } from "../src/content/classify.js";
 import { AUTHOR_EN_KEYS, AUTHOR_KEYS, COVER_KEYS, coverFromPageMap } from "../src/content/fields.js";
 import { mentionIndex } from "../src/content/mentions.js";
+import {
+  normalizeBrandPages,
+  normalizeBrandRow,
+  normalizeBrandText,
+  normalizeBrandTranslationsMap,
+} from "../src/content/brand.js";
 import { listingLinks, productLinks } from "../src/content/cta.js";
 import { blocksToHtml, cleanFaqBlocks, firstParagraphText, parseLegacyRecordMap } from "../src/content/body.js";
 import {
@@ -293,7 +299,7 @@ export const LOCALIZED_BLOCK_TYPES = ["p", "h2", "h3", "ul", "ol", "quote", "tab
  * 잃지 않도록 `**…**` 한 가지만 지원합니다. 줄바꿈은 그대로 두면 `<br>` 이 됩니다.
  */
 export function localizedRichText(value) {
-  return String(value)
+  return String(normalizeBrandText(String(value ?? "")))
     .split(/(\*\*[^*\n]+\*\*)/g)
     .filter((part) => part !== "")
     .map((part) =>
@@ -548,9 +554,9 @@ export function applyHtmlLang(html, htmlLang) {
 
 /** 언어별 기본 문구 — 번역 파일 `ui` 에 같은 키가 있으면 그 값이 우선합니다. */
 export const LOCALIZED_UI_DEFAULTS = {
-  en: { published: "Published", updated: "Updated", team: "XCONDA Team", related: "Related", ended: "This promotion has ended. The page is kept for reference." },
-  ja: { published: "公開", updated: "更新", team: "XCONDA チーム", related: "関連記事", ended: "このプロモーションは終了しました。記録として残しています。" },
-  zh: { published: "发布", updated: "更新", team: "XCONDA 团队", related: "相关文章", ended: "该促销活动已结束。本页仅作记录保留。" },
+  en: { published: "Published", updated: "Updated", team: "Xconda Team", related: "Related", ended: "This promotion has ended. The page is kept for reference." },
+  ja: { published: "公開", updated: "更新", team: "Xconda チーム", related: "関連記事", ended: "このプロモーションは終了しました。記録として残しています。" },
+  zh: { published: "发布", updated: "更新", team: "Xconda 团队", related: "相关文章", ended: "该促销活动已结束。本页仅作记录保留。" },
 };
 
 const EN_MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
@@ -990,7 +996,7 @@ export function localizedPages({ site, translations = {}, template, pageRecords 
     });
     const body = [
       `<div id="root"><main class="seo-article" data-lang="${code}">`,
-      `<nav aria-label="breadcrumb"><a href="${escapeHtml(localizedUrl(site, "ko", ""))}" hreflang="ko">${escapeHtml(ui.brand ?? "XCONDA Hub")}</a> / ${escapeHtml(lang.name)}</nav>`,
+      `<nav aria-label="breadcrumb"><a href="${escapeHtml(localizedUrl(site, "ko", ""))}" hreflang="ko">${escapeHtml(ui.brand ?? "Xconda Hub")}</a> / ${escapeHtml(lang.name)}</nav>`,
       langSwitcher("", ["ko", ...langCodes]),
       `<h1>${escapeHtml(homeTitle)}</h1>`,
       `<p>${escapeHtml(homeDescription)}</p>`,
@@ -1279,7 +1285,7 @@ export function homeDigestHtml({ groups, description, total, updated }) {
     sectionHtml({ anchor: "faq", heading: "Q&A", items: groups.faq, linkOf, moreHref: "qna/" }),
     listingLinksHtml({ lang: "ko", placement: "bottom" }),
     legalLinksHtml("ko"),
-    `<p><a href="https://www.xconda.ai/">XCONDA 스튜디오 열기</a></p>`,
+    `<p><a href="https://www.xconda.ai/">Xconda 스튜디오 열기</a></p>`,
     `</main></div>`,
   ]
     .filter(Boolean)
@@ -1298,7 +1304,7 @@ export function sectionPageHtml({ page, items, lang = "ko", cta = true }) {
     serverListHtml(items, linkOf),
     // 툴 사용법 목록에는 스튜디오 전체 사용자 가이드(정적 페이지)로 가는 길을 둡니다.
     page.types.includes("guide")
-      ? `<p class="seo-more"><a href="../user-guide.html">XCONDA 스튜디오 19개 툴 완전 사용자 가이드</a></p>`
+      ? `<p class="seo-more"><a href="../user-guide.html">Xconda 스튜디오 19개 툴 완전 사용자 가이드</a></p>`
       : "",
     // 목록으로 바로 들어온 방문자도 제품 사이트로 갈 수 있게 합니다(글 페이지와 같은 링크 묶음).
     cta ? listingLinksHtml({ lang, placement: "bottom" }) : "",
@@ -1479,6 +1485,10 @@ export function renderSeoSite({ localeBases, ...input } = {}) {
 }
 
 function renderSeoSiteWith({ rows, pages = {}, template: inputTemplate, siteUrl = DEFAULT_SITE_URL, ogManifest: ogManifestInput, ogLangManifest: ogLangManifestInput, translations: translationsInput } = {}) {
+  // 원문(스냅샷·번역 파일)에 옛 표기가 섞여 있어도 정적 산출물에는 공식 표기만 나갑니다.
+  // Slug · URL · 첨부 이름 · 파일 주소는 정규화 함수가 보호합니다.
+  rows = (Array.isArray(rows) ? rows : []).map((row) => normalizeBrandRow(row));
+  pages = normalizeBrandPages(pages);
   // 이 빌드에 적용 중인 공개 주소 스위치를 **값으로** 붙잡습니다.
   // (renderSeoSite 가 localeBases 를 적용한 채 여기로 들어오므로, 아래 localizedPages 까지 전달해야
   //  홈을 앱으로 띄울지 판단이 어긋나지 않습니다 — 2026-11-17)
@@ -1537,10 +1547,10 @@ function renderSeoSiteWith({ rows, pages = {}, template: inputTemplate, siteUrl 
   const relatedLive = relatedPool.filter((p) => !p.ended);
 
   // 언어별 번역(사람이 검수한 것만) — 있으면 /en/ 같은 주소를 만듭니다(B).
-  let translations = translationsInput;
+  let translations = translationsInput ? normalizeBrandTranslationsMap(translationsInput) : null;
   if (!translations) {
     const loaded = loadTranslations(REPO_ROOT);
-    translations = loaded.translations;
+    translations = normalizeBrandTranslationsMap(loaded.translations);
     warnings.push(...loaded.warnings);
   }
   // `qna/refund/` 같은 키에 번역이 있는 언어 목록 — ko 페이지의 hreflang 묶음에 씁니다.
@@ -1874,7 +1884,7 @@ function renderSeoSiteWith({ rows, pages = {}, template: inputTemplate, siteUrl 
   const recent = [...pageRecords].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 5);
   const notFoundHead = headBlock({
     title: `페이지를 찾을 수 없습니다 | ${SITE_NAME}`,
-    description: "주소가 바뀌었거나 삭제된 페이지입니다. XCONDA허브 메인에서 공지사항, 뉴스, 툴 사용법, 블로그, Q&A를 확인하세요.",
+    description: "주소가 바뀌었거나 삭제된 페이지입니다. Xconda허브 메인에서 공지사항, 뉴스, 툴 사용법, 블로그, Q&A를 확인하세요.",
     url: site,
     ogType: "website",
     ogTitle: `페이지를 찾을 수 없습니다 | ${SITE_NAME}`,
@@ -1894,20 +1904,20 @@ function renderSeoSiteWith({ rows, pages = {}, template: inputTemplate, siteUrl 
     `<div data-404-ko>`,
     `<h1>없는 주소입니다</h1>`,
     // 에이전트·개발자가 JSON·설정 파일을 기대하고 연 경우를 위해, 이 응답이 무엇인지 먼저 밝힙니다.
-    `<p>이 주소에는 문서가 없습니다. 요청한 파일(예: <code>/.well-known/mcp.json</code> · <code>/openapi.json</code> · <code>/agent.json</code>)이 아직 없으면 <strong>이 응답은 404 이고 본문은 HTML</strong> 입니다 — JSON 으로 해석하지 마세요. XCONDA허브는 현재 MCP·OpenAPI·agent.json 을 제공하지 않습니다.</p>`,
+    `<p>이 주소에는 문서가 없습니다. 요청한 파일(예: <code>/.well-known/mcp.json</code> · <code>/openapi.json</code> · <code>/agent.json</code>)이 아직 없으면 <strong>이 응답은 404 이고 본문은 HTML</strong> 입니다 — JSON 으로 해석하지 마세요. Xconda허브는 현재 MCP·OpenAPI·agent.json 을 제공하지 않습니다.</p>`,
     `<p>주소가 바뀌었거나 삭제된 페이지입니다. 아래에서 찾으시는 내용을 확인해 보세요.</p>`,
     `<p><a href="${escapeHtml(site)}">${escapeHtml(SITE_NAME)} 메인으로 가기</a> · <a href="${escapeHtml(absoluteUrl(site, "llms.txt"))}">llms.txt (AI 안내문)</a> · <a href="${escapeHtml(absoluteUrl(site, "sitemap.xml"))}">sitemap.xml</a></p>`,
     recentList("최근 글"),
     `</div>`,
     `<div data-404-en hidden>`,
     `<h1>Page not found</h1>`,
-    `<p>There is no document at this address. If you were looking for a JSON or config file (for example <code>/.well-known/mcp.json</code>, <code>/openapi.json</code> or <code>/agent.json</code>), note that <strong>this response is 404 and the body is HTML</strong> — do not parse it as JSON. XCONDA Hub does not currently provide MCP, OpenAPI or agent.json.</p>`,
+    `<p>There is no document at this address. If you were looking for a JSON or config file (for example <code>/.well-known/mcp.json</code>, <code>/openapi.json</code> or <code>/agent.json</code>), note that <strong>this response is 404 and the body is HTML</strong> — do not parse it as JSON. Xconda Hub does not currently provide MCP, OpenAPI or agent.json.</p>`,
     `<p>This page has moved or been deleted. Check the links below.</p>`,
-    `<p><a href="${escapeHtml(site)}">Go to XCONDA Hub home</a> · <a href="${escapeHtml(absoluteUrl(site, "llms.txt"))}">llms.txt</a> · <a href="${escapeHtml(absoluteUrl(site, "sitemap.xml"))}">sitemap.xml</a></p>`,
+    `<p><a href="${escapeHtml(site)}">Go to Xconda Hub home</a> · <a href="${escapeHtml(absoluteUrl(site, "llms.txt"))}">llms.txt</a> · <a href="${escapeHtml(absoluteUrl(site, "sitemap.xml"))}">sitemap.xml</a></p>`,
     recentList("Recent posts"),
     `</div>`,
     `</main></div>`,
-    `<script>(function(){try{var p=location.pathname||"";var en=/\\/en(\\/|$)/.test(p)||new URLSearchParams(location.search).get("lang")==="en";if(!en)return;var ko=document.querySelector("[data-404-ko]");var e=document.querySelector("[data-404-en]");if(ko)ko.hidden=true;if(e)e.hidden=false;document.documentElement.lang="en";document.title="Page not found | XCONDA Hub";}catch(_){}})();</script>`,
+    `<script>(function(){try{var p=location.pathname||"";var en=/\\/en(\\/|$)/.test(p)||new URLSearchParams(location.search).get("lang")==="en";if(!en)return;var ko=document.querySelector("[data-404-ko]");var e=document.querySelector("[data-404-en]");if(ko)ko.hidden=true;if(e)e.hidden=false;document.documentElement.lang="en";document.title="Page not found | Xconda Hub";}catch(_){}})();</script>`,
   ]
     .filter(Boolean)
     .join("\n");
@@ -1999,7 +2009,7 @@ function renderSeoSiteWith({ rows, pages = {}, template: inputTemplate, siteUrl 
       title: home.title,
       description: home.description,
       sections: [
-        { heading: "XCONDA허브 홈", url: site, description: home.description },
+        { heading: "Xconda허브 홈", url: site, description: home.description },
         ...sectionRecords.map((s) => ({ heading: s.heading, url: s.url, description: s.description })),
         { heading: "스튜디오 19개 툴 완전 사용자 가이드", url: absoluteUrl(site, "user-guide.html") },
         // 번역 사이트가 있으면 llms.txt 에도 알려 줍니다(AI 가 영어 페이지를 찾도록).

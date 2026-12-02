@@ -34,7 +34,7 @@ export default function Hero({
       <div className="shell">
         <div className="grid items-center gap-9 lg:grid-cols-2 lg:gap-14">
           <div>
-            <p className="notranslate text-xs font-bold tracking-[0.12em] text-neutral-600">XCONDA RESOURCE HUB</p>
+            <p className="notranslate text-xs font-bold tracking-[0.12em] text-neutral-600">Xconda RESOURCE HUB</p>
             <h1 className="mt-6 text-[36px] font-bold leading-[1.2] tracking-[-0.045em] text-neutral-950 sm:text-[50px] lg:text-[52px]">
               {t("home.title")}<br />{t("home.titleTail")}
             </h1>
@@ -42,7 +42,7 @@ export default function Hero({
 
             {/* AI + 허브 검색 통합 라이트 글래스 커맨드 덱 */}
             <div className="mt-7 rounded-2xl border border-black/[0.08] bg-white/90 p-2 shadow-[0_14px_38px_-18px_rgba(20,20,18,0.18),0_1px_2px_rgba(20,20,18,0.04)] backdrop-blur-xl">
-              {/* 상단: XCONDA AI 코파일럿 프롬프트 영역 */}
+              {/* 상단: Xconda AI 코파일럿 프롬프트 영역 */}
               <div
                 data-testid="hero-ai-row"
                 className="rounded-xl border border-black/[0.05] bg-[#fffdf8] bg-gradient-to-br from-[#fffdf4] via-white to-[#fafaf8] p-2.5"

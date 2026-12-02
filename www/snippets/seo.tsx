@@ -59,7 +59,7 @@ export function softwareApplicationJsonLd({
     description,
     url,
     applicationCategory: "MultimediaApplication",
-    applicationSubCategory: "AI video and storyboard production",
+    applicationSubCategory: "AI video and image production",
     operatingSystem: "Web",
     inLanguage: lang === "ko" ? "ko-KR" : "en-US",
     publisher: {
@@ -128,12 +128,12 @@ export function creditPackOffersJsonLd(lang: Lang): JsonLdNode {
     "@context": "https://schema.org",
     "@type": "Product",
     "@id": `${localeUrl(lang, "pricing")}#credits`,
-    name: lang === "ko" ? "XCONDA 크레딧 패키지" : "XCONDA credit packs",
+    name: lang === "ko" ? "Xconda 크레딧 패키지" : "Xconda credit packs",
     description:
       lang === "ko"
         ? "1회성 결제 크레딧 패키지. 결제일로부터 1년간 유효하며, 국내 결제는 부가세 10% 포함 원화로 청구됩니다."
         : "One-time credit packs, valid for one year from purchase. Korean billing includes 10% VAT and is charged in KRW.",
-    brand: { "@type": "Brand", name: "XCONDA" },
+    brand: { "@type": "Brand", name: "Xconda" },
     offers: CREDIT_PACKS.map((p) => ({
       "@type": "Offer",
       name: p.name,

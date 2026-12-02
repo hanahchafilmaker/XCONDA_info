@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""XCONDA Worker 전달용 zip 생성 — 파일명 인코딩 사고 방지용.
+"""Xconda Worker 전달용 zip 생성 — 파일명 인코딩 사고 방지용.
 
 왜 필요한가:
   zip(1) 로 만들면 한글 파일명(README-태윤용.md)이 로캘에 따라 깨져

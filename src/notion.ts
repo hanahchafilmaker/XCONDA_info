@@ -1,5 +1,5 @@
 /* =============================================================================
- * XCONDA허브  ⇄  Notion 연동 어댑터
+ * Xconda허브  ⇄  Notion 연동 어댑터
  * -----------------------------------------------------------------------------
  * ▸ Notion 데이터베이스 1개로 공지 · 뉴스 · 가이드 · 블로그 · FAQ 를 모두 관리합니다.
  * ▸ 브라우저에서 api.notion.com 을 직접 호출하면 CORS 차단 + 토큰 노출 문제가
@@ -28,6 +28,11 @@
 
 import type { Block, Change, ChangeKind, Entry, EntryTranslation, EntryType, Rich, RichSeg } from "./content/types";
 import { TYPE_ALIASES, channelName, classifyType } from "./content/classify";
+import {
+  normalizeBrandBlocks,
+  normalizeBrandEntry,
+  normalizeBrandText,
+} from "./content/brand";
 import { AUTHOR_EN_KEYS, AUTHOR_KEYS, COVER_KEYS } from "./content/fields";
 import { SEO_READY_KEYS, SLUG_KEYS, seoEligibility, seoFieldsOf } from "./content/seo";
 import { extractPageId, fetchPublicBlocks, fetchPublicEntries, getLastPublicOrigin } from "./notionPublic";
@@ -108,22 +113,22 @@ function text(p?: R): string {
   if (!p) return "";
   switch (p.type) {
     case "title":
-      return plain(p.title).trim();
+      return normalizeBrandText(plain(p.title).trim());
     case "rich_text":
-      return plain(p.rich_text).trim();
+      return normalizeBrandText(plain(p.rich_text).trim());
     case "select":
-      return p.select?.name ?? "";
+      return normalizeBrandText(p.select?.name ?? "");
     case "status":
-      return p.status?.name ?? "";
+      return normalizeBrandText(p.status?.name ?? "");
     case "number":
       return p.number != null ? String(p.number) : "";
     case "url":
       return p.url ?? "";
     case "people":
       // 노션 "사람(Person)" 속성 — 이름을 그대로 씁니다. (계정 연결이 없으면 빈 문자열)
-      return (p.people ?? []).map((u: R) => u?.name ?? "").filter(Boolean).join(", ");
+      return normalizeBrandText((p.people ?? []).map((u: R) => u?.name ?? "").filter(Boolean).join(", "));
     case "formula":
-      return String(p.formula?.[p.formula?.type] ?? "");
+      return normalizeBrandText(String(p.formula?.[p.formula?.type] ?? ""));
     default:
       return "";
   }
@@ -151,10 +156,10 @@ export function parseChanges(raw: string): Change[] {
     .filter(Boolean)
     .map((line) => {
       const m = line.match(/^\[?(new|신규|추가|improved|개선|fixed|수정|버그)\]?\s*[:\-]?\s*(.*)$/i);
-      if (!m) return { kind: "Improved" as ChangeKind, text: line };
+      if (!m) return { kind: "Improved" as ChangeKind, text: normalizeBrandText(line) };
       const k = m[1].toLowerCase();
       const kind: ChangeKind = /new|신규|추가/.test(k) ? "New" : /fix|수정|버그/.test(k) ? "Fixed" : "Improved";
-      return { kind, text: m[2] };
+      return { kind, text: normalizeBrandText(m[2]) };
     });
 }
 
@@ -204,7 +209,7 @@ export function mapPage(page: R): Entry | null {
   };
   const eligibility = seoEligibility(flat, type);
   const seo = seoFieldsOf(flat);
-  return {
+  return normalizeBrandEntry({
     id: page.id,
     type,
     title,
@@ -229,22 +234,25 @@ export function mapPage(page: R): Entry | null {
     changes: changesRaw ? parseChanges(changesRaw) : undefined,
     remote: true,
     translations: hasEnglish ? { en: english } : undefined,
-  };
+  });
 }
 
 /* ------------------------------ 블록 변환 ------------------------------ */
 
 function rich(arr?: R[]): Rich {
   if (!Array.isArray(arr)) return "";
-  return arr.map<RichSeg>((t) => ({
-    text: t.plain_text ?? "",
-    bold: t.annotations?.bold,
-    italic: t.annotations?.italic,
-    code: t.annotations?.code,
-    strike: t.annotations?.strikethrough,
-    href: t.href ?? undefined,
-    color: t.annotations?.color ?? undefined,
-  }));
+  return arr.map<RichSeg>((t) => {
+    const code = t.annotations?.code;
+    return {
+      text: code ? t.plain_text ?? "" : normalizeBrandText(t.plain_text ?? ""),
+      bold: t.annotations?.bold,
+      italic: t.annotations?.italic,
+      code,
+      strike: t.annotations?.strikethrough,
+      href: t.href ?? undefined,
+      color: t.annotations?.color ?? undefined,
+    };
+  });
 }
 
 export function mapBlocks(results: R[], depth = 0): Block[] {
@@ -327,7 +335,7 @@ export function mapBlocks(results: R[], depth = 0): Block[] {
         break;
     }
   }
-  return out;
+  return normalizeBrandBlocks(out);
 }
 
 /* ------------------------------ Fetch / Cache ------------------------------ */
@@ -342,7 +350,13 @@ export type ContentPayload = {
 export function readCache(): ContentPayload | null {
   try {
     const raw = localStorage.getItem(LS_CACHE);
-    return raw ? (JSON.parse(raw) as ContentPayload) : null;
+    if (!raw) return null;
+    const payload = JSON.parse(raw) as ContentPayload;
+    // 이전 버전이 저장한 캐시에도 옛 표기가 남아 있으므로 읽을 때 정규화합니다.
+    if (Array.isArray(payload?.entries)) {
+      payload.entries = payload.entries.map((entry) => normalizeBrandEntry(entry));
+    }
+    return payload;
   } catch {
     return null;
   }
@@ -369,7 +383,7 @@ export async function fetchEntries(
   const results: R[] = Array.isArray(data) ? data : data.results ?? [];
   // 프록시가 이미 Entry[] 형태로 반환하는 경우도 지원
   if (results.length && "type" in results[0] && "title" in results[0] && typeof results[0].title === "string") {
-    return results as Entry[];
+    return results.map((entry) => normalizeBrandEntry(entry as Entry));
   }
   return results.map(mapPage).filter((e): e is Entry => e !== null);
 }

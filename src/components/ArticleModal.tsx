@@ -189,7 +189,7 @@ export default function ArticleModal() {
             <section data-current-guide className="border-b border-black/[0.06] bg-neutral-50 px-4 py-6 sm:px-7">
               <div className="mx-auto max-w-4xl">
                 <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
-                  XCONDA / CURRENT GUIDE · {DRIVE_GUIDE_UPDATED} · {labels.illustrated}
+                  Xconda / CURRENT GUIDE · {DRIVE_GUIDE_UPDATED} · {labels.illustrated}
                 </p>
                 <h3 className="mt-2 text-xl font-bold tracking-tight text-neutral-950 notranslate">{active.title}</h3>
                 {modalVideoUrl && (

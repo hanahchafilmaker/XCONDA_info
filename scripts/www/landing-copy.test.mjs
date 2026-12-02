@@ -75,7 +75,7 @@ test("기능 페이지 허브 링크는 실제 섹션과 존재하는 한국어�
 test("www llms.txt 는 짧은 안내문이고, 확정되지 않은 가격 숫자를 담지 않는다 (2026-11-26)", () => {
   const llms = read("www/snippets/llms.txt");
   // 형식: llmstxt.org — H1 + 인용 요약
-  assert.match(llms, /^# XCONDA$/m);
+  assert.match(llms, /^# Xconda$/m);
   assert.match(llms, /^> /m);
   // 세 도구가 모두 설명됩니다.
   for (const tool of ["FLEXBOARD", "Blocking Board", "Turn"]) assert.ok(llms.includes(tool), tool);
@@ -124,7 +124,7 @@ test("www 빌드는 robots.txt(같은 AI 정책)와 llms.txt 를 함께 내보�
   assert.doesNotMatch(robots, /hub\.xconda\.ai\/sitemap\.xml/);
 
   const llms = readFileSync(path.join(out, "llms.txt"), "utf8");
-  assert.match(llms, /^# XCONDA$/m);
+  assert.match(llms, /^# Xconda$/m);
   // 허브 링크는 그대로, www 링크는 배포 도메인 기준
   assert.match(llms, /https:\/\/hub\.xconda\.ai\/guide\/flexboard-storyboard-guide\//);
   assert.match(llms, /https:\/\/www\.xconda\.ai\/pricing/);

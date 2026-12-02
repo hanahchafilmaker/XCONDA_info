@@ -44,7 +44,7 @@ const RENDERER = path.join(here, "render-og-cards.py");
 const FONT_CACHE = path.join(ROOT, "node_modules/.cache/og-fonts");
 
 /** 카드 상단 브랜드 표기 — 사이트 이름(SITE_NAME)은 한국어라 카드에서는 라틴 표기를 씁니다. */
-const BRAND = "XCONDA HUB";
+const BRAND = "Xconda HUB";
 /** 글 카드까지 만들 섹션 — Q&A 는 편수가 많아 목록 카드로만 씁니다. */
 const ARTICLE_PREFIXES = ["post", "notice", "guide", "blog"];
 /** 섹션 이름(카드 상단 kicker) — 언어와 무관한 라틴 표기로 통일합니다. */

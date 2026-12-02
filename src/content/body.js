@@ -12,6 +12,7 @@
 
 import { signNotionImage } from "./fields.js";
 import { mentionIdKey } from "./mentions.js";
+import { normalizeBrandBlocks, normalizeBrandLegacyBlock, normalizeBrandRich } from "./brand.js";
 
 
 const undash = (id) => String(id ?? "").replace(/-/g, "").toLowerCase();
@@ -202,7 +203,8 @@ export function parseLegacyRecordMap(data, pageId, options = {}) {
   const map = new Map();
   for (const [id, entry] of Object.entries(data ?? {})) {
     const v = entry?.value?.value ?? entry?.value; // 응답 형태 2종 모두 지원
-    if (v?.id && v?.type) map.set(id, v);
+    // 스냅샷/공개 프록시 원문의 옛 표기가 런타임·정적 페이지로 새지 않게 여기서 한 번 맞춥니다.
+    if (v?.id && v?.type) map.set(id, normalizeBrandLegacyBlock(v));
   }
   const plainId = extractPageId(pageId) ?? String(pageId ?? "").replace(/-/g, "");
   const root = map.get(dashed(plainId)) ?? map.get(pageId) ?? map.get(plainId);
@@ -260,9 +262,10 @@ function linkifyText(text) {
 
 /** Rich → HTML (서식 · 링크 · 줄바꿈 보존) */
 export function richToHtml(rich) {
-  if (typeof rich === "string") return linkifyText(rich).replace(/\n/g, "<br>");
-  if (!Array.isArray(rich)) return "";
-  return rich
+  const normalized = normalizeBrandRich(rich);
+  if (typeof normalized === "string") return linkifyText(normalized).replace(/\n/g, "<br>");
+  if (!Array.isArray(normalized)) return "";
+  return normalized
     .map((seg) => {
       let html = esc(seg.text).replace(/\n/g, "<br>");
       if (seg.code) html = `<code>${html}</code>`;
@@ -342,7 +345,8 @@ function blockToHtml(block, options) {
  * @param {{ alt?: string }} [options] alt — 캡션이 없는 이미지에 쓸 기본 설명(보통 글 제목)
  */
 export function blocksToHtml(blocks, options = {}) {
-  return (blocks ?? [])
+  const normalized = normalizeBrandBlocks(blocks ?? []);
+  return (normalized ?? [])
     .map((b) => blockToHtml(b, { alt: options.alt ?? "" }))
     .filter(Boolean)
     .join("\n");

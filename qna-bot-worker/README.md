@@ -1,4 +1,4 @@
-# XCONDA Q&A 도우미 · Claude LLM 프록시 Worker (`qna-bot-worker`)
+# Xconda Q&A 도우미 · Claude LLM 프록시 Worker (`qna-bot-worker`)
 
 정적 사이트(`hub.xconda.ai`)에서 API 키 노출 없이 **Claude API**를 연결하기 위한 Cloudflare Worker입니다.
 

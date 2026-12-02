@@ -79,7 +79,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       })
       .catch((err) => {
         if (err?.name === "AbortError") return;
-        console.warn("[XCONDA허브] Notion 동기화 실패:", err);
+        console.warn("[Xconda허브] Notion 동기화 실패:", err);
         setEntries((prev) => (prev.length ? prev : SAMPLE_ENTRIES));
         setSource((s) => (cached ? s : "sample"));
         setStatus("error");
