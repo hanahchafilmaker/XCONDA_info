@@ -49,7 +49,7 @@ import {
   RotateCcw,
   Video,
 } from "lucide-react";
-import { IconArrow, IconClose, LogoMark, Pill, XcondaAiAvatar } from "./volt";
+import { IconArrow, IconClose, Pill, XcondaAiAvatar } from "./volt";
 
 /**
  * Xconda AI 가이드 패널 (ChatBot.tsx).
@@ -435,13 +435,15 @@ const LAUNCHER_SKIN: Record<LauncherVariant, string> = {
   5: "rounded-full gap-2.5 bg-[#1c1c1a] px-3.5 py-2 text-white shadow-[0_12px_30px_-10px_rgba(20,20,18,0.5)] hover:bg-[#33322f]",
 };
 
-/* 마크 판(plate) — 2026-12-02 수정.
+/* 마크 판(plate) — 2026-12-02 수정, 2026-12-03 애니메이션으로 교체.
  * 예전에는 노란 원 위에 X 의 노란 획 하나만 그려서, 획이 배경에 묻히고 검은 대각선만 남았습니다
  * ("챗봇 로고 이상하다" 제보). 공식 Xconda 마크는 **어두운 바탕 + 노란 획(＼) + 흰 획(／)**
  * 조합이라(대표 제공 워드마크 assets/img/logo/xconda-wordmark-official.png),
- * 상단 검색 카드의 배지와 같은 `.xconda-ai-badge`(#0b0b0b) 판 위에 `LogoMark variant="brand"`
- * (= 노란 + 흰 두 획)를 그립니다. 다섯 변형 모두 같은 판을 씁니다. */
-const LAUNCHER_PLATE = "xconda-ai-badge rounded-full";
+ * 상단 검색 카드의 배지와 같은 `.xconda-ai-badge`(#0b0b0b) 판을 씁니다.
+ *
+ * 2026-12-03 — "너무 가만히 있어서 눈에 안 보임" 제보. 정적 마크 대신 공식 애니메이션 로고
+ * (`assets/img/logo/xconda-ai-avatar.webm`, 3초 루프)를 쓰는 `XcondaAiAvatar` 로 바꿨습니다.
+ * 다크 판·흰/노랑 두 획은 그대로이고, 움직임을 줄이도록 설정한 사용자에게는 정적 마크로 대체됩니다. */
 
 function ChatLauncher({
   variant,
@@ -472,10 +474,8 @@ function ChatLauncher({
       aria-label={iconOnly ? label : undefined}
       className={`chat-launcher group fixed z-[60] inline-flex items-center text-left transition-all active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#806000] ${LAUNCHER_SKIN[variant]}`}
     >
-      {/* 마크 판 — 2번에서도 유지(아이콘 역할). 상단 검색 카드 배지와 같은 다크 판 + 흰/노랑 두 획 */}
-      <span className={`grid size-8 shrink-0 place-items-center overflow-hidden ${LAUNCHER_PLATE}`} aria-hidden>
-        <LogoMark variant="brand" className="h-4 w-auto" />
-      </span>
+      {/* 공식 애니메이션 로고 — 2번에서도 유지(아이콘 역할). 다크 판 + 흰/노랑 두 획, 움직임 축소 설정 시 정적 마크 */}
+      <XcondaAiAvatar size="launcher" />
 
       {iconOnly ? (
         // 2번: 화면에는 안 보이지만 스크린리더·테스트가 읽도록 남깁니다.

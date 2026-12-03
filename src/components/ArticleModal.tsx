@@ -13,6 +13,7 @@ import { Button } from "./ui/button";
 import { htmlGuideLabels, htmlGuideUrl } from "../content/htmlGuides";
 import { getToolVideo } from "../content/toolVideos";
 import { hubAbsolute, shareUrlFor } from "../seo";
+import { siteAssetUrl } from "../content/siteAssets";
 import { productLinks } from "../content/cta";
 import { isEndedTitle } from "../content/seo";
 import { DRIVE_GUIDE_UPDATED } from "../content/driveGuides";
@@ -50,6 +51,17 @@ const KIND_TONE = {
 };
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])';
+/**
+ * 글 표지처럼 저장소 안에 있는 이미지(`assets/…`)를 **지금 주소에서 읽히는 절대 주소**로 풀어 줍니다.
+ * -----------------------------------------------------------------------------
+ * 표지 주소는 `assets/img/covers/…` 처럼 슬래시 없이 시작하는 상대 주소입니다. 글 모달은
+ * 주소가 `/notice/{slug}/` 로 바뀐 뒤에 그려지므로, 그대로 두면 브라우저가
+ * `/notice/{slug}/assets/img/covers/…` 로 요청해 404 가 되고 표지 자리에 빈 아이콘이 뜹니다
+ * (홈에서 글을 열 때도, 글 주소로 바로 들어올 때도 같습니다 — 2026-12-03 실측).
+ * 이미 절대 주소(노션·미디어 서버)인 것은 건드리지 않습니다.
+ */
+const assetSrc = (src?: string) => (src && /^\.?\/?assets\//.test(src) ? siteAssetUrl(src) : src);
+
 const visibleFocusables = (root: ParentNode) =>
   [...root.querySelectorAll<HTMLElement>(FOCUSABLE)].filter((el) => el.tabIndex >= 0 && el.getClientRects().length > 0);
 
@@ -236,7 +248,7 @@ export default function ArticleModal() {
             }
             return active.cover ? (
               <div data-article-cover className="relative aspect-[1200/630] w-full overflow-hidden bg-neutral-100">
-                <SmartImage src={active.cover} fallbackSrc={active.coverFallback} alt={active.title} className="block h-full w-full object-contain" />
+                <SmartImage src={assetSrc(active.cover)} fallbackSrc={assetSrc(active.coverFallback)} alt={active.title} className="block h-full w-full object-contain" />
               </div>
             ) : null;
           })()}

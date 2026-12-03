@@ -22,6 +22,8 @@ const SRC = fs.readFileSync(path.join(ROOT, "src/components/ChatBot.tsx"), "utf8
 const VOLT = fs.readFileSync(path.join(ROOT, "src/components/volt.tsx"), "utf8");
 const CSS = fs.readFileSync(path.join(ROOT, "src/index.css"), "utf8");
 const SPEC = fs.readFileSync(path.join(ROOT, "scripts/ui/chat.spec.ts"), "utf8");
+// 런처 컴포넌트 본문만 잘라 씁니다(파일 끝까지 자르면 패널 쪽 코드가 섞입니다).
+const LAUNCHER = SRC.slice(SRC.indexOf("function ChatLauncher({"), SRC.indexOf("export default function ChatBot"));
 
 /* ── 1) 변형 정의 ── */
 test("변형은 1~5 이고 기본값은 선명한 옐로 4번이다", () => {
@@ -137,15 +139,33 @@ test("chat.spec.ts 가 부제·모서리 여백을 실제로 검사한다 (계�
 /* ── 6) 런처 마크 (2026-12-02) ──
  * 제보: "챗봇 로고 이상하다" — 노란 원 위에 X 의 **노란 획 하나**만 그려서 획이 배경에 묻히고
  * 검은 대각선 하나만 남았습니다. 공식 마크는 어두운 바탕 + 노란 획 + 흰 획이므로,
- * 런처도 상단 검색 카드 배지와 같은 다크 판(.xconda-ai-badge) 위의 brand 마크를 씁니다. */
+ * 런처도 상단 검색 카드 배지와 같은 다크 판(.xconda-ai-badge) 위의 brand 마크를 씁니다.
+ * 2026-12-03 부터는 정적 마크 대신 같은 판·같은 마크를 쓰는 공식 애니메이션 아바타입니다. */
 test("런처 마크는 다크 판 위 흰+노랑 두 획이다", () => {
-  const launcher = SRC.slice(SRC.indexOf("function ChatLauncher({"));
-  assert.match(launcher, /\$\{LAUNCHER_PLATE\}/, "런처가 공통 마크 판을 쓰지 않습니다");
-  assert.match(SRC, /const LAUNCHER_PLATE = "xconda-ai-badge/, "마크 판이 다크 배지(#0b0b0b)가 아닙니다");
-  assert.match(launcher, /<LogoMark variant="brand"/, "공식 brand 마크(흰+노랑)를 쓰지 않습니다");
+  const launcher = LAUNCHER;
+  assert.ok(launcher.length > 0, "ChatLauncher 를 찾지 못했습니다");
+  assert.match(launcher, /<XcondaAiAvatar size="launcher"/, "런처가 공식 아바타를 쓰지 않습니다");
   // 한 획짜리 인라인 SVG 로 되돌아가지 않게 — 예전 구현은 markFill + 단일 path 였습니다.
   assert.doesNotMatch(launcher, /fill=\{markFill\}/, "한 획짜리 마크가 다시 들어갔습니다");
-  assert.match(SRC, /import \{[^}]*\bLogoMark\b[^}]*\} from "\.\/volt"/, "LogoMark 를 import 하지 않습니다");
+  assert.doesNotMatch(launcher, /<LogoMark/, "런처가 정적 마크로 되돌아갔습니다");
+  assert.match(SRC, /import \{[^}]*\bXcondaAiAvatar\b[^}]*\} from "\.\/volt"/, "XcondaAiAvatar 를 import 하지 않습니다");
+  // 아바타 자체가 다크 배지(#0b0b0b) 위의 brand 마크(흰+노랑)입니다.
+  assert.match(VOLT, /"xconda-ai-badge relative grid shrink-0 place-items-center overflow-hidden"/, "아바타가 다크 배지가 아닙니다");
+  assert.match(VOLT, /<LogoMark variant="brand" className=\{s\.mark\} \/>/, "아바타의 정적 대체 마크가 brand 가 아닙니다");
+  assert.match(CSS, /\.xconda-ai-badge \{\s*background: #0b0b0b;/, "배지 배경이 #0b0b0b 가 아닙니다");
+});
+
+/* ── 7) 움직이는 로고 (2026-12-03) ──
+ * 제보: "webm 파일 로고 써서 움직이게 해줘. 너무 가만히 있어서 눈에 안 보임".
+ * 런처는 공식 애니메이션 로고(xconda-ai-avatar.webm)를 루프로 재생하고,
+ * prefers-reduced-motion 이면 정적 마크로 대체됩니다. */
+test("런처 로고는 공식 webm 애니메이션으로 움직인다", () => {
+  const launcher = LAUNCHER;
+  assert.doesNotMatch(launcher, /animated=\{false\}/, "런처 로고가 정적으로 고정돼 있습니다");
+  assert.match(VOLT, /const AI_LOGO_VIDEO = "assets\/img\/logo\/xconda-ai-avatar\.webm"/, "공식 로고 영상이 아닙니다");
+  assert.match(VOLT, /const useVideo = animated && !videoFailed && !reduceMotion/, "움직임 축소 설정에서 정적 마크로 바뀌지 않습니다");
+  assert.match(VOLT, /launcher: \{ box: "size-9 rounded-full"/, "런처용 원형 아바타 크기가 없습니다");
+  assert.match(VOLT, /autoPlay\s+loop\s+muted\s+playsInline/, "영상이 자동 재생·루프되지 않습니다");
 });
 
 /* ── 7) 로고 노랑 (2026-12-03)

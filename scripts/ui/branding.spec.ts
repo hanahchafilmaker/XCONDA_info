@@ -84,6 +84,11 @@ test("featured notice cover fills the card without cropping at every breakpoint"
   await card.click();
   await expect(page.locator("#article-title")).toHaveCSS("font-weight", "700");
   await expect(page.locator("[data-article-cover] img")).toHaveCSS("object-fit", "contain");
+  // 표지 그림이 실제로 로드돼야 합니다. 표지 주소가 상대 경로면 글 주소(/notice/{slug}/)에서
+  // `/notice/{slug}/assets/…` 로 요청해 404 가 되고, 곧바로 빈 자리 표시로 바뀌어 위 검사가 운에 맡겨집니다.
+  await expect
+    .poll(() => page.locator("[data-article-cover] img").evaluate((img: HTMLImageElement) => img.naturalWidth))
+    .toBeGreaterThan(0);
 });
 
 test("header and footer show the supplied wordmark artwork", async ({ page }) => {

@@ -25,6 +25,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { createHash } from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { SECTION_LABELS } from "../src/content/classify.js";
 import { AUTHOR_EN_KEYS, AUTHOR_KEYS, COVER_KEYS, coverFromPageMap } from "../src/content/fields.js";
@@ -206,7 +207,16 @@ export function applyHead(template, head) {
  *   (페이지 주소 깊이가 달라도 되도록 사이트 기준 절대 주소를 씁니다)
  *
  * 이미 분리된 템플릿(빌드 결과 index.html)을 다시 넣어도 아무 것도 하지 않습니다(멱등).
+ *
+ * 2026-12-03 — 주소에 버전(`?v=`)을 붙입니다.
+ *   번들 주소가 `assets/app.js` 처럼 고정돼 있으면, 배포 뒤에도 브라우저·CDN 이 옛 파일을
+ *   계속 줄 수 있습니다(실제로 색을 바꾼 뒤에도 모바일에서 옛 버튼이 보였습니다).
+ *   내용이 바뀌면 주소도 바뀌므로 캐시가 자동으로 무효화됩니다. 내용이 같으면 값도 같습니다.
  */
+export function assetVersion(content) {
+  return createHash("sha256").update(String(content)).digest("hex").slice(0, 8);
+}
+
 export function externalizeAssets(template, siteUrl = DEFAULT_SITE_URL) {
   const base = absoluteUrl(siteUrl, "");
   let html = template;
@@ -216,12 +226,12 @@ export function externalizeAssets(template, siteUrl = DEFAULT_SITE_URL) {
   const script = /<script type="module" crossorigin>([\s\S]*?)<\/script>/.exec(html);
   if (script) {
     js = script[1];
-    html = html.replace(script[0], () => `<script type="module" crossorigin src="${base}assets/app.js"></script>`);
+    html = html.replace(script[0], () => `<script type="module" crossorigin src="${base}assets/app.js?v=${assetVersion(js)}"></script>`);
   }
   const style = /<style rel="stylesheet" crossorigin>([\s\S]*?)<\/style>/.exec(html);
   if (style) {
     css = style[1];
-    html = html.replace(style[0], () => `<link rel="stylesheet" href="${base}assets/app.css" />`);
+    html = html.replace(style[0], () => `<link rel="stylesheet" href="${base}assets/app.css?v=${assetVersion(css)}" />`);
   }
   return { template: html, js, css };
 }
@@ -240,8 +250,8 @@ export function externalizeAssets(template, siteUrl = DEFAULT_SITE_URL) {
 export function absoluteAssetRefs(html, siteUrl = DEFAULT_SITE_URL) {
   const base = absoluteUrl(siteUrl, "");
   return String(html).replace(
-    /(\s(?:src|href)=")(?:\.?\/)?(assets\/app\.(?:js|css))"/g,
-    (whole, prefix, rel) => `${prefix}${base}${rel}"`
+    /(\s(?:src|href)=")(?:\.?\/)?(assets\/app\.(?:js|css))(\?[^"]*)?"/g,
+    (whole, prefix, rel, query) => `${prefix}${base}${rel}${query ?? ""}"`
   );
 }
 
@@ -535,8 +545,8 @@ export function staticOnlyTemplate(template, { keepApp = false } = {}) {
   const stripped = keepApp
     ? html
     : html
-        .replace(/\s*<link\b[^>]*href="[^"]*assets\/app\.css"[^>]*>/g, "")
-        .replace(/\s*<script type="module"[^>]*src="[^"]*assets\/app\.js"[^>]*><\/script>/g, "")
+        .replace(/\s*<link\b[^>]*href="[^"]*assets\/app\.css[^"]*"[^>]*>/g, "")
+        .replace(/\s*<script type="module"[^>]*src="[^"]*assets\/app\.js[^"]*"[^>]*><\/script>/g, "")
         .replace(/\s*<script type="module" crossorigin>[\s\S]*?<\/script>/g, "");
   return stripped;
 }
@@ -1140,8 +1150,8 @@ function injectRoot(html, body) {
 export function stripAppRefs(html) {
   return String(html)
     // 빌드 후: 사이트 절대 주소 · 예전 빌드: 상대 경로
-    .replace(/[ \t]*<script\b[^>]*\bsrc="[^"]*assets\/app\.js"[^>]*>\s*<\/script>[ \t]*\r?\n?/gi, "")
-    .replace(/[ \t]*<link\b[^>]*\bhref="[^"]*assets\/app\.css"[^>]*>[ \t]*\r?\n?/gi, "")
+    .replace(/[ \t]*<script\b[^>]*\bsrc="[^"]*assets\/app\.js[^"]*"[^>]*>\s*<\/script>[ \t]*\r?\n?/gi, "")
+    .replace(/[ \t]*<link\b[^>]*\bhref="[^"]*assets\/app\.css[^"]*"[^>]*>[ \t]*\r?\n?/gi, "")
     // 그 밖의 preload 힌트도 함께 정리합니다(받지 않을 파일을 미리 받지 않게).
     .replace(/[ \t]*<link\b[^>]*\brel="(?:modulepreload|preload)"[^>]*assets\/app\.[^"]*"[^>]*>[ \t]*\r?\n?/gi, "");
 }

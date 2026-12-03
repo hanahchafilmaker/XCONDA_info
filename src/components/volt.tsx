@@ -188,6 +188,9 @@ const AI_AVATAR_SIZES = {
   sm: { box: "size-7 rounded-[8px]", mark: "h-4 w-auto" },
   md: { box: "size-8 rounded-[10px]", mark: "h-[18px] w-auto" },
   lg: { box: "size-9 rounded-[11px]", mark: "h-5 w-auto" },
+  // 플로팅 런처(2026-12-03) — 원형 다크 판. 영상 속 X 는 판을 거의 꽉 채우므로(160px 중 123px)
+  // 정적 대체 마크도 같은 비례로 키웁니다. 영상은 판에 정확히 맞춰지므로(scale 없음) 판과 검은 배경이 어긋나 보이지 않습니다.
+  launcher: { box: "size-9 rounded-full", mark: "h-6 w-auto" },
 } as const;
 
 /**

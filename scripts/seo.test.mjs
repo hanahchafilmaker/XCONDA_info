@@ -82,6 +82,10 @@ import {
   LOCALIZED_ASSET_GROUPS,
   LOCALIZED_SNAPSHOT_FILE,
   absoluteAssetRefs,
+  externalizeAssets,
+  assetVersion,
+  staticOnlyTemplate,
+  stripAppRefs,
   bodyImagesOf,
   bodyMediaOf,
   flattenBlocks,
@@ -1982,6 +1986,41 @@ test("언어 폴더 템플릿은 앱 번들을 원본 도메인 절대 주소로
   assert.match(
     absoluteAssetRefs('<link rel="preload" href="/assets/app.js" as="script" />', "https://example.test/base/"),
     /href="https:\/\/example\.test\/base\/assets\/app\.js"/
+  );
+});
+
+test("공용 번들 주소에는 내용 버전(?v=)이 붙어 캐시가 무효화된다", () => {
+  const inline = (js, css) =>
+    `<!doctype html><html><head><style rel="stylesheet" crossorigin>${css}</style></head>` +
+    `<body><div id="root"></div><script type="module" crossorigin>${js}</script></body></html>`;
+  const site = "https://hub.xconda.ai/";
+
+  const a = externalizeAssets(inline("console.log(1)", ".a{color:red}"), site);
+  assert.equal(a.js, "console.log(1)");
+  assert.equal(a.css, ".a{color:red}");
+  assert.match(a.template, new RegExp(`src="${site}assets/app\\.js\\?v=${assetVersion("console.log(1)")}"`));
+  assert.match(a.template, new RegExp(`href="${site}assets/app\\.css\\?v=${assetVersion(".a{color:red}")}"`));
+  // 인라인 번들은 남지 않습니다.
+  assert.doesNotMatch(a.template, /<script type="module" crossorigin>/);
+
+  // 내용이 바뀌면 버전도 바뀝니다. 같으면 그대로(불필요한 캐시 무효화 없음).
+  const b = externalizeAssets(inline("console.log(2)", ".a{color:red}"), site);
+  assert.notEqual(assetVersion("console.log(1)"), assetVersion("console.log(2)"));
+  assert.equal(assetVersion(".a{color:red}"), assetVersion(".a{color:red}"));
+  assert.match(b.template, /assets\/app\.css\?v=[0-9a-f]{8}"/);
+
+  // 이미 분리된 템플릿은 다시 건드리지 않습니다(멱등).
+  assert.deepEqual(externalizeAssets(a.template, site), { template: a.template, js: null, css: null });
+
+  // 버전이 붙은 참조도 앱을 뗄 때·404 문서에서 빠집니다.
+  assert.doesNotMatch(staticOnlyTemplate(a.template), /assets\/app\.(?:js|css)/);
+  assert.match(staticOnlyTemplate(a.template, { keepApp: true }), /assets\/app\.js\?v=/);
+  assert.doesNotMatch(stripAppRefs(a.template), /assets\/app\.(?:js|css)/);
+
+  // 상대 참조를 절대 주소로 풀 때 버전은 그대로 옮겨 갑니다.
+  assert.match(
+    absoluteAssetRefs('<script type="module" crossorigin src="/assets/app.js?v=abcd1234"></script>', site),
+    /src="https:\/\/hub\.xconda\.ai\/assets\/app\.js\?v=abcd1234"/
   );
 });
 
