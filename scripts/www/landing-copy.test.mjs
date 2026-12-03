@@ -72,7 +72,7 @@ test("기능 페이지 허브 링크는 실제 섹션과 존재하는 한국어�
   }
 });
 
-test("www llms.txt 는 짧은 안내문이고, 확정되지 않은 가격 숫자를 담지 않는다 (2026-11-26)", () => {
+test("www llms.txt 는 짧은 안내문이고, 확정되지 않은 가격 숫자를 담지 않는다 (2026-12-03)", () => {
   const llms = read("www/snippets/llms.txt");
   // 형식: llmstxt.org — H1 + 인용 요약
   assert.match(llms, /^# Xconda$/m);
@@ -86,12 +86,18 @@ test("www llms.txt 는 짧은 안내문이고, 확정되지 않은 가격 숫자
   assert.doesNotMatch(llms, /\$\s?\d/);
   assert.doesNotMatch(llms, /\d{1,3}(?:,\d{3})+\s*(?:credits|크레딧)/i);
   // 데이터 신뢰 규칙 — 기준일과 확인 불가 원칙을 밝힙니다.
-  assert.match(llms, /2026-11-26/);
+  assert.match(llms, /2026-12-03/);
   assert.match(llms, /확인 불가/);
   // 학습 이용 불가를 밝힙니다(robots.txt 의 차단과 같은 정책).
   assert.match(llms, /Model-training crawling is not permitted/);
   // 아직 없는 에이전트 경로를 있다고 말하지 않습니다.
   assert.match(llms, /does not currently expose MCP, OpenAPI or `agent\.json`/);
+  // 2026-12-03 갱신 — 실제 요금 페이지는 구독제입니다("구독 없음" 문장으로 되돌아가지 않게 합니다).
+  assert.match(llms, /monthly subscriptions and one-time credit packs/);
+  // 2026-11-28 결정으로 만들기로 한 MCP 는 "계획됨"으로만 적습니다(있다고 말하지 않습니다).
+  assert.match(llms, /Planned, not yet available: a sign-in-free, read-only MCP endpoint/);
+  // 자동화 접근은 약관 1.6 을 따른다는 안내만 합니다(허용한다고 쓰지 않습니다).
+  assert.match(llms, /section 1\.6 of the \[Terms\]/);
 });
 
 test("www 빌드는 robots.txt(같은 AI 정책)와 llms.txt 를 함께 내보낸다", (t) => {
