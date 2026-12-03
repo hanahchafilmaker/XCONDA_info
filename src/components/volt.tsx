@@ -142,6 +142,11 @@ const LOGO_GAP = 4.8;
  * Xconda 공식 마크 — 옐로(＼) 획과 화이트(／) 획이 교차하며 X 를 만듭니다.
  * 화이트 획은 마스크로 잘라내 배경색과 무관하게 틈이 보입니다.
  * 에셋 원본: assets/img/logo/xconda-mark.svg (단일 파일 빌드를 위해 인라인으로도 유지)
+ *
+ * 2026-12-03 — brand 옐로를 공식 워드마크 색(#FDCB1D)으로 맞췄습니다.
+ *   `xconda-wordmark-official.png` · `xconda-wordmark-ink.png` 의 마크 색을 그대로 뽑은 값이고
+ *   아바타 영상(`xconda-ai-avatar.webm`)도 같은 색입니다. `xconda-mark.svg` · 파비콘 ·
+ *   `xconda-logo-512.png` 는 아직 #FFD60A 입니다.
  */
 export function LogoMark({
   className,
@@ -153,7 +158,7 @@ export function LogoMark({
   variant?: "mono" | "brand" | "brand-ink";
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const primaryFill = variant === "brand" ? "#FFD60A" : variant === "brand-ink" ? "#F3C928" : "currentColor";
+  const primaryFill = variant === "brand" ? "#FDCB1D" : variant === "brand-ink" ? "#F3C928" : "currentColor";
   const secondaryFill = variant === "brand" ? "#FFFFFF" : variant === "brand-ink" ? "#0B0B0B" : "currentColor";
   return (
     <svg

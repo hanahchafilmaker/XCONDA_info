@@ -19,6 +19,7 @@ import { fileURLToPath } from "node:url";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const SRC = fs.readFileSync(path.join(ROOT, "src/components/ChatBot.tsx"), "utf8");
+const VOLT = fs.readFileSync(path.join(ROOT, "src/components/volt.tsx"), "utf8");
 const CSS = fs.readFileSync(path.join(ROOT, "src/index.css"), "utf8");
 const SPEC = fs.readFileSync(path.join(ROOT, "scripts/ui/chat.spec.ts"), "utf8");
 
@@ -44,9 +45,9 @@ test("다섯 변형 모두 스킨과 아바타 색이 정의돼 있다", () => {
   for (const n of [1, 2, 3, 4, 5]) {
     assert.match(SRC, new RegExp(`^\\s{2}${n}: "`, "m"), `${n}번 스킨 없음`);
   }
-  // 브랜드 채움/외곽선은 황토, 노랑 강조는 로고색
+  // 브랜드 채움·노랑 강조는 로고색(#FDCB1D), 아이콘 전용·외곽선은 황토
   assert.match(SRC, /bg-\[#806000\]/, "브랜드 황토색이 없음");
-  assert.match(SRC, /bg-\[#FFD60A\]/, "로고 노랑이 없음");
+  assert.match(SRC, /bg-\[#FDCB1D\]/, "로고 노랑이 없음");
   assert.match(SRC, /border-2 border-\[#806000\]/, "외곽선 변형이 없음");
 });
 
@@ -100,12 +101,18 @@ test("다섯 변형의 글자 대비가 WCAG AA(4.5:1)를 넘는다", () => {
   };
   // 제목 + **부제(11px 작은 글씨)** 둘 다 확인합니다.
   // 2026-12-01: white/75 를 썼다가 3.20:1 로 AA 미달이어서 white 100% 로 고쳤습니다.
+  // 2026-12-03: 1·4번 바탕이 로고 노랑(#FDCB1D)으로 바뀌었습니다. 반투명 부제(text-[#1c1c1a]/70)는
+  //             눈대중 색이 아니라 실제 합성색으로 계산합니다.
+  const over = (fg, bg, alpha) => {
+    const ch = (h, i) => parseInt(h.slice(i, i + 2), 16);
+    return "#" + [1, 3, 5].map((i) => Math.round(ch(fg, i) * alpha + ch(bg, i) * (1 - alpha)).toString(16).padStart(2, "0")).join("");
+  };
   const cases = [
-    ["1 제목", "#ffffff", "#806000"],
-    ["1 부제", "#ffffff", "#806000"],
+    ["1 제목", "#1c1c1a", "#FDCB1D"],
+    ["1 부제", over("#1c1c1a", "#FDCB1D", 0.7), "#FDCB1D"],
     ["3 제목", "#1c1c1a", "#ffffff"],
-    ["4 제목", "#1c1c1a", "#FFD60A"],
-    ["4 부제", "#4d4d4d", "#FFD60A"],
+    ["4 제목", "#1c1c1a", "#FDCB1D"],
+    ["4 부제", over("#1c1c1a", "#FDCB1D", 0.7), "#FDCB1D"],
     ["5 제목", "#ffffff", "#1c1c1a"],
     ["5 부제", "#ffffff", "#1c1c1a"],
   ];
@@ -139,4 +146,15 @@ test("런처 마크는 다크 판 위 흰+노랑 두 획이다", () => {
   // 한 획짜리 인라인 SVG 로 되돌아가지 않게 — 예전 구현은 markFill + 단일 path 였습니다.
   assert.doesNotMatch(launcher, /fill=\{markFill\}/, "한 획짜리 마크가 다시 들어갔습니다");
   assert.match(SRC, /import \{[^}]*\bLogoMark\b[^}]*\} from "\.\/volt"/, "LogoMark 를 import 하지 않습니다");
+});
+
+/* ── 7) 로고 노랑 (2026-12-03)
+ * "챗봇 버튼 색 = 로고 노랑색" 요청. 공식 워드마크(xconda-wordmark-official.png · -ink.png)의
+ * 마크 색은 #FDCB1D 이고, 런처·brand 마크가 모두 그 색을 써야 합니다. */
+test("런처와 마크의 노랑은 공식 워드마크 색(#FDCB1D)이다", () => {
+  assert.match(VOLT, /variant === "brand" \? "#FDCB1D"/, "brand 마크가 로고 노랑이 아닙니다");
+  const skin = SRC.slice(SRC.indexOf("const LAUNCHER_SKIN"), SRC.indexOf("const LAUNCHER_PLATE"));
+  assert.ok(skin.length > 0, "LAUNCHER_SKIN 을 찾지 못했습니다");
+  assert.match(skin, /bg-\[#FDCB1D\]/, "런처가 로고 노랑을 쓰지 않습니다");
+  assert.doesNotMatch(skin, /bg-\[#FFD60A\]/, "런처에 이전 노랑(#FFD60A)이 남아 있습니다");
 });
