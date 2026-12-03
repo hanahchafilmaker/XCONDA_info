@@ -2,7 +2,7 @@
 
 > Xconda is an AI video and image production platform developed by Cubeberry. Its differentiator is pre-production control: Flex Board builds shot-by-shot storyboards, Blocking Board rehearses actor and camera movement, and Turn locks a 360-degree set before video generation. It splits a scenario into shots, previews each shot as an image, fixes only the shots you dislike, and then generates video with models such as Seedance 2.5. The product runs in the browser at www.xconda.ai; the English site is `/`, Korean is `/ko`, Japanese `/ja`, Chinese `/zh`.
 
-Confirmed on 2026-11-26 (KST). Anything not stated here should be treated as "확인 불가" (unverified) rather than assumed.
+Confirmed on 2026-12-03 (KST). Anything not stated here should be treated as "확인 불가" (unverified) rather than assumed.
 
 ## The three directing tools
 
@@ -25,7 +25,13 @@ Tool screens live at `/studio/*` and require sign-in. The descriptions above are
 ## Pricing
 
 - [Pricing](https://www.xconda.ai/pricing) is the only source of truth for amounts, currencies and credit validity. Amounts are deliberately not copied into this file: they change, and a stale copy misleads answer engines.
-- Confirmed: credits are bought as one-time packs (there is no monthly subscription plan stated publicly). Any specific amount, credit count or validity period must be read from the pricing page.
+- Confirmed: Xconda sells monthly subscriptions and one-time credit packs. Any specific amount, credit count or validity period must be read from the pricing page.
+
+## Accounts
+
+- Sign-in currently offers Google, Facebook and X.
+- New accounts do not currently receive welcome credits; distribution has been suspended since 2026-11-29.
+- Creating an account for a user, and any other automated access, is governed by section 1.6 of the [Terms](https://www.xconda.ai/legal/terms). Ask cubeberry@cuberry.kr before automating anything beyond reading public pages.
 
 ## Support and policy
 
@@ -36,4 +42,5 @@ Tool screens live at `/studio/*` and require sign-in. The descriptions above are
 
 - Content may be read for search and citation. **Model-training crawling is not permitted** — `robots.txt` names the training crawlers and blocks them. Quoting a page with a link back is fine; bulk copying for dataset or model training is not.
 - This site does not currently expose MCP, OpenAPI or `agent.json`. A 404 from a path such as `/.well-known/mcp.json` means the resource does not exist — the response body is HTML, not JSON.
+- Planned, not yet available: a sign-in-free, read-only MCP endpoint for service and pricing lookup, a sample gallery and prompt suggestions, each with a daily limit. Image and video generation will require a signed-in account.
 - Prices are shown in USD on the English site; Korean billing is charged in KRW with VAT included. Exact figures: see the pricing page.
