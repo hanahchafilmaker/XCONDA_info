@@ -158,3 +158,13 @@ test("런처와 마크의 노랑은 공식 워드마크 색(#FDCB1D)이다", () 
   assert.match(skin, /bg-\[#FDCB1D\]/, "런처가 로고 노랑을 쓰지 않습니다");
   assert.doesNotMatch(skin, /bg-\[#FFD60A\]/, "런처에 이전 노랑(#FFD60A)이 남아 있습니다");
 });
+
+/* ── 8) 패널 안의 노랑 (2026-12-03)
+ * 런처만 바꾸면 챗봇을 열었을 때 전송 버튼·진행 점·단계 줄이 예전 노랑(#FFD60A)으로 남아
+ * 노랑이 두 가지로 보입니다. 패널의 채움·선도 같은 로고 노랑을 씁니다. */
+test("패널 안의 노랑도 로고 노랑(#FDCB1D)이다", () => {
+  assert.doesNotMatch(SRC, /#FFD60A/, "챗봇에 이전 노랑(#FFD60A)이 남아 있습니다");
+  const send = SRC.slice(SRC.indexOf('data-testid="chat-send"'));
+  assert.match(send, /bg-\[#FDCB1D\]/, "전송 버튼이 로고 노랑을 쓰지 않습니다");
+  assert.match(send, /hover:bg-\[#FFD546\]/, "전송 버튼 hover 색이 런처와 다릅니다");
+});

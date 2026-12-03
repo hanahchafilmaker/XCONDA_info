@@ -280,7 +280,7 @@ function ThinkingProgressCard({
                 </span>
               ) : active ? (
                 <span className="grid size-4 shrink-0 place-items-center" aria-hidden>
-                  <span className="size-2 rounded-full bg-[#FFD60A] ring-2 ring-[#FFE680] animate-pulse" />
+                  <span className="size-2 rounded-full bg-[#FDCB1D] ring-2 ring-[#FFE680] animate-pulse" />
                 </span>
               ) : (
                 <span className="grid size-4 shrink-0 place-items-center" aria-hidden>
@@ -319,7 +319,7 @@ function AiAnswerBody({
             {block.text}
           </p>
         ) : (
-          <div key={idx} data-testid="chat-ai-steps" className="border-l-2 border-[#FFD60A] py-0.5 pl-3">
+          <div key={idx} data-testid="chat-ai-steps" className="border-l-2 border-[#FDCB1D] py-0.5 pl-3">
             <p className="mb-2 text-[11px] font-semibold tracking-tight text-neutral-600">{stepsLabel}</p>
             <ol className="space-y-2">
               {block.items.map((item, sIdx) => (
@@ -1057,7 +1057,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
           onClick={() => openSource(primary)}
           className="group flex w-full items-center gap-2.5 rounded-xl border border-black/[0.08] bg-white px-3 py-2.5 text-left transition hover:border-[#D8AC00] hover:shadow-[0_6px_18px_-10px_rgba(217,165,0,0.35)] active:scale-[0.99]"
         >
-          <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[#FFF0A6] text-neutral-950 transition-colors group-hover:bg-[#FFD60A]" aria-hidden>
+          <span className="grid size-7 shrink-0 place-items-center rounded-lg bg-[#FFF0A6] text-neutral-950 transition-colors group-hover:bg-[#FDCB1D]" aria-hidden>
             <BookOpen className="size-3.5" />
           </span>
           <span className="min-w-0 flex-1">
@@ -1652,7 +1652,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                 disabled={isGenerating || !q.trim()}
                 aria-label={t("chat.send")}
                 data-testid="chat-send"
-                className="grid size-8 shrink-0 place-items-center rounded-full bg-[#FFD60A] text-[#1c1c1a] shadow-sm transition hover:bg-[#FFE033] disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-500 disabled:shadow-none"
+                className="grid size-8 shrink-0 place-items-center rounded-full bg-[#FDCB1D] text-[#1c1c1a] shadow-sm transition hover:bg-[#FFD546] disabled:cursor-not-allowed disabled:bg-neutral-100 disabled:text-neutral-500 disabled:shadow-none"
               >
                 {isGenerating ? (
                   <Loader2 className="size-4 animate-spin" aria-hidden />
