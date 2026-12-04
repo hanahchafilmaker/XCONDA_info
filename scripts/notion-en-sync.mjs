@@ -9,6 +9,8 @@
  *   node scripts/notion-en-sync.mjs --write                   # 승인된 글 전부(워크플로 기본)
  *
  * 하는 일
+ *   0. 한국어 시트를 번역해 영어 시트에 넣으면 **피터가 영어 검수·수정**을 합니다.
+ *      영어 페이지의 원본은 피터가 수정한 영어 시트이며, 한국어 시트로 다시 덮어쓰지 않습니다.
  *   1. 영어 글 DB 에서 **`승인` 체크박스가 true** 인 페이지만 읽습니다(그 밖은 건드리지 않음).
  *   2. 페이지 본문을 Notion API(`/v1/blocks/{id}/children`)로 **구조 그대로** 읽습니다.
  *      → 대시보드 JSON 과 달리 이미지 블록의 임시 URL 을 받을 수 있어, 33장을 사람이
@@ -479,7 +481,8 @@ async function main(argv) {
   // 본문을 다시 쓰지 않고 노션 `Hub URL` 만 채웁니다.
   // (이미 공개된 글의 링크만 보정할 때, 본문 동기화와 분리해서 씁니다)
   if (linksOnly) {
-    await syncHubLinks({ pages: targets, P, dryRun, log });
+    const out = await syncHubLinks({ pages: targets, P, dryRun, log });
+    if (!dryRun) writeLinksOnlyReport({ results: out.results });
     return;
   }
 
@@ -576,6 +579,33 @@ async function main(argv) {
   }
 }
 
+/**
+ * `--links-only` 실행 결과를 저장소에 남깁니다.
+ * 노션 화면을 직접 열지 않아도 쓰기 성공·실패를 확인할 수 있게 합니다.
+ */
+function writeLinksOnlyReport({ results, root = ROOT }) {
+  const date = new Date().toISOString().slice(0, 10);
+  const L = [`# 노션 Hub URL 단독 갱신 — ${date}`, ""];
+  L.push(`대상 **${results.length}건** · 기록 **${results.filter((r) => r.status === "written").length}건** · 실패 **${results.filter((r) => r.status === "failed").length}건**`);
+  L.push("");
+  L.push("| 글 | 상태 | 주소 | 오류 |");
+  L.push("|---|---|---|---|");
+  for (const r of results) {
+    const status = { written: "기록", same: "이미 같음", failed: "실패", skipped: "건너뜀" }[r.status] ?? r.status;
+    L.push(`| ${r.slug || "(슬러그 없음)"} | ${status} | ${r.url ?? ""} | ${r.error ?? ""} |`);
+  }
+  L.push("");
+  L.push("본문·`en.json`·다른 노션 속성·`승인` 체크는 쓰지 않습니다.");
+  L.push("");
+  const file = path.join(root, "reports", `notion-en-links-${date}.md`);
+  try {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, `${L.join("\n")}\n`);
+  } catch {
+    /* 보고서를 못 써도 링크 갱신 결과는 로그에 남습니다 */
+  }
+}
+
 const slugOf = (page, P) => (textProp(page, P.slug) || "").trim().toLowerCase().replace(/^\/+|\/+$/g, "");
 
 /**
@@ -661,4 +691,4 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToP
   });
 }
 
-export { readBody, bodyToGateText, publicUrlForSlug, queryApproved, saveImage, syncHubLinks, writeHubUrl };
+export { readBody, bodyToGateText, publicUrlForSlug, queryApproved, saveImage, syncHubLinks, writeHubUrl, writeLinksOnlyReport };
