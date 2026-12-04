@@ -26,7 +26,7 @@ const SPEC = fs.readFileSync(path.join(ROOT, "scripts/ui/chat.spec.ts"), "utf8")
 const LAUNCHER = SRC.slice(SRC.indexOf("function ChatLauncher({"), SRC.indexOf("export default function ChatBot"));
 
 /* ── 1) 변형 정의 ── */
-test("변형은 1~5 이고 기본값은 선명한 옐로 4번이다", () => {
+test("변형은 1~5 이고 기본값은 스튜디오 흰 pill 4번이다", () => {
   assert.match(SRC, /export const LAUNCHER_VARIANTS = \[1, 2, 3, 4, 5\] as const/);
   assert.match(SRC, /const DEFAULT_LAUNCHER: LauncherVariant = 4;/);
 });
@@ -103,8 +103,9 @@ test("다섯 변형의 글자 대비가 WCAG AA(4.5:1)를 넘는다", () => {
   };
   // 제목 + **부제(11px 작은 글씨)** 둘 다 확인합니다.
   // 2026-12-01: white/75 를 썼다가 3.20:1 로 AA 미달이어서 white 100% 로 고쳤습니다.
-  // 2026-12-03: 1·4번 바탕이 로고 노랑(#FDCB1D)으로 바뀌었습니다. 반투명 부제(text-[#1c1c1a]/70)는
+  // 2026-12-03: 1번 바탕이 로고 노랑(#FDCB1D)이었습니다. 반투명 부제(text-[#1c1c1a]/70)는
   //             눈대중 색이 아니라 실제 합성색으로 계산합니다.
+  // 2026-12-04: 4번(기본값)이 스튜디오 시안 `.chb` 흰 pill(#fff + #111)로 바뀌었습니다.
   const over = (fg, bg, alpha) => {
     const ch = (h, i) => parseInt(h.slice(i, i + 2), 16);
     return "#" + [1, 3, 5].map((i) => Math.round(ch(fg, i) * alpha + ch(bg, i) * (1 - alpha)).toString(16).padStart(2, "0")).join("");
@@ -113,8 +114,8 @@ test("다섯 변형의 글자 대비가 WCAG AA(4.5:1)를 넘는다", () => {
     ["1 제목", "#1c1c1a", "#FDCB1D"],
     ["1 부제", over("#1c1c1a", "#FDCB1D", 0.7), "#FDCB1D"],
     ["3 제목", "#1c1c1a", "#ffffff"],
-    ["4 제목", "#1c1c1a", "#FDCB1D"],
-    ["4 부제", over("#1c1c1a", "#FDCB1D", 0.7), "#FDCB1D"],
+    ["4 제목", "#111111", "#ffffff"],
+    ["4 부제", over("#1c1c1a", "#ffffff", 0.7), "#ffffff"],
     ["5 제목", "#ffffff", "#1c1c1a"],
     ["5 부제", "#ffffff", "#1c1c1a"],
   ];
@@ -187,4 +188,49 @@ test("패널 안의 노랑도 로고 노랑(#FDCB1D)이다", () => {
   const send = SRC.slice(SRC.indexOf('data-testid="chat-send"'));
   assert.match(send, /bg-\[#FDCB1D\]/, "전송 버튼이 로고 노랑을 쓰지 않습니다");
   assert.match(send, /hover:bg-\[#FFD546\]/, "전송 버튼 hover 색이 런처와 다릅니다");
+});
+
+/* -- 9) studio prototype dark theme (2026-12-04)
+ * `XCONDA_AI_..._1204_1.html` chatbot (`.chb` / `.chp` / `.cmsg` / `.cqs` / `.chi`) same design.
+ *   launcher .chb  #fff + #111 + radius 999 + padding 11px 18px + 800 + shadow 0 10px 30px #000a
+ *   panel .chp     #17171b + border #3a3a42 + radius 8 + shadow 0 20px 60px #000c
+ *   bubbles .cmsg  #222228 / user .cmsg.u #FDCB1D + #0C0C0C
+ *   chips .cqs     border #3a3a42 + radius 999 + padding 3px 10px + 12px
+ *   input .chi     border-top #2E2E2E + yellow send (.btn.y)
+ * Hub keeps size (400x620), position (content-grid aligned) and copy (label/hint, chat.sub);
+ * only colors, corners and bubbles follow the prototype. */
+test("default launcher is the prototype white pill (.chb)", () => {
+  const skin4 = SRC.slice(SRC.indexOf("  // 4 "), SRC.indexOf("  // 5 "));
+  assert.ok(skin4.length > 0, "skin 4 not found");
+  assert.match(skin4, /bg-white/, "skin 4 is not white");
+  assert.match(skin4, /text-\[#111111\]/, "skin 4 text is not #111");
+  assert.match(skin4, /px-\[18px\] py-\[11px\]/, "skin 4 padding is not prototype 11px 18px");
+  assert.match(skin4, /shadow-\[0_10px_30px_rgba\(0,0,0,0\.4\)\]/, "skin 4 shadow is not prototype 0 10px 30px");
+  assert.match(SRC, /variant === 4 \? "font-extrabold" : "font-semibold"/, "skin 4 label is not 800");
+});
+
+test("panel is the prototype dark (.chp) - #17171b + #3a3a42 + radius 8", () => {
+  const panel = SRC.slice(SRC.indexOf('data-testid="chat-panel"'));
+  assert.match(panel, /bg-\[#17171b\]/, "panel bg is not #17171b");
+  assert.match(panel, /border-\[#3a3a42\]/, "panel border is not #3a3a42");
+  assert.match(panel, /rounded-\[8px\]/, "panel radius is not 8px");
+  assert.match(panel, /shadow-\[0_20px_60px_rgba\(0,0,0,0\.8\)\]/, "panel shadow is not prototype 0 20px 60px");
+  assert.match(panel, /border-\[#2E2E2E\]/, "header/composer border is not #2E2E2E");
+  assert.match(panel, /\{t\("chat\.sub"\)\}/, "header subtitle is not chat.sub");
+});
+
+test("bubbles are the prototype (.cmsg) - bot #222228, user yellow #FDCB1D", () => {
+  assert.match(SRC, /bg-\[#222228\]/, "bot bubble is not #222228");
+  const user = SRC.slice(SRC.indexOf('data-testid="chat-user-msg"'));
+  assert.match(user, /bg-\[#FDCB1D\]/, "user bubble is not yellow");
+  assert.match(user, /text-\[#0C0C0C\]/, "user bubble text is not #0C0C0C");
+  assert.match(user, /rounded-\[8px\]/, "user bubble radius is not 8px");
+});
+
+test("follow-up chips are the prototype (.cqs) - pill + #3a3a42 border", () => {
+  const chips = SRC.slice(SRC.indexOf("const FillChips"), SRC.indexOf("const SourcesList"));
+  assert.ok(chips.length > 0, "FillChips not found");
+  assert.match(chips, /rounded-full border border-\[#3a3a42\]/, "chips are not prototype pills");
+  assert.match(chips, /px-2\.5 py-\[3px\] text-xs/, "chip padding/font is not prototype 3px 10px / 12px");
+  assert.doesNotMatch(chips, /divide-y/, "chips reverted to hairline list");
 });
