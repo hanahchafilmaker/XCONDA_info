@@ -494,3 +494,38 @@ test("Hub URL 단독 갱신 보고서는 기록·실패와 쓰기 범위를 남�
   assert.match(text, /denied.*HTTP 403/);
   assert.match(text, /본문·`en\.json`·다른 노션 속성·`승인` 체크는 쓰지 않습니다/);
 });
+
+test("노션이 429 를 주면 잠시 뒤 다시 시도해 반영을 이어 간다", async () => {
+  const { queryApproved } = await import("../scripts/notion-en-sync.mjs");
+  const realFetch = globalThis.fetch;
+  let calls = 0;
+  globalThis.fetch = async () => {
+    calls += 1;
+    if (calls === 1) {
+      return new Response("rate limited", { status: 429, headers: { "retry-after": "0.001" } });
+    }
+    return json({
+      results: [
+        {
+          id: "p1",
+          properties: {
+            Title: { title: RICH("Approved") },
+            Slug: { rich_text: RICH("approved-post") },
+            승인: { checkbox: true },
+          },
+        },
+      ],
+      has_more: false,
+      next_cursor: null,
+    });
+  };
+  try {
+    process.env.NOTION_TOKEN = "t";
+    const { all, approved } = await queryApproved("db-1", "승인");
+    assert.equal(calls, 2);
+    assert.equal(all.length, 1);
+    assert.equal(approved.length, 1);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});

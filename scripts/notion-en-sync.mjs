@@ -111,12 +111,20 @@ function headers() {
 }
 
 async function notion(pathname, init = {}) {
-  const res = await fetch(`${NOTION}${pathname}`, { headers: headers(), ...init });
-  if (!res.ok) {
+  // 노션은 요청이 몰리면 429 를 줍니다. 한 글 때문에 전체 반영이 멈추지 않게 다시 시도합니다.
+  for (let attempt = 0; ; attempt += 1) {
+    const res = await fetch(`${NOTION}${pathname}`, { headers: headers(), ...init });
+    if (res.ok) return res.json();
+    const retryable = res.status === 429 || res.status >= 500;
+    if (retryable && attempt < 4) {
+      const header = Number(res.headers.get("retry-after"));
+      const wait = Number.isFinite(header) && header > 0 ? Math.min(header * 1000, 10000) : Math.min(500 * 2 ** attempt, 8000);
+      await new Promise((resolve) => setTimeout(resolve, wait));
+      continue;
+    }
     const body = await res.text().catch(() => "");
     throw new Error(`Notion ${pathname} HTTP ${res.status} ${body.slice(0, 200)}`);
   }
-  return res.json();
 }
 
 /**
@@ -506,44 +514,50 @@ async function main(argv) {
 
   for (const page of targets) {
     const slug = slugOf(page, P);
-    log(`\n▶ ${textProp(page, P.title) || "(제목 없음)"} · ${slug || "(슬러그 없음)"}`);
-    if (!slug) {
-      held.push({ slug: "", reason: `슬러그 속성(${P.slug}) 이 비었습니다` });
-      continue;
-    }
-    const pageId = page.id;
-    const body = await readBody(pageId, { slug, dryRun, log });
-    // 노션 블록을 게이트가 아는 원고 모양으로 바꿔 같은 규칙을 태웁니다.
-    const article = {
-      slug,
-      status: "Published", // 게이트의 승인 조건은 `승인` 체크박스로 이미 확인했습니다.
-      title: textProp(page, P.title),
-      seoTitle: textProp(page, P.seoTitle) || textProp(page, P.title),
-      seoDescription: textProp(page, P.seoDesc) || textProp(page, P.summary),
-      body: "",
-      hubUrl: urlProp(page, P.hubUrl),
-    };
-    const result = gateArticle(
-      { ...article, body: bodyToGateText(body.blocks) },
-      { koSlugs: ko, koSectionOf: koSec, liveEnPages: live, translations },
-    );
-    // 게이트는 이미지를 자리표시자로 만들므로, 실제로 받은 이미지 블록으로 교체합니다.
-    result.blocks = body.blocks;
-    result.imageCount = body.images.length;
-    result.warnings = [...new Set([...result.warnings.filter((w) => !w.startsWith("이미지 ")), ...body.warnings])];
-    result.review = translations.entries[result.key]?.review ?? "초안(자동 변환) — MHW 승인분; 사람 검수 필요";
-    result.pageId = pageId;
+    try {
+      log(`\n▶ ${textProp(page, P.title) || "(제목 없음)"} · ${slug || "(슬러그 없음)"}`);
+      if (!slug) {
+        held.push({ slug: "", reason: `슬러그 속성(${P.slug}) 이 비었습니다` });
+        continue;
+      }
+      const pageId = page.id;
+      const body = await readBody(pageId, { slug, dryRun, log });
+      // 노션 블록을 게이트가 아는 원고 모양으로 바꿔 같은 규칙을 태웁니다.
+      const article = {
+        slug,
+        status: "Published", // 게이트의 승인 조건은 `승인` 체크박스로 이미 확인했습니다.
+        title: textProp(page, P.title),
+        seoTitle: textProp(page, P.seoTitle) || textProp(page, P.title),
+        seoDescription: textProp(page, P.seoDesc) || textProp(page, P.summary),
+        body: "",
+        hubUrl: urlProp(page, P.hubUrl),
+      };
+      const result = gateArticle(
+        { ...article, body: bodyToGateText(body.blocks) },
+        { koSlugs: ko, koSectionOf: koSec, liveEnPages: live, translations },
+      );
+      // 게이트는 이미지를 자리표시자로 만들므로, 실제로 받은 이미지 블록으로 교체합니다.
+      result.blocks = body.blocks;
+      result.imageCount = body.images.length;
+      result.warnings = [...new Set([...result.warnings.filter((w) => !w.startsWith("이미지 ")), ...body.warnings])];
+      result.review = translations.entries[result.key]?.review ?? "초안(자동 변환) — MHW 승인분; 사람 검수 필요";
+      result.pageId = pageId;
 
-    if (body.imageFailures) result.blocking.push(`이미지 ${body.imageFailures}장을 받지 못했습니다 — 깨진 이미지로 공개하지 않습니다`);
-    if (result.blocking.length) {
-      log("  ⛔ 보류:");
-      for (const b of result.blocking) log(`     · ${b}`);
-      held.push({ slug, reason: result.blocking.join(" / ") });
-      continue;
+      if (body.imageFailures) result.blocking.push(`이미지 ${body.imageFailures}장을 받지 못했습니다 — 깨진 이미지로 공개하지 않습니다`);
+      if (result.blocking.length) {
+        log("  ⛔ 보류:");
+        for (const b of result.blocking) log(`     · ${b}`);
+        held.push({ slug, reason: result.blocking.join(" / ") });
+        continue;
+      }
+      for (const w of result.warnings) log(`  ⚠️ ${w}`);
+      log(`  ✔ 블록 ${result.blocks.length}개 · 이미지 ${result.imageCount}장 · ${result.correctUrl}`);
+      written.push(result);
+    } catch (error) {
+      // 한 글의 API·변환 오류가 전체 발행을 막지 않게 합니다. 보고서에 남기고 다음 글로 갑니다.
+      log(`  ❌ ${slug || "(슬러그 없음)"} 처리 실패: ${error.message}`);
+      held.push({ slug, reason: `처리 오류: ${error.message}` });
     }
-    for (const w of result.warnings) log(`  ⚠️ ${w}`);
-    log(`  ✔ 블록 ${result.blocks.length}개 · 이미지 ${result.imageCount}장 · ${result.correctUrl}`);
-    written.push(result);
   }
 
   if (!dryRun && written.length) {
