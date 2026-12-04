@@ -5093,6 +5093,1267 @@
           "text": "Go to Xconda: https://www.xconda.ai/"
         }
       ]
+    },
+    "post/ai-video-beginner-guide": {
+      "title": "New to AI Video? Start in This Order",
+      "summary": "From writing a script to generating video, a beginner's guide to AI video on XCONDA, in plain language even if you're new to video and to AI.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A beginner's guide to XCONDA, from writing a script to generating video"
+        },
+        {
+          "type": "p",
+          "text": "**Author:** Hwangbo Min-hyuk, PD · **Contact:** leoxflux@gmail.com · Based on the Seedance 2.5 screens"
+        },
+        {
+          "type": "p",
+          "text": "Scenes from the AI web dramas Cubeberry made with XCONDA"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/6826a7d5ac0de7fba389b0d3.png",
+          "caption": "Scenes from the AI web dramas Cubeberry made with XCONDA"
+        },
+        {
+          "type": "p",
+          "text": "Want to try making video with AI but don't know where to start? It's fine if you're new to both video and AI. This guide **explains every unfamiliar term in plain words** and also tells you **why professionals do things the way they do**. Once you know the reason, you'll remember it without memorizing."
+        },
+        {
+          "type": "p",
+          "text": "Follow along to the end and you'll walk through the basic process on real XCONDA screens: **write a story → split it into cuts → make assets (reference images) → make the video**."
+        },
+        {
+          "type": "quote",
+          "text": "📌 **How to read this guide**\n\nYou'll see boxes like this throughout. **Why is this needed?** explains why professionals do it, **What if you skip it?** shows the problem you'll hit if you leave it out, and **How professionals do it** is the fix they actually use.\n\nYou don't have to read it all at once, and it's fine to skip parts you don't understand. There's a glossary at the bottom. **English words in the screenshots are the actual labels on the XCONDA screen.**"
+        },
+        {
+          "type": "h2",
+          "text": "See the results first"
+        },
+        {
+          "type": "p",
+          "text": "Many people can't picture what \"AI video\" looks like. Start with the **four AI web dramas** Cubeberry made with XCONDA. The people, stories and moods are all different."
+        },
+        {
+          "type": "p",
+          "text": "El in Wonderland"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/59339df0655f4a128ae45340.png",
+          "caption": "El in Wonderland"
+        },
+        {
+          "type": "p",
+          "text": "DIVISION 0"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/08701e9b6225b7f524d16940.png",
+          "caption": "DIVISION 0"
+        },
+        {
+          "type": "p",
+          "text": "Cold Sight"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/ea0484a382cf0a3208d73d24.png",
+          "caption": "Cold Sight"
+        },
+        {
+          "type": "p",
+          "text": "Mokguryeong Podocheong"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/cdd5558f6dd8a0ac26fda298.png",
+          "caption": "Mokguryeong Podocheong"
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why show these first?**\n\nOnce you've seen the results, the explanations that follow are much easier to understand."
+        },
+        {
+          "type": "h2",
+          "text": "The basics: video, AI and AI video"
+        },
+        {
+          "type": "h3",
+          "text": "What is video?"
+        },
+        {
+          "type": "p",
+          "text": "Video is **flipping through pictures very quickly**. Remember drawing slightly different pictures in the corner of a notebook and flicking the pages so the drawing moved? That's how video works."
+        },
+        {
+          "type": "p",
+          "text": "Video usually shows **about 24 to 30 pictures per second**. Your eyes join them together, so they look like they're moving."
+        },
+        {
+          "type": "p",
+          "text": "Flip just 4 pictures quickly and it looks like a person walking"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/7b89f05292043ad1b9e9c0ec.png",
+          "caption": "Flip just 4 pictures quickly and it looks like a person walking"
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why does this matter?**\n\nAI also makes video by **drawing these pictures**. That's why a face or an object can quietly change partway through a scene. This is where the **\"consistency\"** topic later on begins."
+        },
+        {
+          "type": "h3",
+          "text": "What is AI?"
+        },
+        {
+          "type": "p",
+          "text": "AI stands for **\"artificial intelligence\"**: a smart program where the computer, not a person, learns and makes decisions on its own."
+        },
+        {
+          "type": "p",
+          "text": "Image-making AI looks at a huge number of pictures and videos in advance and learns things like **\"this is what a cat looks like\"** and **\"this is the color of a sunset.\"** So when we describe something in words, it **draws a new picture** based on what it learned."
+        },
+        {
+          "type": "p",
+          "text": "Describe it in words, and AI draws a new picture based on what it learned"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/e968f2a7c6207839decd0880.png",
+          "caption": "Describe it in words, and AI draws a new picture based on what it learned"
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why does this matter?**\n\nThink of it as a **new artist who has seen millions of pictures**. Talented, but **doesn't read between the lines**. It understands only what you say and decides everything else on its own. That's exactly why professionals write detailed requests and show reference pictures."
+        },
+        {
+          "type": "h3",
+          "text": "How is AI video different?"
+        },
+        {
+          "type": "p",
+          "text": "With AI video, you **give the computer text or images** and AI draws a matching video. No camera is involved."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "",
+              "Traditional (filming)",
+              "AI video"
+            ],
+            [
+              "What you need",
+              "Camera, actors, location, lighting, crew",
+              "Text, reference images, a computer"
+            ],
+            [
+              "Time",
+              "You have to schedule a shoot and gather everyone",
+              "Start right away at your computer"
+            ],
+            [
+              "Hard scenes",
+              "Outer space or the Joseon era are hard to film",
+              "Describe it in words and AI draws it"
+            ]
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why is it so popular now?**\n\nVideo normally takes a lot of **people, locations, equipment and time**. With AI, a small team can make scenes that would be hard to film in real life, so many are giving it a try."
+        },
+        {
+          "type": "quote",
+          "text": "⚠️ **An honest limitation**\n\nIt **won't come out exactly as you said on the first try.** The same request gives slightly different results each time. That's why you need **know-how for getting good results**, and this guide teaches it."
+        },
+        {
+          "type": "h3",
+          "text": "Five ways to make AI video"
+        },
+        {
+          "type": "p",
+          "text": "When you ask AI to make a video, the method depends on **what you hand it first**: just text, a picture, or a video you already made."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Method",
+              "In plain words"
+            ],
+            [
+              "Text-to-video\n(T2V)",
+              "Make video from text (a prompt) only. (Order by words alone)"
+            ],
+            [
+              "Image-to-video\n(I2V)",
+              "Use one image as the first frame and bring it to life. (A photo starts moving)"
+            ],
+            [
+              "First/last frame\n(Start/End frame)",
+              "Give a start image and an end image, and AI fills in between. (Set only departure and arrival)"
+            ],
+            [
+              "Reference-to-video\n(Ref-to-video)",
+              "Give several images of characters, backgrounds and props as references. (\"Use these people and this place\")"
+            ],
+            [
+              "Extend",
+              "Continue from the end of a video. (Keep the story going)"
+            ]
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why are there so many methods?**\n\nBecause you want to do different things. Text alone is simple, but AI decides a lot, so results vary each time. The more you hand over (images, start and end frames), **the less AI has to guess**, and the closer you get to what you want."
+        },
+        {
+          "type": "quote",
+          "text": "✅ **How professionals do it**\n\nThey don't give text alone; they **include images**. For work where the same character appears across many cuts, they often use **Ref-to-video**, handing over character, background and prop images. Steps 3 and 4 of this guide are based on this method."
+        },
+        {
+          "type": "p",
+          "text": "※ Available methods differ by service and model. We'll show where to choose a method on XCONDA in the video generator in Step 4."
+        },
+        {
+          "type": "h3",
+          "text": "Three terms for previewing before you shoot"
+        },
+        {
+          "type": "p",
+          "text": "Before filming, people often **build a rough version of the scene first**. The terms used for this are **previs, blockout and blocking**. They come up a lot when talking about video, so just learn what they mean."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Term",
+              "Meaning"
+            ],
+            [
+              "Previs",
+              "A rough preview of the scene made before shooting."
+            ],
+            [
+              "Blockout",
+              "A 3D scene made of a plain gray space and color-coded mannequins."
+            ],
+            [
+              "Blocking",
+              "Deciding where characters stand and how they move."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A drawing made to show what a blockout scene feels like. Color mannequins stand in place, and the dotted lines are the characters' paths."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/af22eb1328f0587a8616759e.png",
+          "caption": "A drawing made to show what a blockout scene feels like. Color mannequins stand in place, and the dotted lines are the characters' paths."
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why preview first?**\n\nIf you only find out after shooting that \"the character is too far away\" or \"the movement got tangled,\" you have to start over. After a shoot or after spending AI video credits, that's wasted time and money. A rough preview lets you **fix things cheaply and quickly**. The mannequins are gray so you ignore clothes and patterns and look only at **position, distance and composition**."
+        },
+        {
+          "type": "quote",
+          "text": "📌 **How this guide treats it**\n\nStep 2, **splitting into cuts and making a storyboard**, plays a similar role to this kind of preview. These three terms are introduced so you'll recognize them; you don't need to do them yourself."
+        },
+        {
+          "type": "h2",
+          "text": "AI video is made in this order"
+        },
+        {
+          "type": "p",
+          "text": "Here's the whole AI video process first. We'll go through each step in detail below."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Write the story Write down what the story is (the scenario) → Step 1",
+            "Split into cuts Break the story into short scene pieces. If that's hard, FlexBoard helps → Step 2",
+            "Make assets (reference images) Create character and background images in the image generator and register them → Step 3",
+            "Make the video Load the assets and generate with a prompt in the video generator → Step 4",
+            "Join them together Put the pieces in order to make one finished piece (not covered in this guide)"
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why plan first?**\n\nWhen you build a house, you **draw the blueprint first**, right? Every time you generate video it costs time and **credits (prepaid units you spend like money)**, so **fixing things before you generate is far cheaper** than fixing them after."
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why is step 3 (making assets) separate?**\n\nVideo AI draws each cut from scratch, so without a **reference image**, every cut gets a different face. That's why you make reference images before making video. Step 3 explains this in detail."
+        },
+        {
+          "type": "p",
+          "text": "※ These five steps are a simplified overview of the whole video production process."
+        },
+        {
+          "type": "h2",
+          "text": "Step 1 · Scenario: write the story down"
+        },
+        {
+          "type": "p",
+          "text": "A scenario is **the story written down**. You write who does what, where, in order. Think of it as the **script** for a film or drama."
+        },
+        {
+          "type": "quote",
+          "text": "📝 **Scenario example (made up to help explain)**\n\nA rainy night. Minsu stands outside a convenience store without an umbrella.\n\nA stranger, a woman, walks up and silently holds out an umbrella.\n\nMinsu takes the umbrella, looking surprised."
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why start with writing?**\n\nA story in your head is **known only to you**. Once it's written, your collaborators and the AI **see the same story**. Writing it first also helps you spot early on that \"this scene isn't needed\" or \"something's missing here.\""
+        },
+        {
+          "type": "quote",
+          "text": "⚠️ **What if you skip it?**\n\nIf you start generating straight from your head, the story drifts from scene to scene. You'll have to throw away videos you've made and **make them again**, wasting time and credits."
+        },
+        {
+          "type": "quote",
+          "text": "✅ **How professionals do it**\n\nThey **finish the scenario first**, before they start making video."
+        },
+        {
+          "type": "h2",
+          "text": "Step 2 · Splitting into cuts, and FlexBoard"
+        },
+        {
+          "type": "h3",
+          "text": "What is a cut?"
+        },
+        {
+          "type": "p",
+          "text": "A **cut** is a short piece the camera films in one go. In a drama, the screen keeps changing between a face, a hand, someone walking away, and so on. Each of those is a cut. Cuts make up a **scene**, and scenes make up **an episode**."
+        },
+        {
+          "type": "p",
+          "text": "The same scene can be split into several cuts by changing camera distance (WS, MS and CU are explained below)"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/87e4378561274e100b8d1532.png",
+          "caption": "The same scene can be split into several cuts by changing camera distance (WS, MS and CU are explained below)"
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why split it up?**\n\nThere's a **limit** to how long AI can generate in one go. Seedance 2.5, used in this guide, goes up to **30 seconds**. The longer it gets, the more likely something goes wrong in the middle. Keep cuts short and you **only remake the cut that went wrong**. Films and dramas are shot in cuts and joined together this way too."
+        },
+        {
+          "type": "quote",
+          "text": "⚠️ **What if you skip it?**\n\nIf you generate one long clip and only the end is wrong, you have to remake **the whole thing**, including the good part at the start. That takes far more credits and time."
+        },
+        {
+          "type": "h3",
+          "text": "If splitting into cuts is hard, use FlexBoard"
+        },
+        {
+          "type": "p",
+          "text": "**FlexBoard** is a tool inside XCONDA. **Type in your story** and it splits it into cuts, notes how each cut should be shot, and even makes a **picture storyboard**. A storyboard is a **blueprint** that lays out scenes panel by panel, like a comic."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "",
+              "On your own",
+              "With FlexBoard"
+            ],
+            [
+              "Splitting the story into cuts",
+              "You figure out how many cuts you need and where to cut",
+              "Enter the story and it splits it into cuts"
+            ],
+            [
+              "Choosing the camera for each cut",
+              "You first have to learn terms like \"close-up\" and \"wide\"",
+              "It labels each cut with a shot size (CU, MS, WS, FS)"
+            ],
+            [
+              "Previewing in pictures",
+              "You draw every cut yourself",
+              "It shows a 6–36 cut picture storyboard"
+            ]
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why does it make things easier?**\n\nWhat stops most beginners isn't the story itself; it's **splitting it into cuts and choosing the camera**. FlexBoard handles that hard part for you, so you can get started **just by writing your story in detail**. The more detail you write, the more specific the cuts."
+        },
+        {
+          "type": "quote",
+          "text": "🔎 **What do the letters next to each cut mean?**\n\n**CU** Close-up: shows a face or hand large\n\n**MS** Medium shot: shows from the waist up\n\n**WS** Wide shot: shows the surroundings broadly\n\n**FS** Full shot: shows head to toe"
+        },
+        {
+          "type": "h3",
+          "text": "A tour of the FlexBoard screen"
+        },
+        {
+          "type": "p",
+          "text": "Open it from **Flex Board** in XCONDA's top menu. If it's your first time, you can practice with **Try a sample project** on the screen."
+        },
+        {
+          "type": "p",
+          "text": "A simplified drawing of the menu for explanation. The actual menu has more items."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/1ccc15e13281e8f127548e46.png",
+          "caption": "A simplified drawing of the menu for explanation. The actual menu has more items."
+        },
+        {
+          "type": "p",
+          "text": "The FlexBoard screen, with its four-step menu numbered on the left"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/ead2ce09a973f04736a28c2c.png",
+          "caption": "The FlexBoard screen, with its four-step menu numbered on the left"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Text Preview Check your story first as a cut-by-cut text storyboard.",
+            "Cut Grid Make a 6–36 cut picture storyboard.",
+            "Cast & Face Lock Lock characters and backgrounds to every cut with @image.",
+            "Detailed Edit Change only the shot size, angle or camera movement and regenerate."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Once the storyboard is done, you can go straight on to make video with a model such as Seedance 2.5."
+        },
+        {
+          "type": "h2",
+          "text": "Step 3 · Making assets"
+        },
+        {
+          "type": "p",
+          "text": "The most common problem in AI video is **\"the face changes from cut to cut.\"** To solve it, you make **reference images (assets)** before making video."
+        },
+        {
+          "type": "h3",
+          "text": "What is consistency, and why does it matter?"
+        },
+        {
+          "type": "p",
+          "text": "What if the main character had short hair and a blue jacket in episode 1, then suddenly appeared with a different face in episode 2? **Keeping faces, clothes and rooms the same even when the cut changes** is called **consistency**."
+        },
+        {
+          "type": "p",
+          "text": "Three scenes where the same character and room appear even as the cut changes"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/d31eb8face658e4db9cfddd3.png",
+          "caption": "Three scenes where the same character and room appear even as the cut changes"
+        },
+        {
+          "type": "p",
+          "text": "Three scenes where the character and room change with every cut"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/3e00703fe3a63c305c0bc177.png",
+          "caption": "Three scenes where the character and room change with every cut"
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why does it matter?**\n\n· If viewers can't tell whether it's the same person, **they can't get into the story.**\n\n· Cuts that break consistency **have to be remade**, wasting time and credits.\n\n· It's not just people: **room colors, props and clothes** must match too, or it won't look like the same place and the same event."
+        },
+        {
+          "type": "h3",
+          "text": "Why is this hard for AI, and how do you solve it?"
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why is it hard?**\n\nAI **draws every cut from scratch.** It doesn't remember the previous cut. It's like asking **a different artist** for each cut to \"draw that person.\""
+        },
+        {
+          "type": "p",
+          "text": "Ask in words only and you get different people; hand over the same photo and you get the same person"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/54884d89f721568ea0677c52.png",
+          "caption": "Ask in words only and you get different people; hand over the same photo and you get the same person"
+        },
+        {
+          "type": "quote",
+          "text": "✅ **How professionals do it**\n\n**① Show the same image for every cut.** It's like handing every artist the same photo.\n\n**② Make a character sheet.** One image that gathers a person from several angles, such as front and back. How to make one is explained in the image generator section below.\n\n**③ Write down what must not change.** Things like hairstyle and clothing color."
+        },
+        {
+          "type": "p",
+          "text": "Character sheet example (rooms and objects are organized the same way, not just people)"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/0167eb4179ea67a098f09694.png",
+          "caption": "Character sheet example (rooms and objects are organized the same way, not just people)"
+        },
+        {
+          "type": "h3",
+          "text": "Reference images and assets"
+        },
+        {
+          "type": "p",
+          "text": "A **reference image** is a picture you show AI to say **\"draw it like this.\"** If you register images you use often in XCONDA, they're called **assets**. An asset is a **\"material\"** you pull in when making video."
+        },
+        {
+          "type": "p",
+          "text": "Described only in words, thousands of people fit the description; show a photo and you can point to exactly this person"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/cdee1492d365d2c844e4234b.png",
+          "caption": "Described only in words, thousands of people fit the description; show a photo and you can point to exactly this person"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Term",
+              "Meaning"
+            ],
+            [
+              "Reference image (this guide)",
+              "The term this guide uses: an image you show AI to say \"use this look as the standard\""
+            ],
+            [
+              "Reference image",
+              "Same meaning. The Reference tab on the XCONDA screen means the same thing"
+            ],
+            [
+              "Asset",
+              "That image registered with a name in the XCONDA Library (you can register video and audio too)"
+            ]
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why show a picture, and why register it?**\n\nText describes; a picture **points with a finger**. With a picture, AI has less to guess and gets much closer to what you want.\n\nFinding and uploading the same picture for every cut is tedious, and it's easy to **upload a similar but wrong picture**. Register it once and you just pick it."
+        },
+        {
+          "type": "h3",
+          "text": "Where do you make reference images?"
+        },
+        {
+          "type": "p",
+          "text": "The **image generator** is a tool that makes **a single image** when you describe it in words (with a reference picture if needed). Open it from **Image** in XCONDA's top menu. Just remember: it makes **images (pictures)**, not video."
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why make images before video?**\n\n**① Video AI needs a \"reference image.\"** Video AI draws every cut from scratch, so without a reference image, each cut gets a different person. You make the reference image first and show it to every cut.\n\n**② The characters and places in your project are mostly fictional, so there are no photos of them.** Without photos, you have to create them as images first.\n\n**③ Images are lighter to make and check than video.** In this guide's screenshots, one image shows 48 credits and one video shows 410 credits (it varies with settings, and prices may change). Locking things in as images first means throwing away fewer expensive videos."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "What",
+              "What kind of image",
+              "Why"
+            ],
+            [
+              "Characters",
+              "Front full body, back full body and a face-visible upper body on one sheet (character sheet)",
+              "Same person from any angle"
+            ],
+            [
+              "Backgrounds",
+              "A full view of the room or street",
+              "Same place even when the cut changes"
+            ],
+            [
+              "Props",
+              "Objects that appear often",
+              "The object's shape stays the same"
+            ]
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "⚠️ **What if you skip straight to video?**\n\nFaces and rooms change every cut, so you'll throw away and remake videos many times. It costs **far more credits and time**."
+        },
+        {
+          "type": "h3",
+          "text": "How to use the image generator"
+        },
+        {
+          "type": "p",
+          "text": "The image generator screen, with five areas numbered"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/751ba44f50c6bf14ca44b5ca.png",
+          "caption": "The image generator screen, with five areas numbered"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Models Choose which AI model will draw.",
+            "Input Assets Attach reference pictures. Optional.",
+            "Prompt Describe the image you want in words.",
+            "Options Set aspect ratio, sharpness (1K, etc.) and how many images to make at once.",
+            "Generate Click to create. The credit cost is shown next to it."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "When the images are ready, several appear side by side on the right. Just pick **the one you like best**."
+        },
+        {
+          "type": "quote",
+          "text": "📝 **Character image prompt example (made up to help explain)**\n\nDraw one person three ways on a single image. Left: front full body; middle: back full body; right: upper body with the face visible. A man in his 30s, short black hair, round glasses, blue jacket. Plain white background."
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why make several at once?**\n\nAI draws the same request a little differently each time. Comparing several lets you pick **the one you like best**. It's fine if it isn't perfect on the first try."
+        },
+        {
+          "type": "quote",
+          "text": "✅ **How professionals do it**\n\nThey keep the background **simple** (a solid color) so the character's appearance is easy to check."
+        },
+        {
+          "type": "h3",
+          "text": "Registering it as an asset"
+        },
+        {
+          "type": "p",
+          "text": "The XCONDA Library screen, with the Uploads tab, Add asset button and a named card numbered"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/c0b852f345c96c885f61640b.png",
+          "caption": "The XCONDA Library screen, with the Uploads tab, Add asset button and a named card numbered"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Uploads tab: Where your registered assets are kept. Images you make pile up in the Generations tab, so save them first with the download icon.",
+            "Add asset: Upload the saved image here. Enter a name, description and file, then click Create.",
+            "Named card: When registration is done, a card appears at the front."
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why register it again?**\n\nGenerations keeps a running record of everything you make, so **images you don't like are mixed in**. Registering an asset means naming and collecting only the image you've confirmed as **\"this is our lead character's official face.\"** That prevents picking the wrong image when you make video."
+        },
+        {
+          "type": "p",
+          "text": "A real Library card example. One image is registered as a **named card**, and the name under the card is the asset's name."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/887c400eeda8429aa8ba5a9e.png",
+          "caption": "A real Library card example. One image is registered as a named card, and the name under the card is the asset's name."
+        },
+        {
+          "type": "quote",
+          "text": "⚠️ **Watch out**\n\nRenaming later can be a hassle, so **choose a good name from the start.** It's also safest to **save important images to your own computer** as well."
+        },
+        {
+          "type": "h3",
+          "text": "Name it and register the asset"
+        },
+        {
+          "type": "p",
+          "text": "Click **Add asset**, shown above, and the **New Asset** window below opens. Images made in the image generator are registered this way too."
+        },
+        {
+          "type": "p",
+          "text": "An example of XCONDA's New Asset window (the name and note on screen are examples)"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/bc62fbdf910637ce7152de68.png",
+          "caption": "An example of XCONDA's New Asset window (the name and note on screen are examples)"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Enter a name. Follow the rules below.",
+            "In the note, briefly write what makes it distinctive.",
+            "Choose the image or video file.",
+            "Click Create to finish registering."
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why and how should you name it?**\n\n**Why?** The Library has no folders, tags or search box, so **the name is how you find things**. Once you have dozens of assets, you won't know which is which without names.\n\n**How?** Put the type first: char_ character, bg_ background, prop_ prop, audio_ sound\n\ne.g. char_minsu_front, bg_convenience_wide\n\nThe note (description) field holds up to 500 characters. Write **the conditions that must not change**. e.g. short black hair, round glasses, blue jacket"
+        },
+        {
+          "type": "h2",
+          "text": "Step 4 · Making the video"
+        },
+        {
+          "type": "h3",
+          "text": "A prompt is your \"order\" to AI"
+        },
+        {
+          "type": "p",
+          "text": "A prompt is **what you want to tell AI, written down as an order**. At a restaurant, if you say **\"something tasty, please,\"** you don't know what you'll get. You have to say **\"one kimchi stew, not too spicy.\"** AI is the same."
+        },
+        {
+          "type": "p",
+          "text": "A vague order gives a different person every time; a specific order gives a similar person"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/d42f061526de63ce4081376b.png",
+          "caption": "A vague order gives a different person every time; a specific order gives a similar person"
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why write in detail?**\n\nAI doesn't read between the lines, so **anything you don't write, it decides on its own**. Write only \"a man walks\" and AI picks his age, clothes, location and weather. That's why every regeneration gives a completely different video."
+        },
+        {
+          "type": "quote",
+          "text": "✅ **How professionals do it**\n\nThey **write down everything they want to decide**, leaving AI less room to guess."
+        },
+        {
+          "type": "h3",
+          "text": "What goes in the prompt?"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "What to write",
+              "How to write it",
+              "Why"
+            ],
+            [
+              "Who",
+              "Age, looks, clothes",
+              "Otherwise AI picks anyone"
+            ],
+            [
+              "Where",
+              "Place, night or day, weather",
+              "Changes color and mood"
+            ],
+            [
+              "What",
+              "Actions, in order",
+              "Keeps the movement from getting jumbled"
+            ],
+            [
+              "How it's shot",
+              "Far or close, whether the camera moves",
+              "The same scene feels different"
+            ],
+            [
+              "Mood",
+              "Warm and bright, dark and tense",
+              "Sets lighting and color"
+            ]
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "📝 **Prompt example (made up to help explain)**\n\nA rainy night outside a convenience store. A man in his 30s (black hair, gray coat) stands without an umbrella. The camera slowly moves in close on his face. A cold, lonely mood."
+        },
+        {
+          "type": "quote",
+          "text": "📌 **On XCONDA**\n\nThe prompt box holds **up to 30,000 characters**. You point to reference images with **\"@image number\"**. It also helps to write **the conditions that must not change in the prompt itself**. The screen is shown below."
+        },
+        {
+          "type": "h3",
+          "text": "The video generator and its modes"
+        },
+        {
+          "type": "p",
+          "text": "Click **Video** in the top menu and choose the **Seedance 2.5** model to open the **Video Generator**. First there's a **Mode** field where you choose **how to make it**. (See the five methods above.)"
+        },
+        {
+          "type": "p",
+          "text": "The video generator's Mode selection screen, with the model, mode selector and four modes numbered"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/3033c81377e37da3102aaf3f.png",
+          "caption": "The video generator's Mode selection screen, with the model, mode selector and four modes numbered"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Choose the AI model (Seedance 2.5)",
+            "Choose how to make it (Mode)",
+            "Four modes appear"
+          ]
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Mode",
+              "In plain words"
+            ],
+            [
+              "Ref-to-video",
+              "Make a new scene using your images and videos as references (default)"
+            ],
+            [
+              "Video edit",
+              "Fix an existing video"
+            ],
+            [
+              "Video extend",
+              "Continue an existing video to make it longer"
+            ],
+            [
+              "First/last frame",
+              "Set a start and end frame and AI fills in between"
+            ]
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "📌 **What is Seedance 2.5?**\n\nA **model** is a type of AI that draws video. Besides Seedance 2.5, XCONDA offers models such as Seedance 2.0, Google Veo 3.1 and Kling 3.0. This guide is based on the **Seedance 2.5** screens. It makes up to **30 seconds at up to 1080p** in one go, and supports sound and start/end frames."
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why choose a mode?**\n\nThe same tool is used differently depending on what you want to do. For your first video, the default **Ref-to-video** is enough."
+        },
+        {
+          "type": "h3",
+          "text": "Bringing in your registered assets"
+        },
+        {
+          "type": "p",
+          "text": "Click **Manage** next to **Input Assets** and a panel opens on the right. Check the cards that appear in this scene and click **Use Selected Assets** to load them into the video generator."
+        },
+        {
+          "type": "p",
+          "text": "The Manage panel, with the Reference tab, Asset Library tab, card checkboxes and Use Selected Assets button numbered"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/2e484a8bbd9226428f11facc.png",
+          "caption": "The Manage panel, with the Reference tab, Asset Library tab, card checkboxes and Use Selected Assets button numbered"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Reference tab: Materials used just this once.",
+            "Asset Library tab: Assets you registered in advance.",
+            "Check only the cards that appear in this scene.",
+            "Click Use Selected Assets to load them."
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why do they get numbers?**\n\nLoaded images are **numbered automatically.** You can load up to 30. In the prompt you point to them by number, like **\"@image 1 is the lead,\"** so AI knows which picture is who. Pick only what appears in this scene so the numbers don't get confusing."
+        },
+        {
+          "type": "h3",
+          "text": "What is resolution (quality)?"
+        },
+        {
+          "type": "p",
+          "text": "A screen is filled with **tiny dots (pixels)**. The more dots, the sharper the picture. Resolution is **the number that tells you how sharp it is**. It's written like **480p, 720p, 1080p**, and the bigger the number, the sharper."
+        },
+        {
+          "type": "p",
+          "text": "Fewer dots (low quality, like 480p)"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/d70e5b7601366602b3f02184.png",
+          "caption": "Fewer dots (low quality, like 480p)"
+        },
+        {
+          "type": "p",
+          "text": "More dots (high quality, like 1080p)"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/08701e9b6225b7f524d16940.png",
+          "caption": "More dots (high quality, like 1080p)"
+        },
+        {
+          "type": "p",
+          "text": "These are illustrations to help explain. They differ from actual video quality."
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why choose a number?**\n\nSharper video makes the computer work harder, so it **often costs more credits.** Lower quality is less sharp but can be made with **fewer credits**."
+        },
+        {
+          "type": "quote",
+          "text": "✅ **How professionals do it**\n\nThey **start at low quality** to check that composition and movement are right, then make it in high quality once they're happy."
+        },
+        {
+          "type": "h3",
+          "text": "Credits and Draft mode"
+        },
+        {
+          "type": "p",
+          "text": "What are **credits**? You load money onto a transit card in advance and it's deducted each ride, right? **Credits work the same way.** They're the **prepaid balance** you use to make video on XCONDA. They cover the computer's work to draw the video, so a little is deducted each time you generate."
+        },
+        {
+          "type": "p",
+          "text": "**Choosing and loading** assets costs no credits. Credits are deducted **when you click Generate to start making an image or video**. In this guide's screenshots, one image shows 48 credits and one video shows 410. It varies with settings, and prices may change."
+        },
+        {
+          "type": "p",
+          "text": "**Draft mode** is a **practice draft**, like **sketching on a practice pad** before entering a drawing contest. Turn it on and it makes the video first at **low 480p quality**."
+        },
+        {
+          "type": "p",
+          "text": "Three steps: make a draft with Draft, check composition and movement, then request 1080p if you like it"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/986d61fe6b9fa2c9d0f6423d.png",
+          "caption": "Three steps: make a draft with Draft, check composition and movement, then request 1080p if you like it"
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why make a draft first?**\n\nIf you go straight to a sharp video and don't like it, you **spend a lot and throw it away**. Checking with a draft first lets you **catch mistakes with fewer credits** and make the final version only of what you like. On XCONDA, you can request the 1080p final from the draft result card."
+        },
+        {
+          "type": "h3",
+          "text": "Turn on Draft and set the video's shape"
+        },
+        {
+          "type": "p",
+          "text": "Set the shape of the video in the **Options** tab. Write your order in the prompt box and point to reference images with **@image numbers**."
+        },
+        {
+          "type": "p",
+          "text": "Turn Draft off to choose the quality"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/85d8ade16a9097616b176ee5.png",
+          "caption": "Turn Draft off to choose the quality"
+        },
+        {
+          "type": "p",
+          "text": "Turn Draft on and it's fixed at 480p"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/f04fadaad97bad94b0b38f6c.png",
+          "caption": "Turn Draft on and it's fixed at 480p"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Draft: Turns draft mode on and off.",
+            "Ratio (aspect ratio): 16:9 is horizontal (YouTube, TV), 9:16 is vertical (Shorts, Reels), 1:1 is square.",
+            "Resolution: With Draft on, only 480p is available.",
+            "Duration (length): Set from 4 to 30 seconds."
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why turn on Draft first?**\n\nAs shown above, you can **check composition and movement with fewer credits** first."
+        },
+        {
+          "type": "h3",
+          "text": "Click Generate and check the result"
+        },
+        {
+          "type": "p",
+          "text": "Click the yellow **Generate** button at the bottom and a confirmation window asks **\"Generate this video?\"** Click **OK** to start."
+        },
+        {
+          "type": "p",
+          "text": "① The yellow Generate button"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/744461db64ea04a646e810e0.png",
+          "caption": "① The yellow Generate button"
+        },
+        {
+          "type": "p",
+          "text": "② OK in the confirmation window"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/30726c63e409f637e5e3dc6b.png",
+          "caption": "② OK in the confirmation window"
+        },
+        {
+          "type": "p",
+          "text": "Finished videos are **grouped by date** in the Library's **Generations** tab, and you can save them to your computer with the download icon."
+        },
+        {
+          "type": "p",
+          "text": "The Library's Generations tab, with videos grouped by date, the DRAFT 480p label and the download icon numbered"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/4df3c295ab09c1288a82fe37.png",
+          "caption": "The Library's Generations tab, with videos grouped by date, the DRAFT 480p label and the download icon numbered"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Generations tab: Where your videos are collected.",
+            "DRAFT · 480p label: A video made as a draft.",
+            "Download icon: Saves it to your computer."
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why check right away?**\n\nYou see right away whether the assets and scene **came out as intended**, and if something's off you fix the prompt and try again. **Make, review, fix**, repeated: that's AI video production."
+        },
+        {
+          "type": "h2",
+          "text": "The full flow of making video from assets"
+        },
+        {
+          "type": "p",
+          "text": "One reference image handed equally to cuts 1, 2 and 3 gives the same person"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/6c95ff9bb93e10711652264d.png",
+          "caption": "One reference image handed equally to cuts 1, 2 and 3 gives the same person"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Make character and background images in the image generator. (Step 3)",
+            "Pick the one you like and download it.",
+            "Register it with a name using Add asset in the Library.",
+            "Open the video generator. (Video → Seedance 2.5)",
+            "In Manage → Asset Library, check only the assets in this cut and click Use selected assets.",
+            "Write the scene in the prompt, calling the images by @image number.",
+            "Check with Draft, then click Generate. (Step 4)"
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why take the long way around?**\n\nGive video AI text alone and it draws a different person every cut. So you first **make and lock in a reference image** (steps 1–3), then **hand over the same image** every time you make video (steps 4–7). With only one reference image, every cut gets the same face. It's the easiest way to keep consistency."
+        },
+        {
+          "type": "quote",
+          "text": "✅ **How professionals do it**\n\nMany find it more stable to use **just one image per character**. They pick only the assets that appear in this cut so the numbers don't get confusing."
+        },
+        {
+          "type": "h2",
+          "text": "Follow an example: Minsu and the umbrella"
+        },
+        {
+          "type": "p",
+          "text": "Let's apply everything so far to one short story. It's **an example made up to help explain**."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Scenario A rainy night. Minsu stands outside a convenience store without an umbrella. A stranger holds out an umbrella, and Minsu takes it, looking surprised.",
+            "Split into cuts Cut 1 (WS) Minsu outside the store, full view / Cut 2 (MS) The woman holding out the umbrella / Cut 3 (CU) Minsu's surprised face",
+            "Make assets Make images in the image generator and register them in the Library with names. / char_minsu_front (Minsu, front) · bg_convenience_wide (store front, full view)",
+            "Make the video (Cut 1) Load those two assets in Manage and they become @image 1 and @image 2. Check with Draft, then click Generate."
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "📝 **Cut 1 prompt example**\n\n@image 1 is the lead, Minsu; @image 2 is the convenience store background. A rainy night: Minsu, standing without an umbrella, is shown from a distance in full. The camera slowly moves closer. A cold, lonely mood."
+        },
+        {
+          "type": "quote",
+          "text": "💡 **What about cuts 2 and 3?**\n\nLoad the same assets and make cuts 2 and 3 the same way. Because every cut gets the same reference images, you get closer to **the same Minsu at the same store**."
+        },
+        {
+          "type": "h2",
+          "text": "Failing is normal"
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why does it fail?**\n\nAI doesn't pull out a fixed answer; it **draws something new that looks plausible.** Like rolling dice, the same request gives slightly different results. So not getting a perfect score on the first try isn't strange; it's **normal**. Professionals also generate several times and use **the best one**."
+        },
+        {
+          "type": "h3",
+          "text": "Common failures"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "The face or clothes change from cut to cut",
+            "The background or room looks different",
+            "The character doesn't do the action you described, or does something odd",
+            "Hands or body shapes look awkward"
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "Professionals use a checklist"
+        },
+        {
+          "type": "p",
+          "text": "They list what to check before and after generating and go through it item by item."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Before Did you add reference images?",
+            "Before Did you write down what must not change?",
+            "After Are the face and clothes the same as the previous cut?",
+            "After Are the background and actions as planned?"
+          ]
+        },
+        {
+          "type": "quote",
+          "text": "💡 **Why use a checklist?**\n\n**So you don't repeat the same mistakes.** It's like pilots running a checklist before takeoff. Fewer mistakes save credits and time."
+        },
+        {
+          "type": "h2",
+          "text": "Glossary"
+        },
+        {
+          "type": "p",
+          "text": "Look up unfamiliar terms here."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Term",
+              "Meaning"
+            ],
+            [
+              "Video",
+              "Flipping through pictures very quickly (usually about 24–30 per second)"
+            ],
+            [
+              "AI (artificial intelligence)",
+              "A smart program that learns from many pictures and draws new ones. It doesn't read between the lines and understands only what you say."
+            ],
+            [
+              "Scenario",
+              "The story written down; the blueprint for the video."
+            ],
+            [
+              "Cut / Scene",
+              "A cut is a short piece filmed in one go; a scene is a group of cuts. Short cuts mean you only remake what went wrong."
+            ],
+            [
+              "Storyboard",
+              "A blueprint laying out scenes panel by panel. Check the flow before making video."
+            ],
+            [
+              "FlexBoard",
+              "A tool that splits a story into cuts and makes a picture storyboard. Use it when splitting cuts is hard."
+            ],
+            [
+              "Prompt",
+              "Your order to AI. Write in detail so AI doesn't decide on its own."
+            ],
+            [
+              "Reference image",
+              "An image you show to say \"draw it like this.\" Same as a reference image used as the standard."
+            ],
+            [
+              "Image generator",
+              "A tool that makes one image from text. Use it to make reference images (assets) before video."
+            ],
+            [
+              "Asset",
+              "A reference image registered with a name in XCONDA (video and audio too). Register once and reuse it."
+            ],
+            [
+              "Consistency",
+              "Keeping faces, clothes and rooms the same even when the cut changes. Without it, the story doesn't hold together."
+            ],
+            [
+              "Character sheet",
+              "One image showing a person from several angles, such as front, back and face. The standard for consistency."
+            ],
+            [
+              "Resolution",
+              "How sharp the picture is (480p, 720p, 1080p). Higher is sharper and tends to cost more credits."
+            ],
+            [
+              "Draft",
+              "A practice draft made first at 480p. Check it with fewer credits."
+            ],
+            [
+              "Credits",
+              "A prepaid balance deducted when you make images or video."
+            ],
+            [
+              "Generate",
+              "The yellow button that starts generation. Credits are deducted when you click it."
+            ],
+            [
+              "T2V / I2V",
+              "Make from text alone (Text to Video) / Bring one image to life as the first frame (Image to Video)."
+            ],
+            [
+              "Ref-to-video",
+              "Make video from several reference images of characters, backgrounds and props. The default method in this guide."
+            ],
+            [
+              "Previs",
+              "A rough preview of a scene made before shooting."
+            ],
+            [
+              "Blockout / Blocking",
+              "A blockout is a 3D scene of a gray space and color mannequins; blocking is deciding where characters stand and move."
+            ],
+            [
+              "Seedance 2.5",
+              "One of the video AI models you can choose on XCONDA. Up to 30 seconds at 1080p."
+            ],
+            [
+              "Library",
+              "Where your registered assets (Uploads) and results (Generations) are kept."
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "A one-page summary of the terms above. Save it for reference."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/ed4846e3ef790fb0adad8739.png",
+          "caption": "A one-page summary of the terms above. Save it for reference."
+        },
+        {
+          "type": "h3",
+          "text": "In short"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "AI doesn't read between the lines, so it decides anything you don't write. That's why you write detailed prompts and hand over images.",
+            "The order is scenario → split into cuts → make assets → make video. Fixing things before you generate is cheapest.",
+            "Make reference images (assets) once and hand them to every cut, and it's easier to keep the same face.",
+            "Check with Draft first. Failing is normal, so use a checklist and try again."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "If you're just starting, try a quick practice run with **Try a sample project** in XCONDA FlexBoard."
+        },
+        {
+          "type": "p",
+          "text": "**Author:** Hwangbo Min-hyuk, PD"
+        },
+        {
+          "type": "p",
+          "text": "**Contact:** leoxflux@gmail.com"
+        },
+        {
+          "type": "p",
+          "text": "Cubeberry · XCONDA. The story and image examples in this guide were created to help explain, and the credit numbers and prices shown on screen may vary with settings or change."
+        }
+      ],
+      "seoTitle": "AI Video for Beginners: A Step-by-Step XCONDA Guide",
+      "seoDescription": "From writing a script to generating video, a beginner's guide to AI video on XCONDA, in plain language even if you're new to video and to AI.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     }
   },
   "review": "2026-10-25 AI 1차 번역(초안) — 원어민 검수 전"
