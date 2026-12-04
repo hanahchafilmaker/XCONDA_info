@@ -299,11 +299,14 @@ export function chatTranslationsOf(dict) {
 
 /* ------------------------------ 번역 본문(blocks) ------------------------------
  * 번역 파일(`content/i18n/<언어>.json`)의 `entries[키].blocks` 는 **사람이 쓰는 최소 형식**입니다.
- * 노션 블록 구조를 그대로 번역하지 않고 아래 6가지만 받습니다(번역가가 다루기 쉬운 형태).
+ * 노션 블록 구조를 그대로 번역하지 않고 아래 형식만 받습니다(번역가가 다루기 쉬운 형태).
  *   {"type":"p" | "h2" | "h3" | "quote", "text":"..."} · {"type":"ul" | "ol", "items":["...", "..."]}
  * 본문 이미지는 번역하지 않습니다 — 한국어 원문의 이미지를 **같은 위치**에 자동으로 넣습니다.
+ * 단, 번역문에 img 블록이 이미 있으면(승인 파이프라인이 넣은 로컬 자산) 그 이미지를
+ * 쓰고 원문 이미지는 합치지 않습니다(mergeLocalizedBlocks 참고). img 의 src 는
+ * localizeImageBlocks 가 검사합니다(assets/en/ 상대 경로 또는 https 만).
  * ------------------------------------------------------------------------ */
-export const LOCALIZED_BLOCK_TYPES = ["p", "h2", "h3", "ul", "ol", "quote", "table", "callout", "code", "todo"];
+export const LOCALIZED_BLOCK_TYPES = ["p", "h2", "h3", "ul", "ol", "quote", "table", "callout", "code", "todo", "img"];
 
 /**
  * 번역문의 **굵게** 표기와 줄바꿈을 렌더러가 이해하는 rich text 로 바꿉니다.
@@ -389,6 +392,13 @@ export function localizedBlockProblems(blocks) {
       }
       return;
     }
+    // 이미지 — 번역문에 직접 들어간 로컬 자산(승인 파이프라인). src 필수.
+    // localizeImageBlocks 가 src 를 한 번 더 검사합니다(assets/en/ 또는 https 만).
+    if (block.type === "img") {
+      if (typeof block.src !== "string" || !block.src.trim()) problems.push(`${at}: img 에 src 가 필요합니다`);
+      if (block.caption != null && typeof block.caption !== "string") problems.push(`${at}: img 의 caption 은 문자열이어야 합니다`);
+      return;
+    }
     if (typeof block.text !== "string" || !block.text.trim()) problems.push(`${at}: text 가 비어 있습니다`);
   });
   return problems;
@@ -402,6 +412,9 @@ export function localizedBlockProblems(blocks) {
 export function mergeLocalizedBlocks(blocks, images = []) {
   const allowed = [...LOCALIZED_BLOCK_TYPES, "img"]; // img 는 아래 localizeImageBlocks 가 검사합니다
   const list = localizeImageBlocks((Array.isArray(blocks) ? blocks : []).filter((b) => b && allowed.includes(b.type)));
+  // 번역문에 이미지가 직접 들어 있으면(승인 파이프라인의 로컬 자산) 원문 이미지를
+  // 합치지 않습니다 — 합치면 같은 그림이 두 번 나옵니다.
+  if (list.some((b) => b.type === "img")) return list.map(stripBlockOrder);
   if (!images.length) return list.map(stripBlockOrder);
   const out = [];
   const buckets = new Map();
@@ -905,6 +918,10 @@ export function localizedPages({ site, translations = {}, template, pageRecords 
       // 이미지는 한국어 원문 위치를 그대로 따릅니다. 요약은 메타 설명으로만 쓰고,
       // 본문이 있으면 첫 문단을 요약으로 중복 출력하지 않습니다(Q&A 는 본문이 없어 요약이 곧 답변).
       const bodyProblems = localizedBlockProblems(it.tr.blocks);
+      // 번역문에 이미지가 직접 들어 있으면 원문 이미지는 합치지 않으므로(mergeLocalizedBlocks),
+      // 구조 차이 경고에서 이미지 위치 걱정은 뺍니다.
+      const trHasImg = (Array.isArray(it.tr.blocks) ? it.tr.blocks : []).some((b) => b?.type === "img");
+      const shapeNote = trHasImg ? "— 번역문 이미지를 그대로 씁니다" : "— 이미지·첨부 위치가 어긋날 수 있습니다";
       // 구조 검사 — 번역 블록 수/종류가 원문과 다르면 이미지가 엉뚱한 자리에 들어갑니다.
       if (!it.prefix.startsWith("qna")) {
         const koText = flattenBlocks(it.record.blocks ?? []).filter(
@@ -913,7 +930,7 @@ export function localizedPages({ site, translations = {}, template, pageRecords 
         const trText = (Array.isArray(it.tr.blocks) ? it.tr.blocks : []).filter((b) => needsTranslation(b));
         if (koText.length && trText.length !== koText.length) {
           missing.push(
-            `${I18N_DIR}/${code}.json › ${it.key} 블록 구조가 원문과 다릅니다(원문 ${koText.length} · 번역 ${trText.length}) — 이미지·첨부 위치가 어긋날 수 있습니다`,
+            `${I18N_DIR}/${code}.json › ${it.key} 블록 구조가 원문과 다릅니다(원문 ${koText.length} · 번역 ${trText.length}) ${shapeNote}`,
           );
         }
       }
@@ -935,7 +952,7 @@ export function localizedPages({ site, translations = {}, template, pageRecords 
         const trShape = shape(it.tr.blocks);
         if (koShape.join(",") !== trShape.join(",")) {
           missing.push(
-            `${I18N_DIR}/${code}.json › ${it.key} 블록 구조가 원문과 다릅니다(원문 ${koShape.length} · 번역 ${trShape.length}) — 이미지 위치가 어긋날 수 있습니다`,
+            `${I18N_DIR}/${code}.json › ${it.key} 블록 구조가 원문과 다릅니다(원문 ${koShape.length} · 번역 ${trShape.length}) ${shapeNote}`,
           );
         }
       }

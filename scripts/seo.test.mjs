@@ -1272,8 +1272,9 @@ test("번역이 하나도 없으면 언어별 페이지를 만들지 않는다(�
 /* ---------------------------------------------------------------------------
  * 번역 본문(blocks) — 2026-10-25 (①-1)
  *   Q&A 는 summary 가 곧 답변이지만, 블로그·가이드·공지는 **본문**이 있어야
- *   번역 주소를 만들 가치가 있습니다. 번역가는 6가지 블록만 쓰고,
- *   본문 이미지는 한국어 원문 위치를 그대로 따라갑니다.
+ *   번역 주소를 만들 가치가 있습니다. 번역가는 텍스트 블록만 쓰고,
+ *   본문 이미지는 한국어 원문 위치를 그대로 따라갑니다. 단, 승인 파이프라인이
+ *   넣은 img 블록(로컬 자산)은 그대로 받습니다.
  * ------------------------------------------------------------------------ */
 test("번역 본문 블록 — 지원 타입만 통과하고 형식 오류는 이유를 알려 준다", () => {
   assert.deepEqual(localizedBlockProblems(undefined), []);
@@ -1292,7 +1293,7 @@ test("번역 본문 블록 — 지원 타입만 통과하고 형식 오류는 �
   assert.match(bad[1], /text 가 비어/);
   assert.match(bad[2], /items 배열/);
   assert.match(bad[3], /text 가 비어/);
-  assert.deepEqual(LOCALIZED_BLOCK_TYPES, ["p", "h2", "h3", "ul", "ol", "quote", "table", "callout", "code", "todo"]);
+  assert.deepEqual(LOCALIZED_BLOCK_TYPES, ["p", "h2", "h3", "ul", "ol", "quote", "table", "callout", "code", "todo", "img"]);
 });
 
 test("본문 이미지 위치는 '앞에 있던 글 블록 수'로 계산한다", () => {
@@ -1322,6 +1323,32 @@ test("번역 블록과 원문 이미지를 합치면 이미지가 같은 자리�
   assert.equal(merged.at(-1).src, "s2.png"); // 범위를 넘는 위치는 마지막에 붙습니다
   // 이미지가 없으면 번역 블록만 그대로
   assert.deepEqual(mergeLocalizedBlocks([{ type: "p", text: "x" }]).map((b) => b.type), ["p"]);
+});
+
+test("번역문에 img 블록이 있으면 그대로 받고 원문 이미지는 합치지 않는다 (승인 파이프라인)", () => {
+  const img = { type: "img", src: "https://hub.xconda.ai/assets/en/ai-video-beginner-guide/abcdef1234567890abcdef12.png", caption: "첫 화면" };
+  assert.deepEqual(localizedBlockProblems([img]), []);
+  assert.match(localizedBlockProblems([{ type: "img" }])[0], /img 에 src/);
+  assert.match(localizedBlockProblems([{ type: "img", src: "  " }])[0], /img 에 src/);
+  assert.match(localizedBlockProblems([{ type: "img", src: "s.png", caption: 3 }])[0], /caption 은 문자열/);
+  // 번역문에 img 가 있으면 원문 이미지(carried)를 합치지 않습니다 — 중복 방지
+  const merged = mergeLocalizedBlocks(
+    [{ type: "p", text: "one" }, img, { type: "p", text: "two" }],
+    [{ after: 0, src: "ko.png" }],
+  );
+  assert.deepEqual(
+    merged.map((b) => b.type),
+    ["p", "img", "p"],
+  );
+  assert.equal(merged[1].src, img.src); // 원문 이미지가 끼지 않았습니다
+  assert.equal(merged[1].caption, "첫 화면"); // stripBlockOrder 가 src·caption 을 남깁니다
+  const html = blocksToHtml(merged, { alt: "" });
+  assert.match(html, /<figure><img src="https:\/\/hub\.xconda\.ai\/assets\/en\/ai-video-beginner-guide\/abcdef1234567890abcdef12\.png"/);
+  // 안전하지 않은 src 는 localizeImageBlocks 가 버립니다 (javascript:·data:·상대경로)
+  assert.deepEqual(
+    mergeLocalizedBlocks([{ type: "img", src: "javascript:alert(1)" }, { type: "p", text: "x" }]).map((b) => b.type),
+    ["p"],
+  );
 });
 
 test("번역 본문이 있으면 번역 페이지에 본문·이미지가 렌더된다", () => {
