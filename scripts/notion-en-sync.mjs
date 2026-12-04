@@ -127,6 +127,26 @@ async function queryApproved(dbOrDsId, approveProp) {
 }
 
 const plain = (rich) => (Array.isArray(rich) ? rich.map((s) => s?.plain_text ?? s?.text?.content ?? "").join("") : "");
+
+/**
+ * rich_text → 허브 표기(`**굵게**`).
+ * 노션은 한 문단을 여러 조각으로 나눠 주고, 조각마다 굵게 여부가 다릅니다.
+ * 그냥 이어 붙이면 `1. Write the story Write down…` 처럼 붙어 버리고 굵게도 사라집니다.
+ */
+export function richToMarkdown(rich) {
+  if (!Array.isArray(rich)) return plain(rich);
+  return rich
+    .map((seg) => {
+      const text = seg?.plain_text ?? seg?.text?.content ?? "";
+      const bold = seg?.annotations?.bold;
+      // 앞뒤 공백은 굵게 표기 밖으로 뺍니다(`**첫 줄 **` 처럼 되면 마크다운이 깨집니다).
+      if (!bold || !text.trim()) return text;
+      const lead = text.match(/^\s*/)?.[0] ?? "";
+      const tail = text.match(/\s*$/)?.[0] ?? "";
+      return `${lead}**${text.trim()}**${tail}`;
+    })
+    .join("");
+}
 const prop = (page, name) => page?.properties?.[name];
 const textProp = (page, name) => plain(prop(page, name)?.title ?? prop(page, name)?.rich_text ?? []).trim();
 const urlProp = (page, name) => String(prop(page, name)?.url ?? "").trim();
@@ -165,16 +185,18 @@ async function readBody(pageId, { slug, dryRun, log = console.log }) {
       const value = block[type] ?? {};
       const rich = plain(value.rich_text);
       switch (type) {
-        case "paragraph":
-          if (rich.trim()) blocks.push({ type: "p", text: rich.trim() });
+        case "paragraph": {
+          const text = richToMarkdown(value.rich_text).trim();
+          if (text) blocks.push({ type: "p", text });
           break;
+        }
         case "heading_1":
         case "heading_2":
-          if (rich.trim()) blocks.push({ type: "h2", text: rich.trim() });
+        case "heading_3": {
+          const text = richToMarkdown(value.rich_text).trim();
+          if (text) blocks.push({ type: type === "heading_3" ? "h3" : "h2", text });
           break;
-        case "heading_3":
-          if (rich.trim()) blocks.push({ type: "h3", text: rich.trim() });
-          break;
+        }
         case "bulleted_list_item": {
           const items = [rich.trim()];
           for (const child of value.children ?? []) {
@@ -193,15 +215,33 @@ async function readBody(pageId, { slug, dryRun, log = console.log }) {
           break;
         }
         case "quote":
-        case "callout":
-          if (rich.trim()) {
+        case "callout": {
+          // ⚠️ 노션의 quote/callout 은 **자식 블록을 담는 상자**입니다.
+          // rich_text 만 읽으면 제목 한 줄만 남고 설명 문단이 통째로 사라집니다
+          // (2026-12-04: 초보자 가이드 박스 50개가 제목만 남은 사고).
+          // `has_children` 는 API 버전에 따라 빠져 오기도 합니다 → 실제로 읽어 보고 판단합니다.
+          const kids = await listChildren(block.id);
+          const inner = kids
+            .map((child) => {
+              const t = child.type;
+              const v = child[t] ?? {};
+              if (t === "bulleted_list_item") return `- ${richToMarkdown(v.rich_text).trim()}`;
+              if (t === "numbered_list_item") return `1. ${richToMarkdown(v.rich_text).trim()}`;
+              return richToMarkdown(v.rich_text ?? []).trim();
+            })
+            .filter(Boolean);
+          const bodyText = [richToMarkdown(value.rich_text).trim(), ...inner].filter(Boolean).join("\n\n");
+          if (bodyText) {
             blocks.push({
               type: type === "quote" ? "quote" : "callout",
               icon: type === "callout" ? (value.icon?.emoji ?? "📌") : undefined,
-              text: rich.trim(),
+              text: bodyText,
             });
+          } else if (kids.length) {
+            warnings.push("내용이 빈 인용/콜아웃을 건너뛰었습니다");
           }
           break;
+        }
         case "code":
           if (rich.trim()) blocks.push({ type: "code", text: rich, language: value.language === "plain text" ? "" : String(value.language ?? "") });
           break;
