@@ -2,11 +2,11 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://hub.xconda.ai/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-03</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/post/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-01</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/notice/</loc>
@@ -121,10 +121,6 @@
     <lastmod>2026-11-26</lastmod>
   </url>
   <url>
-    <loc>https://hub.xconda.ai/post/google-deepmind-genie-4-video-sound/</loc>
-    <lastmod>2026-12-04</lastmod>
-  </url>
-  <url>
     <loc>https://hub.xconda.ai/post/corridorkey-2-0-greenscreen-ai/</loc>
     <lastmod>2026-11-26</lastmod>
   </url>
@@ -163,10 +159,6 @@
   <url>
     <loc>https://hub.xconda.ai/post/xconda-skill-set/</loc>
     <lastmod>2026-11-06</lastmod>
-  </url>
-  <url>
-    <loc>https://hub.xconda.ai/post/openai-images-2-6-release/</loc>
-    <lastmod>2026-12-04</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/guide/xconda-image-generator-input-guide/</loc>

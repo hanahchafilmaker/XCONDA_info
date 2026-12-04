@@ -2,7 +2,7 @@
 
 > Xconda허브에서 공지사항, 타 SNS 뉴스, 툴 사용법, 블로그, Q&A를 한곳에 확인하세요.
 
-기준일: 2026-12-04 · 출처: https://hub.xconda.ai/sitemap.xml
+기준일: 2026-12-03 · 출처: https://hub.xconda.ai/sitemap.xml
 이 파일의 목록은 위 기준일 빌드 결과입니다. 목록에 없는 글도 사이트맵에 있을 수 있고, 숫자·요금·크레딧처럼 바뀌는 값은 각 글의 본문과 요금 페이지가 기준입니다 — 확인할 수 없는 값은 0 이 아니라 "확인 불가" 로 다루세요.
 
 ## 섹션
@@ -72,11 +72,9 @@
 - [클링 4.0 정식 출시, 30초 원스톱 영상 생성](https://hub.xconda.ai/post/kling-4-0-release/): 한 번 생성으로 최장 30초 분량 영상(30초 원스톱 생성)을 네이티브로 만들어낼 수 있어 롱테이크와 연속 서사를 지원한다
 - [GPT-6.1 테라, 아스트라·솔과의 차이 정리](https://hub.xconda.ai/post/gpt-6-1-terra-astra-sol/)
 - [딥마인드 Genie 4 공개, 소리까지 만드는 월드 모델](https://hub.xconda.ai/post/deepmind-genie-4-world-model/)
-- [구글 딥마인드, 영상과 소리를 함께 만드는 월드 모델 Genie 4 공개](https://hub.xconda.ai/post/google-deepmind-genie-4-video-sound/)
 - [CorridorKey 2.0 공개, 그린스크린 AI 키잉 모델](https://hub.xconda.ai/post/corridorkey-2-0-greenscreen-ai/)
 - [코딩만으로 영화 만드는 오픈소스 Lemo-Opuscar](https://hub.xconda.ai/post/lemo-opuscar-code-only-film/)
 - [사진 한 장으로 3D 모델 만드는 블렌더 애드온](https://hub.xconda.ai/post/blender-addon-single-photo-3d-model/)
-- [오픈AI, 이미지 생성 모델 Images 2.6 공개… 생성 속도 50% 향상](https://hub.xconda.ai/post/openai-images-2-6-release/)
 - [챗GPT GIF 생성 기능, 이미지 2.6으로 움짤 만들기](https://hub.xconda.ai/post/chatgpt-gif-images-2-6/)
 - [알리바바 Wan 3.0, AI 영상 순위 1위](https://hub.xconda.ai/post/alibaba-wan-3-0-tops-ai-video-leaderboard/): 알리바바 Wan 3.0이 Artificial Analysis 텍스트→영상 순위에서 1175 Elo로 1위에 올랐습니다. 이미지→영상 부문은 시댄스 2.5(1161 Elo)가 1위입니다.
 
