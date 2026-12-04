@@ -14,14 +14,14 @@
 | lemo-opuscar-code-only-film | 11 | 0 | https://www.xconda.ai/hub/post/lemo-opuscar-code-only-film/ | 이미 같음 |
 | deepmind-genie-4-world-model | 12 | 0 | https://www.xconda.ai/hub/post/deepmind-genie-4-world-model/ | 이미 같음 |
 | gpt-6-1-terra-astra-sol | 10 | 0 | https://www.xconda.ai/hub/post/gpt-6-1-terra-astra-sol/ | 이미 같음 |
-| google-deepmind-genie-4-video-sound | 11 | 0 | https://www.xconda.ai/hub/post/google-deepmind-genie-4-video-sound/ | 기록 |
+| google-deepmind-genie-4-video-sound | 11 | 0 | https://www.xconda.ai/hub/post/google-deepmind-genie-4-video-sound/ | 이미 같음 |
 | corridorkey-2-0-greenscreen-ai | 11 | 0 | https://www.xconda.ai/hub/post/corridorkey-2-0-greenscreen-ai/ | 이미 같음 |
 | video-prompt-editor | 236 | 21 | https://www.xconda.ai/hub/post/video-prompt-editor/ | 이미 같음 |
 | blender-addon-single-photo-3d-model | 11 | 0 | https://www.xconda.ai/hub/post/blender-addon-single-photo-3d-model/ | 이미 같음 |
 | kling-40-xconda | 5 | 0 | https://www.xconda.ai/hub/notice/kling-40-xconda/ | 이미 같음 |
 | seedance-25-draft-14-days | 6 | 0 | https://www.xconda.ai/hub/notice/seedance-25-draft-14-days/ | 이미 같음 |
 | xconda-landing-renewal | 6 | 0 | https://www.xconda.ai/hub/notice/xconda-landing-renewal/ | 이미 같음 |
-| openai-images-2-6-release | 11 | 0 | https://www.xconda.ai/hub/post/openai-images-2-6-release/ | 기록 |
+| openai-images-2-6-release | 11 | 0 | https://www.xconda.ai/hub/post/openai-images-2-6-release/ | 이미 같음 |
 | ai-web-drama-first-episode-guide | 57 | 2 | https://www.xconda.ai/hub/post/ai-web-drama-first-episode-guide/ | 이미 같음 |
 | xconda-skill-set | 32 | 0 | https://www.xconda.ai/hub/post/xconda-skill-set/ | 이미 같음 |
 | xconda-video-generator-input-guide | 48 | 1 | https://www.xconda.ai/hub/guide/xconda-video-generator-input-guide/ | 이미 같음 |
