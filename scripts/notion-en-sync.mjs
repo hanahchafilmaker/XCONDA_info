@@ -373,6 +373,68 @@ async function saveImage(block, { slug, dryRun, log }) {
   }
 }
 
+/**
+ * 승인된 글의 노션 `Hub URL` 만 채웁니다(본문·다른 속성은 쓰지 않습니다).
+ * 이미 같은 주소면 호출하지 않고, dry-run 이면 후보만 보여 줍니다.
+ *
+ * @param {object} input
+ * @param {object[]} input.pages 노션 페이지(승인된 글)
+ * @param {object} input.P 속성 이름 모음
+ * @param {boolean} input.dryRun 쓰지 않고 후보만 표시
+ * @param {string} [input.root] 저장소 루트(테스트용)
+ * @param {Function} [input.log]
+ * @returns {Promise<{linked:number, failed:number, skipped:number, results:object[]}>}
+ */
+async function syncHubLinks({ pages, P, dryRun, root = ROOT, log = console.log }) {
+  const ko = koSlugs(root);
+  const koSec = koSections(root);
+  const live = liveEnSlugs(root);
+  const normalizeUrl = (u) => String(u ?? "").trim().replace(/\/+$/, "");
+  const results = [];
+  let linked = 0;
+  let failed = 0;
+  let skipped = 0;
+  for (const page of pages) {
+    const slug = slugOf(page, P);
+    if (!slug) {
+      skipped += 1;
+      log("  ⚠️ 슬러그가 없어 건너뜁니다");
+      results.push({ slug: "", status: "skipped" });
+      continue;
+    }
+    if (!ko.has(slug) && !live.has(slug)) {
+      skipped += 1;
+      log(`  ⚠️ ${slug}: 한국어 원문·영어 페이지가 없어 건너뜁니다`);
+      results.push({ slug, status: "skipped" });
+      continue;
+    }
+    const url = publicUrlForSlug(slug, { koSec, live });
+    const current = urlProp(page, P.hubUrl);
+    if (current && normalizeUrl(current) === normalizeUrl(url)) {
+      log(`  · ${slug}: 이미 같습니다`);
+      results.push({ slug, status: "same", url });
+      continue;
+    }
+    if (dryRun) {
+      log(`  · ${slug}: ${url} (dry-run)`);
+      results.push({ slug, status: "dry-run", url });
+      continue;
+    }
+    try {
+      await writeHubUrl(page.id, url, P.hubUrl);
+      linked += 1;
+      log(`  🔗 ${slug}: ${url}`);
+      results.push({ slug, status: "written", url });
+    } catch (error) {
+      failed += 1;
+      log(`  ⚠️ ${slug}: ${error.message}`);
+      results.push({ slug, status: "failed", url, error: error.message });
+    }
+  }
+  log(`\nHub URL만 갱신: ${linked}건${failed ? ` · 실패 ${failed}건` : ""}`);
+  return { linked, failed, skipped, results };
+}
+
 /* --------------------------- 메인 --------------------------- */
 
 function arg(argv, name, fallback = "") {
@@ -417,42 +479,7 @@ async function main(argv) {
   // 본문을 다시 쓰지 않고 노션 `Hub URL` 만 채웁니다.
   // (이미 공개된 글의 링크만 보정할 때, 본문 동기화와 분리해서 씁니다)
   if (linksOnly) {
-    const ko = koSlugs(ROOT);
-    const koSec = koSections(ROOT);
-    const live = liveEnSlugs(ROOT);
-    const normalizeUrl = (u) => String(u ?? "").trim().replace(/\/+$/, "");
-    let linked = 0;
-    let failed = 0;
-    for (const page of targets) {
-      const slug = slugOf(page, P);
-      if (!slug) {
-        log("  ⚠️ 슬러그가 없어 건너뜁니다");
-        continue;
-      }
-      if (!ko.has(slug) && !live.has(slug)) {
-        log(`  ⚠️ ${slug}: 한국어 원문·영어 페이지가 없어 건너뜁니다`);
-        continue;
-      }
-      const url = publicUrlForSlug(slug, { koSec, live });
-      const current = urlProp(page, P.hubUrl);
-      if (current && normalizeUrl(current) === normalizeUrl(url)) {
-        log(`  · ${slug}: 이미 같습니다`);
-        continue;
-      }
-      if (dryRun) {
-        log(`  · ${slug}: ${url} (dry-run)`);
-        continue;
-      }
-      try {
-        await writeHubUrl(page.id, url, P.hubUrl);
-        linked += 1;
-        log(`  🔗 ${slug}: ${url}`);
-      } catch (error) {
-        failed += 1;
-        log(`  ⚠️ ${slug}: ${error.message}`);
-      }
-    }
-    log(`\nHub URL만 갱신: ${linked}건${failed ? ` · 실패 ${failed}건` : ""}`);
+    await syncHubLinks({ pages: targets, P, dryRun, log });
     return;
   }
 
@@ -634,4 +661,4 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToP
   });
 }
 
-export { readBody, bodyToGateText, publicUrlForSlug, queryApproved, saveImage, writeHubUrl };
+export { readBody, bodyToGateText, publicUrlForSlug, queryApproved, saveImage, syncHubLinks, writeHubUrl };
