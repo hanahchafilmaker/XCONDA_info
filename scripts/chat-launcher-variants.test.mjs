@@ -5,7 +5,7 @@
  *   사이트 배경 #f4f3f0  vs  기존 버튼 white/90 → #fefefe (채널 차이 14)
  *
  * 지켜야 할 계약(기존 UI 테스트가 고정):
- *   · label "Xconda AI에 물어보기" / hint "도구 추천 · 제작 순서 · Q&A" 가 DOM 에 있어야 함
+ *   · label "질문하기" / hint "도구 추천 · 제작 순서 · Q&A" 가 DOM 에 있어야 함
  *     → 아이콘 전용(2번)도 sr-only 로 남깁니다. 안 그러면 chat.spec.ts:34,404 가 깨집니다.
  *   · 16px 모서리 여백 (chat.spec.ts:430-431)
  *   · data-testid="chat-open", aria-expanded, aria-controls
@@ -197,8 +197,8 @@ test("패널 안의 노랑도 로고 노랑(#FDCB1D)이다", () => {
  *   bubbles .cmsg  #222228 / user .cmsg.u #FDCB1D + #0C0C0C
  *   chips .cqs     border #3a3a42 + radius 999 + padding 3px 10px + 12px
  *   input .chi     border-top #2E2E2E + yellow send (.btn.y)
- * Hub keeps width (400px) and copy (label/hint, chat.sub); colors, corners and bubbles follow the prototype.
- * 2026-12-04: 데스크톱 패널은 플로팅 카드(400x620)에서 오른쪽 전체 높이 사이드바(오버레이)로 바뀌었습니다. */
+ * Hub keeps copy (chat.sub); colors, corners and bubbles follow the prototype.
+ * 2026-12-04: 데스크톱 패널은 플로팅 카드(400x620)에서 오른쪽 도킹 사이드패널(너비 360/380/420)로 바뀌었습니다. */
 test("default launcher is the prototype white pill (.chb)", () => {
   const skin4 = SRC.slice(SRC.indexOf("  // 4 "), SRC.indexOf("  // 5 "));
   assert.ok(skin4.length > 0, "skin 4 not found");
@@ -213,21 +213,23 @@ test("panel is the prototype dark (.chp) - #17171b + #3a3a42 left edge", () => {
   const panel = SRC.slice(SRC.indexOf('data-testid="chat-panel"'));
   assert.match(panel, /bg-\[#17171b\]/, "panel bg is not #17171b");
   assert.match(panel, /sm:border-l sm:border-\[#3a3a42\]/, "panel border is not the #3a3a42 left edge");
-  assert.match(panel, /sm:shadow-\[-24px_0_60px_rgba\(0,0,0,0\.5\)\]/, "panel shadow is not cast to the left");
+  assert.doesNotMatch(panel, /sm:shadow-/, "docked panel must not cast an overlay shadow onto the page");
   assert.doesNotMatch(panel, /sm:rounded-\[8px\]/, "docked sidebar must not keep the floating card radius");
   assert.doesNotMatch(panel, /sm:border sm:border-/, "docked sidebar must not draw a border on all four sides");
   assert.match(panel, /border-\[#2E2E2E\]/, "header/composer border is not #2E2E2E");
   assert.match(panel, /\{t\("chat\.sub"\)\}/, "header subtitle is not chat.sub");
 });
 
-/* -- 10) 데스크톱 오른쪽 사이드바 (2026-12-04)
- * 패널은 더 이상 플로팅 카드가 아니라 오른쪽 가장자리에 붙는 전체 높이 오버레이입니다.
- *   · 위치·높이: .chat-panel (index.css) — 보이는 뷰포트 상단부터 하단까지, 본문은 밀지 않음
- *   · 너비: sm:w-[400px] (모바일 < 640px 은 기존처럼 전체 화면)
- *   · 여는 방법: 우측 하단 런처 버튼(chat-open), 닫는 방법: 헤더 ✕(chat-close) / Esc */
+/* -- 10) 오른쪽 도킹 사이드패널 (2026-12-04)
+ * 패널은 더 이상 플로팅 카드가 아니라 오른쪽 가장자리에 도킹되어 본문을 밀어냅니다(허브 글 옆).
+ *   · 위치·높이: .chat-panel (index.css) — 보이는 뷰포트 상단부터 하단까지
+ *   · 너비: --chat-dock (360 / 380 / 420, 기본 380) — 본문은 body padding-right 로 그만큼 줄어듭니다
+ *   · 고정 요소(상단 네비·글 상세 모달)는 .chat-dock-offset 로 같은 선에서 끝납니다
+ *   · 여는 방법: 우측 하단 '질문하기' 버튼(chat-open), 닫는 방법: 헤더 ✕(chat-close) / Esc
+ *   · 모바일(< 640px): 전체 화면, 도킹 없음 */
 test("desktop panel docks to the right edge at full viewport height", () => {
   const panel = SRC.slice(SRC.indexOf('data-testid="chat-panel"'));
-  assert.match(panel, /sm:w-\[400px\]/, "sidebar width is not 400px on desktop");
+  assert.doesNotMatch(panel, /sm:w-\[400px\]/, "panel width must follow --chat-dock, not a fixed 400px");
 
   const base = CSS.slice(CSS.indexOf(".chat-panel {"), CSS.indexOf("@media (min-width: 40rem) {\n  .chat-panel {"));
   assert.ok(base.length > 0, ".chat-panel base rule not found");
@@ -238,12 +240,61 @@ test("desktop panel docks to the right edge at full viewport height", () => {
   const desktopRule = desktop.slice(0, desktop.indexOf("}\n}") + 3);
   assert.ok(desktopRule.length > 0, ".chat-panel desktop rule not found");
   assert.match(desktopRule, /inset: var\(--chat-view-top\) 0 auto auto;/, "desktop panel is not docked top/right");
+  assert.match(desktopRule, /width: var\(--chat-dock, 380px\);/, "desktop panel width does not follow --chat-dock");
   assert.doesNotMatch(desktopRule, /min\(620px/, "floating card height cap is still applied on desktop");
   assert.doesNotMatch(desktopRule, /80rem/, "sidebar must not be aligned to the content grid margin");
 
   // 런처는 열려 있는 동안 숨겨지고, 헤더 ✕ 로 닫습니다.
   assert.match(SRC, /\{!open && \(\s*<ChatLauncher/, "launcher must render only while the panel is closed");
   assert.match(SRC, /data-testid="chat-close"/, "close button is missing");
+});
+
+test("open panel pushes the page: body padding and fixed elements follow --chat-dock", () => {
+  assert.match(
+    CSS,
+    /@media \(min-width: 40rem\) \{\s*body \{ padding-right: var\(--chat-dock, 0px\); \}\s*\}/,
+    "body does not reserve the dock width on desktop",
+  );
+  assert.match(CSS, /\.chat-dock-offset \{ right: var\(--chat-dock, 0px\); \}/, "fixed elements do not follow the dock line");
+  // 도킹 값: 데스크톱에서 열렸을 때만 너비, 닫힘·모바일은 0
+  assert.match(SRC, /const dock = open && !mobileSheet \? panelWidth : 0;/, "dock width must be 0 when closed or on mobile");
+  assert.match(SRC, /root\.style\.setProperty\("--chat-dock", `\$\{dock\}px`\);/, "--chat-dock is not written to the document root");
+  assert.match(SRC, /chatDock\.set\(dock\);/, "dock store is not updated for the article modal");
+  // 상단 네비와 글 상세 모달이 같은 선에서 끝나야 허브 글이 패널 옆에 놓입니다.
+  const nav = fs.readFileSync(path.join(ROOT, "src/components/Nav.tsx"), "utf8");
+  assert.match(nav, /"chat-dock-offset fixed inset-x-0 top-0 z-50/, "top nav does not follow the dock line");
+  const modal = fs.readFileSync(path.join(ROOT, "src/components/ArticleModal.tsx"), "utf8");
+  assert.match(modal, /"chat-dock-offset fixed inset-0 z-\[80\]/, "article modal does not sit beside the docked panel");
+  assert.match(modal, /aria-modal=\{chatDocked \? undefined : "true"\}/, "article modal stays aria-modal while it covers the panel");
+});
+
+test("panel width is 360 / 380 / 420 (default 380) and the closed launcher says 질문하기", () => {
+  assert.match(SRC, /const PANEL_WIDTHS = \[360, 380, 420\] as const;/, "panel widths are not 360/380/420");
+  assert.match(SRC, /const DEFAULT_PANEL_WIDTH: PanelWidth = 380;/, "default panel width is not 380");
+  const dict = fs.readFileSync(path.join(ROOT, "src/i18n/dict.ts"), "utf8");
+  assert.match(dict, /"chat\.open": \{ ko: "질문하기", en: "Ask a question" \}/, "closed launcher copy is not 질문하기");
+  // 기본 런처(4번)는 한 줄 버튼 — 설명 줄은 스크린리더에만 남깁니다.
+  assert.match(SRC, /variant === 4 \? "sr-only" : variant === 5/, "default launcher hint is not hidden from sight");
+});
+
+test("preview mode (?chat=preview) exposes width and state switches at the top", () => {
+  assert.match(SRC, /get\("chat"\) === "preview"/, "preview mode is not enabled by ?chat=preview");
+  assert.match(SRC, /\{ id: "chat", label: "대화 중" \}/, "in-conversation preview state is missing");
+  assert.match(SRC, /\{ id: "empty", label: "빈 상태" \}/, "empty preview state is missing");
+  assert.match(SRC, /\{ id: "error", label: "오류 상태" \}/, "error preview state is missing");
+  const toolbar = SRC.slice(SRC.indexOf("{preview && ("), SRC.indexOf("{/* 스크린 리더 상태 안내"));
+  assert.ok(toolbar.length > 0, "preview toolbar not found");
+  assert.match(toolbar, /PANEL_WIDTHS\.map/, "preview toolbar has no width switch");
+  assert.match(toolbar, /PREVIEW_STATES\.map/, "preview toolbar has no state switch");
+});
+
+test("question chips send immediately so the answer arrives with sources", () => {
+  assert.doesNotMatch(SRC, /fillInputOnly/, "chips still only fill the input");
+  assert.match(SRC, /const sendFromChip = useCallback/, "sendFromChip is missing");
+  const chips = SRC.slice(SRC.indexOf("const FillChips"), SRC.indexOf("const SourcesList"));
+  assert.match(chips, /onClick=\{\(\) => sendFromChip\(s, source\)\}/, "follow-up chips do not send");
+  const examples = SRC.slice(SRC.indexOf('data-testid="chat-examples"'));
+  assert.match(examples, /onClick=\{\(\) => sendFromChip\(text, "example_chip"\)\}/, "starter chips do not send");
 });
 
 test("bubbles are the prototype (.cmsg) - bot #222228, user yellow #FDCB1D", () => {
