@@ -15,6 +15,7 @@ const ALLOWED_ENTRY_POINTS = new Set([
   "hero_button",
   "hero_example",
   "floating_button",
+  "header_button",
   "direct_link",
   "tool_guide",
 ]);

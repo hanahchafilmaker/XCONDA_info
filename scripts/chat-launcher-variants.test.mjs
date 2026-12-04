@@ -145,7 +145,7 @@ test("chat.spec.ts 가 부제·모서리 여백을 실제로 검사한다 (계�
 test("런처 마크는 다크 판 위 흰+노랑 두 획이다", () => {
   const launcher = LAUNCHER;
   assert.ok(launcher.length > 0, "ChatLauncher 를 찾지 못했습니다");
-  assert.match(launcher, /<XcondaAiAvatar size="launcher"/, "런처가 공식 아바타를 쓰지 않습니다");
+  assert.match(launcher, /<XcondaAiAvatar size=\{inHeader \? "sm" : "launcher"\}/, "런처가 공식 아바타를 쓰지 않습니다");
   // 한 획짜리 인라인 SVG 로 되돌아가지 않게 — 예전 구현은 markFill + 단일 path 였습니다.
   assert.doesNotMatch(launcher, /fill=\{markFill\}/, "한 획짜리 마크가 다시 들어갔습니다");
   assert.doesNotMatch(launcher, /<LogoMark/, "런처가 정적 마크로 되돌아갔습니다");
@@ -244,8 +244,12 @@ test("desktop panel docks to the right edge at full viewport height", () => {
   assert.doesNotMatch(desktopRule, /min\(620px/, "floating card height cap is still applied on desktop");
   assert.doesNotMatch(desktopRule, /80rem/, "sidebar must not be aligned to the content grid margin");
 
-  // 런처는 열려 있는 동안 숨겨지고, 헤더 ✕ 로 닫습니다.
-  assert.match(SRC, /\{!open && \(\s*<ChatLauncher/, "launcher must render only while the panel is closed");
+  // 런처는 열려 있는 동안 숨겨지고, 헤더 ✕ 로 닫습니다. (닫혀 있을 때는 헤더 자리 또는 우측 하단에 놓입니다)
+  assert.match(
+    SRC,
+    /\{!open && \(wideViewport && headerSlot \? createPortal\(launcher, headerSlot\) : launcher\)\}/,
+    "launcher must render only while the panel is closed",
+  );
   assert.match(SRC, /data-testid="chat-close"/, "close button is missing");
 });
 
@@ -273,8 +277,8 @@ test("panel width is 360 / 380 / 420 (default 380) and the closed launcher says 
   assert.match(SRC, /const DEFAULT_PANEL_WIDTH: PanelWidth = 380;/, "default panel width is not 380");
   const dict = fs.readFileSync(path.join(ROOT, "src/i18n/dict.ts"), "utf8");
   assert.match(dict, /"chat\.open": \{ ko: "질문하기", en: "Ask a question" \}/, "closed launcher copy is not 질문하기");
-  // 기본 런처(4번)는 한 줄 버튼 — 설명 줄은 스크린리더에만 남깁니다.
-  assert.match(SRC, /variant === 4 \? "sr-only" : variant === 5/, "default launcher hint is not hidden from sight");
+  // 기본 런처(4번)는 한 줄 버튼 — 설명 줄은 스크린리더에만 남깁니다(헤더에 놓일 때도 한 줄).
+  assert.match(SRC, /variant === 4 \|\| inHeader \? "sr-only" : variant === 5/, "default launcher hint is not hidden from sight");
 });
 
 test("preview mode (?chat=preview) exposes width and state switches at the top", () => {
@@ -311,4 +315,46 @@ test("follow-up chips are the prototype (.cqs) - pill + #3a3a42 border", () => {
   assert.match(chips, /rounded-full border border-\[#3a3a42\]/, "chips are not prototype pills");
   assert.match(chips, /px-2\.5 py-\[3px\] text-xs/, "chip padding/font is not prototype 3px 10px / 12px");
   assert.doesNotMatch(chips, /divide-y/, "chips reverted to hairline list");
+});
+
+/* -- 11) 헤더의 '질문하기' (2026-12-04)
+ * "챗봇 버튼이 헤더쪽에 있으면 좋겠다. 모바일은 지금 위치가 좋다" 요청.
+ *   · 데스크톱(>= 768px): 우측 하단 고정 대신 상단 헤더의 자리(Nav.tsx 의 data-chat-launcher-slot)로 옮겨 붙입니다.
+ *   · 모바일(< 768px): 기존 우측 하단 고정 버튼(16px 모서리 여백) 그대로.
+ *   · 헤더에서는 고정 위치·큰 그림자를 쓰지 않고, 헤더의 다른 버튼과 같은 높이(40px)로 맞춥니다. */
+test("데스크톱에서는 '질문하기' 버튼이 헤더 자리로 옮겨 붙는다", () => {
+  const nav = fs.readFileSync(path.join(ROOT, "src/components/Nav.tsx"), "utf8");
+  assert.match(nav, /data-chat-launcher-slot className="hidden items-center md:flex"/, "헤더에 버튼 자리가 없습니다");
+  assert.match(SRC, /import \{ createPortal \} from "react-dom"/, "createPortal 을 쓰지 않습니다");
+  assert.match(SRC, /const HEADER_LAUNCHER_MIN_WIDTH = 768;/, "헤더 배치 기준 너비가 없습니다");
+  assert.match(SRC, /window\.innerWidth >= HEADER_LAUNCHER_MIN_WIDTH/, "너비로 헤더 배치를 판단하지 않습니다");
+  assert.match(
+    SRC,
+    /\{!open && \(wideViewport && headerSlot \? createPortal\(launcher, headerSlot\) : launcher\)\}/,
+    "헤더 자리로 포털하지 않습니다",
+  );
+  assert.match(SRC, /document\.querySelector<HTMLElement>\("\[data-chat-launcher-slot\]"\)/, "헤더 자리를 찾지 않습니다");
+  // 모바일에서는 기존 우측 하단 고정 버튼 그대로(판별 속성으로 고정).
+  assert.match(SRC, /data-launcher-place=\{inHeader \? "header" : "floating"\}/, "버튼 위치 판별 속성이 없습니다");
+  assert.match(SRC, /entryPoint: inHeader \? "header_button" : "floating_button"/, "열기 지점 기록이 위치와 다릅니다");
+  const analytics = fs.readFileSync(path.join(ROOT, "src/content/chatAnalytics.js"), "utf8");
+  assert.match(analytics, /"header_button",/, "header_button 이 허용 목록에 없습니다");
+});
+
+test("헤더 안의 버튼은 고정 위치·큰 그림자 없이 헤더 높이(40px)에 맞춘다", () => {
+  const rule = CSS.match(/\.chat-launcher--header \{[^}]*\}/s);
+  assert.ok(rule, ".chat-launcher--header 규칙이 없습니다");
+  assert.match(rule[0], /position: relative;/, "헤더에서 고정 위치가 남아 있습니다");
+  assert.match(rule[0], /right: auto;/, "헤더에서 오른쪽 오프셋이 남아 있습니다");
+  assert.match(rule[0], /bottom: auto;/, "헤더에서 아래 오프셋이 남아 있습니다");
+  assert.match(rule[0], /height: 2\.5rem;/, "헤더 버튼 높이가 40px 가 아닙니다");
+  assert.match(rule[0], /box-shadow: none;/, "헤더에 플로팅 그림자가 남아 있습니다");
+  // 2번(아이콘만)도 헤더에서는 44px 이상 원형으로 줄입니다.
+  assert.match(CSS, /\.chat-launcher--header\[data-launcher="2"\] \{\s*width: 2\.75rem;\s*height: 2\.75rem;\s*\}/, "2번 헤더 크기가 없습니다");
+  // 기본 4번(흰 pill)은 흰 헤더 위에서 묻히지 않게 얇은 테두리 그림자를 둡니다.
+  assert.match(CSS, /\.chat-launcher--header\[data-launcher="4"\] \{\s*box-shadow: 0 0 0 1px rgba\(0, 0, 0, 0\.1\);\s*\}/, "4번 헤더 테두리가 없습니다");
+  // 헤더에서도 한 줄 버튼 — 설명 줄은 스크린리더에만 남깁니다.
+  assert.match(SRC, /variant === 4 \|\| inHeader \? "sr-only"/, "헤더에서 설명 줄이 두 줄로 남습니다");
+  // 모바일 규칙(16px 모서리 여백)은 그대로여야 합니다.
+  assert.match(CSS, /\.chat-launcher \{[^}]*right: calc\(16px \+ env\(safe-area-inset-right, 0px\)\)/s);
 });

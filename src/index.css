@@ -270,6 +270,27 @@ html:lang(ja) body, html:lang(zh-CN) body { word-break: normal; }
   padding: 0;
 }
 
+/* ── 헤더 안의 '질문하기' (데스크톱, 2026-12-04) ──────────────────────────
+   우측 하단 고정 버튼을 상단 헤더의 자리로 옮기면 고정 위치·모서리 여백·큰 그림자는 맞지 않습니다.
+   헤더의 다른 버튼과 같은 높이(40px)로 맞추고, 흰 헤더 위에서 묻히지 않게 얇은 테두리 그림자만 남깁니다.
+   (모바일 < 768px 은 기존 우측 하단 고정 버튼 그대로) */
+.chat-launcher--header {
+  position: relative;
+  right: auto;
+  bottom: auto;
+  height: 2.5rem;
+  padding-block: 0.375rem;
+  padding-inline: 0.75rem;
+  box-shadow: none;
+}
+.chat-launcher--header[data-launcher="2"] {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+.chat-launcher--header[data-launcher="4"] {
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.1);
+}
+
 /* ChatBot replaces these defaults with the visible viewport while the panel is open. */
 .chat-panel {
   --chat-view-top: 0px;

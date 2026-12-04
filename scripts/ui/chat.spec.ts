@@ -454,19 +454,23 @@ test("step-by-step beginner guide starts from image generation, steps through 1�
   expect(violations).toEqual([]);
 });
 
-test("desktop floating AI launcher stays aligned with the content grid and passes WCAG A/AA while mobile stays compact @a11y", async ({ page }) => {
-  // 와이드 데스크톱(1920x1080): 화면 바깥 구석으로 밀리지 않고 본문(80rem) 우측 선에 맞춰 표시
+test("desktop AI launcher sits in the header and passes WCAG A/AA while mobile stays bottom-right @a11y", async ({ page }) => {
+  // 와이드 데스크톱(1920x1080): '질문하기' 버튼은 우측 하단이 아니라 상단 헤더 안에 있습니다.
   await page.setViewportSize({ width: 1920, height: 1080 });
+  const header = page.locator("header[data-hub-header]");
   const launcher = page.getByTestId("chat-open");
-  await expect(launcher).toBeVisible();
+  await expect(header.getByTestId("chat-open")).toBeVisible();
+  await expect(launcher).toContainText("질문하기");
   await expect(launcher).toContainText("도구 추천 · 제작 순서 · Q&A");
+  await expect(launcher).toHaveAttribute("data-launcher-place", "header");
   const wideBox = (await launcher.boundingBox())!;
-  const rightGap = 1920 - (wideBox.x + wideBox.width);
-  // (1920 - 1280)/2 + 28 = 348px
-  expect(rightGap).toBeGreaterThan(300);
-  expect(rightGap).toBeLessThan(380);
+  const headerBox = (await header.boundingBox())!;
+  // 헤더(64px) 안쪽, 세로 중앙에 놓입니다. 우측 하단 고정 버튼이 아닙니다.
+  expect(wideBox.y).toBeGreaterThanOrEqual(headerBox.y);
+  expect(wideBox.y + wideBox.height).toBeLessThanOrEqual(headerBox.y + headerBox.height);
+  expect(wideBox.y).toBeLessThan(64);
 
-  // 데스크톱 플로팅 버튼 자체의 WCAG 2.1 A/AA 대비·접근성 검사
+  // 데스크톱 헤더 버튼 자체의 WCAG 2.1 A/AA 대비·접근성 검사
   await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
   const violations = await page.evaluate(async () => {
     const axe = (window as any).axe;
@@ -477,8 +481,16 @@ test("desktop floating AI launcher stays aligned with the content grid and passe
   });
   expect(violations).toEqual([]);
 
+  // 헤더 버튼으로 열고, 헤더 ✕ 로 닫으면 포커스가 헤더 버튼으로 돌아옵니다.
+  await launcher.click();
+  await expect(page.getByTestId("chat-panel")).toBeVisible();
+  await expect(page.getByTestId("chat-open")).toHaveCount(0);
+  await page.getByTestId("chat-close").click();
+  await expect(header.getByTestId("chat-open")).toBeFocused();
+
   // 모바일(390x844): 기존 컴팩트 우측 하단 버튼 유지
   await page.setViewportSize({ width: 390, height: 844 });
+  await expect(launcher).toHaveAttribute("data-launcher-place", "floating");
   const mobileBox = (await launcher.boundingBox())!;
   expect(390 - (mobileBox.x + mobileBox.width)).toBeCloseTo(16, 0);
   expect(844 - (mobileBox.y + mobileBox.height)).toBeCloseTo(16, 0);
