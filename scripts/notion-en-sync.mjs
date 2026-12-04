@@ -48,6 +48,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { EN_PUBLIC_BASE, gateArticle, koSections, liveEnSlugs, koSlugs } from "./mhw-approval-gate.mjs";
+import { syncApprovalsToNotion, APPROVALS_URL_DEFAULT } from "./sync-dashboard-approvals-to-notion.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(here, "..");
@@ -477,6 +478,26 @@ async function main(argv) {
   };
 
   const dsId = await resolveDataSource(dbId, { log });
+
+  // 대시보드 승인 → 노션 `승인` 체크 (Cha, 2026-12-04): 대시보드에서 승인한
+  // 글의 체크박스를 먼저 켜고, 아래 queryApproved가 그 글을 바로 잡습니다.
+  // 같은 실행 안에서 체크→반영까지 끝나므로 대시보드 승인 후 최대 20분이면
+  // 허브 게시가 됩니다. 체크 실패가 동기화 자체를 막지 않게 경고만 남기고
+  // 계속합니다(이미 체크된 글은 그대로 반영됩니다).
+  // links_only 실행에서는 체크박스를 건드리지 않습니다(본문 반영을 안 하는 실행).
+  if (!linksOnly) {
+    try {
+      await syncApprovalsToNotion({
+        token,
+        approveProp: P.approve,
+        approvalsUrl: env("APPROVALS_URL", APPROVALS_URL_DEFAULT),
+        dryRun,
+        log,
+      });
+    } catch (error) {
+      log(`  ⚠️ 대시보드 승인 → 노션 체크 실패: ${error.message} — 이미 체크된 글만 반영합니다`);
+    }
+  }
 
   const { all, approved } = await queryApproved(dsId, P.approve);
   log(`영어 글 DB: 전체 ${all.length}건 · 승인(${P.approve}) ${approved.length}건`);
