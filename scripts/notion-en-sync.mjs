@@ -473,16 +473,22 @@ async function main(argv) {
   const targets = approved.filter(
     (p) => (!onlyPage || p.id === onlyPage) && (!onlySlug || slugOf(p, P) === onlySlug),
   );
-  if (!targets.length) {
-    log("반영할 승인 글이 없습니다. (글 편집 화면에서 `승인` 체크박스를 켜면 잡힙니다)");
-    return;
-  }
-
   // 본문을 다시 쓰지 않고 노션 `Hub URL` 만 채웁니다.
   // (이미 공개된 글의 링크만 보정할 때, 본문 동기화와 분리해서 씁니다)
   if (linksOnly) {
     const out = await syncHubLinks({ pages: targets, P, dryRun, log });
-    if (!dryRun) writeLinksOnlyReport({ results: out.results });
+    if (!dryRun) {
+      writeLinksOnlyReport({
+        results: out.results,
+        all: all.length,
+        approved: approved.length,
+        slug: onlySlug,
+      });
+    }
+    return;
+  }
+  if (!targets.length) {
+    log("반영할 승인 글이 없습니다. (글 편집 화면에서 `승인` 체크박스를 켜면 잡힙니다)");
     return;
   }
 
@@ -583,9 +589,13 @@ async function main(argv) {
  * `--links-only` 실행 결과를 저장소에 남깁니다.
  * 노션 화면을 직접 열지 않아도 쓰기 성공·실패를 확인할 수 있게 합니다.
  */
-function writeLinksOnlyReport({ results, root = ROOT }) {
+function writeLinksOnlyReport({ results, all, approved, slug, root = ROOT }) {
   const date = new Date().toISOString().slice(0, 10);
   const L = [`# 노션 Hub URL 단독 갱신 — ${date}`, ""];
+  if (Number.isFinite(all)) {
+    L.push(`영어 글 DB 전체 **${all}건** · 승인 **${approved}건**${slug ? ` · 요청 slug \`${slug}\`` : ""}`);
+    L.push("");
+  }
   L.push(`대상 **${results.length}건** · 기록 **${results.filter((r) => r.status === "written").length}건** · 실패 **${results.filter((r) => r.status === "failed").length}건**`);
   L.push("");
   L.push("| 글 | 상태 | 주소 | 오류 |");
