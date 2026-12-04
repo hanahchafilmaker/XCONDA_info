@@ -477,3 +477,20 @@ test("Hub URL 단독 갱신: 403 이 나도 던지지 않고 실패로 보고한
     globalThis.fetch = realFetch;
   }
 });
+
+test("Hub URL 단독 갱신 보고서는 기록·실패와 쓰기 범위를 남긴다", async () => {
+  const { writeLinksOnlyReport } = await import("../scripts/notion-en-sync.mjs");
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "en-links-report-"));
+  writeLinksOnlyReport({
+    root,
+    results: [
+      { slug: "bg", status: "written", url: "https://www.xconda.ai/hub/post/bg/" },
+      { slug: "denied", status: "failed", url: "https://www.xconda.ai/hub/post/denied/", error: "HTTP 403" },
+    ],
+  });
+  const date = new Date().toISOString().slice(0, 10);
+  const text = fs.readFileSync(path.join(root, "reports", `notion-en-links-${date}.md`), "utf8");
+  assert.match(text, /기록 \*\*1건\*\* · 실패 \*\*1건\*\*/);
+  assert.match(text, /denied.*HTTP 403/);
+  assert.match(text, /본문·`en\.json`·다른 노션 속성·`승인` 체크는 쓰지 않습니다/);
+});
