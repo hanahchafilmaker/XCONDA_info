@@ -28,7 +28,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { SEO_DESCRIPTION_MAX, SEO_TITLE_MAX } from "../src/content/seo.js";
+import { ROUTE_PREFIX, SEO_DESCRIPTION_MAX, SEO_TITLE_MAX } from "../src/content/seo.js";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(here, "..");
@@ -186,7 +186,10 @@ export function convertBody(raw) {
  * @param {object} article `mhw-articles.json` 의 글 한 건
  * @param {{ koSlugs?: Set<string>, liveEnPages?: Set<string>, translations?: object }} ctx
  */
-export function gateArticle(article, { koSlugs = new Set(), liveEnPages = new Map(), translations = {} } = {}) {
+export function gateArticle(
+  article,
+  { koSlugs = new Set(), koSectionOf = new Map(), liveEnPages = new Map(), translations = {} } = {},
+) {
   const blocking = [];
   const warnings = [];
   const slug = String(article?.slug ?? "").trim();
@@ -201,7 +204,10 @@ export function gateArticle(article, { koSlugs = new Set(), liveEnPages = new Ma
   if (!seoDescription) blocking.push("seoDescription 이 비어 있습니다");
 
   // 한국어 원문이 있어야 영어 글을 붙일 수 있습니다(허브 구조: 한국어 글 → 번역).
-  const key = `post/${slug}`;
+  // 키 접두사는 **한국어 원문의 섹션**을 따릅니다 — 가이드는 `/en/guide/`, 공지는 `/en/notice/`.
+  // (2026-12-04: 대시보드가 전부 post 로 안내해 flexboard 가이드가 404 로 연결됐습니다)
+  const koSection = koSectionOf.get(slug) ?? "";
+  const key = `${koSection || "post"}/${slug}`;
   if (slug && !koSlugs.has(slug)) {
     blocking.push(
       `한국어 원문 글이 이 저장소에 없습니다(slug "${slug}") — 영어만 먼저 올리면 허브 구조(한국어 원문 + 번역)가 깨집니다`,
@@ -218,9 +224,9 @@ export function gateArticle(article, { koSlugs = new Set(), liveEnPages = new Ma
     warnings.push(`seoDescription ${seoDescription.length}자 (권장 ${SEO_DESCRIPTION_MAX}자)`);
   }
 
-  // 실제 영어 페이지가 있는 섹션을 우선 쓰고, 없으면 post 로 안내합니다.
+  // 섹션 결정 순서: ①이미 영어 페이지가 있는 곳 ②한국어 원문 섹션 ③post
   const liveSections = liveEnPages instanceof Map ? liveEnPages.get(slug) : undefined;
-  const liveSection = liveSections ? [...liveSections][0] : "";
+  const liveSection = liveSections ? [...liveSections][0] : koSection;
   const givenUrl = String(article?.hubUrl ?? "").trim();
   const correctUrl = slug ? `${EN_PUBLIC_BASE}${liveSection || "post"}/${slug}/` : "";
   const normalize = (u) => String(u ?? "").replace(/\/+$/, "");
@@ -268,6 +274,23 @@ export function gateArticle(article, { koSlugs = new Set(), liveEnPages = new Ma
 export function koSlugs(root = ROOT) {
   const snap = JSON.parse(fs.readFileSync(path.join(root, "notion-content.json"), "utf8"));
   return new Set((snap.rows ?? []).map((r) => String(r.Slug ?? "").trim()).filter(Boolean));
+}
+
+/**
+ * 한국어 원문의 섹션(`__type` → 주소 접두사) — 영어 글을 **같은 섹션**에 만들어야 하기 때문입니다.
+ * 예: `flexboard-storyboard-guide` 의 한국어 원문이 가이드라면 영어도 `/en/guide/` 입니다.
+ * (대시보드는 이 구분이 없어 전부 `post` 로 안내해 404 를 만들었습니다)
+ * @returns {Map<string, string>} slug → `post` | `notice` | `guide` | `qna`
+ */
+export function koSections(root = ROOT) {
+  const snap = JSON.parse(fs.readFileSync(path.join(root, "notion-content.json"), "utf8"));
+  const out = new Map();
+  for (const row of snap.rows ?? []) {
+    const slug = String(row.Slug ?? "").trim();
+    const prefix = ROUTE_PREFIX[row.__type];
+    if (slug && prefix && !out.has(slug)) out.set(slug, prefix);
+  }
+  return out;
 }
 
 /**
@@ -356,7 +379,7 @@ function main(argv) {
   const data = JSON.parse(fs.readFileSync(path.resolve(file), "utf8"));
   const articles = Array.isArray(data?.articles) ? data.articles : [];
   const translations = JSON.parse(fs.readFileSync(path.join(ROOT, "content/i18n/en.json"), "utf8"));
-  const ctx = { koSlugs: koSlugs(), liveEnPages: liveEnSlugs(), translations };
+  const ctx = { koSlugs: koSlugs(), koSectionOf: koSections(), liveEnPages: liveEnSlugs(), translations };
   const results = articles.map((a) => gateArticle(a, ctx));
 
   if (argv.includes("--json")) {

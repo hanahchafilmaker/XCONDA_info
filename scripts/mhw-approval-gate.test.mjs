@@ -102,3 +102,25 @@ test("보고서는 '아무것도 게시하지 않는다'는 점과 반영 순서
   assert.match(md, /승인만으로는 사이트에 나타나지 않습니다/);
   assert.match(md, /❌ 보류/);
 });
+
+/* ------------------- 섹션 판정 (2026-12-04 추가) ------------------- */
+
+test("키·공개 주소는 한국어 원문 섹션을 따른다 (가이드를 post 로 안내하지 않는다)", () => {
+  // 대시보드는 섹션 구분이 없어 flexboard 가이드를 /hub/post/… 로 안내했습니다(404).
+  const guide = gateArticle(bySlug("flexboard-storyboard-guide"), { ...ctx, koSectionOf: new Map([["flexboard-storyboard-guide", "guide"]]) });
+  assert.equal(guide.key, "guide/flexboard-storyboard-guide");
+  assert.equal(guide.correctUrl, "https://www.xconda.ai/hub/guide/flexboard-storyboard-guide/");
+
+  const post = gateArticle(bySlug("ai-video-beginner-guide"), { ...ctx, koSectionOf: new Map([["ai-video-beginner-guide", "post"]]) });
+  assert.equal(post.key, "post/ai-video-beginner-guide");
+  assert.equal(post.correctUrl, "https://www.xconda.ai/hub/post/ai-video-beginner-guide/");
+});
+
+test("koSections 는 notion-content.json 의 __type 을 주소 접두사로 옮긴다", async () => {
+  const { koSections } = await import("./mhw-approval-gate.mjs");
+  const map = koSections(ROOT);
+  assert.equal(map.get("flexboard-storyboard-guide"), "guide");
+  assert.equal(map.get("ai-video-beginner-guide"), "post");
+  // 스냅샷 전체에 대해 알려진 접두사만 나와야 합니다(빈 값·오타 방지).
+  assert.ok([...map.values()].every((v) => ["post", "notice", "guide", "qna"].includes(v)));
+});

@@ -1,0 +1,451 @@
+#!/usr/bin/env node
+/**
+ * 노션 영어 글 DB → 허브 원고 (승인 체크박스 방식, 2026-12-04)
+ *
+ *   node scripts/notion-en-sync.mjs --dry-run                 # 읽기만, 무엇이 바뀔지 표시
+ *   node scripts/notion-en-sync.mjs --write --page <page_id>  # 승인 1건만 반영
+ *   node scripts/notion-en-sync.mjs --write --slug <slug>     # 승인 1건(슬러그로)
+ *   node scripts/notion-en-sync.mjs --write                   # 승인된 글 전부(워크플로 기본)
+ *
+ * 하는 일
+ *   1. 영어 글 DB 에서 **`승인` 체크박스가 true** 인 페이지만 읽습니다(그 밖은 건드리지 않음).
+ *   2. 페이지 본문을 Notion API(`/v1/blocks/{id}/children`)로 **구조 그대로** 읽습니다.
+ *      → 대시보드 JSON 과 달리 이미지 블록의 임시 URL 을 받을 수 있어, 33장을 사람이
+ *        손으로 올리지 않아도 됩니다(받은 즉시 `assets/en/{slug}/` 에 내려서 커밋).
+ *   3. `scripts/mhw-approval-gate.mjs` 의 게이트를 그대로 통과시킵니다(한국어 원문 없으면 보류 등).
+ *   4. 통과한 글만 `content/i18n/en.json › entries["post/<slug>"]` 에 씁니다.
+ *
+ * 안전 원칙
+ *   · `승인` 이 없는 페이지는 **읽지도 쓰지도 않습니다**(기본값 false).
+ *   · 게이트를 통과하지 못한 글은 en.json 에 쓰지 않고 경고만 남깁니다.
+ *   · `review`(검수 표시)는 **사람이 쓴 값이 있으면 절대 덮어쓰지 않습니다.**
+ *     새 글은 "초안(자동 변환) — MHW 승인분; 사람 검수 필요" 로 시작합니다.
+ *   · 이미지 1장이라도 받지 못하면 그 글은 **쓰지 않습니다**(깨진 이미지로 공개 방지).
+ *   · 기본은 dry-run. `--write` 를 줘야 파일을 씁니다.
+ *
+ * 환경 변수
+ *   NOTION_TOKEN          노션 통합 토큰(워크플로에서는 secrets.NOTION_TOKEN)
+ *   NOTION_EN_DATABASE_ID 영어 글 DB 의 **data source** ID
+ *   NOTION_EN_TITLE_PROP  제목 속성 이름 (기본 `Title`)
+ *   NOTION_EN_SLUG_PROP   슬러그 속성 이름 (기본 `Slug`)
+ *   NOTION_EN_SEO_TITLE_PROP / NOTION_EN_SEO_DESC_PROP  (기본 `SEO Title` / `SEO Description`)
+ *   NOTION_EN_SUMMARY_PROP 요약 속성 이름 (기본 `Summary`)
+ *   NOTION_EN_APPROVE_PROP 승인 체크박스 이름 (기본 `승인`)
+ *   SITE_URL              이미지 절대 주소 기준 (기본 https://www.xconda.ai/hub/)
+ */
+import fs from "node:fs";
+import path from "node:path";
+import crypto from "node:crypto";
+import { fileURLToPath } from "node:url";
+import { gateArticle, koSections, liveEnSlugs, koSlugs } from "./mhw-approval-gate.mjs";
+
+const here = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.join(here, "..");
+const NOTION = "https://api.notion.com/v1";
+const NOTION_VERSION = "2022-06-28";
+const SITE = (process.env.SITE_URL || "https://www.xconda.ai/hub/").replace(/\/?$/, "/");
+/** 이미지로 받아도 되는 형식 (활성 콘텐츠는 허브 도메인에 두지 않습니다). */
+const IMAGE_EXT = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif" };
+const MAX_BYTES = 20 * 1024 * 1024;
+
+/* --------------------------- 노션 API --------------------------- */
+
+function env(name, fallback = "") {
+  return String(process.env[name] ?? fallback).trim();
+}
+
+/** data source ID 정규화 — DB ID 를 줘도 data source 로 바꿔 줍니다. */
+async function resolveDataSource(id) {
+  const res = await fetch(`${NOTION}/databases/${encodeURIComponent(id)}`, { headers: headers() });
+  if (!res.ok) throw new Error(`DB 조회 실패 HTTP ${res.status} — DB ID 가 아니라 data source ID 라면 이 단계를 건너뜁니다`);
+  const db = await res.json();
+  const ds = db?.data_sources?.[0]?.id;
+  if (!ds) throw new Error("DB 에 data source 가 없습니다(구형 DB) — NOTION_EN_DATABASE_ID 에 data source ID 를 넣어 주세요");
+  return ds;
+}
+
+function headers() {
+  return {
+    Authorization: `Bearer ${env("NOTION_TOKEN")}`,
+    "Notion-Version": NOTION_VERSION,
+    "Content-Type": "application/json",
+  };
+}
+
+async function notion(pathname, init = {}) {
+  const res = await fetch(`${NOTION}${pathname}`, { headers: headers(), ...init });
+  if (!res.ok) {
+    const body = await res.text().catch(() => "");
+    throw new Error(`Notion ${pathname} HTTP ${res.status} ${body.slice(0, 200)}`);
+  }
+  return res.json();
+}
+
+/** 승인(true)된 페이지만. 정렬·필터는 속성 이름이 틀리면 400 이 나므로 서버 필터를 쓰지 않습니다. */
+async function queryApproved(dbOrDsId, approveProp) {
+  const out = [];
+  let cursor;
+  for (let page = 0; page < 20; page += 1) {
+    const body = { page_size: 100 };
+    if (cursor) body.start_cursor = cursor;
+    const data = await notion(`/databases/${encodeURIComponent(dbOrDsId)}/query`, {
+      method: "POST",
+      body: JSON.stringify(body),
+    });
+    out.push(...(data.results ?? []));
+    if (!data.has_more) break;
+    cursor = data.next_cursor;
+  }
+  const approved = out.filter((p) => p?.properties?.[approveProp]?.checkbox === true);
+  return { all: out, approved };
+}
+
+const plain = (rich) => (Array.isArray(rich) ? rich.map((s) => s?.plain_text ?? s?.text?.content ?? "").join("") : "");
+const prop = (page, name) => page?.properties?.[name];
+const textProp = (page, name) => plain(prop(page, name)?.title ?? prop(page, name)?.rich_text ?? []).trim();
+const urlProp = (page, name) => String(prop(page, name)?.url ?? "").trim();
+
+/* --------------------------- 블록 순회 --------------------------- */
+
+/**
+ * 페이지 본문을 허브 블록으로. 노션 블록 → 허브 9종(p·h2·h3·ul·ol·quote·callout·table·code) + img.
+ * 이미지·파일은 받아서 `assets/en/<slug>/` 에 저장합니다.
+ */
+async function readBody(pageId, { slug, dryRun, log = console.log }) {
+  const blocks = [];
+  const warnings = [];
+  const images = [];
+  let imageFailures = 0;
+  let count = 0;
+
+  async function listChildren(id) {
+    const out = [];
+    let cursor;
+    for (let guard = 0; guard < 20; guard += 1) {
+      const q = new URLSearchParams({ page_size: "100" });
+      if (cursor) q.set("start_cursor", cursor);
+      const data = await notion(`/blocks/${encodeURIComponent(id)}/children?${q}`);
+      out.push(...(data.results ?? []));
+      if (!data.has_more) break;
+      cursor = data.next_cursor;
+    }
+    return out;
+  }
+
+  async function walk(id, depth = 0) {
+    for (const block of await listChildren(id)) {
+      count += 1;
+      const type = block.type;
+      const value = block[type] ?? {};
+      const rich = plain(value.rich_text);
+      switch (type) {
+        case "paragraph":
+          if (rich.trim()) blocks.push({ type: "p", text: rich.trim() });
+          break;
+        case "heading_1":
+        case "heading_2":
+          if (rich.trim()) blocks.push({ type: "h2", text: rich.trim() });
+          break;
+        case "heading_3":
+          if (rich.trim()) blocks.push({ type: "h3", text: rich.trim() });
+          break;
+        case "bulleted_list_item": {
+          const items = [rich.trim()];
+          for (const child of value.children ?? []) {
+            const t = plain(child[child.type]?.rich_text).trim();
+            if (t) items.push(t);
+          }
+          const last = blocks[blocks.length - 1];
+          if (last?.type === "ul") last.items.push(...items.filter(Boolean));
+          else blocks.push({ type: "ul", items: items.filter(Boolean) });
+          break;
+        }
+        case "numbered_list_item": {
+          const last = blocks[blocks.length - 1];
+          if (last?.type === "ol") last.items.push(rich.trim());
+          else blocks.push({ type: "ol", items: [rich.trim()] });
+          break;
+        }
+        case "quote":
+        case "callout":
+          if (rich.trim()) {
+            blocks.push({
+              type: type === "quote" ? "quote" : "callout",
+              icon: type === "callout" ? (value.icon?.emoji ?? "📌") : undefined,
+              text: rich.trim(),
+            });
+          }
+          break;
+        case "code":
+          if (rich.trim()) blocks.push({ type: "code", text: rich, language: value.language === "plain text" ? "" : String(value.language ?? "") });
+          break;
+        case "to_do":
+          if (!value.checked) warnings.push(`체크되지 않은 할 일 항목을 건너뛰었습니다: ${rich.slice(0, 40)}`);
+          break;
+        case "divider":
+          break;
+        case "image": {
+          const asset = await saveImage(block, { slug, dryRun, log });
+          if (asset) {
+            blocks.push({ type: "img", src: asset.src, caption: plain(value.caption) || asset.name || undefined });
+            images.push(asset);
+          } else imageFailures += 1;
+          break;
+        }
+        case "table": {
+          await tableBlock(block);
+          break;
+        }
+        case "column_list":
+        case "column":
+        case "synced_block":
+        case "toggle":
+          // 배치용 컨테이너는 내용을 잃지 않도록 순서대로 펼칩니다.
+          if (type === "toggle" && rich.trim()) blocks.push({ type: "h3", text: rich.trim() });
+          if (depth < 6) await walk(block.id, depth + 1);
+          break;
+        case "video":
+          warnings.push("영상 블록은 옮기지 않았습니다 — 사람이 확인하세요");
+          break;
+        case "file":
+        case "pdf":
+          warnings.push(`${type} 첨부는 옮기지 않았습니다 — 사람이 확인하세요`);
+          break;
+        case "bookmark":
+        case "embed":
+        case "link_preview":
+          if (value.url) blocks.push({ type: "p", text: value.url });
+          break;
+        default:
+          if (rich.trim()) blocks.push({ type: "p", text: rich.trim() });
+          else warnings.push(`옮기지 않은 블록 종류: ${type}`);
+      }
+    }
+  }
+
+  async function tableBlock(block) {
+    const rows = await listChildren(block.id);
+    const cells = rows.map((r) => (r.table_row?.cells ?? []).map((cell) => plain(cell).trim()));
+    if (!cells.length) return;
+    const width = Math.max(...cells.map((r) => r.length));
+    // 표는 rich text 배열이 아니라 **문자열 2차원 배열**이 허브 번역 형식입니다(build-seo 확인).
+    blocks.push({ type: "table", rows: cells.map((r) => [...r, ...Array(width - r.length).fill("")]) });
+  }
+
+  await walk(pageId);
+  return { blocks, images, imageFailures, warnings, blockCount: count };
+}
+
+/** 노션 이미지 블록 → 다운로드 → assets/en/<slug>/<hash>.<ext> */
+async function saveImage(block, { slug, dryRun, log }) {
+  const value = block.image ?? {};
+  const src = value.type === "external" ? value.external?.url : value.file?.url;
+  const name = plain(value.caption).trim() || `image-${block.id.slice(0, 6)}`;
+  if (!src) {
+    log(`  ⚠️ 이미지 URL 없음: ${name}`);
+    return null;
+  }
+  try {
+    const res = await fetch(src, { signal: AbortSignal.timeout(45000) });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const ct = String(res.headers.get("content-type") ?? "").split(";")[0].toLowerCase();
+    const ext = IMAGE_EXT[ct] ?? (/\.(png|jpe?g|webp|gif)(\?|$)/i.exec(src)?.[1] ?? "").toLowerCase().replace("jpeg", "jpg");
+    if (!ext) throw new Error(`이미지가 아닌 응답(${ct || "형식 없음"})`);
+    const bytes = Buffer.from(await res.arrayBuffer());
+    if (!bytes.length) throw new Error("빈 파일");
+    if (bytes.length > MAX_BYTES) throw new Error("20MB 초과");
+    const file = `${crypto.createHash("sha256").update(bytes).digest("hex").slice(0, 24)}.${ext}`;
+    const rel = `assets/en/${slug}/${file}`;
+    if (!dryRun) {
+      fs.mkdirSync(path.join(ROOT, `assets/en/${slug}`), { recursive: true });
+      fs.writeFileSync(path.join(ROOT, rel), bytes);
+    }
+    log(`  🖼 ${rel} (${Math.round(bytes.length / 1024)}KB) ${name}`);
+    return { src: new URL(rel, SITE).href, rel, name };
+  } catch (error) {
+    log(`  ❌ 이미지 실패(${name}): ${error.message}`);
+    return null;
+  }
+}
+
+/* --------------------------- 메인 --------------------------- */
+
+function arg(argv, name, fallback = "") {
+  const i = argv.indexOf(name);
+  return i >= 0 ? (argv[i + 1] ?? "") : fallback;
+}
+
+async function main(argv) {
+  const dryRun = !argv.includes("--write");
+  const onlyPage = arg(argv, "--page");
+  const onlySlug = arg(argv, "--slug");
+  const log = (...a) => console.log(...a);
+
+  const dbId = env("NOTION_EN_DATABASE_ID");
+  const token = env("NOTION_TOKEN");
+  if (!token) throw new Error("NOTION_TOKEN 이 없습니다");
+  if (!dbId) throw new Error("NOTION_EN_DATABASE_ID (영어 글 DB 의 data source ID) 가 없습니다");
+
+  const P = {
+    title: env("NOTION_EN_TITLE_PROP", "Title"),
+    slug: env("NOTION_EN_SLUG_PROP", "Slug"),
+    seoTitle: env("NOTION_EN_SEO_TITLE_PROP", "SEO Title"),
+    seoDesc: env("NOTION_EN_SEO_DESC_PROP", "SEO Description"),
+    summary: env("NOTION_EN_SUMMARY_PROP", "Summary"),
+    approve: env("NOTION_EN_APPROVE_PROP", "승인"),
+  };
+
+  let dsId = dbId;
+  try {
+    dsId = await resolveDataSource(dbId);
+  } catch (error) {
+    log(`ℹ️ ${error.message} — 받은 ID 를 data source 로 그대로 사용합니다`);
+  }
+
+  const { all, approved } = await queryApproved(dsId, P.approve);
+  log(`영어 글 DB: 전체 ${all.length}건 · 승인(${P.approve}) ${approved.length}건`);
+  const targets = approved.filter(
+    (p) => (!onlyPage || p.id === onlyPage) && (!onlySlug || slugOf(p, P) === onlySlug),
+  );
+  if (!targets.length) {
+    log("반영할 승인 글이 없습니다. (글 편집 화면에서 `승인` 체크박스를 켜면 잡힙니다)");
+    return;
+  }
+
+  const translations = JSON.parse(fs.readFileSync(path.join(ROOT, "content/i18n/en.json"), "utf8"));
+  const ko = koSlugs(ROOT);
+  const koSec = koSections(ROOT);
+  const live = liveEnSlugs(ROOT);
+  const written = [];
+  const held = [];
+
+  for (const page of targets) {
+    const slug = slugOf(page, P);
+    log(`\n▶ ${textProp(page, P.title) || "(제목 없음)"} · ${slug || "(슬러그 없음)"}`);
+    if (!slug) {
+      held.push({ slug: "", reason: `슬러그 속성(${P.slug}) 이 비었습니다` });
+      continue;
+    }
+    const pageId = page.id;
+    const body = await readBody(pageId, { slug, dryRun, log });
+    // 노션 블록을 게이트가 아는 원고 모양으로 바꿔 같은 규칙을 태웁니다.
+    const article = {
+      slug,
+      status: "Published", // 게이트의 승인 조건은 `승인` 체크박스로 이미 확인했습니다.
+      title: textProp(page, P.title),
+      seoTitle: textProp(page, P.seoTitle) || textProp(page, P.title),
+      seoDescription: textProp(page, P.seoDesc) || textProp(page, P.summary),
+      body: "",
+      hubUrl: urlProp(page, "Hub URL"),
+    };
+    const result = gateArticle(
+      { ...article, body: bodyToGateText(body.blocks) },
+      { koSlugs: ko, koSectionOf: koSec, liveEnPages: live, translations },
+    );
+    // 게이트는 이미지를 자리표시자로 만들므로, 실제로 받은 이미지 블록으로 교체합니다.
+    result.blocks = body.blocks;
+    result.imageCount = body.images.length;
+    result.warnings = [...new Set([...result.warnings.filter((w) => !w.startsWith("이미지 ")), ...body.warnings])];
+    result.review = translations.entries[result.key]?.review ?? "초안(자동 변환) — MHW 승인분; 사람 검수 필요";
+
+    if (body.imageFailures) result.blocking.push(`이미지 ${body.imageFailures}장을 받지 못했습니다 — 깨진 이미지로 공개하지 않습니다`);
+    if (result.blocking.length) {
+      log("  ⛔ 보류:");
+      for (const b of result.blocking) log(`     · ${b}`);
+      held.push({ slug, reason: result.blocking.join(" / ") });
+      continue;
+    }
+    for (const w of result.warnings) log(`  ⚠️ ${w}`);
+    log(`  ✔ 블록 ${result.blocks.length}개 · 이미지 ${result.imageCount}장 · ${result.correctUrl}`);
+    written.push(result);
+  }
+
+  report({ all: all.length, approved: approved.length, written, held, dryRun });
+
+  if (dryRun || !written.length) {
+    log(dryRun ? "\n(dry-run — 파일을 쓰지 않았습니다. 반영하려면 --write)" : "\n반영된 글이 없습니다.");
+    if (held.length) process.exitCode = 0;
+    return;
+  }
+
+  for (const r of written) {
+    translations.entries[r.key] = {
+      title: r.entry.title,
+      summary: r.entry.summary,
+      blocks: r.blocks,
+      seoTitle: r.entry.seoTitle,
+      seoDescription: r.entry.seoDescription,
+      review: r.review,
+    };
+  }
+  translations.updated = new Date().toISOString().slice(0, 10);
+  const file = path.join(ROOT, "content/i18n/en.json");
+  fs.writeFileSync(file, `${JSON.stringify(translations, null, 2)}\n`);
+  log(`\n✔ content/i18n/en.json — ${written.length}건 반영: ${written.map((r) => r.key).join(", ")}`);
+}
+
+const slugOf = (page, P) => (textProp(page, P.slug) || "").trim().toLowerCase().replace(/^\/+|\/+$/g, "");
+
+/**
+ * 게이트가 요구하는 `body`(MHW HTML 원고) 문자열로 되돌립니다.
+ * 이렇게 하면 게이트 규칙(한국어 원문·제목 길이 등)을 그대로 재사용할 수 있습니다.
+ */
+function bodyToGateText(blocks) {
+  return blocks
+    .map((b) => {
+      if (b.type === "h2") return `### ${b.text}`;
+      if (b.type === "h3") return `#### ${b.text}`;
+      if (b.type === "quote") return `> ${b.text}`;
+      if (b.type === "ul") return b.items.map((i) => `- ${i}`).join("\n");
+      if (b.type === "ol") return b.items.map((i, n) => `${n + 1}. ${i}`).join("\n");
+      if (b.type === "callout") return `<callout icon="${b.icon ?? "📌"}">${b.text}</callout>`;
+      if (b.type === "img") return "";
+      if (b.type === "code") return b.text;
+      if (b.type === "table") return b.rows.map((r) => `| ${r.join(" | ")} |`).join("\n");
+      return b.text ?? "";
+    })
+    .filter(Boolean)
+    .join("\n\n");
+}
+
+function report({ all, approved, written, held, dryRun }) {
+  const L = [];
+  L.push(`# 노션 영어 DB → 허브 (${dryRun ? "dry-run" : "반영"}) — ${new Date().toISOString().slice(0, 10)}`);
+  L.push("");
+  L.push(`영어 글 DB 전체 **${all}건** · 승인 **${approved}건** · 반영 **${written.length}건** · 보류 **${held.length}건**`);
+  L.push("");
+  if (written.length) {
+    L.push("| 글 | 블록 | 이미지 | 주소 |");
+    L.push("|---|---|---|---|");
+    for (const r of written) L.push(`| ${r.slug} | ${r.blocks.length} | ${r.imageCount} | ${r.correctUrl} |`);
+    L.push("");
+  }
+  if (held.length) {
+    L.push("## 보류");
+    L.push("");
+    for (const h of held) L.push(`- \`${h.slug || "(슬러그 없음)"}\` — ${h.reason}`);
+    L.push("");
+  }
+  L.push("## 다음 단계");
+  L.push("");
+  L.push("1. `npm run build` — en.json 에 쓴 글이 `/en/post/<slug>/` 로 생성됩니다.");
+  L.push("2. `npm run audit:en` — 영어 404 목록에서 빠졌는지 확인합니다.");
+  L.push("3. 사람 검수 후 `content/i18n/en.json › entries[key].review` 를 직접 고칩니다(자동화는 이 값을 덮어쓰지 않습니다).");
+  L.push("");
+  const file = path.join(ROOT, "reports", `notion-en-sync-${new Date().toISOString().slice(0, 10)}.md`);
+  try {
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, `${L.join("\n")}\n`);
+  } catch {
+    /* 보고서를 못 써도 동기화는 계속합니다 */
+  }
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToPath(import.meta.url))) {
+  main(process.argv.slice(2)).catch((error) => {
+    console.error(`✖ ${error.message}`);
+    process.exit(1);
+  });
+}
+
+export { readBody, bodyToGateText, queryApproved, saveImage };

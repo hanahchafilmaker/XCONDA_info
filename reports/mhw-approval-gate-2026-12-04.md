@@ -52,6 +52,7 @@
 
 **경고**
 
+- ⚠️ 이미 영어 항목이 있습니다(content/i18n/en.json → guide/flexboard-storyboard-guide) — --write 시 교체됩니다
 - ⚠️ seoDescription 164자 (권장 160자)
 - ⚠️ hubUrl 이 공개 주소가 아닙니다(옛 표기): https://hub.xconda.ai/en/post/flexboard-storyboard-guide/ → https://www.xconda.ai/hub/guide/flexboard-storyboard-guide/
 - ⚠️ 이미 영어 페이지가 있습니다 — 반영하면 내용만 교체됩니다

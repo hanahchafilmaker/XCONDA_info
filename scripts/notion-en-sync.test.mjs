@@ -1,0 +1,178 @@
+/**
+ * 노션 영어 DB → 허브 동기화 테스트 (2026-12-04)
+ *
+ * 네트워크를 쓰지 않습니다. `globalThis.fetch` 를 가짜 노션 API 로 바꿔
+ *   · `승인` 이 꺼진 페이지를 **절대 읽지/쓰지 않는지**
+ *   · 노션 블록(이미지·표·콜아웃·2단 배치)이 허브 블록으로 옮겨지는지
+ *   · 이미지 1장이라도 실패하면 그 글을 **보류**하는지
+ * 를 확인합니다.
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
+const RICH = (t) => [{ type: "text", plain_text: t, text: { content: t } }];
+
+/** 가짜 노션 트리 — id → children */
+function fakeNotion(tree, calls) {
+  return async (url, init = {}) => {
+    const u = new URL(String(url));
+    calls.push(u.pathname + u.search);
+    const p = u.pathname;
+    if (p.startsWith("/v1/databases/") && p.endsWith("/query")) {
+      return json({ results: tree.pages, has_more: false, next_cursor: null });
+    }
+    if (p.startsWith("/v1/databases/")) {
+      return json({ data_sources: [{ id: "ds-1" }] });
+    }
+    const m = /^\/v1\/blocks\/([^/]+)\/children/.exec(p);
+    if (m) {
+      const id = decodeURIComponent(m[1]);
+      return json({ results: tree.children[id] ?? [], has_more: false, next_cursor: null });
+    }
+    return new Response("not found", { status: 404 });
+  };
+}
+const json = (body) => new Response(JSON.stringify(body), { headers: { "content-type": "application/json" } });
+
+function page({ id, title, slug, approve, seoTitle = "", seoDesc = "" }) {
+  return {
+    id,
+    properties: {
+      Title: { title: RICH(title) },
+      Slug: { rich_text: RICH(slug) },
+      "SEO Title": { rich_text: RICH(seoTitle) },
+      "SEO Description": { rich_text: RICH(seoDesc) },
+      승인: { checkbox: approve },
+    },
+  };
+}
+
+/** 테스트용 임시 저장소 — en.json·notion-content.json 만 있으면 됩니다. */
+function sandbox() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "en-sync-"));
+  fs.mkdirSync(path.join(dir, "content/i18n"), { recursive: true });
+  fs.writeFileSync(
+    path.join(dir, "content/i18n/en.json"),
+    `${JSON.stringify({ lang: "en", updated: "2026-12-01", entries: {} }, null, 2)}\n`,
+  );
+  fs.writeFileSync(path.join(dir, "notion-content.json"), JSON.stringify({ rows: [{ Slug: "approved-post" }] }));
+  return dir;
+}
+
+const block = (type, props) => ({ object: "block", id: props.id ?? `${type}-${Math.random().toString(16).slice(2)}`, type, [type]: props });
+
+test("노션 블록 → 허브 블록: 이미지·표·콜아웃·2단 배치", async () => {
+  const { readBody } = await import("../scripts/notion-en-sync.mjs");
+  const tree = {
+    pages: [],
+    children: {
+      "page-1": [
+        block("paragraph", { rich_text: RICH("Start here.") }),
+        block("heading_1", { rich_text: RICH("Step 1") }),
+        block("bulleted_list_item", { rich_text: RICH("cut A") }),
+        block("bulleted_list_item", { rich_text: RICH("cut B") }),
+        block("callout", { icon: { type: "emoji", emoji: "📌" }, rich_text: RICH("In short") }),
+        block("image", { type: "external", external: { url: "https://img.example/a.png" }, caption: RICH("board") }),
+        block("table", { table_width: 2 }),
+        block("column_list", {}),
+      ],
+      "table-1": [], // 위 table 블록 ID 와 다르므로 아래에서 명시
+    },
+  };
+  tree.children["page-1"][6].id = "tbl";
+  tree.children.tbl = [
+    block("table_row", { cells: [RICH("A"), RICH("B")] }),
+    block("table_row", { cells: [RICH("1"), RICH("2")] }),
+  ];
+  tree.children["page-1"][7].id = "cols";
+  tree.children.cols = [block("column", { id: "col-a" }), block("column", { id: "col-b" })];
+  tree.children["col-a"] = [block("paragraph", { rich_text: RICH("left") })];
+  tree.children["col-b"] = [block("paragraph", { rich_text: RICH("right") })];
+
+  const realFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url, init) => {
+    const s = String(url);
+    if (s.startsWith("https://img.example/")) {
+      calls.push(s);
+      return new Response(Buffer.from("png-bytes"), { headers: { "content-type": "image/png" } });
+    }
+    return fakeNotion(tree, calls)(url, init);
+  };
+  try {
+    process.env.NOTION_TOKEN = "test-token";
+    const body = await readBody("page-1", { slug: "slide-test", dryRun: true, log: () => {} });
+    const types = body.blocks.map((b) => b.type);
+    assert.deepEqual(types, ["p", "h2", "ul", "callout", "img", "table", "p", "p"]);
+    assert.deepEqual(body.blocks[2].items, ["cut A", "cut B"]);
+    assert.equal(body.blocks[3].icon, "📌");
+    assert.match(body.blocks[4].src, /assets\/en\/slide-test\/.+\.png$/);
+    assert.deepEqual(body.blocks[5].rows, [["A", "B"], ["1", "2"]]);
+    // 2단 배치는 순서대로 펼쳐집니다(내용 손실 없음).
+    assert.deepEqual([body.blocks[6].text, body.blocks[7].text], ["left", "right"]);
+    assert.equal(body.imageCount ?? body.images.length, 1);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("이미지를 받지 못하면 그 글은 쓰지 않는다(보류 사유를 남긴다)", async () => {
+  const { readBody } = await import("../scripts/notion-en-sync.mjs");
+  const tree = {
+    pages: [],
+    children: { p1: [block("image", { type: "external", external: { url: "https://img.example/broken.png" }, caption: RICH("x") })] },
+  };
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (url, init) => {
+    if (String(url).startsWith("https://img.example/")) return new Response("nope", { status: 403 });
+    return fakeNotion(tree, [])(url, init);
+  };
+  try {
+    const body = await readBody("p1", { slug: "broken", dryRun: true, log: () => {} });
+    assert.equal(body.imageFailures, 1);
+    assert.equal(body.images.length, 0);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("승인 체크박스가 꺼진 페이지는 대상에서 빠진다", async () => {
+  const { queryApproved } = await import("../scripts/notion-en-sync.mjs");
+  const tree = {
+    pages: [
+      page({ id: "a", title: "Approved", slug: "approved-post", approve: true }),
+      page({ id: "b", title: "Draft", slug: "draft-post", approve: false }),
+    ],
+    children: {},
+  };
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = fakeNotion(tree, []);
+  try {
+    process.env.NOTION_TOKEN = "t";
+    const { all, approved } = await queryApproved("ds-1", "승인");
+    assert.equal(all.length, 2);
+    assert.deepEqual(approved.map((p) => p.id), ["a"]);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("게이트용 텍스트로 되돌릴 때 표·콜아웃·목록이 유지된다", async () => {
+  const { bodyToGateText } = await import("../scripts/notion-en-sync.mjs");
+  const text = bodyToGateText([
+    { type: "h2", text: "T" },
+    { type: "ul", items: ["a", "b"] },
+    { type: "ol", items: ["x"] },
+    { type: "callout", icon: "💡", text: "note" },
+    { type: "table", rows: [["1", "2"]] },
+    { type: "img", src: "s" },
+  ]);
+  assert.match(text, /### T/);
+  assert.match(text, /- a\n- b/);
+  assert.match(text, /1\. x/);
+  assert.match(text, /<callout icon="💡">note<\/callout>/);
+  assert.match(text, /\| 1 \| 2 \|/);
+});
