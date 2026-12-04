@@ -1,10 +1,10 @@
 # 노션 영어 DB → 허브 (반영) — 2026-12-04
 
-영어 글 DB 전체 **50건** · 승인 **1건** · 반영 **1건** · 보류 **0건**
+영어 글 DB 전체 **50건** · 승인 **2건** · 반영 **1건** · 보류 **0건**
 
 | 글 | 블록 | 이미지 | 주소 |
 |---|---|---|---|
-| ai-video-background-consistency | 52 | 1 | https://www.xconda.ai/hub/post/ai-video-background-consistency/ |
+| ai-video-beginner-guide | 220 | 33 | https://www.xconda.ai/hub/post/ai-video-beginner-guide/ |
 
 ## 다음 단계
 
