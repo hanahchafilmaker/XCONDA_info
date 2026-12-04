@@ -322,3 +322,24 @@ test("Hub URL 기록 실패는 HTTP 상태와 함께 드러난다", async () => 
     globalThis.fetch = realFetch;
   }
 });
+
+test("Hub URL 만 채울 때 섹션은 영어 페이지 → 한국어 원문 → post 순으로 정한다", async () => {
+  const { publicUrlForSlug } = await import("../scripts/notion-en-sync.mjs");
+  const koSec = new Map([
+    ["guide-post", "guide"],
+    ["post-post", "post"],
+  ]);
+  const live = new Map([["guide-post", new Set(["guide"])]]);
+  assert.equal(
+    publicUrlForSlug("guide-post", { koSec, live }),
+    "https://www.xconda.ai/hub/guide/guide-post/",
+  );
+  assert.equal(
+    publicUrlForSlug("post-post", { koSec, live }),
+    "https://www.xconda.ai/hub/post/post-post/",
+  );
+  assert.equal(
+    publicUrlForSlug("unknown", { koSec, live }),
+    "https://www.xconda.ai/hub/post/unknown/",
+  );
+});
