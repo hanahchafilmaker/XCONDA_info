@@ -9,6 +9,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { convertBody, gateArticle, koSlugs, liveEnSlugs, toMarkdown } from "./mhw-approval-gate.mjs";
@@ -82,8 +83,18 @@ test("대시보드 hubUrl(hub.xconda.ai/en)은 옛 표기 — 실제 공개 주�
 });
 
 test("영어 페이지 유무를 정확히 알려 준다 (승인 ≠ 게시)", () => {
-  assert.equal(gateArticle(bySlug("ai-video-beginner-guide"), ctx).live, false);
-  assert.equal(gateArticle(bySlug("flexboard-storyboard-guide"), ctx).live, true);
+  // 저장소에 생성된 en/ 페이지가 있느냐에 따라 결과가 바뀌면 안 됩니다.
+  // (게시·게시 중단 때마다 이 테스트가 깨지면 긴급 롤백을 막습니다)
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "mhw-live-"));
+  try {
+    fs.mkdirSync(path.join(tmp, "en/guide/flexboard-storyboard-guide"), { recursive: true });
+    fs.writeFileSync(path.join(tmp, "en/guide/flexboard-storyboard-guide/index.html"), "<html><head><title>x</title></head></html>");
+    const local = { ...ctx, liveEnPages: liveEnSlugs(tmp) };
+    assert.equal(gateArticle(bySlug("ai-video-beginner-guide"), local).live, false);
+    assert.equal(gateArticle(bySlug("flexboard-storyboard-guide"), local).live, true);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });
 
 test("이미 영어 항목이 있으면 교체 경고를 남긴다", () => {
