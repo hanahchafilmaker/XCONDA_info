@@ -14,6 +14,8 @@
  *        손으로 올리지 않아도 됩니다(받은 즉시 `assets/en/{slug}/` 에 내려서 커밋).
  *   3. `scripts/mhw-approval-gate.mjs` 의 게이트를 그대로 통과시킵니다(한국어 원문 없으면 보류 등).
  *   4. 통과한 글만 `content/i18n/en.json › entries["post/<slug>"]` 에 씁니다.
+ *   5. 반영한 글의 노션 **`Hub URL` 속성만** 실제 공개 주소로 채웁니다.
+ *      (본문·제목·다른 속성·`승인` 체크는 절대 건드리지 않습니다)
  *
  * 안전 원칙
  *   · `승인` 이 없는 페이지는 **읽지도 쓰지도 않습니다**(기본값 false).
@@ -21,7 +23,8 @@
  *   · `review`(검수 표시)는 **사람이 쓴 값이 있으면 절대 덮어쓰지 않습니다.**
  *     새 글은 "초안(자동 변환) — MHW 승인분; 사람 검수 필요" 로 시작합니다.
  *   · 이미지 1장이라도 받지 못하면 그 글은 **쓰지 않습니다**(깨진 이미지로 공개 방지).
- *   · 기본은 dry-run. `--write` 를 줘야 파일을 씁니다.
+ *   · 기본은 dry-run. `--write` 를 줘야 파일을 쓰고, 노션에도 Hub URL 을 씁니다.
+ *   · 노션 통합에 쓰기 권한이 없으면 Hub URL 기록은 경고만 남기고 게시는 계속합니다.
  *
  * 환경 변수
  *   NOTION_TOKEN          노션 통합 토큰(워크플로에서는 secrets.NOTION_TOKEN)
@@ -32,6 +35,7 @@
  *   NOTION_EN_SEO_TITLE_PROP / NOTION_EN_SEO_DESC_PROP  (기본 `SEO Title` / `SEO Description`)
  *   NOTION_EN_SUMMARY_PROP 요약 속성 이름 (기본 `Summary`)
  *   NOTION_EN_APPROVE_PROP 승인 체크박스 이름 (기본 `승인`)
+ *   NOTION_EN_HUB_URL_PROP 공개 주소 속성 이름 (기본 `Hub URL`)
  *   SITE_URL              이미지 절대 주소 기준 (기본 https://www.xconda.ai/hub/)
  */
 import fs from "node:fs";
@@ -57,7 +61,10 @@ export const DEFAULT_EN_DATABASE_ID = "6b8bcf8bb797495ca8911f32d7cdd3e3";
 /* --------------------------- 노션 API --------------------------- */
 
 function env(name, fallback = "") {
-  return String(process.env[name] ?? fallback).trim();
+  // GitHub Actions 는 Variable 이 없으면 빈 문자열을 넘깁니다.
+  // 빈 값이면 기본 속성 이름을 써야 `Title`·`Slug`·`Hub URL` 이 통째로 비지 않습니다.
+  const value = String(process.env[name] ?? "").trim();
+  return value || String(fallback ?? "").trim();
 }
 
 /** 하이픈 없는 32자리 ID → 8-4-4-4-12 (노션 주소에서 복사한 값 그대로 쓸 수 있게) */
@@ -105,6 +112,27 @@ async function notion(pathname, init = {}) {
     throw new Error(`Notion ${pathname} HTTP ${res.status} ${body.slice(0, 200)}`);
   }
   return res.json();
+}
+
+/**
+ * 노션 페이지의 URL 속성 **하나만** 채웁니다.
+ * 본문 블록·다른 속성은 요청에 담지 않습니다. `승인` 체크도 건드리지 않습니다.
+ *
+ * @param {string} pageId 노션 페이지 ID
+ * @param {string} url 실제 공개 주소
+ * @param {string} [propName="Hub URL"] URL 속성 이름
+ * @returns {Promise<boolean>} 실제로 보냈으면 true, 값이 비어 건너뛰면 false
+ */
+async function writeHubUrl(pageId, url, propName = "Hub URL") {
+  const id = String(pageId ?? "").trim();
+  const value = String(url ?? "").trim();
+  const name = String(propName ?? "").trim() || "Hub URL";
+  if (!id || !value) return false;
+  await notion(`/pages/${encodeURIComponent(id)}`, {
+    method: "PATCH",
+    body: JSON.stringify({ properties: { [name]: { url: value } } }),
+  });
+  return true;
 }
 
 /** 승인(true)된 페이지만. 정렬·필터는 속성 이름이 틀리면 400 이 나므로 서버 필터를 쓰지 않습니다. */
@@ -359,6 +387,7 @@ async function main(argv) {
     seoDesc: env("NOTION_EN_SEO_DESC_PROP", "SEO Description"),
     summary: env("NOTION_EN_SUMMARY_PROP", "Summary"),
     approve: env("NOTION_EN_APPROVE_PROP", "승인"),
+    hubUrl: env("NOTION_EN_HUB_URL_PROP", "Hub URL"),
   };
 
   const dsId = await resolveDataSource(dbId, { log });
@@ -397,7 +426,7 @@ async function main(argv) {
       seoTitle: textProp(page, P.seoTitle) || textProp(page, P.title),
       seoDescription: textProp(page, P.seoDesc) || textProp(page, P.summary),
       body: "",
-      hubUrl: urlProp(page, "Hub URL"),
+      hubUrl: urlProp(page, P.hubUrl),
     };
     const result = gateArticle(
       { ...article, body: bodyToGateText(body.blocks) },
@@ -408,6 +437,7 @@ async function main(argv) {
     result.imageCount = body.images.length;
     result.warnings = [...new Set([...result.warnings.filter((w) => !w.startsWith("이미지 ")), ...body.warnings])];
     result.review = translations.entries[result.key]?.review ?? "초안(자동 변환) — MHW 승인분; 사람 검수 필요";
+    result.pageId = pageId;
 
     if (body.imageFailures) result.blocking.push(`이미지 ${body.imageFailures}장을 받지 못했습니다 — 깨진 이미지로 공개하지 않습니다`);
     if (result.blocking.length) {
@@ -421,28 +451,48 @@ async function main(argv) {
     written.push(result);
   }
 
+  if (!dryRun && written.length) {
+    for (const r of written) {
+      translations.entries[r.key] = {
+        title: r.entry.title,
+        summary: r.entry.summary,
+        blocks: r.blocks,
+        seoTitle: r.entry.seoTitle,
+        seoDescription: r.entry.seoDescription,
+        review: r.review,
+      };
+    }
+    translations.updated = new Date().toISOString().slice(0, 10);
+    const file = path.join(ROOT, "content/i18n/en.json");
+    fs.writeFileSync(file, `${JSON.stringify(translations, null, 2)}\n`);
+    log(`\n✔ content/i18n/en.json — ${written.length}건 반영: ${written.map((r) => r.key).join(", ")}`);
+
+    // 노션에는 `Hub URL` 속성 하나만 씁니다. 이미 같은 주소면 API 를 호출하지 않습니다.
+    const normalizeUrl = (u) => String(u ?? "").trim().replace(/\/+$/, "");
+    for (const r of written) {
+      if (r.givenUrl && normalizeUrl(r.givenUrl) === normalizeUrl(r.correctUrl)) {
+        r.hubUrlStatus = "same";
+        continue;
+      }
+      try {
+        await writeHubUrl(r.pageId, r.correctUrl, P.hubUrl);
+        r.hubUrlStatus = "written";
+        log(`  🔗 노션 ${P.hubUrl} 기록: ${r.correctUrl}`);
+      } catch (error) {
+        // 링크 기록 실패로 기사 발행까지 막지는 않습니다. 보고서·로그에 남깁니다.
+        r.hubUrlStatus = "failed";
+        r.hubUrlError = error.message;
+        log(`  ⚠️ 노션 ${P.hubUrl} 기록 실패: ${error.message}`);
+      }
+    }
+  }
+
   report({ all: all.length, approved: approved.length, written, held, dryRun });
 
   if (dryRun || !written.length) {
     log(dryRun ? "\n(dry-run — 파일을 쓰지 않았습니다. 반영하려면 --write)" : "\n반영된 글이 없습니다.");
     if (held.length) process.exitCode = 0;
-    return;
   }
-
-  for (const r of written) {
-    translations.entries[r.key] = {
-      title: r.entry.title,
-      summary: r.entry.summary,
-      blocks: r.blocks,
-      seoTitle: r.entry.seoTitle,
-      seoDescription: r.entry.seoDescription,
-      review: r.review,
-    };
-  }
-  translations.updated = new Date().toISOString().slice(0, 10);
-  const file = path.join(ROOT, "content/i18n/en.json");
-  fs.writeFileSync(file, `${JSON.stringify(translations, null, 2)}\n`);
-  log(`\n✔ content/i18n/en.json — ${written.length}건 반영: ${written.map((r) => r.key).join(", ")}`);
 }
 
 const slugOf = (page, P) => (textProp(page, P.slug) || "").trim().toLowerCase().replace(/^\/+|\/+$/g, "");
@@ -476,9 +526,30 @@ function report({ all, approved, written, held, dryRun }) {
   L.push(`영어 글 DB 전체 **${all}건** · 승인 **${approved}건** · 반영 **${written.length}건** · 보류 **${held.length}건**`);
   L.push("");
   if (written.length) {
-    L.push("| 글 | 블록 | 이미지 | 주소 |");
-    L.push("|---|---|---|---|");
-    for (const r of written) L.push(`| ${r.slug} | ${r.blocks.length} | ${r.imageCount} | ${r.correctUrl} |`);
+    L.push("| 글 | 블록 | 이미지 | 주소 | 노션 Hub URL |");
+    L.push("|---|---:|---:|---|---|");
+    for (const r of written) {
+      const hub =
+        r.hubUrlStatus === "written"
+          ? "기록"
+          : r.hubUrlStatus === "same"
+            ? "이미 같음"
+            : r.hubUrlStatus === "failed"
+              ? "실패"
+              : dryRun
+                ? "dry-run"
+                : "—";
+      L.push(`| ${r.slug} | ${r.blocks.length} | ${r.imageCount} | ${r.correctUrl} | ${hub} |`);
+    }
+    L.push("");
+  }
+  const hubFailed = written.filter((r) => r.hubUrlStatus === "failed");
+  if (hubFailed.length) {
+    L.push("## 노션 Hub URL 기록 실패");
+    L.push("");
+    for (const r of hubFailed) L.push(`- \`${r.slug}\` — ${r.hubUrlError}`);
+    L.push("");
+    L.push("노션 통합이 영어 DB에 **쓰기 권한**이 있는지 확인하세요. 본문·다른 속성·`승인` 체크는 건드리지 않습니다.");
     L.push("");
   }
   if (held.length) {
@@ -509,4 +580,4 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToP
   });
 }
 
-export { readBody, bodyToGateText, queryApproved, saveImage };
+export { readBody, bodyToGateText, queryApproved, saveImage, writeHubUrl };

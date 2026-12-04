@@ -258,3 +258,67 @@ test("rich_text 여러 조각은 붙이지 않고 원문 굵게를 **표기**로
   );
   assert.equal(richToMarkdown([{ plain_text: "  ", annotations: { bold: true } }]), "  ");
 });
+
+/* ------------------- 노션 Hub URL 되쓰기 ------------------- */
+
+test("Hub URL 기록은 URL 속성 하나만 PATCH 한다 (본문·다른 속성·승인 금지)", async () => {
+  const { writeHubUrl } = await import("../scripts/notion-en-sync.mjs");
+  const realFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url, init = {}) => {
+    calls.push({ path: new URL(String(url)).pathname, method: init.method, body: JSON.parse(init.body) });
+    return json({ id: "page-1" });
+  };
+  try {
+    process.env.NOTION_TOKEN = "t";
+    const sent = await writeHubUrl("page-1", "https://www.xconda.ai/hub/post/example/", "Hub URL");
+    assert.equal(sent, true);
+    assert.deepEqual(calls, [
+      {
+        path: "/v1/pages/page-1",
+        method: "PATCH",
+        body: { properties: { "Hub URL": { url: "https://www.xconda.ai/hub/post/example/" } } },
+      },
+    ]);
+    // 요청 본문에 children 이나 다른 속성이 섞이면 안 됩니다.
+    assert.deepEqual(Object.keys(calls[0].body), ["properties"]);
+    assert.deepEqual(Object.keys(calls[0].body.properties), ["Hub URL"]);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("Hub URL 기록은 값이 없으면 호출하지 않고, 속성 이름은 바꿀 수 있다", async () => {
+  const { writeHubUrl } = await import("../scripts/notion-en-sync.mjs");
+  const realFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url, init = {}) => {
+    calls.push(JSON.parse(init.body));
+    return json({ id: "page-1" });
+  };
+  try {
+    process.env.NOTION_TOKEN = "t";
+    assert.equal(await writeHubUrl("page-1", "", "Hub URL"), false);
+    assert.equal(calls.length, 0, "빈 주소는 노션에 쓰지 않습니다");
+
+    await writeHubUrl("page-1", "https://www.xconda.ai/hub/guide/example/", "Public URL");
+    assert.deepEqual(Object.keys(calls[0].properties), ["Public URL"]);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("Hub URL 기록 실패는 HTTP 상태와 함께 드러난다", async () => {
+  const { writeHubUrl } = await import("../scripts/notion-en-sync.mjs");
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response("forbidden", { status: 403 });
+  try {
+    process.env.NOTION_TOKEN = "t";
+    await assert.rejects(
+      () => writeHubUrl("page-1", "https://www.xconda.ai/hub/post/example/", "Hub URL"),
+      /HTTP 403/,
+    );
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
