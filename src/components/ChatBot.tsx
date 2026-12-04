@@ -1177,7 +1177,9 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
           aria-label={t("chat.title")}
           data-testid="chat-panel"
           data-chat-lang={trMap && trMap.size ? target : "ko"}
-          className="chat-panel ai-panel-in fixed z-[70] flex flex-col overflow-hidden bg-[#17171b] text-[#F8F8FA] outline-none sm:w-[400px] sm:rounded-[8px] sm:border sm:border-[#3a3a42] sm:shadow-[0_20px_60px_rgba(0,0,0,0.8)]"
+          /* 데스크톱은 오른쪽 가장자리 전체 높이 사이드바(오버레이) — 모서리·테두리는 왼쪽 선만, 그림자는 왼쪽으로.
+             모바일(< 640px)은 기존처럼 전체 화면입니다. 위치·높이는 .chat-panel (index.css) 이 담당합니다. */
+          className="chat-panel ai-panel-in fixed z-[70] flex flex-col overflow-hidden bg-[#17171b] text-[#F8F8FA] outline-none sm:w-[400px] sm:border-l sm:border-[#3a3a42] sm:shadow-[-24px_0_60px_rgba(0,0,0,0.5)]"
         >
           {/* 스크린 리더 상태 안내 (생성 중 · 완료 · 오류) */}
           <div role="status" aria-live="polite" aria-atomic="true" className="sr-only" data-testid="chat-live-status">
