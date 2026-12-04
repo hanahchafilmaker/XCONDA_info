@@ -176,3 +176,38 @@ test("게이트용 텍스트로 되돌릴 때 표·콜아웃·목록이 유지�
   assert.match(text, /<callout icon="💡">note<\/callout>/);
   assert.match(text, /\| 1 \| 2 \|/);
 });
+
+test("DB ID 는 하이픈 유무와 상관없이 받는다 (대표가 전달한 값 그대로 사용)", async () => {
+  const { DEFAULT_EN_DATABASE_ID, dashId, resolveDataSource } = await import("../scripts/notion-en-sync.mjs");
+  // 2026-12-04 대표 전달값 — 이 값이 코드 기본값이어야 Variable 없이도 동작합니다.
+  assert.equal(DEFAULT_EN_DATABASE_ID, "6b8bcf8bb797495ca8911f32d7cdd3e3");
+  assert.equal(dashId("6b8bcf8bb797495ca8911f32d7cdd3e3"), "6b8bcf8b-b797-495c-a891-1f32d7cdd3e3");
+  assert.equal(dashId("6b8bcf8b-b797-495c-a891-1f32d7cdd3e3"), "6b8bcf8b-b797-495c-a891-1f32d7cdd3e3");
+
+  const realFetch = globalThis.fetch;
+  const seen = [];
+  globalThis.fetch = async (url) => {
+    seen.push(String(url));
+    return Response.json({ data_sources: [{ id: "ds-from-db" }] });
+  };
+  try {
+    process.env.NOTION_TOKEN = "t";
+    assert.equal(await resolveDataSource("6b8bcf8bb797495ca8911f32d7cdd3e3"), "ds-from-db");
+    assert.match(seen[0], /databases\/6b8bcf8b-b797-495c-a891-1f32d7cdd3e3$/);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("DB ID 가 아니라 data source ID 를 줘도(404) 그대로 진행한다", async () => {
+  const { resolveDataSource } = await import("../scripts/notion-en-sync.mjs");
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response("not found", { status: 404 });
+  try {
+    process.env.NOTION_TOKEN = "t";
+    // 연결 누락(404)은 /query 단계에서 드러납니다 — 여기서는 ID 를 잃지 않는 것이 중요합니다.
+    assert.equal(await resolveDataSource("ds-abc"), "ds-abc");
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});

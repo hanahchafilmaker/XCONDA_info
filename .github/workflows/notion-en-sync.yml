@@ -12,7 +12,8 @@ name: 영어 승인 → 허브 반영 (노션 체크박스)
 #
 # 필요한 저장소 설정 (Settings → Secrets and variables → Actions)
 #   secrets.NOTION_TOKEN          : 노션 통합 토큰 (기존 동기화와 같은 토큰)
-#   vars.NOTION_EN_DATABASE_ID    : 영어 글 DB 의 data source ID
+#   vars.NOTION_EN_DATABASE_ID    : (선택) 영어 글 DB ID — 비우면 스크립트 기본값 사용
+#                                   2026-12-04 대표 전달값 6b8bcf8b-b797-495c-a891-1f32d7cdd3e3 이 기본값입니다.
 #   vars.NOTION_EN_TITLE_PROP     : 제목 속성 이름        (기본 Title)
 #   vars.NOTION_EN_SLUG_PROP      : 슬러그 속성 이름      (기본 Slug)
 #   vars.NOTION_EN_APPROVE_PROP   : 승인 체크박스 이름    (기본 승인)

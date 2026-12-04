@@ -25,7 +25,8 @@
  *
  * 환경 변수
  *   NOTION_TOKEN          노션 통합 토큰(워크플로에서는 secrets.NOTION_TOKEN)
- *   NOTION_EN_DATABASE_ID 영어 글 DB 의 **data source** ID
+ *   NOTION_EN_DATABASE_ID 영어 글 DB ID (data source ID 도 됩니다 — 자동 변환)
+ *                         비워 두면 아래 DEFAULT_EN_DATABASE_ID (대표 확인, 2026-12-04)
  *   NOTION_EN_TITLE_PROP  제목 속성 이름 (기본 `Title`)
  *   NOTION_EN_SLUG_PROP   슬러그 속성 이름 (기본 `Slug`)
  *   NOTION_EN_SEO_TITLE_PROP / NOTION_EN_SEO_DESC_PROP  (기본 `SEO Title` / `SEO Description`)
@@ -47,6 +48,11 @@ const SITE = (process.env.SITE_URL || "https://www.xconda.ai/hub/").replace(/\/?
 /** 이미지로 받아도 되는 형식 (활성 콘텐츠는 허브 도메인에 두지 않습니다). */
 const IMAGE_EXT = { "image/png": "png", "image/jpeg": "jpg", "image/webp": "webp", "image/gif": "gif" };
 const MAX_BYTES = 20 * 1024 * 1024;
+/**
+ * 영어 글 DB(대표가 2026-12-04 전달한 값). DB ID 이며, 아래 `resolveDataSource` 가
+ * data source ID 로 바꿔 씁니다. 저장소 Variable 로 덮어쓸 수 있습니다.
+ */
+export const DEFAULT_EN_DATABASE_ID = "6b8bcf8bb797495ca8911f32d7cdd3e3";
 
 /* --------------------------- 노션 API --------------------------- */
 
@@ -54,14 +60,34 @@ function env(name, fallback = "") {
   return String(process.env[name] ?? fallback).trim();
 }
 
-/** data source ID 정규화 — DB ID 를 줘도 data source 로 바꿔 줍니다. */
-async function resolveDataSource(id) {
-  const res = await fetch(`${NOTION}/databases/${encodeURIComponent(id)}`, { headers: headers() });
-  if (!res.ok) throw new Error(`DB 조회 실패 HTTP ${res.status} — DB ID 가 아니라 data source ID 라면 이 단계를 건너뜁니다`);
-  const db = await res.json();
-  const ds = db?.data_sources?.[0]?.id;
-  if (!ds) throw new Error("DB 에 data source 가 없습니다(구형 DB) — NOTION_EN_DATABASE_ID 에 data source ID 를 넣어 주세요");
-  return ds;
+/** 하이픈 없는 32자리 ID → 8-4-4-4-12 (노션 주소에서 복사한 값 그대로 쓸 수 있게) */
+export function dashId(id) {
+  const raw = String(id ?? "").trim().replace(/-/g, "");
+  if (!/^[0-9a-f]{32}$/i.test(raw)) return String(id ?? "").trim();
+  return `${raw.slice(0, 8)}-${raw.slice(8, 12)}-${raw.slice(12, 16)}-${raw.slice(16, 20)}-${raw.slice(20)}`;
+}
+
+/**
+ * data source ID 정규화 — DB ID 를 줘도 data source 로 바꿔 줍니다.
+ * 이미 data source ID 인 경우(DB 조회가 실패하는 경우)에는 받은 값을 그대로 씁니다.
+ */
+export async function resolveDataSource(id, { log = () => {} } = {}) {
+  const dbId = dashId(id);
+  const res = await fetch(`${NOTION}/databases/${encodeURIComponent(dbId)}`, { headers: headers() });
+  if (res.ok) {
+    const db = await res.json();
+    const ds = db?.data_sources?.[0]?.id;
+    if (ds) return ds;
+    log("ℹ️ DB 는 읽었지만 data source 가 없습니다 — 받은 ID 를 그대로 사용합니다");
+    return dbId;
+  }
+  if (res.status === 404) {
+    // DB ID 가 아니라 data source ID 이거나, 통합에 DB 가 연결되지 않은 경우.
+    // 연결 문제는 /query 단계에서 다시 드러나므로 여기서는 넘깁니다.
+    log(`ℹ️ DB 조회 HTTP 404 — 받은 ID 를 data source 로 보고 진행합니다`);
+    return dbId;
+  }
+  throw new Error(`DB 조회 실패 HTTP ${res.status}`);
 }
 
 function headers() {
@@ -281,10 +307,10 @@ async function main(argv) {
   const onlySlug = arg(argv, "--slug");
   const log = (...a) => console.log(...a);
 
-  const dbId = env("NOTION_EN_DATABASE_ID");
+  const dbId = env("NOTION_EN_DATABASE_ID", DEFAULT_EN_DATABASE_ID);
   const token = env("NOTION_TOKEN");
   if (!token) throw new Error("NOTION_TOKEN 이 없습니다");
-  if (!dbId) throw new Error("NOTION_EN_DATABASE_ID (영어 글 DB 의 data source ID) 가 없습니다");
+  if (!dbId) throw new Error("NOTION_EN_DATABASE_ID 가 없습니다");
 
   const P = {
     title: env("NOTION_EN_TITLE_PROP", "Title"),
@@ -295,12 +321,7 @@ async function main(argv) {
     approve: env("NOTION_EN_APPROVE_PROP", "승인"),
   };
 
-  let dsId = dbId;
-  try {
-    dsId = await resolveDataSource(dbId);
-  } catch (error) {
-    log(`ℹ️ ${error.message} — 받은 ID 를 data source 로 그대로 사용합니다`);
-  }
+  const dsId = await resolveDataSource(dbId, { log });
 
   const { all, approved } = await queryApproved(dsId, P.approve);
   log(`영어 글 DB: 전체 ${all.length}건 · 승인(${P.approve}) ${approved.length}건`);
