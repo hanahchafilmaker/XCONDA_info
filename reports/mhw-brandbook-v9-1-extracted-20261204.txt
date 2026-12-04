@@ -1,0 +1,696 @@
+=== PAGE 1 ===
+B R A N D  B O O K
+Plan, direct, and generate AI video 
+and images in one place.
+AI-Powered Creative Production Platform
+First Edition 2026
+CUT 01 CUT 02 CUT 03
+CUT 04 CUT 05 CUT 06
+CUT 07 · MS · DOLLY IN CUT 08 CUT 09
+CUT 10 CUT 11 CUT 12
+Developed by Cubeberry
+
+=== PAGE 2 ===
+Xconda · Brand Book · First Edition 2026
+B R A N D  I D E N T I T Y
+Xconda, developed by Cubeberry
+2
+Brand descriptor
+AI-Powered Creative Production Platform
+Product description
+AI video and image production platform
+Supporting tagline
+Plan, direct, and generate AI video and images in one place.
+First mention in titles
+“Xconda, developed by Cubeberry”: the first time Xconda appears in a title, bio or article.
+Endorsement line
+“Developed by Cubeberry”, always below the Xconda logo, smaller and in Silver. Never yellow, 
+never inside the logo, and never “A Cubeberry company”.
+Where to use it
+Brand posts, social bios, LinkedIn About Us and video end cards. This layout follows the end card 
+rules on slide 19.
+Never
+Never merge the Xconda and Cubeberry logos. Cubeberry appears as a name in text only.
+Layout sample. Final artwork uses the approved X symbol + “conda” lockup, and Fraunces for the tagline.
+
+
+=== PAGE 3 ===
+Xconda · Brand Book · First Edition 2026
+C O N T E N T S
+Seven parts, one consistent Xconda
+01 The Logo The single-X lockup, symbol, clear space, misuse, 
+brand architecture
+02 Colour Palette Core colours, proportions, accessible pairings
+03 Typography Typefaces and the type scale
+04 Voice & Content Pillars How we sound and what we talk about
+05 Style, Motion & Rights Signature style, motion graphics, responsible AI, 
+specs
+06 Social Post Templates Tool spotlight, stat, tip, story, banner, thumbnail, 
+Cubeberry line
+07 Approvals & Contact Weekly calendar, who to ask, where we publish
+How to use this guide
+Use it as the reference for the 
+website, product UI, decks, 
+social posts and partner 
+materials. When in doubt, show 
+the board, the cuts and the 
+result, and let the work speak.
+3
+
+=== PAGE 4 ===
+Xconda · Brand Book · First Edition 2026
+0 1  ·  T H E  L O G O
+One X, one name: Xconda
+Primary
+Signal Yellow and Paper on Ink. Website, 
+product UI, app, social avatars, video end 
+cards.
+Light
+One colour Ink on Paper or white. 
+Documents, invoices, print, partner pages 
+with light backgrounds.
+On-Yellow
+One colour Ink on Signal Yellow. Campaigns, 
+event banners, launch posts, merchandise.
+Brand consistency: all versions keep the same symbol, letterforms and proportions. The official spelling is Xconda, with only the first letter 
+“X” capitalised.
+4
+
+=== PAGE 5 ===
+Xconda · Brand Book · First Edition 2026
+0 1  ·  T H E  L O G O
+The symbol is the X
+U S E
+Symbol + “conda”
+The yellow symbol stands in for the letter X. The word 
+reads once: Xconda.
+D O N ’ T  U S E
+Symbol + “Xconda”
+Two X’s read as “XXconda”. This is the version in the 
+current website header; replace it with the approved 
+lockup.
+In running text Xconda XXconda XConda XCONDA xconda X conda
+5
+
+=== PAGE 6 ===
+Xconda · Brand Book · First Edition 2026
+0 1  ·  T H E  L O G O
+Give it room, keep it legible
+x
+x
+Clear space
+Keep a margin of x on every side, where x is the height of the “c”. 
+Nothing enters this zone.
+Minimum size
+Lockup: 88 px wide on screen, 22 mm in print.
+Symbol alone: 20 px, 6 mm.
+Symbol on its own
+App icon, favicon, social avatar and watermark 
+only. Always on Ink, never on photos.
+6
+
+=== PAGE 7 ===
+Xconda · Brand Book · First Edition 2026
+0 1  ·  T H E  L O G O
+Misuse
+✕
+Don’t add a second X
+✕
+Don’t stretch or squash
+✕
+Don’t recolour the symbol
+✕
+Don’t add space after the symbol
+✕
+Don’t use yellow on light colours
+✕
+Don’t place on busy images
+7
+
+=== PAGE 8 ===
+Xconda · Brand Book · First Edition 2026
+0 1  ·  T H E  L O G O
+Cubeberry is the company. Xconda is its platform
+Cubeberry
+AI Creative Technology & Production Company
+AI-Powered Creative Production Platform
+CORE
+Flex Board
+CORE
+Blocking 
+Board
+CORE
+Turn
+GENERATORS
+Image · 
+Video
+Plus Director’s Cut, Art Director Pro, SceneSnap, CineGrade AI and 12 
+more tools (16 in total)
+Rules
+• Xconda keeps its black and yellow. Cubeberry 
+keeps its own cream-and-black identity; never 
+merge the two logos.
+• Tool names in title case in text: Flex Board, 
+Blocking Board, Turn. All caps only as a display 
+label.
+• Name AI models exactly as their makers do: 
+Seedance 2.5, Kling 4.0, Veo 3.1.
+• Main descriptor: AI-Powered Creative Production 
+Platform. Product description: AI video and image 
+production platform.
+• Pre-production control is a key differentiator, not 
+the whole identity. Product: Xconda. Company: 
+Cubeberry.
+8
+
+=== PAGE 9 ===
+Xconda · Brand Book · First Edition 2026
+0 2  ·  C O L O U R  P A L E T T E
+Ink black, with yellow as the signal
+Signal Yellow
+#FDCB1D · RGB 253, 203, 29
+The symbol, buttons, badges, 
+highlights
+Ink
+#0C0C0C · RGB 12, 12, 12
+Primary background, text on yellow
+Graphite
+#161616 · RGB 22, 22, 22
+Cards, panels, UI surfaces
+Line
+#2E2E2E · RGB 46, 46, 46
+Dividers, borders, frame outlines
+Silver
+#B8B8BC · RGB 184, 184, 188
+Body text on dark
+Steel
+#8E8E93 · RGB 142, 142, 147
+Captions, secondary text on dark
+Paper
+#F8F8FA · RGB 248, 248, 250
+Headlines on dark, light 
+backgrounds
+Deep Amber
+#8A6A00 · RGB 138, 106, 0
+Yellow-family text on light 
+backgrounds
+Taken from the colours on xconda.ai today. Confirm against the master logo files before release.
+9
+
+=== PAGE 10 ===
+Xconda · Brand Book · First Edition 2026
+0 2  ·  C O L O U R  P A L E T T E
+Proportion and accessible pairings
+50% Ink 20% Graphite 15% Paper 10% Yellow 5%
+Aa
+Paper on Ink
+Contrast 18.4:1 · AA body text Aa
+Signal Yellow on Ink
+Contrast 12.8:1 · AA body text Aa
+Ink on Signal Yellow
+Contrast 12.8:1 · AA body text
+Aa
+Silver on Ink
+Contrast 9.9:1 · AA body text Aa
+Steel on Graphite
+Contrast 5.6:1 · AA body text Aa
+Deep Amber on Paper
+Contrast 4.8:1 · AA body text
+Never set Signal Yellow on Paper or white (1.4:1). Use Deep Amber for yellow-family text on light backgrounds. Last bar: Silver and Steel.
+10
+
+=== PAGE 11 ===
+Xconda · Brand Book · First Edition 2026
+0 3  ·  T Y P O G R A P H Y
+A serif for stories, a sans for clarity
+Aa
+Fraunces
+Headlines, numbers, pull quotes.
+Medium weight; italic for emphasis.
+Fallback: Cambria, Georgia.
+Aa
+Inter
+Body copy, interface, captions, eyebrows.
+Regular 400, semibold 600.
+Fallback: Calibri, Arial.
+Both typefaces are open source and free to use commercially (Google Fonts). Install them before opening this file; otherwise PowerPoint shows the 
+fallback fonts.
+11
+
+=== PAGE 12 ===
+Xconda · Brand Book · First Edition 2026
+0 3  ·  T Y P O G R A P H Y
+The type scale
+Level Typeface Web Deck Social
+Display / H1 Fraunces 500 40–92 px 44 pt 72–96 px
+H2 Fraunces 500 32–54 px 34 pt 48–60 px
+H3 Fraunces 500 22–27 px 24 pt 32–40 px
+Body Inter 400 17 px / 1.65 14–16 pt 28–32 px
+Eyebrow Inter 600, caps, +18% tracking, Signal Yellow 12 px 12 pt 22–24 px
+Badge Inter 600 on a yellow pill 12 px 11 pt 22 px
+Caption Inter 400, Steel 12–14 px 10–12 pt 20–22 px
+Headlines in sentence case, no full stop. Product names may run in capitals as display labels (FLEX BOARD). Left-align body text; keep lines to 50–70 
+characters.
+12
+
+=== PAGE 13 ===
+Xconda · Brand Book · First Edition 2026
+0 4  ·  V O I C E
+We sound like a director on set
+Director-first
+Control comes before 
+generation. We talk about 
+blocking, framing and 
+pacing, then the model.
+Precise
+Shot sizes, angles, cut 
+counts, credit costs. 
+Concrete beats clever.
+Hands-on
+Show the board, the cuts, 
+the before and after. A 
+frame says more than a 
+claim.
+Straight
+Name the model, show the 
+cost, credit the creator. No 
+hype words.
+I N  O N E  L I N E
+“Direct first, then generate.”
+13
+
+=== PAGE 14 ===
+Xconda · Brand Book · First Edition 2026
+0 4  ·  V O I C E
+Writing in practice
+Instead of Write
+“Generate stunning AI videos 
+instantly” “Build the cuts, direct the motion.”
+“Unleash your creativity with AI” “From script to a 6–36 cut storyboard.”
+“Magically consistent characters” “Lock the face and wardrobe, then move the camera.”
+“Revolutionary all-in-one AI studio” “Plan, direct, and generate AI video and images in one place.”
+House rules
+• Write Xconda: capital X only.
+• Show credit costs; never 
+promise “free” beyond the beta.
+• Avoid: revolutionary, magic, 
+unleash, stunning, game-
+changing.
+• US English on global channels; 
+localise KR, JP, CN posts natively.
+• Proof: “160+ minutes of 
+broadcast-grade web drama”. 
+No KBS or KOCCA.
+14
+
+=== PAGE 15 ===
+Xconda · Brand Book · First Edition 2026
+0 4  ·  T A G L I N E S
+Our lines, approved and proposed
+A P P R O V E D
+Plan, direct, and generate AI video and images in one place.
+Supporting tagline · cover, website, bios, marketing
+Build the cuts, direct the motion.
+Hero line · website, launch posts
+Direct first, then generate.
+Short slogan · video end cards, campaigns; never next to the tagline
+From script to a 6–36 cut storyboard.
+Product line · Flex Board
+P R O P O S E D  ·  N O T  A P P R O V E D
+Your vision. Every frame.
+AI that takes direction.
+Lights. Camera. AI.
+Direct anything.
+Think in shots, not prompts.
+One line per piece; never stack two. Sentence case, keep the full stop. Korean accounts write their own lines. The proposed lines are not approved: use 
+only the lines on the left.
+15
+
+=== PAGE 16 ===
+Xconda · Brand Book · First Edition 2026
+0 4  ·  C O N T E N T  P I L L A R S
+Five things we post about
+30%
+Cut by cut
+Flex Board, Blocking 
+Board and Turn 
+walkthroughs, before 
+and after.
+25%
+Director’s craft
+Shot size, angle, 
+camera moves, 
+blocking lessons.
+20%
+Made with 
+Xconda
+Creator work and case 
+studies, always 
+credited.
+15%
+Drops & models
+New tools, model 
+support, beta and 
+credit news.
+10%
+Behind the board
+Cubeberry team, 
+roadmap, events.
+Suggested starting mix across channels. Adjust after the first quarter of results.
+16
+
+=== PAGE 17 ===
+Xconda · Brand Book · First Edition 2026
+0 5  ·  L A Y O U T
+Dark canvas, one clear message
+0 1  ·  F L E X  B O A R D
+Core
+FLEX BOARD
+From script to a 6–36 cut storyboard.
+Get started →
+Grid Web: 12 columns, 1200 px max width, 24 px gutters. 
+Decks: 0.6 in margins.
+Imagery Real Xconda boards, cuts and outputs first. No generic 
+stock, no neon glow.
+Badges Yellow pill with Ink text for Core; green outline for Free 
+beta (Blocking Board only).
+Buttons One primary action per view: Signal Yellow fill, Ink text, 8 
+px radius.
+Text on images Ink scrim at 60–90% opacity; yellow only for small 
+accents.
+17
+
+=== PAGE 18 ===
+Xconda · Brand Book · First Edition 2026
+0 5  ·  S I G N A T U R E  S T Y L E
+The cut grid is our signature
+  ● FLEX BOARD  2 / 4  Cut Grid
+6 cuts 9 cuts 12 cuts Up to 36 cuts
+01 02 03 04
+05 06 07
+MS · DOLLY IN
+08
+09 10 11 12
+Graphic language The cut grid is our signature.
+Cut grid One active cut in Signal Yellow, 
+labelled with shot size and move.
+Imagery Real Xconda boards and outputs. No 
+stock, no neon glow.
+Text on images Ink scrim at 60–90% under any text.
+Icons 2 px outline, Silver on Ink (proposed).
+Charts Signal Yellow for the focus series, 
+Silver for the rest.
+18
+
+=== PAGE 19 ===
+Xconda · Brand Book · First Edition 2026
+0 5  ·  M O T I O N  G R A P H I C S
+Logo animation and end card
+L O G O  A N I M A T I O N
+0.0 s
+Symbol in
+1.0 s
+“conda” fades up
+1.8 s
+Hold
+Symbol Yellow stroke draws first, then the Paper stroke, 
+1.0 s, ease-out.
+Wordmark “conda” fades up 8 px into place, 0.8 s. Never type 
+it on letter by letter.
+Never Spin, bounce, glow, glitch, or a second X 
+appearing.
+E N D  C A R D
+Build your first board free →
+xconda.ai
+Ink background, Primary logo centred, one CTA, the URL. Nothing else. 
+Hold 2–3 s; keep inside the platform safe zones.
+19
+
+=== PAGE 20 ===
+Xconda · Brand Book · First Edition 2026
+0 5  ·  M O T I O N  G R A P H I C S
+Show it in motion, say less in the caption
+Captions Let the GIF or video carry the story. The caption is one direct message 
+plus one CTA, two lines at most.
+Pacing Show the result in the first 2 seconds. Change the cut every 1–2 s; 
+hold text long enough to read twice.
+AI outputs Label every AI output with the model name and output type, e.g. 
+“Seedance 2.5 · AI video”, “Nano Banana · AI image”.
+Sound No stingers over dialogue. Brand videos: calm, cinematic 
+instrumental. AI tool promos: energetic EDM, heavy beat. Royalty-
+free or licensed tracks only.
+Transitions Straight cuts and short fades; ease-out to enter, ease-in to exit. No 
+bounce, glow or lens flares.
+Masters 4K 16:9 at 24 fps; social cuts at 30 fps in 9:16 and 1:1. Burn in on-
+screen text for sound-off viewing.
+C A P T I O N  F O R M U L A
+One message + one CTA
+Do
+“One script, 36 cuts. Build your first board 
+free  xconda.ai”→
+Don’t
+A paragraph explaining every feature that the 
+video already shows, with three links and ten 
+hashtags.
+Proposed timings: confirm with the video team before release.
+20
+
+=== PAGE 21 ===
+Xconda · Brand Book · First Edition 2026
+0 5  ·  R E S P O N S I B L E  A I  &  R I G H T S
+Responsible AI and rights on what we make
+Consent
+Use a real person’s face or voice only with 
+their written consent. Never use faces 
+taken from the web or from outside 
+Xconda.
+Labelling
+Mark AI-generated content clearly in the 
+post and switch on the platform’s AI label 
+where it offers one.
+Model names
+Name the model that made each output, 
+spelled as its maker does: Seedance 2.5, 
+Kling 4.0, Veo 3.1.
+Claims
+Claim only what we can show. Never 
+present AI output as real footage, and 
+label company-reported numbers.
+Rights
+Use only material we own or have 
+licensed. Credit creators and get 
+permission before reposting their work.
+Public figures
+No likenesses of celebrities, politicians or 
+real brands without written permission.
+Rule of thumb: if a face did not start in Xconda or come with consent, it does not go in our content.
+21
+
+=== PAGE 22 ===
+Xconda · Brand Book · First Edition 2026
+0 5  ·  P O S T  S P E C S
+Platform sizes
+Format Size (px) Ratio Notes
+Instagram / Facebook feed 1080 × 1350 4:5 Default feed post
+Square 1080 × 1080 1:1 Carousels, before/after
+Stories, Reels, Shorts 1080 × 1920 9:16 Keep key content 250 px from top, 340 px from bottom
+LinkedIn link / image 1200 × 627 1.91:1 Announcements, partner news
+X / Twitter 1600 × 900 16:9 Single image
+YouTube thumbnail 1280 × 720 16:9 Under 2 MB; title in 4–6 words
+Video master 3840 × 2160 16:9 Export 9:16 and 1:1 cuts from master
+Platform specifications change. Check each platform’s current guidance before publishing.
+22
+
+=== PAGE 23 ===
+Xconda · Brand Book · First Edition 2026
+0 6  ·  T E M P L A T E S
+Feed templates, 4:5
+F L E X  B O A R D
+One script, 36 
+cuts
+6–36
+cuts from one script, each 
+one editable on its own.
+D I R E C T O R ’ S  T I P
+Change the shot 
+size. Keep the 
+face.
+Tool spotlight Stat card Craft tip
+23
+
+=== PAGE 24 ===
+Xconda · Brand Book · First Edition 2026
+0 6  ·  T E M P L A T E S
+Story, announcement and thumbnail
+BLOCKING BOARD
+Rehearse the 
+scene first
+N E W  O N  X C O N D A
+Turn builds a 360° set from 
+one photo
+TUTORIAL
+Script to storyboard 
+in 5 min
+Story / Reel cover 9:16
+LinkedIn announcement 1.91:1 YouTube thumbnail 16:9
+All templates: one image, one message, logo in a corner, text on an Ink scrim. Sample text is placeholder copy.
+24
+
+=== PAGE 25 ===
+Xconda · Brand Book · First Edition 2026
+0 6  ·  X C O N D A  A N D  C U B E B E R R Y
+Show everything Xconda makes
+25
+Capability grid
+Four cuts for four capabilities: Video, Image, Virtual sets and Workspaces. Fill each with a 
+real Xconda screen; one active cut in Signal Yellow.
+Lockup
+Xconda with “Developed by Cubeberry” at the bottom left; tagline and URL at the bottom 
+right.
+Rules
+One yellow text line per post. Keep Cubeberry to the endorsement line only.
+Layout sample. Final artwork uses the approved X symbol + “conda” lockup, and Fraunces for the tagline.
+
+
+=== PAGE 26 ===
+Xconda · Brand Book · First Edition 2026
+0 7  ·  C H A N N E L S
+Who manages each account
+26
+GLOBAL
+MHW Digital team
+Facebook
+URL: 
+facebook.com/people/XConda/615849804
+14012/
+Instagram
+URL: instagram.com/xconda_official/
+X (official)
+URL: x.com/Xconda_official
+LinkedIn (official company page)
+URL: linkedin.com/company/xconda
+Company page, not a personal profile. Created by 
+the CEO; managed by MHW Digital
+YouTube (Global)
+URL: youtube.com/@Xconda_Official
+Handover from Xconda · MHW cleanup
+Global audience, in English. MHW posts directly 
+and shares a weekly calendar with Cubeberry.
+.AI ACCOUNTS
+Korean team
+X (Korea)
+URL: x.com/xconda_ai
+YouTube (Korea)
+URL: youtube.com/@xconda_korea
+Korean audience, in Korean. Run by the Korean 
+team.
+LINKEDIN
+Created by the CEO
+Xconda LinkedIn page
+URL: linkedin.com/company/xconda
+ → Move to MHW Digital (Global) team
+Created from the CEO's LinkedIn profile; managed 
+by the MHW Digital team. Page admins requested: 
+Jacqueline Lee, Peter Johnson.
+Handle spelling: account handles keep their 
+registered spelling (e.g. @Xconda_official, 
+facebook.com/people/XConda). In all text, 
+always write Xconda.
+
+=== PAGE 27 ===
+Xconda · Brand Book · First Edition 2026
+0 7  ·  A P P R O V A L S
+Post directly, share the weekly calendar
+01
+Plan
+Pick the week’s 
+posts from the 
+content pillars.
+→
+02
+Share
+Share the weekly 
+calendar with 
+Cubeberry: 
+platform, date, 
+topic and caption.
+→
+03
+Publish
+Publish directly on 
+the English 
+channels. No 
+approval needed 
+before posting.
+→
+04
+Review
+Cubeberry and 
+MHW review 
+direction and 
+results once a 
+month.
+Publishing rules
+• Social posts: publish directly, no 
+pre-approval.
+• Share the weekly calendar with 
+Cubeberry, for visibility only.
+• Hub articles and website 
+changes: send to Hana Cha (PD) 
+before publishing.
+• Creative direction and results 
+are reviewed once a month.
+E M A I L  S U B J E C T
+Xconda social calendar – Week [__] – for your information
+T I M I N G
+Calendar shared every Wednesday.
+27
+
+=== PAGE 28 ===
+Xconda · Brand Book · First Edition 2026
+0 7  ·  C O N T A C T  &  C H A N N E L S
+Who to ask, where we publish
+28
+Product enquiries
+USA / English: product@cubeberry.ai
+Korea HQ: cubeberry@cuberry.kr
+Korea phone: +82-70-8095-2302 (Korea only)
+English pages show email only, no Korean phone 
+number.
+Support
+USA / English: product@cubeberry.ai
+Korea: cubeberry@cuberry.kr
+Q&A: xconda.ai/support/qna (login required)
+No separate public help centre yet.
+US payments & contracts
+USA – Payments and contracts: 
+info@cubeberry.ai
+US phone: +1-888-202-1989
+Hours: 10 AM–5 PM Eastern Time (ET)
+Reviews
+Hub articles & website changes: 
+Hana Cha, PD, before publishing
+Social posts: publish directly
+Weekly calendar shared for 
+visibility
+Web
+xconda.ai
+www.xconda.ai/hub/
+Guide and FAQ
+Social
+Global (MHW Digital):
+Facebook, Instagram, X, LinkedIn, 
+YouTube, TikTok (to be created)
+.ai accounts & YouTube Korea:
+Korean team
+LinkedIn: 
+linkedin.com/company/xconda 
+(MHW Digital)
+Exact URLs: slide 26
+Languages
+English, 한국어 , 日本語 , 简体中文
+Localise, don't machine-translate
+
+=== PAGE 29 ===
+Thank you
+Prepared by MHW Digital

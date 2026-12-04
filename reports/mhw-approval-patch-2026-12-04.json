@@ -1,0 +1,2913 @@
+{
+  "post/ai-video-beginner-guide": {
+    "title": "New to AI Video? Start in This Order",
+    "summary": "From writing a script to generating video, a beginner's guide to AI video on XCONDA, in plain language even if you're new to video and to AI.",
+    "seoTitle": "AI Video for Beginners: A Step-by-Step XCONDA Guide",
+    "seoDescription": "From writing a script to generating video, a beginner's guide to AI video on XCONDA, in plain language even if you're new to video and to AI.",
+    "blocks": [
+      {
+        "type": "p",
+        "text": "A beginner's guide to XCONDA, from writing a script to generating video"
+      },
+      {
+        "type": "p",
+        "text": "**Author:** Hwangbo Min-hyuk, PD · **Contact:** [leoxflux@gmail.com](mailto:leoxflux@gmail.com) · Based on the Seedance 2.5 screens"
+      },
+      {
+        "type": "p",
+        "text": "Scenes from the AI web dramas Cubeberry made with XCONDA"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: d42025b2-b7f3-4524-b902-48f7d61e0816.png"
+      },
+      {
+        "type": "p",
+        "text": "Scenes from the AI web dramas Cubeberry made with XCONDA\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "Want to try making video with AI but don't know where to start? It's fine if you're new to both video and AI. This guide **explains every unfamiliar term in plain words** and also tells you **why professionals do things the way they do**. Once you know the reason, you'll remember it without memorizing."
+      },
+      {
+        "type": "p",
+        "text": "Follow along to the end and you'll walk through the basic process on real XCONDA screens: **write a story → split it into cuts → make assets (reference images) → make the video**."
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n📌 **How to read this guide**"
+      },
+      {
+        "type": "p",
+        "text": "You'll see boxes like this throughout. **Why is this needed?** explains why professionals do it, **What if you skip it?** shows the problem you'll hit if you leave it out, and **How professionals do it** is the fix they actually use."
+      },
+      {
+        "type": "p",
+        "text": "You don't have to read it all at once, and it's fine to skip parts you don't understand. There's a glossary at the bottom. **English words in the screenshots are the actual labels on the XCONDA screen.**\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "See the results first"
+      },
+      {
+        "type": "p",
+        "text": "Many people can't picture what \"AI video\" looks like. Start with the **four AI web dramas** Cubeberry made with XCONDA. The people, stories and moods are all different."
+      },
+      {
+        "type": "p",
+        "text": "<i>El in Wonderland</i>"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: a756c196-0052-472f-8012-9c1a1a5f9fd9.png"
+      },
+      {
+        "type": "p",
+        "text": "El in Wonderland\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "<i>DIVISION 0</i>"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: adbc5160-9741-45cf-9490-38a866485587.png"
+      },
+      {
+        "type": "p",
+        "text": "DIVISION 0\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "<i>Cold Sight</i>"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: e77cffcc-fb25-48d1-a907-8d74ac3badb4.png"
+      },
+      {
+        "type": "p",
+        "text": "Cold Sight\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "<i>Mokguryeong Podocheong</i>"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 7e3ee46c-8aa9-4008-8fe3-ce2946c6eadf.png"
+      },
+      {
+        "type": "p",
+        "text": "Mokguryeong Podocheong\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why show these first?**"
+      },
+      {
+        "type": "p",
+        "text": "Once you've seen the results, the explanations that follow are much easier to understand.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "The basics: video, AI and AI video"
+      },
+      {
+        "type": "h2",
+        "text": "What is video?"
+      },
+      {
+        "type": "p",
+        "text": "Video is **flipping through pictures very quickly**. Remember drawing slightly different pictures in the corner of a notebook and flicking the pages so the drawing moved? That's how video works."
+      },
+      {
+        "type": "p",
+        "text": "Video usually shows **about 24 to 30 pictures per second**. Your eyes join them together, so they look like they're moving."
+      },
+      {
+        "type": "p",
+        "text": "Flip just 4 pictures quickly and it looks like a person walking"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 511786bb-51c9-4e67-a110-d7b80c51bc4b.png"
+      },
+      {
+        "type": "p",
+        "text": "Flip just 4 pictures quickly and it looks like a person walking\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why does this matter?**"
+      },
+      {
+        "type": "p",
+        "text": "AI also makes video by **drawing these pictures**. That's why a face or an object can quietly change partway through a scene. This is where the **\"consistency\"** topic later on begins.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "What is AI?"
+      },
+      {
+        "type": "p",
+        "text": "AI stands for **\"artificial intelligence\"**: a smart program where the computer, not a person, learns and makes decisions on its own."
+      },
+      {
+        "type": "p",
+        "text": "Image-making AI looks at a huge number of pictures and videos in advance and learns things like **\"this is what a cat looks like\"** and **\"this is the color of a sunset.\"** So when we describe something in words, it **draws a new picture** based on what it learned."
+      },
+      {
+        "type": "p",
+        "text": "Describe it in words, and AI draws a new picture based on what it learned"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 4f04f61d-8292-43a9-b684-8c4a8a54ac1b.png"
+      },
+      {
+        "type": "p",
+        "text": "Describe it in words, and AI draws a new picture based on what it learned\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why does this matter?**"
+      },
+      {
+        "type": "p",
+        "text": "Think of it as a **new artist who has seen millions of pictures**. Talented, but **doesn't read between the lines**. It understands only what you say and decides everything else on its own. That's exactly why professionals write detailed requests and show reference pictures.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "How is AI video different?"
+      },
+      {
+        "type": "p",
+        "text": "With AI video, you **give the computer text or images** and AI draws a matching video. No camera is involved."
+      },
+      {
+        "type": "table",
+        "rows": [
+          {
+            "cells": [
+              "",
+              "Traditional (filming)",
+              "AI video"
+            ]
+          },
+          {
+            "cells": [
+              "What you need",
+              "Camera, actors, location, lighting, crew",
+              "Text, reference images, a computer"
+            ]
+          },
+          {
+            "cells": [
+              "Time",
+              "You have to schedule a shoot and gather everyone",
+              "Start right away at your computer"
+            ]
+          },
+          {
+            "cells": [
+              "Hard scenes",
+              "Outer space or the Joseon era are hard to film",
+              "Describe it in words and AI draws it"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why is it so popular now?**"
+      },
+      {
+        "type": "p",
+        "text": "Video normally takes a lot of **people, locations, equipment and time**. With AI, a small team can make scenes that would be hard to film in real life, so many are giving it a try.\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n⚠️ **An honest limitation**"
+      },
+      {
+        "type": "p",
+        "text": "It **won't come out exactly as you said on the first try.** The same request gives slightly different results each time. That's why you need **know-how for getting good results**, and this guide teaches it.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "Five ways to make AI video"
+      },
+      {
+        "type": "p",
+        "text": "When you ask AI to make a video, the method depends on **what you hand it first**: just text, a picture, or a video you already made."
+      },
+      {
+        "type": "table",
+        "rows": [
+          {
+            "cells": [
+              "Method",
+              "In plain words"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "| Text-to-video\n(T2V) | Make video from **text (a prompt) only**. (Order by words alone) |\n| Image-to-video\n(I2V) | Use **one image** as the first frame and bring it to life. (A photo starts moving) |\n| First/last frame\n(Start/End frame) | Give a **start image and an end image**, and AI fills in between. (Set only departure and arrival) |\n| Reference-to-video\n(Ref-to-video) | Give **several images of characters, backgrounds and props** as references. (\"Use these people and this place\") |"
+      },
+      {
+        "type": "table",
+        "rows": [
+          {
+            "cells": [
+              "Extend",
+              "Continue **from the end** of a video. (Keep the story going)"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why are there so many methods?**"
+      },
+      {
+        "type": "p",
+        "text": "Because you want to do different things. Text alone is simple, but AI decides a lot, so results vary each time. The more you hand over (images, start and end frames), **the less AI has to guess**, and the closer you get to what you want.\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n✅ **How professionals do it**"
+      },
+      {
+        "type": "p",
+        "text": "They don't give text alone; they **include images**. For work where the same character appears across many cuts, they often use **Ref-to-video**, handing over character, background and prop images. Steps 3 and 4 of this guide are based on this method.\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "※ Available methods differ by service and model. We'll show where to choose a method on XCONDA in the video generator in Step 4."
+      },
+      {
+        "type": "h2",
+        "text": "Three terms for previewing before you shoot"
+      },
+      {
+        "type": "p",
+        "text": "Before filming, people often **build a rough version of the scene first**. The terms used for this are **previs, blockout and blocking**. They come up a lot when talking about video, so just learn what they mean."
+      },
+      {
+        "type": "table",
+        "rows": [
+          {
+            "cells": [
+              "Term",
+              "Meaning"
+            ]
+          },
+          {
+            "cells": [
+              "Previs",
+              "A **rough preview of the scene** made before shooting."
+            ]
+          },
+          {
+            "cells": [
+              "Blockout",
+              "A 3D scene made of **a plain gray space and color-coded mannequins**."
+            ]
+          },
+          {
+            "cells": [
+              "Blocking",
+              "Deciding **where characters stand and how they move**."
+            ]
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A drawing made to show what a blockout scene feels like. Color mannequins stand in place, and the dotted lines are the characters' paths."
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 774680fc-4fa6-401e-9952-f40874f45c4d.png"
+      },
+      {
+        "type": "p",
+        "text": "A drawing made to show what a blockout scene feels like. Color mannequins stand in place, and the dotted lines are the characters' paths.\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why preview first?**"
+      },
+      {
+        "type": "p",
+        "text": "If you only find out after shooting that \"the character is too far away\" or \"the movement got tangled,\" you have to start over. After a shoot or after spending AI video credits, that's wasted time and money. A rough preview lets you **fix things cheaply and quickly**. The mannequins are gray so you ignore clothes and patterns and look only at **position, distance and composition**.\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n📌 **How this guide treats it**"
+      },
+      {
+        "type": "p",
+        "text": "Step 2, **splitting into cuts and making a storyboard**, plays a similar role to this kind of preview. These three terms are introduced so you'll recognize them; you don't need to do them yourself.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "AI video is made in this order"
+      },
+      {
+        "type": "p",
+        "text": "Here's the whole AI video process first. We'll go through each step in detail below."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "**Write the story** Write down what the story is (the scenario) → Step 1",
+          "**Split into cuts** Break the story into short scene pieces. If that's hard, FlexBoard helps → Step 2",
+          "**Make assets (reference images)** Create character and background images in the image generator and register them → Step 3",
+          "**Make the video** Load the assets and generate with a prompt in the video generator → Step 4",
+          "**Join them together** Put the pieces in order to make one finished piece (not covered in this guide)"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why plan first?**"
+      },
+      {
+        "type": "p",
+        "text": "When you build a house, you **draw the blueprint first**, right? Every time you generate video it costs time and **credits (prepaid units you spend like money)**, so **fixing things before you generate is far cheaper** than fixing them after.\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why is step 3 (making assets) separate?**"
+      },
+      {
+        "type": "p",
+        "text": "Video AI draws each cut from scratch, so without a **reference image**, every cut gets a different face. That's why you make reference images before making video. Step 3 explains this in detail.\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "※ These five steps are a simplified overview of the whole video production process."
+      },
+      {
+        "type": "h2",
+        "text": "Step 1 · Scenario: write the story down"
+      },
+      {
+        "type": "p",
+        "text": "A scenario is **the story written down**. You write who does what, where, in order. Think of it as the **script** for a film or drama."
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n📝 **Scenario example (made up to help explain)**"
+      },
+      {
+        "type": "p",
+        "text": "A rainy night. Minsu stands outside a convenience store without an umbrella."
+      },
+      {
+        "type": "p",
+        "text": "A stranger, a woman, walks up and silently holds out an umbrella."
+      },
+      {
+        "type": "p",
+        "text": "Minsu takes the umbrella, looking surprised.\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why start with writing?**"
+      },
+      {
+        "type": "p",
+        "text": "A story in your head is **known only to you**. Once it's written, your collaborators and the AI **see the same story**. Writing it first also helps you spot early on that \"this scene isn't needed\" or \"something's missing here.\"\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n⚠️ **What if you skip it?**"
+      },
+      {
+        "type": "p",
+        "text": "If you start generating straight from your head, the story drifts from scene to scene. You'll have to throw away videos you've made and **make them again**, wasting time and credits.\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n✅ **How professionals do it**"
+      },
+      {
+        "type": "p",
+        "text": "They **finish the scenario first**, before they start making video.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "Step 2 · Splitting into cuts, and FlexBoard"
+      },
+      {
+        "type": "h2",
+        "text": "What is a cut?"
+      },
+      {
+        "type": "p",
+        "text": "A **cut** is a short piece the camera films in one go. In a drama, the screen keeps changing between a face, a hand, someone walking away, and so on. Each of those is a cut. Cuts make up a **scene**, and scenes make up **an episode**."
+      },
+      {
+        "type": "p",
+        "text": "The same scene can be split into several cuts by changing camera distance (WS, MS and CU are explained below)"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 41fe65c2-9e02-43c8-bbe2-bd65c042af5c.png"
+      },
+      {
+        "type": "p",
+        "text": "The same scene can be split into several cuts by changing camera distance (WS, MS and CU are explained below)\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why split it up?**"
+      },
+      {
+        "type": "p",
+        "text": "There's a **limit** to how long AI can generate in one go. Seedance 2.5, used in this guide, goes up to **30 seconds**. The longer it gets, the more likely something goes wrong in the middle. Keep cuts short and you **only remake the cut that went wrong**. Films and dramas are shot in cuts and joined together this way too.\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n⚠️ **What if you skip it?**"
+      },
+      {
+        "type": "p",
+        "text": "If you generate one long clip and only the end is wrong, you have to remake **the whole thing**, including the good part at the start. That takes far more credits and time.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "If splitting into cuts is hard, use FlexBoard"
+      },
+      {
+        "type": "p",
+        "text": "**FlexBoard** is a tool inside XCONDA. **Type in your story** and it splits it into cuts, notes how each cut should be shot, and even makes a **picture storyboard**. A storyboard is a **blueprint** that lays out scenes panel by panel, like a comic."
+      },
+      {
+        "type": "table",
+        "rows": [
+          {
+            "cells": [
+              "",
+              "On your own",
+              "With FlexBoard"
+            ]
+          },
+          {
+            "cells": [
+              "Splitting the story into cuts",
+              "You figure out how many cuts you need and where to cut",
+              "Enter the story and it splits it into cuts"
+            ]
+          },
+          {
+            "cells": [
+              "Choosing the camera for each cut",
+              "You first have to learn terms like \"close-up\" and \"wide\"",
+              "It labels each cut with a shot size (CU, MS, WS, FS)"
+            ]
+          },
+          {
+            "cells": [
+              "Previewing in pictures",
+              "You draw every cut yourself",
+              "It shows a 6–36 cut picture storyboard"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why does it make things easier?**"
+      },
+      {
+        "type": "p",
+        "text": "What stops most beginners isn't the story itself; it's **splitting it into cuts and choosing the camera**. FlexBoard handles that hard part for you, so you can get started **just by writing your story in detail**. The more detail you write, the more specific the cuts.\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n🔎 **What do the letters next to each cut mean?**"
+      },
+      {
+        "type": "p",
+        "text": "**CU** Close-up: shows a face or hand large"
+      },
+      {
+        "type": "p",
+        "text": "**MS** Medium shot: shows from the waist up"
+      },
+      {
+        "type": "p",
+        "text": "**WS** Wide shot: shows the surroundings broadly"
+      },
+      {
+        "type": "p",
+        "text": "**FS** Full shot: shows head to toe\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "A tour of the FlexBoard screen"
+      },
+      {
+        "type": "p",
+        "text": "Open it from **Flex Board** in XCONDA's top menu. If it's your first time, you can practice with **Try a sample project** on the screen."
+      },
+      {
+        "type": "p",
+        "text": "A simplified drawing of the menu for explanation. The actual menu has more items."
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 0d919fd4-b948-4e2c-bea0-23b56f159897.png"
+      },
+      {
+        "type": "p",
+        "text": "A simplified drawing of the menu for explanation. The actual menu has more items.\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "The FlexBoard screen, with its four-step menu numbered on the left"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 1b4ce3d6-eaac-417c-99a1-e4ec5696c0b8.png"
+      },
+      {
+        "type": "p",
+        "text": "The FlexBoard screen, with its four-step menu numbered on the left\n</image>"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "**Text Preview** Check your story first as a cut-by-cut text storyboard."
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          "<i>Why? Fixing things in text before making images is the easiest and cheapest.</i>"
+        ]
+      },
+      {
+        "type": "ol",
+        "items": [
+          "**Cut Grid** Make a 6–36 cut picture storyboard."
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          "<i>Why? You can see the story flow at a glance.</i>"
+        ]
+      },
+      {
+        "type": "ol",
+        "items": [
+          "**Cast & Face Lock** Lock characters and backgrounds to every cut with @image."
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          "<i>Why? So the same face appears even when the cut changes. This is how you keep consistency.</i>"
+        ]
+      },
+      {
+        "type": "ol",
+        "items": [
+          "**Detailed Edit** Change only the shot size, angle or camera movement and regenerate."
+        ]
+      },
+      {
+        "type": "ul",
+        "items": [
+          "<i>Why? To fix only the cuts you don't like.</i>"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Once the storyboard is done, you can go straight on to make video with a model such as Seedance 2.5."
+      },
+      {
+        "type": "h2",
+        "text": "Step 3 · Making assets"
+      },
+      {
+        "type": "p",
+        "text": "The most common problem in AI video is **\"the face changes from cut to cut.\"** To solve it, you make **reference images (assets)** before making video."
+      },
+      {
+        "type": "h2",
+        "text": "What is consistency, and why does it matter?"
+      },
+      {
+        "type": "p",
+        "text": "What if the main character had short hair and a blue jacket in episode 1, then suddenly appeared with a different face in episode 2? **Keeping faces, clothes and rooms the same even when the cut changes** is called **consistency**."
+      },
+      {
+        "type": "p",
+        "text": "Three scenes where the same character and room appear even as the cut changes"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: bf6224fd-7613-4840-9007-901ad066a4c7.png"
+      },
+      {
+        "type": "p",
+        "text": "Three scenes where the same character and room appear even as the cut changes\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "Three scenes where the character and room change with every cut"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 5699692f-a094-4404-bfb0-e18cb7014374.png"
+      },
+      {
+        "type": "p",
+        "text": "Three scenes where the character and room change with every cut\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why does it matter?**"
+      },
+      {
+        "type": "p",
+        "text": "· If viewers can't tell whether it's the same person, **they can't get into the story.**"
+      },
+      {
+        "type": "p",
+        "text": "· Cuts that break consistency **have to be remade**, wasting time and credits."
+      },
+      {
+        "type": "p",
+        "text": "· It's not just people: **room colors, props and clothes** must match too, or it won't look like the same place and the same event.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "Why is this hard for AI, and how do you solve it?"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why is it hard?**"
+      },
+      {
+        "type": "p",
+        "text": "AI **draws every cut from scratch.** It doesn't remember the previous cut. It's like asking **a different artist** for each cut to \"draw that person.\"\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "Ask in words only and you get different people; hand over the same photo and you get the same person"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 3fff06bd-88c5-4ad7-9d6b-12e0360a3b4d.png"
+      },
+      {
+        "type": "p",
+        "text": "Ask in words only and you get different people; hand over the same photo and you get the same person\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n✅ **How professionals do it**"
+      },
+      {
+        "type": "p",
+        "text": "**① Show the same image for every cut.** It's like handing every artist the same photo."
+      },
+      {
+        "type": "p",
+        "text": "**② Make a character sheet.** One image that gathers a person from several angles, such as front and back. How to make one is explained in the image generator section below."
+      },
+      {
+        "type": "p",
+        "text": "**③ Write down what must not change.** Things like hairstyle and clothing color.\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "Character sheet example (rooms and objects are organized the same way, not just people)"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 1432c97b-8228-40f5-95c8-37ac2e86d3eb.png"
+      },
+      {
+        "type": "p",
+        "text": "Character sheet example (rooms and objects are organized the same way, not just people)\n</image>"
+      },
+      {
+        "type": "h2",
+        "text": "Reference images and assets"
+      },
+      {
+        "type": "p",
+        "text": "A **reference image** is a picture you show AI to say **\"draw it like this.\"** If you register images you use often in XCONDA, they're called **assets**. An asset is a **\"material\"** you pull in when making video."
+      },
+      {
+        "type": "p",
+        "text": "Described only in words, thousands of people fit the description; show a photo and you can point to exactly this person"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 25015ccf-7e2f-438f-aba3-4e886a69b9a3.png"
+      },
+      {
+        "type": "p",
+        "text": "Described only in words, thousands of people fit the description; show a photo and you can point to exactly this person\n</image>"
+      },
+      {
+        "type": "table",
+        "rows": [
+          {
+            "cells": [
+              "Term",
+              "Meaning"
+            ]
+          },
+          {
+            "cells": [
+              "Reference image (this guide)",
+              "The term this guide uses: an image you show AI to say **\"use this look as the standard\"**"
+            ]
+          },
+          {
+            "cells": [
+              "Reference image",
+              "Same meaning. The **Reference** tab on the XCONDA screen means the same thing"
+            ]
+          },
+          {
+            "cells": [
+              "Asset",
+              "That image **registered with a name** in the XCONDA Library (you can register video and audio too)"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why show a picture, and why register it?**"
+      },
+      {
+        "type": "p",
+        "text": "Text describes; a picture **points with a finger**. With a picture, AI has less to guess and gets much closer to what you want."
+      },
+      {
+        "type": "p",
+        "text": "Finding and uploading the same picture for every cut is tedious, and it's easy to **upload a similar but wrong picture**. Register it once and you just pick it.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "Where do you make reference images?"
+      },
+      {
+        "type": "p",
+        "text": "The **image generator** is a tool that makes **a single image** when you describe it in words (with a reference picture if needed). Open it from **Image** in XCONDA's top menu. Just remember: it makes **images (pictures)**, not video."
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why make images before video?**"
+      },
+      {
+        "type": "p",
+        "text": "**① Video AI needs a \"reference image.\"** Video AI draws every cut from scratch, so without a reference image, each cut gets a different person. You make the reference image first and show it to every cut."
+      },
+      {
+        "type": "p",
+        "text": "**② The characters and places in your project are mostly fictional, so there are no photos of them.** Without photos, you have to create them as images first."
+      },
+      {
+        "type": "p",
+        "text": "**③ Images are lighter to make and check than video.** In this guide's screenshots, one image shows 48 credits and one video shows 410 credits (it varies with settings, and prices may change). Locking things in as images first means throwing away fewer expensive videos.\n</quote>"
+      },
+      {
+        "type": "table",
+        "rows": [
+          {
+            "cells": [
+              "What",
+              "What kind of image",
+              "Why"
+            ]
+          },
+          {
+            "cells": [
+              "Characters",
+              "Front full body, back full body and a face-visible upper body on one sheet (character sheet)",
+              "Same person from any angle"
+            ]
+          },
+          {
+            "cells": [
+              "Backgrounds",
+              "A full view of the room or street",
+              "Same place even when the cut changes"
+            ]
+          },
+          {
+            "cells": [
+              "Props",
+              "Objects that appear often",
+              "The object's shape stays the same"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n⚠️ **What if you skip straight to video?**"
+      },
+      {
+        "type": "p",
+        "text": "Faces and rooms change every cut, so you'll throw away and remake videos many times. It costs **far more credits and time**.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "How to use the image generator"
+      },
+      {
+        "type": "p",
+        "text": "The image generator screen, with five areas numbered"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 20a89bef-3780-49a6-831d-7a8e1c56305b.png"
+      },
+      {
+        "type": "p",
+        "text": "The image generator screen, with five areas numbered\n</image>"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "**Models** Choose which AI model will draw.",
+          "**Input Assets** Attach reference pictures. Optional.",
+          "**Prompt** Describe the image you want in words.",
+          "**Options** Set aspect ratio, sharpness (1K, etc.) and how many images to make at once.",
+          "**Generate** Click to create. The credit cost is shown next to it."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "When the images are ready, several appear side by side on the right. Just pick **the one you like best**."
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n📝 **Character image prompt example (made up to help explain)**"
+      },
+      {
+        "type": "p",
+        "text": "Draw one person three ways on a single image. Left: front full body; middle: back full body; right: upper body with the face visible. A man in his 30s, short black hair, round glasses, blue jacket. Plain white background.\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why make several at once?**"
+      },
+      {
+        "type": "p",
+        "text": "AI draws the same request a little differently each time. Comparing several lets you pick **the one you like best**. It's fine if it isn't perfect on the first try.\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n✅ **How professionals do it**"
+      },
+      {
+        "type": "p",
+        "text": "They keep the background **simple** (a solid color) so the character's appearance is easy to check.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "Registering it as an asset"
+      },
+      {
+        "type": "p",
+        "text": "The XCONDA Library screen, with the Uploads tab, Add asset button and a named card numbered"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 1ccfc9ac-fb01-4858-9230-bb1238dff346.png"
+      },
+      {
+        "type": "p",
+        "text": "The XCONDA Library screen, with the Uploads tab, Add asset button and a named card numbered\n</image>"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "**Uploads tab**: Where your registered assets are kept. Images you make pile up in the **Generations tab**, so save them first with the **download icon**.",
+          "**Add asset**: Upload the saved image here. Enter a name, description and file, then click **Create**.",
+          "**Named card**: When registration is done, a card appears at the front."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why register it again?**"
+      },
+      {
+        "type": "p",
+        "text": "Generations keeps a running record of everything you make, so **images you don't like are mixed in**. Registering an asset means naming and collecting only the image you've confirmed as **\"this is our lead character's official face.\"** That prevents picking the wrong image when you make video.\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "A real Library card example. One image is registered as a **named card**, and the name under the card is the asset's name."
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 69def795-0f7a-4b84-bc38-5135d27bdee8.png"
+      },
+      {
+        "type": "p",
+        "text": "A real Library card example. One image is registered as a **named card**, and the name under the card is the asset's name.\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n⚠️ **Watch out**"
+      },
+      {
+        "type": "p",
+        "text": "Renaming later can be a hassle, so **choose a good name from the start.** It's also safest to **save important images to your own computer** as well.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "Name it and register the asset"
+      },
+      {
+        "type": "p",
+        "text": "Click **Add asset**, shown above, and the **New Asset** window below opens. Images made in the image generator are registered this way too."
+      },
+      {
+        "type": "p",
+        "text": "An example of XCONDA's New Asset window (the name and note on screen are examples)"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 0a0a776a-f49a-4d6d-bff2-759d67029a63.png"
+      },
+      {
+        "type": "p",
+        "text": "An example of XCONDA's New Asset window (the name and note on screen are examples)\n</image>"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Enter a **name**. Follow the rules below.",
+          "In the **note**, briefly write what makes it distinctive.",
+          "Choose the image or video **file**.",
+          "Click **Create** to finish registering."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why and how should you name it?**"
+      },
+      {
+        "type": "p",
+        "text": "**Why?** The Library has no folders, tags or search box, so **the name is how you find things**. Once you have dozens of assets, you won't know which is which without names."
+      },
+      {
+        "type": "p",
+        "text": "**How?** Put the type first: <code>char_</code> character, <code>bg_</code> background, <code>prop_</code> prop, <code>audio_</code> sound"
+      },
+      {
+        "type": "p",
+        "text": "e.g. <code>char_minsu_front</code>, <code>bg_convenience_wide</code>"
+      },
+      {
+        "type": "p",
+        "text": "The note (description) field holds up to 500 characters. Write **the conditions that must not change**. e.g. short black hair, round glasses, blue jacket\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "Step 4 · Making the video"
+      },
+      {
+        "type": "h2",
+        "text": "A prompt is your \"order\" to AI"
+      },
+      {
+        "type": "p",
+        "text": "A prompt is **what you want to tell AI, written down as an order**. At a restaurant, if you say **\"something tasty, please,\"** you don't know what you'll get. You have to say **\"one kimchi stew, not too spicy.\"** AI is the same."
+      },
+      {
+        "type": "p",
+        "text": "A vague order gives a different person every time; a specific order gives a similar person"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 42dc164a-56e7-4118-8dd5-0875f3a16128.png"
+      },
+      {
+        "type": "p",
+        "text": "A vague order gives a different person every time; a specific order gives a similar person\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why write in detail?**"
+      },
+      {
+        "type": "p",
+        "text": "AI doesn't read between the lines, so **anything you don't write, it decides on its own**. Write only \"a man walks\" and AI picks his age, clothes, location and weather. That's why every regeneration gives a completely different video.\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n✅ **How professionals do it**"
+      },
+      {
+        "type": "p",
+        "text": "They **write down everything they want to decide**, leaving AI less room to guess.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "What goes in the prompt?"
+      },
+      {
+        "type": "table",
+        "rows": [
+          {
+            "cells": [
+              "What to write",
+              "How to write it",
+              "Why"
+            ]
+          },
+          {
+            "cells": [
+              "Who",
+              "Age, looks, clothes",
+              "Otherwise AI picks anyone"
+            ]
+          },
+          {
+            "cells": [
+              "Where",
+              "Place, night or day, weather",
+              "Changes color and mood"
+            ]
+          },
+          {
+            "cells": [
+              "What",
+              "Actions, in order",
+              "Keeps the movement from getting jumbled"
+            ]
+          },
+          {
+            "cells": [
+              "How it's shot",
+              "Far or close, whether the camera moves",
+              "The same scene feels different"
+            ]
+          },
+          {
+            "cells": [
+              "Mood",
+              "Warm and bright, dark and tense",
+              "Sets lighting and color"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n📝 **Prompt example (made up to help explain)**"
+      },
+      {
+        "type": "p",
+        "text": "A rainy night outside a convenience store. A man in his 30s (black hair, gray coat) stands without an umbrella. The camera slowly moves in close on his face. A cold, lonely mood.\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n📌 **On XCONDA**"
+      },
+      {
+        "type": "p",
+        "text": "The prompt box holds **up to 30,000 characters**. You point to reference images with **\"@image number\"**. It also helps to write **the conditions that must not change in the prompt itself**. The screen is shown below.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "The video generator and its modes"
+      },
+      {
+        "type": "p",
+        "text": "Click **Video** in the top menu and choose the **Seedance 2.5** model to open the **Video Generator**. First there's a **Mode** field where you choose **how to make it**. (See the five methods above.)"
+      },
+      {
+        "type": "p",
+        "text": "The video generator's Mode selection screen, with the model, mode selector and four modes numbered"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: df81d08c-047b-413d-bdd9-3ffc72f3e1df.png"
+      },
+      {
+        "type": "p",
+        "text": "The video generator's Mode selection screen, with the model, mode selector and four modes numbered\n</image>"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Choose the AI model (Seedance 2.5)",
+          "Choose how to make it (Mode)",
+          "Four modes appear"
+        ]
+      },
+      {
+        "type": "table",
+        "rows": [
+          {
+            "cells": [
+              "Mode",
+              "In plain words"
+            ]
+          },
+          {
+            "cells": [
+              "Ref-to-video",
+              "Make a **new scene** using your images and videos as references (default)"
+            ]
+          },
+          {
+            "cells": [
+              "Video edit",
+              "**Fix** an existing video"
+            ]
+          },
+          {
+            "cells": [
+              "Video extend",
+              "**Continue** an existing video to make it longer"
+            ]
+          },
+          {
+            "cells": [
+              "First/last frame",
+              "Set **a start and end frame** and AI fills in between"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n📌 **What is Seedance 2.5?**"
+      },
+      {
+        "type": "p",
+        "text": "A **model** is a type of AI that draws video. Besides Seedance 2.5, XCONDA offers models such as Seedance 2.0, Google Veo 3.1 and Kling 3.0. This guide is based on the **Seedance 2.5** screens. It makes up to **30 seconds at up to 1080p** in one go, and supports sound and start/end frames.\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why choose a mode?**"
+      },
+      {
+        "type": "p",
+        "text": "The same tool is used differently depending on what you want to do. For your first video, the default **Ref-to-video** is enough.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "Bringing in your registered assets"
+      },
+      {
+        "type": "p",
+        "text": "Click **Manage** next to **Input Assets** and a panel opens on the right. Check the cards that appear in this scene and click **Use Selected Assets** to load them into the video generator."
+      },
+      {
+        "type": "p",
+        "text": "The Manage panel, with the Reference tab, Asset Library tab, card checkboxes and Use Selected Assets button numbered"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 659c630d-d1bb-42b3-a780-0a397d053d7d.png"
+      },
+      {
+        "type": "p",
+        "text": "The Manage panel, with the Reference tab, Asset Library tab, card checkboxes and Use Selected Assets button numbered\n</image>"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "**Reference** tab: Materials used just this once.",
+          "**Asset Library** tab: Assets you registered in advance.",
+          "Check only the cards that appear in this scene.",
+          "Click **Use Selected Assets** to load them."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why do they get numbers?**"
+      },
+      {
+        "type": "p",
+        "text": "Loaded images are **numbered automatically.** You can load up to 30. In the prompt you point to them by number, like **\"@image 1 is the lead,\"** so AI knows which picture is who. Pick only what appears in this scene so the numbers don't get confusing.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "What is resolution (quality)?"
+      },
+      {
+        "type": "p",
+        "text": "A screen is filled with **tiny dots (pixels)**. The more dots, the sharper the picture. Resolution is **the number that tells you how sharp it is**. It's written like **480p, 720p, 1080p**, and the bigger the number, the sharper."
+      },
+      {
+        "type": "p",
+        "text": "Fewer dots (low quality, like 480p)"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 1822ce7f-7951-4257-8ed0-bac642356437.png"
+      },
+      {
+        "type": "p",
+        "text": "Fewer dots (low quality, like 480p)\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "More dots (high quality, like 1080p)"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: adbc5160-9741-45cf-9490-38a866485587.png"
+      },
+      {
+        "type": "p",
+        "text": "More dots (high quality, like 1080p)\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "These are illustrations to help explain. They differ from actual video quality."
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why choose a number?**"
+      },
+      {
+        "type": "p",
+        "text": "Sharper video makes the computer work harder, so it **often costs more credits.** Lower quality is less sharp but can be made with **fewer credits**.\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n✅ **How professionals do it**"
+      },
+      {
+        "type": "p",
+        "text": "They **start at low quality** to check that composition and movement are right, then make it in high quality once they're happy.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "Credits and Draft mode"
+      },
+      {
+        "type": "p",
+        "text": "What are **credits**? You load money onto a transit card in advance and it's deducted each ride, right? **Credits work the same way.** They're the **prepaid balance** you use to make video on XCONDA. They cover the computer's work to draw the video, so a little is deducted each time you generate."
+      },
+      {
+        "type": "p",
+        "text": "**Choosing and loading** assets costs no credits. Credits are deducted **when you click Generate to start making an image or video**. In this guide's screenshots, one image shows 48 credits and one video shows 410. It varies with settings, and prices may change."
+      },
+      {
+        "type": "p",
+        "text": "**Draft mode** is a **practice draft**, like **sketching on a practice pad** before entering a drawing contest. Turn it on and it makes the video first at **low 480p quality**."
+      },
+      {
+        "type": "p",
+        "text": "Three steps: make a draft with Draft, check composition and movement, then request 1080p if you like it"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 06295d8b-76af-4e10-842b-70e38ca9bfe7.png"
+      },
+      {
+        "type": "p",
+        "text": "Three steps: make a draft with Draft, check composition and movement, then request 1080p if you like it\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why make a draft first?**"
+      },
+      {
+        "type": "p",
+        "text": "If you go straight to a sharp video and don't like it, you **spend a lot and throw it away**. Checking with a draft first lets you **catch mistakes with fewer credits** and make the final version only of what you like. On XCONDA, you can request the 1080p final from the draft result card.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "Turn on Draft and set the video's shape"
+      },
+      {
+        "type": "p",
+        "text": "Set the shape of the video in the **Options** tab. Write your order in the prompt box and point to reference images with **@image numbers**."
+      },
+      {
+        "type": "p",
+        "text": "Turn Draft off to choose the quality"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: e14e06dc-4b3a-4d52-8120-5bdecb47fa60.png"
+      },
+      {
+        "type": "p",
+        "text": "Turn Draft off to choose the quality\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "Turn Draft on and it's fixed at 480p"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 7c271fa4-e2a4-4ab1-b397-7c03382a3277.png"
+      },
+      {
+        "type": "p",
+        "text": "Turn Draft on and it's fixed at 480p\n</image>"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "**Draft**: Turns draft mode on and off.",
+          "**Ratio (aspect ratio)**: 16:9 is horizontal (YouTube, TV), 9:16 is vertical (Shorts, Reels), 1:1 is square.",
+          "**Resolution**: With Draft on, only 480p is available.",
+          "**Duration (length)**: Set from 4 to 30 seconds."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why turn on Draft first?**"
+      },
+      {
+        "type": "p",
+        "text": "As shown above, you can **check composition and movement with fewer credits** first.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "Click Generate and check the result"
+      },
+      {
+        "type": "p",
+        "text": "Click the yellow **Generate** button at the bottom and a confirmation window asks **\"Generate this video?\"** Click **OK** to start."
+      },
+      {
+        "type": "p",
+        "text": "① The yellow Generate button"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 2381f823-7652-4388-b299-50b54a4651ae.png"
+      },
+      {
+        "type": "p",
+        "text": "① The yellow Generate button\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "② OK in the confirmation window"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: b52c0f14-b247-4b56-99df-aaaefc077df9.png"
+      },
+      {
+        "type": "p",
+        "text": "② OK in the confirmation window\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "Finished videos are **grouped by date** in the Library's **Generations** tab, and you can save them to your computer with the download icon."
+      },
+      {
+        "type": "p",
+        "text": "The Library's Generations tab, with videos grouped by date, the DRAFT 480p label and the download icon numbered"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 8bb845fb-65d8-4288-a9e4-b8e9cccd30d7.png"
+      },
+      {
+        "type": "p",
+        "text": "The Library's Generations tab, with videos grouped by date, the DRAFT 480p label and the download icon numbered\n</image>"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "**Generations** tab: Where your videos are collected.",
+          "**DRAFT · 480p** label: A video made as a draft.",
+          "**Download** icon: Saves it to your computer."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why check right away?**"
+      },
+      {
+        "type": "p",
+        "text": "You see right away whether the assets and scene **came out as intended**, and if something's off you fix the prompt and try again. **Make, review, fix**, repeated: that's AI video production.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "The full flow of making video from assets"
+      },
+      {
+        "type": "p",
+        "text": "One reference image handed equally to cuts 1, 2 and 3 gives the same person"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 9d40fae1-e3aa-47db-b994-3624595d3f4e.png"
+      },
+      {
+        "type": "p",
+        "text": "One reference image handed equally to cuts 1, 2 and 3 gives the same person\n</image>"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Make character and background images in the **image generator**. (Step 3)",
+          "Pick the one you like and **download it.**",
+          "Register it with a name using **Add asset** in the Library.",
+          "Open the **video generator**. (Video → Seedance 2.5)",
+          "In **Manage → Asset Library**, check only the assets in this cut and click **Use selected assets**.",
+          "Write the scene in the prompt, calling the images by **@image number**.",
+          "Check with **Draft**, then click **Generate**. (Step 4)"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why take the long way around?**"
+      },
+      {
+        "type": "p",
+        "text": "Give video AI text alone and it draws a different person every cut. So you first **make and lock in a reference image** (steps 1–3), then **hand over the same image** every time you make video (steps 4–7). With only one reference image, every cut gets the same face. It's the easiest way to keep consistency.\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n✅ **How professionals do it**"
+      },
+      {
+        "type": "p",
+        "text": "Many find it more stable to use **just one image per character**. They pick only the assets that appear in this cut so the numbers don't get confusing.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "Follow an example: Minsu and the umbrella"
+      },
+      {
+        "type": "p",
+        "text": "Let's apply everything so far to one short story. It's **an example made up to help explain**."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "**Scenario** A rainy night. Minsu stands outside a convenience store without an umbrella. A stranger holds out an umbrella, and Minsu takes it, looking surprised.",
+          "**Split into cuts** Cut 1 (WS) Minsu outside the store, full view / Cut 2 (MS) The woman holding out the umbrella / Cut 3 (CU) Minsu's surprised face",
+          "**Make assets** Make images in the image generator and register them in the Library with names. / <code>char_minsu_front</code> (Minsu, front) · <code>bg_convenience_wide</code> (store front, full view)",
+          "**Make the video (Cut 1)** Load those two assets in Manage and they become @image 1 and @image 2. Check with Draft, then click Generate."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n📝 **Cut 1 prompt example**"
+      },
+      {
+        "type": "p",
+        "text": "@image 1 is the lead, Minsu; @image 2 is the convenience store background. A rainy night: Minsu, standing without an umbrella, is shown from a distance in full. The camera slowly moves closer. A cold, lonely mood.\n</quote>"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **What about cuts 2 and 3?**"
+      },
+      {
+        "type": "p",
+        "text": "Load the same assets and make cuts 2 and 3 the same way. Because every cut gets the same reference images, you get closer to **the same Minsu at the same store**.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "Failing is normal"
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why does it fail?**"
+      },
+      {
+        "type": "p",
+        "text": "AI doesn't pull out a fixed answer; it **draws something new that looks plausible.** Like rolling dice, the same request gives slightly different results. So not getting a perfect score on the first try isn't strange; it's **normal**. Professionals also generate several times and use **the best one**.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "Common failures"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "The face or clothes change from cut to cut",
+          "The background or room looks different",
+          "The character doesn't do the action you described, or does something odd",
+          "Hands or body shapes look awkward"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Professionals use a checklist"
+      },
+      {
+        "type": "p",
+        "text": "They list what to check before and after generating and go through it item by item."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Before** Did you add reference images?",
+          "**Before** Did you write down what must not change?",
+          "**After** Are the face and clothes the same as the previous cut?",
+          "**After** Are the background and actions as planned?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "<quote>\n💡 **Why use a checklist?**"
+      },
+      {
+        "type": "p",
+        "text": "**So you don't repeat the same mistakes.** It's like pilots running a checklist before takeoff. Fewer mistakes save credits and time.\n</quote>"
+      },
+      {
+        "type": "h2",
+        "text": "Glossary"
+      },
+      {
+        "type": "p",
+        "text": "Look up unfamiliar terms here."
+      },
+      {
+        "type": "table",
+        "rows": [
+          {
+            "cells": [
+              "Term",
+              "Meaning"
+            ]
+          },
+          {
+            "cells": [
+              "Video",
+              "Flipping through pictures very quickly (usually about 24–30 per second)"
+            ]
+          },
+          {
+            "cells": [
+              "AI (artificial intelligence)",
+              "A smart program that learns from many pictures and draws new ones. It doesn't read between the lines and understands only what you say."
+            ]
+          },
+          {
+            "cells": [
+              "Scenario",
+              "The story written down; the blueprint for the video."
+            ]
+          },
+          {
+            "cells": [
+              "Cut / Scene",
+              "A cut is a short piece filmed in one go; a scene is a group of cuts. Short cuts mean you only remake what went wrong."
+            ]
+          },
+          {
+            "cells": [
+              "Storyboard",
+              "A blueprint laying out scenes panel by panel. Check the flow before making video."
+            ]
+          },
+          {
+            "cells": [
+              "FlexBoard",
+              "A tool that splits a story into cuts and makes a picture storyboard. Use it when splitting cuts is hard."
+            ]
+          },
+          {
+            "cells": [
+              "Prompt",
+              "Your order to AI. Write in detail so AI doesn't decide on its own."
+            ]
+          },
+          {
+            "cells": [
+              "Reference image",
+              "An image you show to say \"draw it like this.\" Same as a reference image used as the standard."
+            ]
+          },
+          {
+            "cells": [
+              "Image generator",
+              "A tool that makes one image from text. Use it to make reference images (assets) before video."
+            ]
+          },
+          {
+            "cells": [
+              "Asset",
+              "A reference image registered with a name in XCONDA (video and audio too). Register once and reuse it."
+            ]
+          },
+          {
+            "cells": [
+              "Consistency",
+              "Keeping faces, clothes and rooms the same even when the cut changes. Without it, the story doesn't hold together."
+            ]
+          },
+          {
+            "cells": [
+              "Character sheet",
+              "One image showing a person from several angles, such as front, back and face. The standard for consistency."
+            ]
+          },
+          {
+            "cells": [
+              "Resolution",
+              "How sharp the picture is (480p, 720p, 1080p). Higher is sharper and tends to cost more credits."
+            ]
+          },
+          {
+            "cells": [
+              "Draft",
+              "A practice draft made first at 480p. Check it with fewer credits."
+            ]
+          },
+          {
+            "cells": [
+              "Credits",
+              "A prepaid balance deducted when you make images or video."
+            ]
+          },
+          {
+            "cells": [
+              "Generate",
+              "The yellow button that starts generation. Credits are deducted when you click it."
+            ]
+          },
+          {
+            "cells": [
+              "T2V / I2V",
+              "Make from text alone (Text to Video) / Bring one image to life as the first frame (Image to Video)."
+            ]
+          },
+          {
+            "cells": [
+              "Ref-to-video",
+              "Make video from several reference images of characters, backgrounds and props. The default method in this guide."
+            ]
+          },
+          {
+            "cells": [
+              "Previs",
+              "A rough preview of a scene made before shooting."
+            ]
+          },
+          {
+            "cells": [
+              "Blockout / Blocking",
+              "A blockout is a 3D scene of a gray space and color mannequins; blocking is deciding where characters stand and move."
+            ]
+          },
+          {
+            "cells": [
+              "Seedance 2.5",
+              "One of the video AI models you can choose on XCONDA. Up to 30 seconds at 1080p."
+            ]
+          },
+          {
+            "cells": [
+              "Library",
+              "Where your registered assets (Uploads) and results (Generations) are kept."
+            ]
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A one-page summary of the terms above. Save it for reference."
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 78aa7bb1-8aba-4262-a6d2-2e8694b0d7a8.png"
+      },
+      {
+        "type": "p",
+        "text": "A one-page summary of the terms above. Save it for reference.\n</image>"
+      },
+      {
+        "type": "h2",
+        "text": "In short"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "AI **doesn't read between the lines**, so it decides anything you don't write. That's why you write detailed prompts and hand over images.",
+          "The order is **scenario → split into cuts → make assets → make video**. Fixing things before you generate is cheapest.",
+          "Make **reference images (assets)** once and hand them to every cut, and it's easier to keep the same face.",
+          "Check with **Draft** first. Failing is normal, so use a checklist and try again."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "If you're just starting, try a quick practice run with **Try a sample project** in XCONDA FlexBoard."
+      },
+      {
+        "type": "p",
+        "text": "**Author:** Hwangbo Min-hyuk, PD"
+      },
+      {
+        "type": "p",
+        "text": "**Contact:** [leoxflux@gmail.com](mailto:leoxflux@gmail.com)"
+      },
+      {
+        "type": "p",
+        "text": "Cubeberry · XCONDA. The story and image examples in this guide were created to help explain, and the credit numbers and prices shown on screen may vary with settings or change."
+      }
+    ],
+    "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+  },
+  "post/scenario-to-final-video": {
+    "title": "From One Scenario to a Finished Video",
+    "summary": "Cubeberry's AI videos start from a scenario, are made on XCONDA, and finished with Suno and Premiere Pro. The full process as one map and 7 steps.",
+    "seoTitle": "From Scenario to Finished Video: 7 Steps on XCONDA",
+    "seoDescription": "Cubeberry's AI videos start from a scenario, are made on XCONDA, and finished with Suno and Premiere Pro. The full process as one map and 7 steps.",
+    "blocks": [
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: xconda_map_without_06_07.png"
+      },
+      {
+        "type": "p",
+        "text": "**AI Video Production Course EP.00: The Big Picture** · New here? Start with this one"
+      },
+      {
+        "type": "p",
+        "text": "Hello, this is XCONDA. Cubeberry's AI videos start from a scenario, are made on XCONDA, get sound with Suno, and are finished in Premiere Pro. This article shows that whole process as a single map with step-by-step explanations. Detailed methods for each step continue in the series installments below."
+      },
+      {
+        "type": "p",
+        "text": "**Key takeaway** The whole process has 7 steps: prep (01–04), video (05) and post (06–07). This article covers, for each step, what goes in, what comes out, and what to check before moving on. If you get stuck on a step, jump to that step's detailed article."
+      },
+      {
+        "type": "p",
+        "text": "**Who it's for**: People making AI video for the first time, people who've used the tools but struggled with cuts not connecting, and teams that need to share a production order"
+      },
+      {
+        "type": "h2",
+        "text": "The flow at a glance"
+      },
+      {
+        "type": "p",
+        "text": "**Scenario → References → Written storyboard → Storyboard & blocking → Video generation → Sound → Edit & finish**"
+      },
+      {
+        "type": "table",
+        "rows": [
+          {
+            "cells": [
+              "Phase",
+              "Step",
+              "What you do",
+              "Tools"
+            ]
+          },
+          {
+            "cells": [
+              "Prep",
+              "01 Scenario",
+              "Lock the scenario that everything starts from",
+              "Scenario, script"
+            ]
+          },
+          {
+            "cells": [
+              "Prep",
+              "02 Secure reference images",
+              "Create reference images for characters and spaces (character sheets, background sheets)",
+              "Claude, Flexboard skill, GPT Image, XCONDA Turn"
+            ]
+          },
+          {
+            "cells": [
+              "Prep",
+              "03 Written storyboard & Flexboard prompt",
+              "Lay out each cut in text first",
+              "Claude, Flexboard skill"
+            ]
+          },
+          {
+            "cells": [
+              "Prep",
+              "04 Storyboard & blocking video",
+              "Check key images per cut and set character movement as video",
+              "XCONDA FLEXBOARD, XCONDA Blocking Board"
+            ]
+          },
+          {
+            "cells": [
+              "Video",
+              "05 Seedance prompt & video generation",
+              "Feed in all earlier outputs and generate the video",
+              "Claude, Seedance prompt skill, prompt editor, XCONDA"
+            ]
+          },
+          {
+            "cells": [
+              "Post",
+              "06 Sound",
+              "Create the sound for the video",
+              "Suno"
+            ]
+          },
+          {
+            "cells": [
+              "Post",
+              "07 Combine video & sound",
+              "Combine video and sound to finish",
+              "Premiere Pro"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "On the map, 04 Storyboard & blocking is outlined in yellow, because it's the link between prep and video. The outputs of earlier steps converge here, and the key images you lock here become the standard for the 05 prompt. If you don't like the result in 05, a loop forms where you fix the problem and regenerate."
+      },
+      {
+        "type": "h2",
+        "text": "Why prepare four steps before generating video?"
+      },
+      {
+        "type": "p",
+        "text": "If you feed video AI only text, you get a different face, different clothes and different composition every time. Join the cuts together and it looks like a different actor played each one. The prep steps lock down that variation before you make any video."
+      },
+      {
+        "type": "p",
+        "text": "The easiest analogy comes from our CEO's years directing dramas at KBS. On set, before rolling the camera, you cast the actors, build the set, and use a storyboard to work out the order and composition of cuts. Fixing things on paper costs almost nothing, but fixing them after shooting means reshooting. AI video costs credits every time you run it, too. Checking a video with the wrong composition and running it again from scratch is like reshooting the whole thing."
+      },
+      {
+        "type": "p",
+        "text": "The key here is how text and images split the work. Each handles what the other can't."
+      },
+      {
+        "type": "table",
+        "rows": [
+          {
+            "cells": [
+              "What text is responsible for",
+              "What images are responsible for"
+            ]
+          },
+          {
+            "cells": [
+              "Cut order, composition, blocking, action, timing",
+              "Faces, costumes, textures, period accuracy"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "No matter how carefully you describe a face or outfit in text, it doesn't come across as accurately as an image; and conversely, cut order and timing are hard to convey with images. So characters and spaces go to images, and flow and movement go to text."
+      },
+      {
+        "type": "p",
+        "text": "Why cuts jump is covered in more detail in \"The '9-Cut Curse' of AI Video: Are You OK with 20 Minutes of Fixing per Cut?\", and practical fixes in \"The 9-Cut Curse and How to Reduce It with XCONDA: 5 Steps to Keep Cuts from Jumping.\""
+      },
+      {
+        "type": "h2",
+        "text": "Step-by-step details"
+      },
+      {
+        "type": "p",
+        "text": "Each step is organized as **Input → Output → Check before moving on**. \"Check before moving on\" is a checklist item to review yourself before going to the next step."
+      },
+      {
+        "type": "h3",
+        "text": "01. Write the scenario"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Input**: Idea, concept proposal",
+          "**Output**: Locked scenario",
+          "**Check before moving on**: Are the characters and locations decided?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Everything starts here. If characters and locations aren't decided, you can't create references in the next step. Instead of just naming an emotion like \"sad,\" write it as a visible action, like \"hides a shard of broken pottery behind her back,\" which makes it easier to split into cuts later."
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: flex_05.png"
+      },
+      {
+        "type": "p",
+        "text": "In the scenario, write who does what, where, and choose a genre and mood (FLEXBOARD input screen)\n</image>"
+      },
+      {
+        "type": "h3",
+        "text": "02. Secure reference images"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Tools**: Claude, XCONDA Flexboard skill, GPT Image, XCONDA Turn",
+          "**Input**: Scenario",
+          "**Output**: Face images per character (character sheets), location images (background sheets), and if needed, cut images made with Turn",
+          "**Check before moving on**: Does each character have a face image? Is there a location image? Were hard-to-achieve cuts made with Turn?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "If you already have references, just add them along with the scenario. If not, the Flexboard skill reads the scenario and writes prompts to create character and background sheets. Copy those prompts, create the images in GPT Image, and feed the images back in."
+      },
+      {
+        "type": "p",
+        "text": "**Using XCONDA Turn: two things you can make with a 360-degree virtual set**\nTurn is a tool that creates a virtual set you can rotate 360 degrees from a single photo or a text description. Because you build one space first and choose angles by turning the camera inside it, the positions of doors, windows and props stay the same when the cut changes."
+      },
+      {
+        "type": "p",
+        "text": "**Method A. Make background sheets**"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Put one side of the background sheet (the front image) into Turn.",
+          "Create the left, right and back sides based on that side.",
+          "Bundle the four sides as a background reference. This goes into 05 video generation as the background reference."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "**Method B. Make storyboard cut images**"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Create a 360-degree virtual set.",
+          "Place characters and props in the set.",
+          "Rotate to the angle you want and pull a cut image. This goes straight into 04 storyboard as a cut image."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Why do it this way? If you generate the background separately for each cut, the arrangement of windows, furniture and props changes every cut. It's like a real shoot: build the set first and only move the camera inside it, locking the space and changing only the angle. Method B is especially useful for pulling complex compositions you place by hand, which are hard to get with text alone."
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: image.png"
+      },
+      {
+        "type": "p",
+        "text": "XCONDA Turn Preview screen\n</image>"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: image.png"
+      },
+      {
+        "type": "p",
+        "text": "Choose the angle you want in the 360-degree set and save it as a cut image (Turn)\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "**Common mistake** Adding several face images of the same character at once blends and smears the face. The rule is one face image per character."
+      },
+      {
+        "type": "h3",
+        "text": "03. Written storyboard and Flexboard prompt"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Tools**: Claude, XCONDA Flexboard skill",
+          "**Input**: Scenario, reference images from 02",
+          "**Output**: Written storyboard (length, camera, action, dialogue and sound effects per cut), Flexboard prompt",
+          "**Check before moving on**: Does each cut list a starting action and an ending action?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "A written storyboard is a storyboard written out in text first. At this stage you also check whether the cut lengths add up, whether too much action is crammed into one cut, whether cuts jump awkwardly, and whether the number of characters is right. Skill downloads and installation instructions are at the bottom of \"The 9-Cut Curse and How to Reduce It with XCONDA: 5 Steps to Keep Cuts from Jumping.\""
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: flex_09.png"
+      },
+      {
+        "type": "p",
+        "text": "The screen where the text storyboard for each cut appears before images are made (FLEXBOARD Text Preview)\n</image>"
+      },
+      {
+        "type": "h3",
+        "text": "04. Storyboard and blocking video"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Tools**: XCONDA FLEXBOARD, XCONDA Blocking Board",
+          "**Input**: Flexboard prompt from 03, cut images made in Turn in 02 (for hard-to-achieve cuts)",
+          "**Output**: Key images per cut (storyboard images), blocking puppet video",
+          "**Check before moving on**: Is each key frame composed as intended? Does the blocking in the puppet video match your intent?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "FLEXBOARD is a storyboard tool that splits a scenario into cuts, creates an image for each, and lays them out on one screen. You can build up to 36 cuts on one screen, and leave good cuts as they are while fixing only the problem ones. A screen-by-screen walkthrough is in \"7 Steps to Cut-by-Cut Storyboards with FLEXBOARD (AI Video Production Course EP.03).\""
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: flex_10.png"
+      },
+      {
+        "type": "p",
+        "text": "Sheet view gathers cut images on one page so you can see at a glance whether the cuts flow naturally\n</image>"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: flex_13.png"
+      },
+      {
+        "type": "p",
+        "text": "Before: POV · Low Angle · Handheld\n</image>"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: flex_14.png"
+      },
+      {
+        "type": "p",
+        "text": "After: Extreme Wide Shot · Dutch Angle · Track Out\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "**XCONDA Blocking Board: show character movement as video**\nMovement like \"enters from the left door, walks around the table and stands by the window\" can make the model walk in the wrong direction when written only as text. Scenes where several characters move at once go wrong especially easily. Blocking Board creates a video of gray mannequins (puppets) moving through the space, and when you add this video at generation time, Seedance reads the blocking from video rather than text."
+      },
+      {
+        "type": "p",
+        "text": "Reference images handle faces and costumes; the puppet video handles movement paths and timing."
+      },
+      {
+        "type": "p",
+        "text": "Blocking Board is currently available as a free beta (up to the step before video generation). Paste in a scene prompt and click Create to build the 3D space and characters, add a camera with Add camera, and send it to Seedance from the Output tab. For details, see the announcement \"Blocking Board Beta Opens for Free: 3D Blocking from a Prompt, Straight to Seedance.\""
+      },
+      {
+        "type": "p",
+        "text": "The puppets don't need to look like people. Only position, direction and speed need to be right. Just remember to attach the puppet video when generating in 05."
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: step04_blocking.png"
+      },
+      {
+        "type": "p",
+        "text": "**Fixing it here is cheapest.** If you generate video with the wrong composition, you'll have to regenerate several times at the video stage. Correct it in the storyboard first."
+      },
+      {
+        "type": "h3",
+        "text": "05. Seedance prompt and video generation"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Tools**: Claude, Seedance prompt skill, prompt editor, XCONDA",
+          "**Input**: Flexboard prompt and written storyboard, reference images, storyboard, blocking puppet video from 04, and audio references if needed",
+          "**Output**: A two-column prompt editor with Korean and English side by side, and the video generated on XCONDA",
+          "**How to revise**: Look at the result and ask for changes in conversation; the editor revises and you regenerate. Repeat this loop until you're happy."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The Seedance prompt skill writes Seedance 2.5 prompts based on your key images. It's organized around a four-director system and a 10-block structure, and you can edit with Korean and English side by side. When you edit in Korean, the English is rewritten to match, so there's no need to edit the English separately. We're preparing this skill for download on the XCONDA Hub."
+      },
+      {
+        "type": "p",
+        "text": "**What goes into the XCONDA video generation screen: all four are required**"
+      },
+      {
+        "type": "p",
+        "text": "① **Reference images** (character sheets, background sheets, Turn sheets, props): lock faces, costumes and space.\n② **Storyboard** (cut images made in 04): locks composition, blocking and cut order.\n③ **Seedance prompt** (finished in the editor): directs movement, timing and camera.\n④ **Blocking puppet video** (made in Blocking Board in 04): locks character blocking and movement paths."
+      },
+      {
+        "type": "p",
+        "text": "If any one of the four is missing, the AI fills in that part however it likes. For example, without reference images, even if the prompt says \"the woman from @image1,\" the AI can't tell who that is, so a different face appears in every cut. Without the storyboard, the composition changes every time even with the same prompt; without the puppet video, characters walk in directions that differ from the prompt, or several characters' paths clash."
+      },
+      {
+        "type": "p",
+        "text": "In the video generation screen, choose the reference mode (Ref-to-video) and type @ in the prompt to specify which reference is what. Choose aspect ratio, resolution, length and High Quality in the Options tab; Seedance 2.5 can make up to 30 seconds at a time."
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 06_seedance_ref_draft.png"
+      },
+      {
+        "type": "p",
+        "text": "XCONDA video generation screen: Seedance 2.5 reference mode\n</image>"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: 08_seedance_options.png"
+      },
+      {
+        "type": "p",
+        "text": "Choose aspect ratio, resolution, length and High Quality in the Options tab\n</image>"
+      },
+      {
+        "type": "p",
+        "text": "When you're repeating revisions and regenerations, the recently added Draft feature helps. Check results with a 480p draft first, then turn only the drafts you like into a 1080p final. Note that the final is newly generated from the same assets as the draft, so some details may differ, and drafts are valid for only 7 days after creation. For details, see \"Seedance 2.5 Adds Draft Mode: Preview in 480p, Finish in 1080p.\""
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: step05_draft.png"
+      },
+      {
+        "type": "h3",
+        "text": "06. Sound"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Tools**: Suno",
+          "**Input**: The mood and length of the video finished in 05",
+          "**Output**: Sound file for the video",
+          "**Check before moving on**: Does it fit the video's length and mood?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Sound is made after the video is finished, based on its mood and length. Detailed methods for this step continue in the series."
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: step06_sound.png"
+      },
+      {
+        "type": "h3",
+        "text": "07. Combine video and sound to finish"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Tools**: Premiere Pro",
+          "**Input**: Video clips generated in 05, sound made in 06",
+          "**Output**: Finished video",
+          "**Check before moving on**: Cut transitions, volume, subtitles"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "This is the last step. Before joining the cuts, we recommend keeping the references from 02 and the written storyboard from 03 at hand and scanning once more to make sure costumes, props and backgrounds haven't changed from cut to cut."
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: step07_edit.png"
+      },
+      {
+        "type": "h2",
+        "text": "One-page summary by step"
+      },
+      {
+        "type": "p",
+        "text": "To check against the map right away, here are inputs, outputs and checks before moving on in one table."
+      },
+      {
+        "type": "table",
+        "rows": [
+          {
+            "cells": [
+              "Step",
+              "Input",
+              "Output",
+              "Check before moving on"
+            ]
+          },
+          {
+            "cells": [
+              "01 Scenario",
+              "Idea, concept proposal",
+              "Locked scenario",
+              "Are characters and locations decided?"
+            ]
+          },
+          {
+            "cells": [
+              "02 References",
+              "Scenario",
+              "Character sheets, background sheets, Turn cut images",
+              "Does each character have a face image? Is there a location image? Were hard cuts made with Turn?"
+            ]
+          },
+          {
+            "cells": [
+              "03 Written storyboard",
+              "Scenario, reference images",
+              "Written storyboard, Flexboard prompt",
+              "Does each cut list start and end actions?"
+            ]
+          },
+          {
+            "cells": [
+              "04 Storyboard & blocking",
+              "Flexboard prompt, Turn cut images",
+              "Key images per cut, blocking puppet video",
+              "Do key frame compositions and puppet blocking match your intent?"
+            ]
+          },
+          {
+            "cells": [
+              "05 Video generation",
+              "References, storyboard, prompt, puppet video",
+              "Two-column prompt editor, generated video",
+              "Did you include all four?"
+            ]
+          },
+          {
+            "cells": [
+              "06 Sound",
+              "Mood and length of the finished video",
+              "Sound file",
+              "Does it fit the video's length and mood?"
+            ]
+          },
+          {
+            "cells": [
+              "07 Finish",
+              "Video clips, sound",
+              "Finished video",
+              "Cut transitions, volume, subtitles"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "5 common mistakes"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Running video first**: If you check with images first, you only need to regenerate the one wrong cut. Video has to be rerun in full.",
+          "**Adding several face images of the same character**: Faces blend. One per character is the rule.",
+          "**Adding only some of the four items to video generation**: The AI fills in whatever's missing from references, storyboard, prompt and puppet video however it likes.",
+          "**Expecting faces and expressions from the puppet video**: Puppets handle only position, direction and speed. Faces are the job of reference images.",
+          "**Regenerating cuts that came out fine**: Pick and fix only the cuts with problems."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "Series contents"
+      },
+      {
+        "type": "p",
+        "text": "The AI Video Production Course continues one step per installment. Published articles are linked; the rest will be released in order."
+      },
+      {
+        "type": "table",
+        "rows": [
+          {
+            "cells": [
+              "Episode",
+              "Title",
+              "What it covers",
+              "Read"
+            ]
+          },
+          {
+            "cells": [
+              "EP.00",
+              "The big picture",
+              "How the 7 steps connect",
+              "This article"
+            ]
+          },
+          {
+            "cells": [
+              "EP.01",
+              "Start with the scenario",
+              "How to write a scenario for AI video",
+              "Coming soon"
+            ]
+          },
+          {
+            "cells": [
+              "EP.02",
+              "Making references",
+              "Character sheets, XCONDA Turn background sheets and cut images",
+              "Coming soon"
+            ]
+          },
+          {
+            "cells": [
+              "EP.03",
+              "Written storyboard and Flexboard prompt",
+              "How to use the skill and read its output",
+              "Coming soon"
+            ]
+          },
+          {
+            "cells": [
+              "EP.04",
+              "Storyboard and Blocking Board",
+              "Setting key frames, locking blocking with puppet video",
+              "\"7 Steps to Cut-by-Cut Storyboards with FLEXBOARD (EP.03)\", \"Blocking Board Beta Opens for Free\""
+            ]
+          },
+          {
+            "cells": [
+              "EP.05",
+              "Seedance prompt and video generation",
+              "How to read the editor, before-and-after comparisons",
+              "Coming soon"
+            ]
+          },
+          {
+            "cells": [
+              "EP.06",
+              "Making sound with Suno",
+              "Creating sound that fits the video",
+              "Coming soon"
+            ]
+          },
+          {
+            "cells": [
+              "EP.07",
+              "Finishing in Premiere Pro",
+              "Combining video and sound for final output",
+              "Coming soon"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Related reading includes \"Raise Your Seedance Hit Rate: Pull a Storyboard Before You Render,\" which explains why to pull a storyboard before video, and \"Why Backgrounds Jump in AI Video: Fixing Cut Consistency (feat. ByteDance Workshop),\" a production case study on achieving cut consistency with Turn and FLEXBOARD."
+      },
+      {
+        "type": "h2",
+        "text": "If you're just getting started"
+      },
+      {
+        "type": "p",
+        "text": "XCONDA gives new sign-ups 500 credits. Check XCONDA News for current promotions."
+      },
+      {
+        "type": "p",
+        "text": "👉 [Go to XCONDA](https://www.xconda.ai/)"
+      },
+      {
+        "type": "p",
+        "text": "For adoption or collaboration inquiries, contact us below."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Contact:** [cubeberry@cuberry.kr](mailto:cubeberry@cuberry.kr)",
+          "**Phone:** +82-70-8095-2302 (weekdays 10:00 AM – 5:00 PM KST)"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Cubeberry AI Video Production Guide · Current as of October 21, 2026. Content may change as the tools are updated. Thanks for reading this long post!"
+      }
+    ],
+    "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+  },
+  "guide/flexboard-storyboard-guide": {
+    "title": "7 Steps to Cut-by-Cut Storyboards with FLEXBOARD (AI Video Production Course EP.03)",
+    "summary": "A beginner-friendly 7-step guide to turning a scenario into cut-by-cut storyboards with XCONDA FLEXBOARD, fixing only problem cuts and checking before Seedance 2.5.",
+    "seoTitle": "FLEXBOARD Storyboard in 7 Steps: AI Video Course",
+    "seoDescription": "A beginner-friendly 7-step guide to turning a scenario into cut-by-cut storyboards with XCONDA FLEXBOARD, fixing only problem cuts and checking before Seedance 2.5.",
+    "blocks": [
+      {
+        "type": "quote",
+        "text": "**What you'll learn**: How to turn a scenario into a cut-by-cut storyboard, fix only the cuts with problems, and hand it off to Seedance 2.5"
+      },
+      {
+        "type": "quote",
+        "text": "**Who it's for**: People making AI video for the first time, and anyone who's wasted credits running video"
+      },
+      {
+        "type": "quote",
+        "text": "**What you need**: An XCONDA account and credits, one scene of a scenario, and (if you have them) background images made with Turn. The credits needed for image generation and regeneration are shown on the buttons."
+      },
+      {
+        "type": "p",
+        "text": "This is the storyboard installment of our \"AI Video Production Course\" series. Here we use the backgrounds and key images made in the previous article, \"Building a 360-Degree Set with XCONDA Turn.\""
+      },
+      {
+        "type": "p",
+        "text": "**Where is FLEXBOARD?**"
+      },
+      {
+        "type": "p",
+        "text": "In XCONDA's left menu, go to Studio and open Storyboard, and you'll see the FLEXBOARD card. It's the card labeled \"Storyboard tool optimized for Seedance 2.5.\" Click the card and choose New Project to begin."
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: flex_01.png"
+      },
+      {
+        "type": "h2",
+        "text": "**Step 1: Project settings**"
+      },
+      {
+        "type": "p",
+        "text": "At the top of the screen, the workflow is shown as three buttons."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "**Project settings**: Basic project setup",
+          "**Scene Settings**: Scenario, characters and backgrounds, number of cuts",
+          "**Edit Panel**: Review and fix the generated cuts"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Steps 1–5 in this article correspond to the first two buttons, and steps 6–7 to Edit Panel. First, decide three things."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Working mode**",
+          "**Auto Refine**: Polishes your idea and splits it into cuts. Choose this if your scenario is still rough.",
+          "**Instant Apply**: Quickly applies an already organized scenario as is. If you've already made a written storyboard (a storyboard written out in text first) with the FLEXBOARD skill (<mention url=\"https://app.notion.com/p/3f42ebc017ad803cb53ad63a3dcd7491\">시댄스 타율 올리는 법, 영상 돌리기 전에 콘티부터 뽑으세요</mention>), this is the easier option.",
+          "**Image model**: Choose the model that draws your cut images from the dropdown at the top left. Four models are currently available.",
+          "GPT Image 2 (default)",
+          "Seedream 5.0 Pro",
+          "GPT Image 2.5 Flare",
+          "GPT Image 2.5 Sunburst"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "<p>\nIf it's your first time, start with the default, GPT Image 2. The selected model is shown next to the project name, like \"0 CUTs · GPT Image 2.\" Switching models partway through a project can make the look differ from cut to cut, so we recommend sticking with your first choice to the end.\n</p>"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Project name**: Use a name that's easy to find in the list later. Example: \"WebDrama\\_Ep1\\_DaecheongMaruScene\""
+        ]
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: flex_03.png"
+      },
+      {
+        "type": "h2",
+        "text": "**Step 2: Write the scenario, genre and mood**"
+      },
+      {
+        "type": "p",
+        "text": "Write the scene in the **Scenario** field. Including \"who, where, what, and with what emotion\" makes the cuts easier to review. If several things happen, write them in order."
+      },
+      {
+        "type": "p",
+        "text": "For example:"
+      },
+      {
+        "type": "quote",
+        "text": "A rainy night on the wooden main floor (daecheong maru) of a hanok. Su-yeon stands holding a shard of broken pottery. Footsteps sound from the direction of the gate, and Su-yeon hides the shard behind her back. The door opens and her mother walks in. The two look at each other without a word."
+      },
+      {
+        "type": "p",
+        "text": "Then choose a **Genre** (e.g., Suspense) and **Tone / Mood** (e.g., Tense), and save with **Save project**."
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: flex_05.png"
+      },
+      {
+        "type": "h2",
+        "text": "**Step 3: Register characters and backgrounds (Reference Assets)**"
+      },
+      {
+        "type": "p",
+        "text": "This step keeps the same characters and the same location even when cuts change. Register **Cast** (character) cards and **Background** cards in the **Reference Assets** area."
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Click **Add Cast** to create a character card. Each card automatically gets a name tag (token) like **@image1, @image2**.",
+          "Add a face image and an easy-to-recognize name to the card. Example: Su-yeon, Mother",
+          "You can also register recurring props as cards. Example: broken pottery",
+          "Add a background card (Background). This is a good place for the space images you made with Turn in the previous article."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "**What tokens do**: They appear in cut descriptions as \"@image1,\" so you can see at a glance who's in each cut. Video prompts refer to characters the same way."
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: flex_06.png"
+      },
+      {
+        "type": "p",
+        "text": "**Caution**: Register each person with only one card. After replacing or deleting a card, double-check that token numbers and cut descriptions still match."
+      },
+      {
+        "type": "h2",
+        "text": "**Step 4: Set the number and length of cuts**"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Number of Panels**: Sets the number of cuts. The example on screen uses 9 cuts.",
+          "**Shot Length**: Sets the length of a single cut, adjustable from 4 to 30 seconds."
+        ]
+      },
+      {
+        "type": "p",
+        "text": "For example, 9 cuts × 15 seconds adds up to about 2 minutes 15 seconds. The actual final length may vary depending on later video work."
+      },
+      {
+        "type": "p",
+        "text": "Set the number of cuts based on where the scene changes. In the example above, you could split it as \"Su-yeon holding the pottery / footsteps / hiding hand / door opens / mother enters / the two facing each other.\""
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: flex_07.png"
+      },
+      {
+        "type": "h2",
+        "text": "**Step 5: Check in text before images (Text Preview)**"
+      },
+      {
+        "type": "p",
+        "text": "Click the yellow **Text Preview Generate** button at the bottom, and a text storyboard for each cut appears before any images are made. Check three things on each CUT card."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Did the scene descriptions come out in the intended order?",
+          "Does each @image token point to the right character?",
+          "Does the SFX (sound effects) description at the bottom fit the mood of the scene?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "If the cut order, characters or scene transitions feel off, go back to the scenario or number of cuts and fix them **before making images**. Fixing at the text stage is fastest."
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: flex_09.png"
+      },
+      {
+        "type": "h2",
+        "text": "**Step 6: Review cuts in Edit Panel (Panel view and Sheet view)**"
+      },
+      {
+        "type": "p",
+        "text": "Once images are generated, you move to the **Edit Panel** step. Switch views with the **Panel / Sheet** buttons next to the model selector."
+      },
+      {
+        "type": "table",
+        "rows": [
+          {
+            "cells": [
+              "**View**",
+              "**Screen**",
+              "**When to use it**"
+            ]
+          },
+          {
+            "cells": [
+              "**Panel**",
+              "One card per cut, with an Edit button, scene description, dialogue and SFX below the image",
+              "When reading and fixing cuts one by one"
+            ]
+          },
+          {
+            "cells": [
+              "**Sheet**",
+              "Only the cut images, large, gathered on one sheet with no descriptions",
+              "When viewing the overall flow at a glance"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "**Check the overall flow in Sheet view first.** Looking at just the images in sequence, without text, makes it easier to judge whether the cuts connect like a real video."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Are any cuts out of order or missing?",
+          "Do adjacent cuts connect naturally (costume, props, lighting, eyelines)?",
+          "Does the same character have the same face in every cut?"
+        ]
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: flex_10.png"
+      },
+      {
+        "type": "p",
+        "text": "There are three buttons at the top right of the screen."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Download CUT ZIP** (Panel view) / **Download Sheet** (Sheet view): Download all cut images at once, or as a single sheet. Use these to share the storyboard with teammates or clients.",
+          "**Regenerate images**: Regenerates the images. The button shows the credits needed, so check before clicking.",
+          "**Clear Sheet**: Empties the sheet. It may be hard to undo, so it's safer to use after downloading."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "**Step 7: Fix only the cuts with problems**"
+      },
+      {
+        "type": "p",
+        "text": "Leave the good cuts as they are and fix only the problem cuts. In **Panel view**, click **Edit** on the cut card you want to fix to edit just that cut. Each cut card has these tools:"
+      },
+      {
+        "type": "table",
+        "rows": [
+          {
+            "cells": [
+              "**Tool**",
+              "**What it does**"
+            ]
+          },
+          {
+            "cells": [
+              "Edit",
+              "Opens the quick edit window"
+            ]
+          },
+          {
+            "cells": [
+              "+",
+              "Adds elements used in the cut"
+            ]
+          },
+          {
+            "cells": [
+              "Trash",
+              "Deletes the cut"
+            ]
+          },
+          {
+            "cells": [
+              "↓ / ↑",
+              "Download the cut image / replace it with an external image"
+            ]
+          }
+        ]
+      },
+      {
+        "type": "p",
+        "text": "With ↑ (upload), you can drop a key image made in Turn straight into that cut. It's useful for compositions that are hard to get with prompts."
+      },
+      {
+        "type": "p",
+        "text": "**Quick Edit**"
+      },
+      {
+        "type": "ol",
+        "items": [
+          "Click **Edit** on the cut to fix, and check that the cut number at the top of the window (e.g., CUT 04) is right.",
+          "If needed, add reference images in **Reference images**.",
+          "Write what to change in one sentence in **Edit prompt**. You can refer to characters with @tokens.",
+          "Check the target cut, your instruction and the credit notice, then click **Apply edit**."
+        ]
+      },
+      {
+        "type": "quote",
+        "text": "**Tips for writing instructions**: Write both what to change and what to keep. Example: \"Change only the glasses; keep the pose and background as is.\" Example: \"Change only @image1's expression to surprised; keep the pottery in hand and the background as is.\""
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: flex_12.png"
+      },
+      {
+        "type": "p",
+        "text": "**Detailed Edit** Use this when you want to change the camera. Adjust three things on the right."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Shot Size**: How much to fit in the frame (e.g., Extreme Wide Shot, Close-up)",
+          "**Camera Angle**: Camera height and tilt (e.g., Low Angle, Dutch Angle)",
+          "**Camera Movement**: Camera motion (e.g., Handheld, Track Out)"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "In the on-screen example, a tense close composition of \"POV · Low Angle · Handheld\" was changed to \"Extreme Wide Shot · Dutch Angle · Track Out,\" regenerating it as a wide, tilted frame with the camera pulling back. Check the settings and click **Regenerate**; again, check the credits shown on screen."
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: flex_13.png"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: flex_14.png"
+      },
+      {
+        "type": "p",
+        "text": "**Reordering reference images** The character and background cards used for cut generation are managed as a list. You can drag to reorder characters among characters and backgrounds among backgrounds, and click **Reset to automatic selection** to return to the default. After reordering, regenerate the cut images for the change to take effect."
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: flex_15.png"
+      },
+      {
+        "type": "img",
+        "src": "",
+        "caption": "노션 원문 이미지: flex_16.png"
+      },
+      {
+        "type": "h2",
+        "text": "**Final check before handing off to Seedance**"
+      },
+      {
+        "type": "p",
+        "text": "Once the storyboard is complete, you move to the video stage. Before handing off, check the following."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "[ ] Did you confirm in Sheet view that the cuts connect naturally?",
+          "[ ] Do the images and descriptions match for every cut?",
+          "[ ] Are the character tokens correct in every cut?",
+          "[ ] Are any cuts missing?",
+          "[ ] Do cut length, shot size, camera angle and camera movement match each cut's intent?"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "The cut images you confirm here become the standard for the video prompt. This is the cheapest stage to fix composition, because fixing composition after moving to video means rerunning the video several times."
+      },
+      {
+        "type": "h2",
+        "text": "**Common mistakes**"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "**Skipping the text storyboard and going straight to images**: If you make images with the cut order wrong, you have to remake them.",
+          "**Registering the same character with multiple cards**: Tokens get confusing and faces may blend.",
+          "**Writing only what to change in edit instructions**: If you don't write what to keep, other parts may change too.",
+          "**Regenerating cuts that came out fine**: Pick only the problem cuts and fix them with Edit in Panel view.",
+          "**Reviewing only in Panel view**: While reading text, it's easy to miss whether the images actually flow. Always include a pass in Sheet view looking at just the images in sequence.",
+          "**Switching image models midway**: The look may differ from cut to cut."
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "**Coming up next**"
+      },
+      {
+        "type": "p",
+        "text": "In the next article, we'll cover **how to set blocking by making puppet videos in Blocking Board**, so that movement doesn't get tangled in scenes with multiple characters."
+      },
+      {
+        "type": "p",
+        "text": "**AI Video Production Course series**"
+      },
+      {
+        "type": "ul",
+        "items": [
+          "EP.00 The big picture: From One Scenario to a Finished Video",
+          "EP.02 References: Building a 360-Degree Set with XCONDA Turn",
+          "EP.03 Storyboard: Cut-by-Cut Storyboards with FLEXBOARD (this article)",
+          "EP.04 Blocking: Setting Blocking with Blocking Board (coming soon)",
+          "EP.05 Video generation: Four Things to Put into Seedance (coming soon)"
+        ]
+      },
+      {
+        "type": "h2",
+        "text": "**If you're just getting started**"
+      },
+      {
+        "type": "p",
+        "text": "XCONDA gives new sign-ups 500 credits. Check XCONDA News for current promotions."
+      },
+      {
+        "type": "p",
+        "text": "👉 Go to XCONDA: [https://www.xconda.ai/](https://www.xconda.ai/)"
+      },
+      {
+        "type": "p",
+        "text": "For adoption or collaboration inquiries, contact us below."
+      },
+      {
+        "type": "ul",
+        "items": [
+          "Email: [cubeberry@cuberry.kr](mailto:cubeberry@cuberry.kr)",
+          "Phone: +82-70-8095-2302 (weekdays 10:00 AM – 5:00 PM KST)"
+        ]
+      },
+      {
+        "type": "p",
+        "text": "Thanks for reading this long post!"
+      }
+    ],
+    "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+  }
+}

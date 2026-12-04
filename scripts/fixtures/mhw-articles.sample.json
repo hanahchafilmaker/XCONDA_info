@@ -1,0 +1,51 @@
+{
+  "source": {
+    "workspace": "XCONDA English Content Workspace / English Articles",
+    "note": "테스트용 축약본 — 2026-12-04 실제 대시보드 스냅샷(xconda-planning/marketing/mhw-articles.json)의 구조를 그대로 따르되 본문은 짧게 줄였습니다."
+  },
+  "articles": [
+    {
+      "id": "mhw-article-1",
+      "title": "New to AI Video? Start in This Order",
+      "notionUrl": "https://app.notion.com/p/4252ebc017ad819d9997ec927aec37be",
+      "body": "<b>Author:</b> Hwangbo Minhyuk, PD\n\n<image source=\"notion-file-block://abc/def?name=cover.png\" />\n\n### Why start in this order\n\nVideo AI draws every cut from scratch. So decide the order before you render.\n\n<callout icon=\"📌\" color=\"blue_bg\">\n<b>Key takeaway</b> Scenario → cuts → assets → video.\n</callout>\n\n- Write the scenario\n- Split into cuts\n- Generate\n\n| Step | Tool |\n| --- | --- |\n| 1 | Scenario |\n| 2 | FLEXBOARD |\n",
+      "imageCount": 1,
+      "hubUrl": "https://hub.xconda.ai/en/post/ai-video-beginner-guide/",
+      "reviewer": "황보민혁 PD",
+      "seoTitle": "AI Video for Beginners: A Step-by-Step XCONDA Guide",
+      "seoDescription": "From writing a script to generating video, a beginner's guide to AI video on XCONDA.",
+      "primaryKeyword": "AI video beginner guide",
+      "slug": "ai-video-beginner-guide",
+      "status": "Published",
+      "targetPublishDate": "2026-11-27"
+    },
+    {
+      "id": "mhw-article-3",
+      "title": "7 Steps to Cut-by-Cut Storyboards with FLEXBOARD",
+      "body": "<p>Turn one scenario into a cut-by-cut storyboard.</p>",
+      "imageCount": 0,
+      "hubUrl": "https://hub.xconda.ai/en/post/flexboard-storyboard-guide/",
+      "reviewer": "김재환 PD",
+      "seoTitle": "FLEXBOARD Storyboard in 7 Steps: AI Video Course",
+      "seoDescription": "A beginner-friendly 7-step guide to turning a scenario into cut-by-cut storyboards with XCONDA FLEXBOARD.",
+      "primaryKeyword": "AI storyboard generator",
+      "slug": "flexboard-storyboard-guide",
+      "status": "Published",
+      "targetPublishDate": "2026-10-19"
+    },
+    {
+      "id": "mhw-article-draft",
+      "title": "Draft article that is not approved yet",
+      "body": "<p>Not approved.</p>",
+      "imageCount": 0,
+      "hubUrl": "https://hub.xconda.ai/en/post/not-approved-yet/",
+      "reviewer": "MHW",
+      "seoTitle": "Draft",
+      "seoDescription": "Draft",
+      "primaryKeyword": "",
+      "slug": "not-approved-yet",
+      "status": "Draft",
+      "targetPublishDate": "2026-12-20"
+    }
+  ]
+}

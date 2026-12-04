@@ -400,7 +400,8 @@ export function localizedBlockProblems(blocks) {
  * 번역문의 블록 수가 모자라면 마지막에 붙입니다(이미지가 사라지지 않게).
  */
 export function mergeLocalizedBlocks(blocks, images = []) {
-  const list = (Array.isArray(blocks) ? blocks : []).filter((b) => b && LOCALIZED_BLOCK_TYPES.includes(b.type));
+  const allowed = [...LOCALIZED_BLOCK_TYPES, "img"]; // img 는 아래 localizeImageBlocks 가 검사합니다
+  const list = localizeImageBlocks((Array.isArray(blocks) ? blocks : []).filter((b) => b && allowed.includes(b.type)));
   if (!images.length) return list.map(stripBlockOrder);
   const out = [];
   const buckets = new Map();
@@ -420,8 +421,31 @@ export function mergeLocalizedBlocks(blocks, images = []) {
 /** {after, block} 또는 옛 모양 {after, src, caption} 둘 다 받습니다. */
 const mediaBlock = (media) => media.block ?? { type: "img", src: media.src, caption: media.caption || undefined };
 
+/**
+ * 노션 영어 DB 동기화(2026-12-04)로 들어온 **본문 이미지 블록**을 살립니다.
+ *
+ * ▸ 번역 파일 형식(`LOCALIZED_BLOCK_TYPES`)은 원래 이미지를 받지 않습니다 — 이미지는 한국어 원문
+ *   위치를 따라 자동으로 들어갑니다. 그런데 영어 글은 한국어 원문과 사진이 다를 수 있어(영어판
+ *   전용 컷) `img` 를 허용합니다. 형식 검사(`localizedBlockProblems`)는 그대로 두고, 렌더 직전
+ *   `mergeLocalizedBlocks` 에서만 통과시킵니다.
+ * ▸ 안전: `assets/en/` 안의 상대 경로 또는 https 주소만. `javascript:`·`data:` 등은 버립니다.
+ */
+export function localizeImageBlocks(blocks) {
+  return blocks.flatMap((block) => {
+    if (block?.type !== "img") return [block];
+    const src = String(block.src ?? "").trim();
+    const safe = /^assets\/en\/[\w./-]+\.(png|jpe?g|webp|gif)$/i.test(src) || /^https:\/\//i.test(src);
+    if (!safe) return [];
+    return [{ type: "img", src, caption: String(block.caption ?? "").trim() || undefined }];
+  });
+}
+
 /** `{type,text}` / `{type,items}` 만 남깁니다(여분 키가 렌더러로 새지 않게). */
 function stripBlockOrder(block) {
+  // 본문 이미지(영어판 전용 컷)는 rich text 가 아니라 src/caption 을 그대로 넘깁니다.
+  if (block.type === "img") {
+    return { type: "img", src: block.src, caption: block.caption || undefined };
+  }
   if (block.type === "ul" || block.type === "ol") {
     return { type: block.type, items: block.items.map((i) => localizedRichText(i)) };
   }

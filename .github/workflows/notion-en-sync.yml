@@ -1,0 +1,141 @@
+name: 영어 승인 → 허브 반영 (노션 체크박스)
+
+# MHW 가 노션 **영어 글 DB** 에서 `승인` 체크박스를 켜면, 이 워크플로가
+#   ①승인된 페이지만 읽고 → ②본문·이미지를 허브 형식으로 옮기고 → ③게이트를 통과시킨 뒤
+#   ④`content/i18n/en.json` 에 쓰고 → ⑤`/en/post/<slug>/` 페이지를 만들어 커밋합니다.
+#
+# 왜 노션 페이지의 `Published` 가 아니라 `승인` 인가
+#   · 영어 사이트는 노션 DB 를 직접 읽지 않습니다. `content/i18n/en.json` 만 원본으로 씁니다.
+#     (한국어는 뉴스 DB → notion-content.json 경로로 자동 반영되지만, 영어는 그 경로가 없습니다)
+#   · 그래서 **승인 표시를 따로** 두고, 승인된 글만 이 워크플로가 en.json 에 옮겨 적습니다.
+#   · 검수(`review`)는 사람 몫입니다 — 스크립트는 기존 값을 덮어쓰지 않습니다.
+#
+# 필요한 저장소 설정 (Settings → Secrets and variables → Actions)
+#   secrets.NOTION_TOKEN          : 노션 통합 토큰 (기존 동기화와 같은 토큰)
+#   vars.NOTION_EN_DATABASE_ID    : 영어 글 DB 의 data source ID
+#   vars.NOTION_EN_TITLE_PROP     : 제목 속성 이름        (기본 Title)
+#   vars.NOTION_EN_SLUG_PROP      : 슬러그 속성 이름      (기본 Slug)
+#   vars.NOTION_EN_APPROVE_PROP   : 승인 체크박스 이름    (기본 승인)
+#   vars.NOTION_EN_SEO_TITLE_PROP : SEO 제목 속성 이름    (기본 SEO Title)
+#   vars.NOTION_EN_SEO_DESC_PROP  : SEO 설명 속성 이름    (기본 SEO Description)
+#   vars.NOTION_EN_SUMMARY_PROP   : 요약 속성 이름        (기본 Summary)
+#
+# ⚠️ 노션 통합(integration)에 영어 글 DB 를 **연결(Connections → Add)** 해야 읽을 수 있습니다.
+# ⚠️ 이 워크플로는 main 에서만 커밋합니다. 기능 브랜치에서는 workflow_dispatch + dry-run 만 씁니다.
+on:
+  # 노션에서 승인을 켠 뒤 최대 20분 안에 반영. schedule 은 지연될 수 있어 외부 스케줄러로
+  # repository_dispatch(notion-en-sync)를 호출해도 됩니다.
+  schedule:
+    - cron: "4,24,44 * * * *"
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: "슬러그 1건만 반영(비우면 승인된 글 전부)"
+        type: string
+        required: false
+        default: ""
+      dry_run:
+        description: "파일을 쓰지 않고 무엇이 바뀔지만 확인"
+        type: boolean
+        default: false
+  repository_dispatch:
+    types: [notion-en-sync]
+
+concurrency:
+  group: notion-en-sync
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+
+      - name: 의존성 설치
+        run: npm ci
+
+      - name: 규칙 테스트 (게이트·동기화)
+        run: npm run test:unit
+
+      - name: 노션 영어 DB → en.json
+        id: sync
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_EN_DATABASE_ID: ${{ vars.NOTION_EN_DATABASE_ID }}
+          NOTION_EN_TITLE_PROP: ${{ vars.NOTION_EN_TITLE_PROP }}
+          NOTION_EN_SLUG_PROP: ${{ vars.NOTION_EN_SLUG_PROP }}
+          NOTION_EN_APPROVE_PROP: ${{ vars.NOTION_EN_APPROVE_PROP }}
+          NOTION_EN_SEO_TITLE_PROP: ${{ vars.NOTION_EN_SEO_TITLE_PROP }}
+          NOTION_EN_SEO_DESC_PROP: ${{ vars.NOTION_EN_SEO_DESC_PROP }}
+          NOTION_EN_SUMMARY_PROP: ${{ vars.NOTION_EN_SUMMARY_PROP }}
+          SITE_URL: ${{ vars.SITE_URL }}
+          INPUT_SLUG: ${{ inputs.slug }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          set -o pipefail
+          args=""
+          [ -n "${INPUT_SLUG}" ] && args="--slug ${INPUT_SLUG}"
+          [ "${DRY_RUN}" = "true" ] && args="${args} --dry-run" || args="${args} --write"
+          node scripts/notion-en-sync.mjs ${args} 2>&1 | tee /tmp/en-sync.log
+
+      - name: 실행 요약에 결과 남기기
+        if: always()
+        run: |
+          {
+            echo "### 영어 승인 → 허브"
+            echo ""
+            echo '```'
+            tail -n 40 /tmp/en-sync.log 2>/dev/null || echo "(로그 없음)"
+            echo '```'
+            today="$(date -u +%F)"
+            [ -f "reports/notion-en-sync-${today}.md" ] && cat "reports/notion-en-sync-${today}.md"
+          } >> "$GITHUB_STEP_SUMMARY"
+          exit 0
+
+      - name: 영어 페이지 생성 (en/ · sitemap)
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: node scripts/build-seo.mjs --snapshot notion-content.json
+
+      - name: 커밋 · 푸시
+        id: commit
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- content/i18n/en.json assets/en en sitemap.xml llms.txt reports
+          if git diff --cached --quiet; then
+            echo "변경 없음 — 커밋 생략"
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git commit -m "chore: 영어 승인 글 반영 (노션 ${{ vars.NOTION_EN_APPROVE_PROP || '승인' }}) [skip ci]"
+          for attempt in 1 2 3; do
+            if git push origin HEAD:main; then
+              echo "changed=true" >> "$GITHUB_OUTPUT"
+              exit 0
+            fi
+            echo "푸시 경합 — 최신 상태에서 다시 시도 ($attempt/3)"
+            git fetch origin main && git rebase origin/main || git rebase --abort || true
+            sleep 5
+          done
+          echo "::error::3번 시도했지만 반영하지 못했습니다"
+          exit 1
+
+      - name: IndexNow 알림
+        if: steps.commit.outputs.changed == 'true'
+        continue-on-error: true
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+        run: node scripts/indexnow.mjs
