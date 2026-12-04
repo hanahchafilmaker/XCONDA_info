@@ -101,6 +101,8 @@ export const DICT: Dict = {
   "hero.keyMove": { ko: "이동", en: "Move" },
   "hero.keyOpen": { ko: "열기", en: "Open" },
   "hero.keyClose": { ko: "닫기", en: "Close" },
+  // 히어로의 AI 진입 버튼은 브랜드 이름을 그대로 씁니다(우측 하단 런처는 '질문하기').
+  "hero.aiOpen": { ko: "Xconda AI에 물어보기", en: "Ask Xconda AI" },
 
   /* ---------------------------- 공지사항 ---------------------------- */
   "notices.titleKo": { ko: "공지사항", en: "Notices &" },
@@ -375,7 +377,7 @@ export const DICT: Dict = {
   "v.faq.less": { ko: "접기", en: "Show less" },
 
   /* --------------------- Xconda AI 가이드 (ChatBot.tsx) --------------------- */
-  "chat.open": { ko: "Xconda AI에 물어보기", en: "Ask Xconda AI" },
+  "chat.open": { ko: "질문하기", en: "Ask a question" },
   "chat.launcherHint": { ko: "도구 추천 · 제작 순서 · Q&A", en: "Tool picks · Next steps · Q&A" },
   "chat.heroExample": {
     ko: "15초 대화 장면, 어떤 도구부터 쓰면 좋을까요?",

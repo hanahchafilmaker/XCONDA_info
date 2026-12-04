@@ -15,7 +15,7 @@ test.beforeEach(async ({ page }) => {
   await expect(page.locator("#top h1")).toBeVisible();
 });
 
-test("QA 01 & 02: hero entry points, direct link, and starter examples fill input without auto-sending", async ({ page }) => {
+test("QA 01 & 02: hero entry points, direct link, and starter chips answer with sources", async ({ page }) => {
   const errors: string[] = [];
   page.on("pageerror", (error) => errors.push(error.message));
 
@@ -31,7 +31,7 @@ test("QA 01 & 02: hero entry points, direct link, and starter examples fill inpu
   // 기존 검색창 placeholder 및 검색 동작 유지
   const heroInput = page.locator("#top input[name=query]");
   await expect(heroInput).toHaveAttribute("placeholder", "공지·뉴스·가이드·블로그 검색");
-  await expect(page.getByTestId("chat-open")).toContainText("Xconda AI에 물어보기");
+  await expect(page.getByTestId("chat-open")).toContainText("질문하기");
 
   // 히어로 AI 버튼 클릭 → 빈 입력 상태로 패널 열림
   await page.getByTestId("hero-ai-open").click();
@@ -40,29 +40,32 @@ test("QA 01 & 02: hero entry points, direct link, and starter examples fill inpu
   await expect(panel).toContainText("Xconda AI 가이드");
   await expect(page.getByTestId("chat-input")).toHaveValue("");
 
-  // 패널 안 4개 시작 질문 클릭 → 입력칸에만 채우고 자동 전송하지 않음
+  // 패널 안 4개 시작 질문 칩 클릭 → 바로 전송되고 출처가 붙은 답이 뜸 (시안 흐름)
   const firstExample = page.getByTestId("chat-examples").getByRole("button").first();
   await expect(firstExample).toHaveText("15초 대화 장면을 만들려면 어떤 도구부터 써야 하나요?");
   await firstExample.click();
-  await expect(page.getByTestId("chat-input")).toHaveValue("15초 대화 장면을 만들려면 어떤 도구부터 써야 하나요?");
-  await expect(page.getByTestId("chat-user-msg")).toHaveCount(0);
-  expect(askCalls).toBe(0);
+  await expect(page.getByTestId("chat-user-msg")).toHaveCount(1);
+  await expect(page.getByTestId("chat-ai").first()).toBeVisible();
+  await expect(page.getByTestId("chat-sources").first()).toBeVisible();
+  await expect(page.getByTestId("chat-source-link").first()).toBeVisible();
+  await expect(page.getByTestId("chat-input")).toHaveValue("");
+  expect(askCalls).toBe(1);
 
-  // 닫았다가 히어로 예시 클릭 → 입력칸에 채워지고 편집 가능, 자동 전송 안 함
+  // 닫았다가 히어로 예시 클릭 → 입력칸에 채워지고 편집 가능, 자동 전송 안 함 (대화는 이어짐)
   await page.getByTestId("chat-close").click();
   await expect(panel).toBeHidden();
   await page.getByTestId("hero-ai-example").click();
   await expect(panel).toBeVisible();
   await expect(page.getByTestId("chat-input")).toHaveValue("15초 대화 장면, 어떤 도구부터 쓰면 좋을까요?");
-  await expect(page.getByTestId("chat-user-msg")).toHaveCount(0);
-  expect(askCalls).toBe(0);
+  await expect(page.getByTestId("chat-user-msg")).toHaveCount(1);
+  expect(askCalls).toBe(1);
 
   // 공유용 '바로 체험' 링크(?ai=1&q=...) → 열리면서 입력칸만 채움 (자동 전송 안 함)
   await page.goto("/dev.html?ai=1&q=" + encodeURIComponent("한 장의 사진으로 같은 공간의 여러 앵글을 만들고 싶어요."));
   await expect(page.getByTestId("chat-panel")).toBeVisible();
   await expect(page.getByTestId("chat-input")).toHaveValue("한 장의 사진으로 같은 공간의 여러 앵글을 만들고 싶어요.");
   await expect(page.getByTestId("chat-user-msg")).toHaveCount(0);
-  expect(askCalls).toBe(0);
+  expect(askCalls).toBe(1);
   expect(errors).toEqual([]);
 });
 
@@ -103,9 +106,13 @@ test("QA 03 & 04 & 10: production tool recommendation, multi-turn follow-up hist
   expect(JSON.stringify(requests[1].history)).toContain("15초 대화 장면");
 
   // 공식 가이드 출처 클릭 → 상세 모달 열림 + 지표 기록
+  // 챗봇이 도킹된 동안에는 모달이 패널 옆에 놓이므로 aria-modal 이 없습니다(패널은 계속 쓸 수 있음).
+  const articleModal = page.locator('[role=dialog]:not([data-testid="chat-panel"])');
   await page.getByTestId("chat-source-link").first().click();
-  await expect(page.locator("[role=dialog][aria-modal=true]")).toBeVisible();
+  await expect(articleModal).toBeVisible();
   await page.keyboard.press("Escape");
+  await expect(articleModal).toHaveCount(0);
+  await expect(page.getByTestId("chat-panel")).toBeVisible();
 
   // QA 10: 열기·첫 질문(1회)·출처 클릭 기록 + 질문/답변 원문 미포함 검증
   const metrics = await page.evaluate(() => (window as any).__xcondaAiMetrics ?? []);
@@ -120,6 +127,48 @@ test("QA 03 & 04 & 10: production tool recommendation, multi-turn follow-up hist
   expect(serialized).not.toContain("15초 대화 장면");
   expect(serialized).not.toContain("카메라만 움직이면요");
   expect(serialized).not.toContain("FlexBoard부터 시작하고");
+});
+
+test("docked panel: article modal opens beside the panel and Tab stays within modal + panel", async ({ page }) => {
+  await page.route("https://qna-ai.test/ask", async (route) =>
+    route.fulfill({ status: 200, contentType: "application/json", body: JSON.stringify({ answer: "ok" }) }),
+  );
+  await page.evaluate(() => localStorage.setItem("xconda-qna-ai-endpoint", "https://qna-ai.test"));
+  await page.reload();
+
+  await page.getByTestId("chat-open").click();
+  await page.getByTestId("chat-examples").getByRole("button").first().click();
+  await expect(page.getByTestId("chat-source-link").first()).toBeVisible();
+
+  // 글 상세는 패널을 덮지 않고 왼쪽에 놓입니다. 화면 전체를 덮는 모달이 아니므로 aria-modal 은 없습니다.
+  const panel = page.getByTestId("chat-panel");
+  const articleModal = page.locator('[role=dialog]:not([data-testid="chat-panel"])');
+  await page.getByTestId("chat-source-link").first().click();
+  await expect(articleModal).toBeVisible();
+  await expect(articleModal).not.toHaveAttribute("aria-modal", "true");
+  const modalBox = (await articleModal.boundingBox())!;
+  const panelBox = (await panel.boundingBox())!;
+  expect(modalBox.x + modalBox.width).toBeLessThanOrEqual(panelBox.x);
+  await expect(panel).toBeVisible();
+
+  // Tab 을 아무리 눌러도 포커스는 [챗봇 패널, 글 상세] 안에서만 돌고, 뒤에 가려진 허브 본문으로 나가지 않습니다.
+  for (let i = 0; i < 40; i += 1) {
+    await page.keyboard.press("Tab");
+    const inside = await page.evaluate(() => {
+      const el = document.activeElement as HTMLElement | null;
+      if (!el) return false;
+      return Boolean(
+        el.closest('[data-testid="chat-panel"]') || el.closest('[role=dialog]:not([data-testid="chat-panel"])'),
+      );
+    });
+    expect(inside).toBe(true);
+  }
+
+  // 패널 안에서 누른 Esc 는 챗봇만 닫고, 글 상세는 그대로 둡니다.
+  await page.getByTestId("chat-input").focus();
+  await page.keyboard.press("Escape");
+  await expect(panel).toBeHidden();
+  await expect(articleModal).toBeVisible();
 });
 
 test("QA 06: pending state hides FAQ, AI appears above FAQ on success, failure shows retry & guides without duplicating question", async ({ page }) => {
@@ -245,14 +294,16 @@ test("QA 07: mobile 390px keyboard resize, scroll lock, zero horizontal overflow
   expect(card.y + card.height).toBeLessThanOrEqual(280);
   await expectInputInsidePanel();
 
-  // 데스크톱 전환 시 배경 스크롤 잠금 해제 + 오른쪽 전체 높이 사이드바(400x900) 유지
+  // 데스크톱 전환 시 배경 스크롤 잠금 해제 + 오른쪽 도킹 사이드패널(380x900) 유지
   await page.setViewportSize({ width: 1280, height: 900 });
   await setView("resize", 900, 0);
   await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe("");
-  await expect.poll(() => panel.boundingBox()).toEqual({ x: 880, y: 0, width: 400, height: 900 });
+  await expect.poll(() => panel.boundingBox()).toEqual({ x: 900, y: 0, width: 380, height: 900 });
   // 사이드바가 열려 있는 동안 런처는 숨겨집니다(헤더 ✕ 로 닫기).
   await expect(page.getByTestId("chat-open")).toHaveCount(0);
-  // 오버레이라 본문 가로 폭은 그대로 — 가로 넘침 없음
+  // 도킹: 본문이 380px 만큼 밀려 허브 글이 패널 옆에 놓입니다. 가로 넘침 없음.
+  await expect.poll(() => page.evaluate(() => getComputedStyle(document.body).paddingRight)).toBe("380px");
+  expect(await page.evaluate(() => document.getElementById("main")!.getBoundingClientRect().right)).toBeLessThanOrEqual(900);
   expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
 });
 
@@ -265,7 +316,7 @@ test("chat falls back to the dynamic viewport when visualViewport is unavailable
   await page.setViewportSize({ width: 390, height: 500 });
   await expect.poll(() => panel.boundingBox()).toMatchObject({ y: 0, height: 500 });
   await page.setViewportSize({ width: 1280, height: 900 });
-  await expect.poll(() => panel.boundingBox()).toEqual({ x: 880, y: 0, width: 400, height: 900 });
+  await expect.poll(() => panel.boundingBox()).toEqual({ x: 900, y: 0, width: 380, height: 900 });
 });
 
 test("QA 08 & 09: IME composition guard, Shift+Enter newline, Esc focus restoration, session draft persistence & WCAG A/AA @a11y", async ({ page }) => {
@@ -343,7 +394,7 @@ test("QA 05 & 09: English UI copy, welcome credit pause, international support e
   await expect(page.getByTestId("hero-ai-example")).toHaveText(
     "Which tool should I start with for a 15-second dialogue scene?",
   );
-  await expect(page.getByTestId("chat-open")).toContainText("Ask Xconda AI");
+  await expect(page.getByTestId("chat-open")).toContainText("Ask a question");
 
   await page.getByTestId("chat-open").click();
   await expect(page.getByTestId("chat-panel")).toHaveAttribute("data-chat-lang", "en", { timeout: 15_000 });
@@ -379,8 +430,11 @@ test("step-by-step beginner guide starts from image generation, steps through 1�
   await expect(step1.locator("h3")).toContainText("Image Generator");
 
   await step1.getByRole("button", { name: /Image Generator 상세 가이드/ }).click();
-  await expect(page.locator("[role=dialog][aria-modal=true]")).toBeVisible();
+  // 도킹 상태에서는 모달이 패널 옆에 놓이며, Esc 는 모달만 닫고 패널은 그대로 둡니다.
+  const articleModal = page.locator('[role=dialog]:not([data-testid="chat-panel"])');
+  await expect(articleModal).toBeVisible();
   await page.keyboard.press("Escape");
+  await expect(articleModal).toHaveCount(0);
   await expect(page.getByTestId("chat-panel")).toBeVisible();
 
   for (const expectedStep of ["2", "3", "4", "5"]) {

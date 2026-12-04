@@ -30,6 +30,7 @@ import { useLang } from "../i18n";
 import { routePathFor, routePrefixFor } from "../content/seo";
 import { aiLangOf, loadChatTranslations, type ChatTranslations } from "../content/chatI18n";
 import { askQnaAiDetailed, resolveQnaAiEndpoint, type AiDoc, type AiHistoryTurn } from "../content/qnaAi";
+import { chatDock } from "../content/chatDock";
 import { wwwUrl } from "../content/cta";
 import { currentGuidePath, siteAssetUrl } from "../content/siteAssets";
 import { supportEmailFor } from "./Qna";
@@ -55,7 +56,10 @@ import { IconArrow, IconClose, Pill, XcondaAiAvatar } from "./volt";
  *
  * - 홈 검색창 아래 AI 진입 행, 우측 하단 버튼, 공유용 바로 체험 링크(?ai=1 / ?ask=...)로
  *   같은 채팅 패널을 엽니다.
- * - 예시 질문 클릭은 입력칸만 채우며 자동 전송하지 않습니다.
+ * - 질문 칩(시작 질문 · 후속 질문) 클릭은 바로 질문으로 보내고, 출처가 붙은 답을 보여 줍니다.
+ *   (홈 히어로의 '예시로 시작' 버튼은 입력칸만 채웁니다.)
+ * - 데스크톱에서는 오른쪽에 도킹되어 본문을 밀어냅니다(허브 글 옆). 닫으면 '질문하기' 버튼으로 바뀌고,
+ *   다시 열면 대화가 이어집니다. 모바일에서는 전체 화면으로 열립니다.
  * - 생성 중에는 상태 문구만 보여 주고(FAQ 카드 혼재 방지), 완료 시 AI 답변 아래에
  *   공식 가이드·공지 출처와 관련 FAQ를 순서대로 배치합니다.
  * - 실패 시에는 '다시 시도'(중복 질문 없이 같은 턴 재시도)와 '관련 가이드 보기',
@@ -163,6 +167,50 @@ function readLauncherVariant(): LauncherVariant {
     return DEFAULT_LAUNCHER;
   }
 }
+
+/* ─────────────────────── 사이드 패널 너비 · 미리보기 (2026-12-04) ───────────────────────
+ * 시안의 사이드패널은 너비 360 / 380 / 420 을 상단에서 바꿔 볼 수 있고,
+ * 대화 중 · 빈 상태 · 오류 상태도 같은 자리에서 전환할 수 있습니다.
+ *   · 너비: 기본 380. 미리보기에서 고른 값은 localStorage 에 남아 다음 방문에도 유지됩니다.
+ *   · 상태 전환: 실제 서비스 화면에는 두지 않습니다. 주소에 `?chat=preview` 를 붙였을 때만
+ *     패널 맨 위에 전환 바가 나옵니다(오류 상태를 강제로 만들 수는 없기 때문).
+ *   · 너비만 주소로 바로 지정할 수도 있습니다: `?chatWidth=360|380|420`. */
+const PANEL_WIDTHS = [360, 380, 420] as const;
+type PanelWidth = (typeof PANEL_WIDTHS)[number];
+const DEFAULT_PANEL_WIDTH: PanelWidth = 380;
+const PANEL_WIDTH_STORAGE_KEY = "xconda-chat-width";
+
+function resolvePanelWidth(raw: string | null): PanelWidth {
+  const n = Number(raw);
+  return (PANEL_WIDTHS as readonly number[]).includes(n) ? (n as PanelWidth) : DEFAULT_PANEL_WIDTH;
+}
+
+function readPanelWidth(): PanelWidth {
+  if (typeof window === "undefined") return DEFAULT_PANEL_WIDTH;
+  try {
+    const byQuery = new URLSearchParams(window.location.search).get("chatWidth");
+    if (byQuery) return resolvePanelWidth(byQuery);
+    return resolvePanelWidth(window.localStorage.getItem(PANEL_WIDTH_STORAGE_KEY));
+  } catch {
+    return DEFAULT_PANEL_WIDTH;
+  }
+}
+
+function readChatPreview(): boolean {
+  if (typeof window === "undefined") return false;
+  try {
+    return new URLSearchParams(window.location.search).get("chat") === "preview";
+  } catch {
+    return false;
+  }
+}
+
+type PreviewState = "chat" | "empty" | "error";
+const PREVIEW_STATES: { id: PreviewState; label: string }[] = [
+  { id: "chat", label: "대화 중" },
+  { id: "empty", label: "빈 상태" },
+  { id: "error", label: "오류 상태" },
+];
 
 const STARTER_PROMPTS = [
   { key: "chat.ex1" as const, group: "make" as const, Icon: Clapperboard },
@@ -414,7 +462,7 @@ function buildFollowUpsFor(question: string, docs: Doc[], lang: "ko" | "en"): st
 
 /* ───────────────────────── 런처 버튼 (5가지 변형) ─────────────────────────
  * 공통으로 지키는 것 — 기존 UI 테스트·접근성과 어긋나지 않게:
- *   · label("Xconda AI에 물어보기") + hint("도구 추천 · 제작 순서 · Q&A") 를 항상 DOM 에 둡니다
+ *   · label("질문하기") + hint("도구 추천 · 제작 순서 · Q&A") 를 항상 DOM 에 둡니다
  *     (2번 아이콘 전용도 sr-only 로 텍스트를 남겨 스크린리더·테스트가 읽습니다)
  *   · 16px 모서리 여백은 .chat-launcher (index.css) 가 담당 — 변형과 무관하게 유지
  *   · z-[60], data-testid="chat-open", aria-expanded/controls 그대로
@@ -492,7 +540,8 @@ function ChatLauncher({
             className={`mt-0.5 text-[11px] font-medium leading-tight ${
               // 11px 작은 글씨는 AA 4.5:1 이 필요합니다. white/75 는 3.20:1 이라 미달 →
               // 흰색 100%(5.85:1)로 올렸습니다. 로고 노랑·흰 바탕은 70% 검정도 5.16:1 이상으로 충분합니다.
-              variant === 5 ? "text-white" : variant === 1 || variant === 4 ? "text-[#1c1c1a]/70" : "text-neutral-600"
+              // 4번(기본값)은 '질문하기' 한 줄 버튼이라 설명 줄은 화면에서 숨기고 스크린리더에만 남깁니다.
+              variant === 4 ? "sr-only" : variant === 5 ? "text-white" : variant === 1 ? "text-[#1c1c1a]/70" : "text-neutral-600"
             }`}
           >
             {hint}
@@ -509,6 +558,10 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
   const supportEmail = supportEmailFor(target);
   const { faqs, notices, guides, openEntry, openTool, active } = useContent();
   const [open, setOpen] = useState(false);
+  // 사이드 패널 너비(360/380/420)와 시안 검토용 미리보기(?chat=preview) — 둘 다 첫 렌더에서 한 번만 읽습니다.
+  const [panelWidth, setPanelWidth] = useState<PanelWidth>(readPanelWidth);
+  const [preview] = useState(readChatPreview);
+  const [previewState, setPreviewState] = useState<PreviewState>("chat");
   // 런처 스타일 변형 — 저장된 값(localStorage / ?launcher=)을 한 번만 읽습니다.
   const [launcherVariant] = useState<LauncherVariant>(readLauncherVariant);
   const [msgs, setMsgs] = useState<Msg[]>([]);
@@ -552,6 +605,19 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
   }, []);
+
+  // 데스크톱에서 패널이 열려 있으면 본문을 그만큼 밀어냅니다(도킹 — 허브 글 옆에 패널이 놓입니다).
+  // 닫힘·모바일 전체 화면에서는 0. 화면 배치는 index.css 의 --chat-dock 이, 글 상세 모달은 chatDock 저장소가 읽습니다.
+  useEffect(() => {
+    const root = document.documentElement;
+    const dock = open && !mobileSheet ? panelWidth : 0;
+    root.style.setProperty("--chat-dock", `${dock}px`);
+    chatDock.set(dock);
+    return () => {
+      root.style.removeProperty("--chat-dock");
+      chatDock.set(0);
+    };
+  }, [open, mobileSheet, panelWidth]);
 
   // 모바일(< 640px) 전체 화면 열림 시 배경 스크롤 잠금 · 데스크톱에서는 배경 스크롤 유지
   useEffect(() => {
@@ -749,11 +815,15 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
     el.scrollTop = node ? node.offsetTop - el.offsetTop - 12 : el.scrollHeight;
   }, [msgs.length]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  // Esc 로 닫기 (글 상세 모달이 위에 열려 있지 않을 때만)
+  // Esc 로 닫기 — 글 상세 모달이 위에 덮여 있을 때는 모달이 먼저 닫힙니다.
+  // 도킹 중에는 글 상세가 패널 옆에 나란히 있으므로, 포커스가 패널 안에 있을 때만 챗봇을 닫습니다.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape" && !active) {
+      // 다른 창이 이 Esc 를 이미 처리했다면(기본 동작을 막았다면) 챗봇까지 닫지 않습니다.
+      if (e.key !== "Escape" || e.defaultPrevented) return;
+      const fromPanel = e.target instanceof Node && Boolean(panelRef.current?.contains(e.target));
+      if (!active || (fromPanel && chatDock.get() > 0)) {
         e.preventDefault();
         closePanel();
       }
@@ -774,20 +844,6 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
     }
     return turns.slice(-6);
   }, [msgs]);
-
-  /** 예시·후속 질문 클릭 → 입력칸에만 채우고 자동 전송하지 않습니다 (§02 · QA 02). */
-  const fillInputOnly = useCallback((text: string, source: ChatInputSource = "example_chip") => {
-    setQ(text);
-    draftSourceRef.current = source;
-    if (!isMobileViewport() && !isCoarsePointer()) {
-      window.requestAnimationFrame(() => {
-        const el = inputRef.current;
-        if (!el) return;
-        el.focus({ preventScroll: true });
-        el.setSelectionRange(text.length, text.length);
-      });
-    }
-  }, []);
 
   /** 공식 출처 클릭 시 이용 지표(원문 제외)를 기록하고 허브 상세 창을 엽니다. */
   const openSource = useCallback(
@@ -981,6 +1037,95 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
     [collectHistory, index, lang, push, runAiForTurn, showGuideStep, t, target],
   );
 
+  /**
+   * 질문 칩(시작 질문 · 후속 질문) 클릭 → 입력칸에 채우지 않고 바로 질문으로 보냅니다.
+   * 시안의 흐름("질문 칩을 누르면 출처 붙은 답이 뜬다")과 같습니다. 예시는 고쳐 쓸 수 있게
+   * 입력칸에만 채우던 이전 동작은 홈 히어로의 '예시로 시작' 버튼(openPanel 의 prefill)에 남아 있습니다.
+   */
+  const sendFromChip = useCallback(
+    (text: string, source: ChatInputSource = "example_chip") => {
+      if (busyRef.current || !text.trim()) return;
+      draftSourceRef.current = "typed";
+      setQ("");
+      ask(text, source);
+      // 데스크톱에서는 다음 질문을 바로 입력할 수 있게 입력칸으로 포커스를 돌려 줍니다(모바일은 키보드 자동 노출 방지).
+      if (!isMobileViewport() && !isCoarsePointer()) {
+        window.requestAnimationFrame(() => inputRef.current?.focus({ preventScroll: true }));
+      }
+    },
+    [ask],
+  );
+
+  /** 미리보기(?chat=preview) — 너비를 바꾸고, 고른 값은 다음 방문에도 유지되게 저장합니다. */
+  const changePanelWidth = useCallback((width: PanelWidth) => {
+    setPanelWidth(width);
+    try {
+      window.localStorage.setItem(PANEL_WIDTH_STORAGE_KEY, String(width));
+    } catch {
+      /* 저장하지 못해도 이번 화면에는 바로 적용됩니다 */
+    }
+  }, []);
+
+  /** 미리보기(?chat=preview) — 대화 중 / 빈 상태 / 오류 상태를 시안 검토용으로 바로 채웁니다. */
+  const applyPreviewState = useCallback(
+    (state: PreviewState) => {
+      setPreviewState(state);
+      setQ("");
+      busyRef.current = false;
+      setIsGenerating(false);
+      setStatusAnnouncement("");
+      if (state === "empty") {
+        setMsgs([{ id: nextId.current++, who: "bot", text: t("chat.hello") }]);
+        return;
+      }
+      const question = t("chat.ex1");
+      // index.docs 는 ChatDoc[] 과 Doc[] 의 교차 타입이라 filter 콜백이 ChatDoc 로 풀립니다. 먼저 Doc[] 로 받습니다.
+      const docs: Doc[] = index.docs;
+      const toolDocs = docs.filter(
+        (d) => d.kind === "tool" && (d.toolSlug === "blocking-board" || d.toolSlug === "flexboard"),
+      );
+      const sources: SourceLink[] = toolDocs.slice(0, 2).map((d) => ({
+        id: d.id,
+        kind: "tool",
+        slug: d.toolSlug ?? d.slug,
+        title: d.title,
+        url: d.docUrl,
+        translated: d.translated,
+        toolSlug: d.toolSlug,
+        entry: d.entry,
+      }));
+      const aiText =
+        target === "en"
+          ? "Block the movement in Blocking Board first, then split the shots in FlexBoard.\n1. Place both actors and the camera path in Blocking Board\n2. Create the image for each shot in FlexBoard"
+          : "Blocking Board에서 동선을 먼저 잡은 뒤 FlexBoard로 컷을 나누세요.\n1. Blocking Board에서 두 배우 위치와 카메라 경로 배치하기\n2. FlexBoard에서 컷별 이미지 만들기";
+      setMsgs([
+        { id: nextId.current++, who: "user", text: question },
+        {
+          id: nextId.current++,
+          who: "turn",
+          status: state === "chat" ? "success" : "error",
+          question,
+          aiText: state === "chat" ? aiText : undefined,
+          sources,
+          faqDoc: toolDocs[0],
+          followUps: [t("chat.ex2"), t("chat.ex3")],
+          showGuides: false,
+          aiDocs: [],
+          historySnapshot: [],
+        },
+      ]);
+    },
+    [index, t, target],
+  );
+
+  // 미리보기에서는 패널을 처음 열 때 '대화 중' 상태를 바로 채웁니다. 그 뒤에는 상태 버튼으로만 바꿉니다.
+  const previewSeededRef = useRef(false);
+  useEffect(() => {
+    if (!preview || !open || previewSeededRef.current || index.docs.length === 0) return;
+    previewSeededRef.current = true;
+    applyPreviewState("chat");
+  }, [preview, open, index, applyPreviewState]);
+
   /** 실패한 턴을 중복 질문 없이 그 자리에서 다시 시도합니다 (§04 · QA 06). */
   const retryTurn = useCallback(
     (turnId: number) => {
@@ -1023,7 +1168,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
     submitQuestion();
   };
 
-  // 시안 챗봇(`.cqs`) 스타일 후속 질문 칩: 클릭 시 입력칸만 채웁니다 (자동 전송 안 함).
+  // 시안 챗봇(`.cqs`) 스타일 질문 칩: 누르면 바로 질문으로 보내고 출처 붙은 답을 받습니다.
   //   시안 원문: border #3a3a42 · radius 999 · padding 3px 10px · font 12px.
   const FillChips = ({ items, source }: { items: string[]; source: ChatInputSource }) => (
     <div className="flex flex-wrap gap-1.5">
@@ -1031,7 +1176,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
         <button
           key={s}
           type="button"
-          onClick={() => fillInputOnly(s, source)}
+          onClick={() => sendFromChip(s, source)}
           className="rounded-full border border-[#3a3a42] px-2.5 py-[3px] text-xs leading-snug text-[#EDEDEF] transition hover:border-[#FDCB1D] hover:text-white"
         >
           <span className="break-words">{s}</span>
@@ -1177,10 +1322,52 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
           aria-label={t("chat.title")}
           data-testid="chat-panel"
           data-chat-lang={trMap && trMap.size ? target : "ko"}
-          /* 데스크톱은 오른쪽 가장자리 전체 높이 사이드바(오버레이) — 모서리·테두리는 왼쪽 선만, 그림자는 왼쪽으로.
-             모바일(< 640px)은 기존처럼 전체 화면입니다. 위치·높이는 .chat-panel (index.css) 이 담당합니다. */
-          className="chat-panel ai-panel-in fixed z-[70] flex flex-col overflow-hidden bg-[#17171b] text-[#F8F8FA] outline-none sm:w-[400px] sm:border-l sm:border-[#3a3a42] sm:shadow-[-24px_0_60px_rgba(0,0,0,0.5)]"
+          /* 데스크톱은 오른쪽 가장자리에 도킹되는 전체 높이 사이드패널 — 본문을 밀어내고 허브 글 옆에 놓입니다.
+             모바일(< 640px)은 전체 화면입니다. 위치·높이·너비는 .chat-panel (index.css) 이 담당합니다. */
+          className="chat-panel ai-panel-in fixed z-[70] flex flex-col overflow-hidden bg-[#17171b] text-[#F8F8FA] outline-none sm:border-l sm:border-[#3a3a42]"
         >
+          {/* 시안 검토용 미리보기(?chat=preview) — 너비 360/380/420 · 상태(대화 중/빈 상태/오류 상태) 전환 */}
+          {preview && (
+            <div
+              lang="ko"
+              translate="no"
+              className="notranslate flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1.5 border-b border-[#2E2E2E] bg-[#0C0C0C] px-3 py-2 text-[11px] text-[#B8B8BC]"
+            >
+              <div role="group" aria-label="패널 너비" className="flex items-center gap-1">
+                <span className="mr-0.5 font-semibold text-[#8E8E93]">너비</span>
+                {PANEL_WIDTHS.map((w) => (
+                  <button
+                    key={w}
+                    type="button"
+                    aria-pressed={panelWidth === w}
+                    onClick={() => changePanelWidth(w)}
+                    className={`rounded-full px-2 py-0.5 font-semibold transition ${
+                      panelWidth === w ? "bg-[#FDCB1D] text-[#0C0C0C]" : "bg-[#222228] text-[#EDEDEF] hover:bg-[#2E2E2E]"
+                    }`}
+                  >
+                    {w}
+                  </button>
+                ))}
+              </div>
+              <div role="group" aria-label="패널 상태" className="flex items-center gap-1">
+                <span className="mr-0.5 font-semibold text-[#8E8E93]">상태</span>
+                {PREVIEW_STATES.map((s) => (
+                  <button
+                    key={s.id}
+                    type="button"
+                    aria-pressed={previewState === s.id}
+                    onClick={() => applyPreviewState(s.id)}
+                    className={`rounded-full px-2 py-0.5 font-semibold transition ${
+                      previewState === s.id ? "bg-[#FDCB1D] text-[#0C0C0C]" : "bg-[#222228] text-[#EDEDEF] hover:bg-[#2E2E2E]"
+                    }`}
+                  >
+                    {s.label}
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* 스크린 리더 상태 안내 (생성 중 · 완료 · 오류) */}
           <div role="status" aria-live="polite" aria-atomic="true" className="sr-only" data-testid="chat-live-status">
             {statusAnnouncement}
@@ -1569,7 +1756,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                       <button
                         key={key}
                         type="button"
-                        onClick={() => fillInputOnly(text, "example_chip")}
+                        onClick={() => sendFromChip(text, "example_chip")}
                         className="group flex flex-col justify-between gap-2.5 rounded-[8px] border border-[#3a3a42] bg-[#222228] p-3 text-left transition hover:border-[#FDCB1D]"
                       >
                         <span className="flex w-full items-center justify-between" aria-hidden>

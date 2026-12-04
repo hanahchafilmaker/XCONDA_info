@@ -56,7 +56,7 @@ export default function Hero({
                   >
                     <XcondaAiAvatar size="xs" />
                     <span className="text-[13.5px] font-semibold tracking-[-0.015em] text-neutral-950 transition-colors group-hover:text-neutral-700">
-                      {t("chat.open")}
+                      {t("hero.aiOpen")}
                     </span>
                   </button>
                   <span className="hidden text-[11px] font-medium text-neutral-600 sm:inline">

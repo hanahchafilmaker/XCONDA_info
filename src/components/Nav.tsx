@@ -88,7 +88,7 @@ export default function Nav({ onSearch }: { onSearch: () => void }) {
     <>
       <header data-hub-header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 border-b transition-shadow duration-300",
+          "chat-dock-offset fixed inset-x-0 top-0 z-50 border-b transition-shadow duration-300",
           scrolled || open ? "border-neutral-200 bg-white/95 shadow-sm backdrop-blur-xl" : "border-neutral-200/80 bg-white/95 backdrop-blur-md",
         )}
       >
@@ -154,7 +154,7 @@ export default function Nav({ onSearch }: { onSearch: () => void }) {
         inert={!open}
         aria-hidden={!open}
         className={cn(
-          "fixed inset-x-0 top-16 z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-neutral-200 bg-white shadow-lg transition-all duration-200 xl:hidden",
+          "chat-dock-offset fixed inset-x-0 top-16 z-40 max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-neutral-200 bg-white shadow-lg transition-all duration-200 xl:hidden",
           open ? "pointer-events-auto translate-y-0 opacity-100" : "pointer-events-none -translate-y-2 opacity-0",
         )}
       >

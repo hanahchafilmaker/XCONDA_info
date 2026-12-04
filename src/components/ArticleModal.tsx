@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, CalendarDays, Link2, X, Pin } from "lucide-react";
 import { useContent } from "../content/ContentContext";
+import { useChatDockWidth } from "../content/chatDock";
 import { categoryLabel, changeLabel, useLang } from "../i18n";
 import type { Block } from "../content/types";
 import { cleanFaqBlocks } from "../content/body";
@@ -78,6 +79,12 @@ export default function ArticleModal() {
   const modalVideoUrl = activeToolSlug ? getToolVideo(activeToolSlug, target) : undefined;
   const focusKey = activeToolSlug ?? active?.id;
   const labels = htmlGuideLabels[target];
+  // 챗봇이 오른쪽에 도킹해 있으면 글 상세는 패널을 덮지 않고 "허브 글 옆"에 뜹니다.
+  // 그때는 모달이 화면 전체를 덮지 않으므로 aria-modal 을 빼고, 포커스 가둠 범위는 [챗봇 패널, 글 상세]로 넓힙니다.
+  // Esc 는 패널 안에서 누른 것만 챗봇에 넘깁니다.
+  const chatDocked = useChatDockWidth() > 0;
+  const chatDockedRef = useRef(false);
+  chatDockedRef.current = chatDocked;
 
   useEffect(() => {
     if (!active) return;
@@ -100,11 +107,26 @@ export default function ArticleModal() {
     closeRef.current?.focus();
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
+        // 챗봇이 이 Esc 를 이미 처리했다면(패널이 닫혔다면) 글 상세까지 닫지 않습니다.
+        if (event.defaultPrevented) return;
+        // 도킹 중에는 패널 안에서 누른 Esc 가 글 상세까지 닫지 않게 합니다(챗봇이 닫습니다).
+        // 패널이 먼저 닫혀 DOM 에서 사라질 수 있으므로, 대상 판별은 dispatch 시점의 경로로 합니다.
+        const fromChat = event
+          .composedPath()
+          .some((node) => node instanceof Element && node.matches('[data-testid="chat-panel"]'));
+        if (chatDockedRef.current && fromChat) return;
         closeEntry();
         return;
       }
       if (event.key !== "Tab" || !dialogRef.current) return;
-      const controls = visibleFocusables(dialogRef.current);
+      // 도킹 중에는 패널과 글 상세 사이를 오갈 수 있어야 하고, 배경 본문(뒤에 가려진 허브)으로는 나가면 안 됩니다.
+      // DOM 순서는 챗봇 패널 → 글 상세이므로 그 순서대로 한 줄로 이어 가둡니다.
+      const panel = chatDockedRef.current
+        ? document.querySelector<HTMLElement>('[data-testid="chat-panel"]')
+        : null;
+      const controls = panel
+        ? [...visibleFocusables(panel), ...visibleFocusables(dialogRef.current)]
+        : visibleFocusables(dialogRef.current);
       if (!controls.length) return;
       const first = controls[0];
       const last = controls[controls.length - 1];
@@ -150,7 +172,7 @@ export default function ArticleModal() {
   };
 
   return (
-    <div role="dialog" aria-modal="true" aria-labelledby={modalGuideUrl ? "manual-modal-title" : "article-title"} className="fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:p-6">
+    <div role="dialog" aria-modal={chatDocked ? undefined : "true"} aria-labelledby={modalGuideUrl ? "manual-modal-title" : "article-title"} className="chat-dock-offset fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:p-6">
       <button type="button" aria-label={t("common.close")} tabIndex={-1} onClick={closeEntry} className="absolute inset-0 cursor-default bg-neutral-950/35 backdrop-blur-sm" />
       <div
         ref={dialogRef}
