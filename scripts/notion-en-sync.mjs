@@ -22,6 +22,8 @@
  *
  * 안전 원칙
  *   · `승인` 이 없는 페이지는 **읽지도 쓰지도 않습니다**(기본값 false).
+ *     단, `--links-only --slug/--page` 는 이미 공개된 글의 주소 보정이므로
+ *     운영자가 콕 집은 그 페이지의 `Hub URL` 만 씁니다(본문·승인 체크는 그대로).
  *   · 게이트를 통과하지 못한 글은 en.json 에 쓰지 않고 경고만 남깁니다.
  *   · `review`(검수 표시)는 **사람이 쓴 값이 있으면 절대 덮어쓰지 않습니다.**
  *     새 글은 "초안(자동 변환) — MHW 승인분; 사람 검수 필요" 로 시작합니다.
@@ -470,7 +472,10 @@ async function main(argv) {
 
   const { all, approved } = await queryApproved(dsId, P.approve);
   log(`영어 글 DB: 전체 ${all.length}건 · 승인(${P.approve}) ${approved.length}건`);
-  const targets = approved.filter(
+  // 이미 공개된 글의 링크만 보정할 때는 `--slug`/`--page` 로 콕 집어 승인 여부와 무관하게
+  // 그 페이지 하나만 대상으로 합니다(발행 본문은 건드리지 않습니다).
+  const linkScope = linksOnly && (onlyPage || onlySlug) ? all : approved;
+  const targets = linkScope.filter(
     (p) => (!onlyPage || p.id === onlyPage) && (!onlySlug || slugOf(p, P) === onlySlug),
   );
   // 본문을 다시 쓰지 않고 노션 `Hub URL` 만 채웁니다.
