@@ -49,6 +49,8 @@ on:
         default: false
   repository_dispatch:
     types: [notion-en-sync]
+    # 외부 스케줄러에서 본문 없이 Hub URL 만 채우려면
+    #   client_payload: { "links_only": true } 를 함께 보냅니다.
 
 concurrency:
   group: notion-en-sync
@@ -90,9 +92,9 @@ jobs:
           NOTION_EN_SUMMARY_PROP: ${{ vars.NOTION_EN_SUMMARY_PROP }}
           NOTION_EN_HUB_URL_PROP: ${{ vars.NOTION_EN_HUB_URL_PROP }}
           SITE_URL: ${{ vars.SITE_URL }}
-          INPUT_SLUG: ${{ inputs.slug }}
-          DRY_RUN: ${{ inputs.dry_run }}
-          LINKS_ONLY: ${{ inputs.links_only }}
+          INPUT_SLUG: ${{ inputs.slug || github.event.client_payload.slug }}
+          DRY_RUN: ${{ inputs.dry_run || github.event.client_payload.dry_run }}
+          LINKS_ONLY: ${{ inputs.links_only || github.event.client_payload.links_only }}
         run: |
           set -o pipefail
           args=""
