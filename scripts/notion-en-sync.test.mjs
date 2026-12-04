@@ -211,3 +211,50 @@ test("DB ID 가 아니라 data source ID 를 줘도(404) 그대로 진행한다"
     globalThis.fetch = realFetch;
   }
 });
+
+/* ------------- 자식 블록·서식 손실 회귀 (2026-12-04 사고) ------------- */
+
+test("quote·callout 의 자식 문단을 잃지 않는다 (박스에 제목만 남던 사고)", async () => {
+  const { readBody } = await import("../scripts/notion-en-sync.mjs");
+  const tree = {
+    pages: [],
+    children: {
+      p1: [
+        // 노션에서 인용/콜아웃은 제목 한 줄을 rich_text 에, 설명은 children 에 담습니다.
+        { ...block("quote", { rich_text: RICH("📌 How to read this guide"), has_children: true }), id: "q1" },
+        { ...block("callout", { icon: { emoji: "💡" }, rich_text: RICH("Why does this matter?"), has_children: true }), id: "c1" },
+      ],
+      q1: [block("paragraph", { rich_text: RICH("You'll see boxes like this throughout.") })],
+      c1: [
+        block("paragraph", { rich_text: RICH("Once you know the reason, you remember it.") }),
+        block("bulleted_list_item", { rich_text: RICH("Shot size") }),
+      ],
+    },
+  };
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = fakeNotion(tree, []);
+  try {
+    const body = await readBody("p1", { slug: "boxtest", dryRun: true, log: () => {} });
+    assert.deepEqual(body.blocks.map((b) => b.type), ["quote", "callout"]);
+    assert.match(body.blocks[0].text, /How to read this guide/);
+    assert.match(body.blocks[0].text, /You'll see boxes like this throughout\./, "자식 문단이 사라졌습니다");
+    assert.match(body.blocks[1].text, /Once you know the reason/, "콜아웃 본문이 사라졌습니다");
+    assert.match(body.blocks[1].text, /- Shot size/, "콜아웃 안 목록이 사라졌습니다");
+    assert.equal(body.blocks[1].icon, "💡");
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("rich_text 여러 조각은 붙이지 않고 원문 굵게를 **표기**로 살린다", async () => {
+  const { richToMarkdown } = await import("../scripts/notion-en-sync.mjs");
+  // `1. Write the story` + ` Write down…` 이 `Write the storyWrite down` 이 되면 안 됩니다.
+  assert.equal(
+    richToMarkdown([
+      { plain_text: "Write the story", annotations: { bold: true } },
+      { plain_text: " Write down what the story is", annotations: {} },
+    ]),
+    "**Write the story** Write down what the story is",
+  );
+  assert.equal(richToMarkdown([{ plain_text: "  ", annotations: { bold: true } }]), "  ");
+});
