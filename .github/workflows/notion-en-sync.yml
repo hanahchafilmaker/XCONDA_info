@@ -43,6 +43,10 @@ on:
         description: "파일을 쓰지 않고 무엇이 바뀔지만 확인"
         type: boolean
         default: false
+      links_only:
+        description: "본문 반영 없이 승인된 글의 Hub URL 만 채우기"
+        type: boolean
+        default: false
   repository_dispatch:
     types: [notion-en-sync]
 
@@ -88,11 +92,13 @@ jobs:
           SITE_URL: ${{ vars.SITE_URL }}
           INPUT_SLUG: ${{ inputs.slug }}
           DRY_RUN: ${{ inputs.dry_run }}
+          LINKS_ONLY: ${{ inputs.links_only }}
         run: |
           set -o pipefail
           args=""
           [ -n "${INPUT_SLUG}" ] && args="--slug ${INPUT_SLUG}"
           [ "${DRY_RUN}" = "true" ] && args="${args} --dry-run" || args="${args} --write"
+          [ "${LINKS_ONLY}" = "true" ] && args="${args} --links-only"
           node scripts/notion-en-sync.mjs ${args} 2>&1 | tee /tmp/en-sync.log
 
       - name: 실행 요약에 결과 남기기

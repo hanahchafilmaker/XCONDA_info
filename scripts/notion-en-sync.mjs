@@ -5,6 +5,7 @@
  *   node scripts/notion-en-sync.mjs --dry-run                 # 읽기만, 무엇이 바뀔지 표시
  *   node scripts/notion-en-sync.mjs --write --page <page_id>  # 승인 1건만 반영
  *   node scripts/notion-en-sync.mjs --write --slug <slug>     # 승인 1건(슬러그로)
+ *   node scripts/notion-en-sync.mjs --write --links-only      # 본문은 그대로, Hub URL 만 채우기
  *   node scripts/notion-en-sync.mjs --write                   # 승인된 글 전부(워크플로 기본)
  *
  * 하는 일
@@ -42,7 +43,7 @@ import fs from "node:fs";
 import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
-import { gateArticle, koSections, liveEnSlugs, koSlugs } from "./mhw-approval-gate.mjs";
+import { EN_PUBLIC_BASE, gateArticle, koSections, liveEnSlugs, koSlugs } from "./mhw-approval-gate.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.join(here, "..");
@@ -133,6 +134,16 @@ async function writeHubUrl(pageId, url, propName = "Hub URL") {
     body: JSON.stringify({ properties: { [name]: { url: value } } }),
   });
   return true;
+}
+
+/**
+ * slug 의 실제 공개 주소. 섹션은 이미 영어 페이지가 있는 곳 → 한국어 원문 → post 순입니다.
+ * `mhw-approval-gate.mjs` 의 판정과 같은 규칙입니다.
+ */
+function publicUrlForSlug(slug, { koSec = new Map(), live = new Map() } = {}) {
+  const liveSections = live.get(slug);
+  const section = (liveSections && [...liveSections][0]) || koSec.get(slug) || "post";
+  return `${EN_PUBLIC_BASE}${section}/${slug}/`;
 }
 
 /** 승인(true)된 페이지만. 정렬·필터는 속성 이름이 틀리면 400 이 나므로 서버 필터를 쓰지 않습니다. */
@@ -371,6 +382,7 @@ function arg(argv, name, fallback = "") {
 
 async function main(argv) {
   const dryRun = !argv.includes("--write");
+  const linksOnly = argv.includes("--links-only");
   const onlyPage = arg(argv, "--page");
   const onlySlug = arg(argv, "--slug");
   const log = (...a) => console.log(...a);
@@ -399,6 +411,48 @@ async function main(argv) {
   );
   if (!targets.length) {
     log("반영할 승인 글이 없습니다. (글 편집 화면에서 `승인` 체크박스를 켜면 잡힙니다)");
+    return;
+  }
+
+  // 본문을 다시 쓰지 않고 노션 `Hub URL` 만 채웁니다.
+  // (이미 공개된 글의 링크만 보정할 때, 본문 동기화와 분리해서 씁니다)
+  if (linksOnly) {
+    const ko = koSlugs(ROOT);
+    const koSec = koSections(ROOT);
+    const live = liveEnSlugs(ROOT);
+    const normalizeUrl = (u) => String(u ?? "").trim().replace(/\/+$/, "");
+    let linked = 0;
+    let failed = 0;
+    for (const page of targets) {
+      const slug = slugOf(page, P);
+      if (!slug) {
+        log("  ⚠️ 슬러그가 없어 건너뜁니다");
+        continue;
+      }
+      if (!ko.has(slug) && !live.has(slug)) {
+        log(`  ⚠️ ${slug}: 한국어 원문·영어 페이지가 없어 건너뜁니다`);
+        continue;
+      }
+      const url = publicUrlForSlug(slug, { koSec, live });
+      const current = urlProp(page, P.hubUrl);
+      if (current && normalizeUrl(current) === normalizeUrl(url)) {
+        log(`  · ${slug}: 이미 같습니다`);
+        continue;
+      }
+      if (dryRun) {
+        log(`  · ${slug}: ${url} (dry-run)`);
+        continue;
+      }
+      try {
+        await writeHubUrl(page.id, url, P.hubUrl);
+        linked += 1;
+        log(`  🔗 ${slug}: ${url}`);
+      } catch (error) {
+        failed += 1;
+        log(`  ⚠️ ${slug}: ${error.message}`);
+      }
+    }
+    log(`\nHub URL만 갱신: ${linked}건${failed ? ` · 실패 ${failed}건` : ""}`);
     return;
   }
 
@@ -580,4 +634,4 @@ if (process.argv[1] && path.resolve(process.argv[1]) === path.resolve(fileURLToP
   });
 }
 
-export { readBody, bodyToGateText, queryApproved, saveImage, writeHubUrl };
+export { readBody, bodyToGateText, publicUrlForSlug, queryApproved, saveImage, writeHubUrl };
