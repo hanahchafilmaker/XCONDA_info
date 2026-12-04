@@ -1,6 +1,6 @@
 # 노션 영어 DB → 허브 (반영) — 2026-12-04
 
-영어 글 DB 전체 **54건** · 승인 **30건** · 반영 **28건** · 보류 **2건**
+영어 글 DB 전체 **54건** · 승인 **30건** · 반영 **30건** · 보류 **0건**
 
 | 글 | 블록 | 이미지 | 주소 | 노션 Hub URL |
 |---|---:|---:|---|---|
@@ -14,12 +14,14 @@
 | lemo-opuscar-code-only-film | 11 | 0 | https://www.xconda.ai/hub/post/lemo-opuscar-code-only-film/ | 이미 같음 |
 | deepmind-genie-4-world-model | 12 | 0 | https://www.xconda.ai/hub/post/deepmind-genie-4-world-model/ | 이미 같음 |
 | gpt-6-1-terra-astra-sol | 10 | 0 | https://www.xconda.ai/hub/post/gpt-6-1-terra-astra-sol/ | 이미 같음 |
+| google-deepmind-genie-4-video-sound | 11 | 0 | https://www.xconda.ai/hub/post/google-deepmind-genie-4-video-sound/ | 기록 |
 | corridorkey-2-0-greenscreen-ai | 11 | 0 | https://www.xconda.ai/hub/post/corridorkey-2-0-greenscreen-ai/ | 이미 같음 |
 | video-prompt-editor | 236 | 21 | https://www.xconda.ai/hub/post/video-prompt-editor/ | 이미 같음 |
 | blender-addon-single-photo-3d-model | 11 | 0 | https://www.xconda.ai/hub/post/blender-addon-single-photo-3d-model/ | 이미 같음 |
 | kling-40-xconda | 5 | 0 | https://www.xconda.ai/hub/notice/kling-40-xconda/ | 이미 같음 |
 | seedance-25-draft-14-days | 6 | 0 | https://www.xconda.ai/hub/notice/seedance-25-draft-14-days/ | 이미 같음 |
 | xconda-landing-renewal | 6 | 0 | https://www.xconda.ai/hub/notice/xconda-landing-renewal/ | 이미 같음 |
+| openai-images-2-6-release | 11 | 0 | https://www.xconda.ai/hub/post/openai-images-2-6-release/ | 기록 |
 | ai-web-drama-first-episode-guide | 57 | 2 | https://www.xconda.ai/hub/post/ai-web-drama-first-episode-guide/ | 이미 같음 |
 | xconda-skill-set | 32 | 0 | https://www.xconda.ai/hub/post/xconda-skill-set/ | 이미 같음 |
 | xconda-video-generator-input-guide | 48 | 1 | https://www.xconda.ai/hub/guide/xconda-video-generator-input-guide/ | 이미 같음 |
@@ -32,11 +34,6 @@
 | seedream-55-4k | 5 | 1 | https://www.xconda.ai/hub/notice/seedream-55-4k/ | 이미 같음 |
 | kocca-ai-webdrama-showcase | 16 | 2 | https://www.xconda.ai/hub/notice/kocca-ai-webdrama-showcase/ | 이미 같음 |
 | xconda-workspace-beta-open | 14 | 1 | https://www.xconda.ai/hub/notice/xconda-workspace-beta-open/ | 이미 같음 |
-
-## 보류
-
-- `google-deepmind-genie-4-video-sound` — 한국어 원문 글이 이 저장소에 없습니다(slug "google-deepmind-genie-4-video-sound") — 영어만 먼저 올리면 허브 구조(한국어 원문 + 번역)가 깨집니다
-- `openai-images-2-6-release` — 한국어 원문 글이 이 저장소에 없습니다(slug "openai-images-2-6-release") — 영어만 먼저 올리면 허브 구조(한국어 원문 + 번역)가 깨집니다
 
 ## 다음 단계
 

@@ -12353,6 +12353,128 @@
       "seoTitle": "XCONDA Workspace Beta Opens for Teams and Businesses",
       "seoDescription": "XCONDA Workspace beta for businesses and teams: per-project credit budgets, member and role management, and usage tracking in one place. Start with a free consultation.",
       "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "post/google-deepmind-genie-4-video-sound": {
+      "title": "Google DeepMind Unveils Genie 4, a World Model That Creates Video and Sound Together",
+      "summary": "Google DeepMind's Genie 4, released Oct 27, generates explorable worlds with video and sound together: music, ambient audio and character dialogue in real time.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Google DeepMind has unveiled its new world model, Genie 4. It's the latest version of the model that takes text or an image and draws, in real time, a world you can walk around in with your keyboard."
+        },
+        {
+          "type": "h2",
+          "text": "At a glance"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Genie 4, a new world model released October 27",
+            "The first new version in 1 year and 2 months since Genie 3",
+            "Generates video and sound together from the start, with music, ambient sound and character dialogue created alongside the world"
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Key points"
+        },
+        {
+          "type": "p",
+          "text": "A world model takes text or an image and draws, frame by frame in real time, a world you can explore with your keyboard. Following Genie 3, which drew attention last August for keeping the same world consistent for several minutes, the new version arrived 1 year and 2 months later."
+        },
+        {
+          "type": "p",
+          "text": "The biggest change in this version is that it was designed to handle video and sound together from the start. As a result, music, ambient sound and dialogue between characters are generated at the same time as the world."
+        },
+        {
+          "type": "p",
+          "text": "It was explained that Gemini Omni handles how the real world looks and moves, while other Gemini models handle reasoning so that scenes stay consistent from one moment to the next."
+        },
+        {
+          "type": "h2",
+          "text": "How to use this"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Build a keyboard-controllable virtual world from a single text prompt or image to experience how world models work.",
+            "Look at how sound and dialogue are generated together to gauge the potential for content that integrates video and audio.",
+            "Keep notes on what's changed since Genie 3 (integrated video and sound, division of roles with Gemini models) to follow future updates."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Source"
+        },
+        {
+          "type": "p",
+          "text": "No source link was provided."
+        }
+      ],
+      "seoTitle": "Google DeepMind Genie 4 Generates Video and Sound",
+      "seoDescription": "Google DeepMind's Genie 4, released Oct 27, generates explorable worlds with video and sound together: music, ambient audio and character dialogue in real time.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "post/openai-images-2-6-release": {
+      "title": "OpenAI Releases Images 2.6 Image Model with 50% Faster Generation",
+      "summary": "OpenAI's Images 2.6 generates 50% faster, adds looping GIFs and steadier edits. Weekly image output has reached 4 billion across ChatGPT, Codex and the API.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "A summary of the key points of OpenAI's new image generation model, Images 2.6, and how usage has changed."
+        },
+        {
+          "type": "h2",
+          "text": "At a glance"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "OpenAI released its image generation model Images 2.6 on November 4 (local time).",
+            "Generation is 50% faster than before, and a looping GIF feature has been added.",
+            "Weekly image generation has reached 4 billion images, up 1 billion in just two months since Images 2.5 was announced in September."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Key points"
+        },
+        {
+          "type": "p",
+          "text": "Images 2.6 is available as \"Images 2.6\" in ChatGPT and Codex, and as GPT-Image-2.6 Flare and Sunburst in the API."
+        },
+        {
+          "type": "p",
+          "text": "OpenAI says this model generates 50% faster than its predecessor. It also adds a new feature that turns images into looping GIFs. OpenAI added that it refined editing so that people, products and brand elements stay consistent even after multiple revisions."
+        },
+        {
+          "type": "p",
+          "text": "Usage figures were also shared. Images created across ChatGPT, Codex and the API total 4 billion per week, or about 5,800 per second. That's 1 billion more than the 3 billion per week reported when Images 2.5 was announced in September, just two months earlier."
+        },
+        {
+          "type": "h2",
+          "text": "How to use this"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "When revising product or brand images many times, take advantage of how it keeps people, products and brand elements consistent.",
+            "Use the looping GIF feature to create short animated image content.",
+            "Use the faster generation speed to quickly compare multiple drafts."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Source"
+        },
+        {
+          "type": "p",
+          "text": "No source link was provided."
+        }
+      ],
+      "seoTitle": "OpenAI Images 2.6: 50% Faster Image Generation",
+      "seoDescription": "OpenAI's Images 2.6 generates 50% faster, adds looping GIFs and steadier edits. Weekly image output has reached 4 billion across ChatGPT, Codex and the API.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     }
   },
   "review": "2026-10-25 AI 1차 번역(초안) — 원어민 검수 전"

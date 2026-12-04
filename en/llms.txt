@@ -2,7 +2,7 @@
 
 > Xconda is an AI video and image production platform developed by Cubeberry. English answers about pricing and refunds, privacy and payments, and FLEXBOARD, Turn and Blocking Board.
 
-Reference date: 2026-12-03 · Source: https://www.xconda.ai/hub/sitemap.xml
+Reference date: 2026-12-04 · Source: https://www.xconda.ai/hub/sitemap.xml
 The list below is the build as of the reference date. A post not listed here may still be in the sitemap, and values that change — numbers, prices, credits — follow each article and the pricing page. Treat anything you cannot confirm as "not available", not 0.
 
 ## Sections
@@ -46,9 +46,11 @@ The list below is the build as of the reference date. A post not listed here may
 - [DeepMind Unveils Genie 4: A World Model with Real-Time Control, Physics, Sound and Reasoning](https://www.xconda.ai/hub/post/deepmind-genie-4-world-model/): DeepMind's Genie 4 changes scenes in real time from text, generating physics, human motion and sound together. Plus how Gemini 3.8 Flash reasons over each sce…
 - [DeepSeek releases its official harness under MIT](https://www.xconda.ai/hub/post/deepseek-official-harness/): DeepSeek's official harness is out under the MIT licence. Everything is a plugin: models, tools, skills, sessions, sandboxes and UI can all be swapped.
 - [Black Forest Labs releases FLUX 3 Image](https://www.xconda.ai/hub/post/flux-3-image-release/): Black Forest Labs has released FLUX 3 Image, with precise editing that changes only the part you want, bounding-box placement and combination of up to 10 refe…
+- [Google DeepMind Unveils Genie 4, a World Model That Creates Video and Sound Together](https://www.xconda.ai/hub/post/google-deepmind-genie-4-video-sound/): Google DeepMind's Genie 4, released Oct 27, generates explorable worlds with video and sound together: music, ambient audio and character dialogue in real time.
 - [ChatGPT's New GPT-6.1 Terra: How It Differs from Astra and Sol](https://www.xconda.ai/hub/post/gpt-6-1-terra-astra-sol/): How ChatGPT's new GPT-6.1 Terra differs from Astra and Sol: Astra for hard research, Sol for expert multi-step work, Terra for repetitive screen and document…
 - [Kling AI Officially Launches Its New Video Model, Kling 4.0](https://www.xconda.ai/hub/post/kling-4-0-release/): Kling AI's Kling 4.0 improves realism, control and high-dynamic camera moves, and natively generates up to 30 seconds in one pass for long takes.
 - [Lemo-Opuscar: Open-Source Project That Makes Films with Code Alone, No Video AI](https://www.xconda.ai/hub/post/lemo-opuscar-code-only-film/): Lemo-Opuscar is an open-source project where Claude Opus 5.5 draws scenes in code and adds motion, music and narration, with no video AI. 59 styles and a demo.
+- [OpenAI Releases Images 2.6 Image Model with 50% Faster Generation](https://www.xconda.ai/hub/post/openai-images-2-6-release/): OpenAI's Images 2.6 generates 50% faster, adds looping GIFs and steadier edits. Weekly image output has reached 4 billion across ChatGPT, Codex and the API.
 - [A week after Opus 5.5, 8 of GitHub's top 10 are video and animation — a film made only with code, 'OPUSCAR 98'](https://www.xconda.ai/hub/post/opus-5-5-github-trending/): Within a week of Claude Opus 5.5's release, most of GitHub's trending repos shifted to video and animation, led by Lemo-Opuscar's 43 film styles in code and O…
 - ['The Pinterest of AI video': Skillry publishes the real prompt next to the result](https://www.xconda.ai/hub/post/skillry-ai-video-prompt-reference/): Skillry is a reference site that shows high-end 3D and motion-graphics results side by side with the actual prompts used and the remakes they produce.
 
