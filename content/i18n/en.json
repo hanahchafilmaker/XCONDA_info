@@ -7,7 +7,7 @@
     "summary 는 그 글의 답변 전문입니다(Q&A 는 Summary 가 곧 답변). 블로그·가이드는 본문 번역(bodies)이 아직 없어 영어 주소를 만들지 않습니다."
   ],
   "lang": "en",
-  "updated": "2026-11-29",
+  "updated": "2026-12-04",
   "site": {
     "title": "Xconda Hub — Q&A, Guides and Notices",
     "description": "Xconda is an AI video and image production platform developed by Cubeberry. English answers about pricing and refunds, privacy and payments, and FLEXBOARD, Turn and Blocking Board."
@@ -1050,235 +1050,241 @@
       ]
     },
     "post/ai-video-background-consistency": {
-      "title": "Why AI video backgrounds jump — and how to hold cuts consistent",
-      "summary": "Why the background changes from cut to cut in AI video, and how to solve cut consistency, drawing on the ByteDance workshop and the Cubeberry pipeline.",
+      "title": "Why Backgrounds Jump in AI Video: Fixing Cut Consistency (feat. ByteDance Workshop)",
+      "summary": "Why backgrounds change from cut to cut in AI video and how to fix cut consistency, based on Cubeberry's talk at a workshop held at ByteDance Korea.",
       "blocks": [
         {
           "type": "p",
-          "text": "Hello, this is Xconda."
+          "text": "Hello, this is XCONDA."
         },
         {
           "type": "p",
-          "text": "If you have made video with AI, you have met a fatal frustration at least once."
+          "text": "If you've made video with AI, you've probably run into this painful problem at least once."
         },
         {
           "type": "p",
-          "text": "The first cut comes out exactly how you wanted, and then **from the second cut the background shifts subtly, the character's jawline changes, and the room you had is suddenly a completely different room**."
+          "text": "The first cut comes out just the way you wanted, but from the second cut on, the background shifts subtly, the character's facial lines change, and the room from before turns into a completely different room."
         },
         {
           "type": "p",
-          "text": "In the end you hit regenerate six, seven times to get the scene you want."
+          "text": "In the end you keep hitting regenerate six or seven times to get the scene you want."
         },
         {
           "type": "quote",
-          "text": "**More regenerations means a higher production cost.**"
+          "text": "More regenerations mean higher production costs."
         },
         {
           "type": "p",
-          "text": "Every credit spent is money, so people do not experiment freely, and most end up never finishing even a single video."
+          "text": "Since spending credits means spending money, the cost makes it hard to experiment freely, and many people never finish even a single video."
         },
         {
           "type": "p",
-          "text": "On 31 July, Cubeberry CEO Jinseo Lee addressed exactly this 'cut consistency' problem at a **workshop of the Korea AI Drama Creators Association**. It was a diagnosis grounded in the field, from a PD with 28 years directing dramas at KBS."
+          "text": "On July 31, Cubeberry CEO Jin-seo Lee addressed exactly this \"cut consistency\" problem at a Korea AI Drama Creators Association workshop. As a former KBS drama director with 28 years of experience, he pinpointed the real concerns of people on the ground."
         },
         {
           "type": "quote",
-          "text": "\"The line a director least wants to hear on set was 'the cut jumps'. And the very same problem turns up on AI video sets.\""
+          "text": "\"On a film set, the thing a director least wants to hear is 'the cut jumps.' And the exact same problem is happening in AI video production.\""
         },
         {
           "type": "p",
-          "text": "This post shares the key points and the fixes presented at that workshop."
+          "text": "In this article, we share the key points and solutions presented at the workshop."
         },
         {
           "type": "h3",
-          "text": "Sponsoring the association workshop & Seedance 2.0 credits"
+          "text": "Sponsoring the association workshop & providing Seedance 2.0 credits"
         },
         {
           "type": "p",
-          "text": "On Friday 31 July 2026, the Korea AI Drama Creators Association workshop was held at the **ByteDance Korea office** in Gangnam, Seoul. Around 80 members attended."
+          "text": "On Friday, July 31, 2026, the Korea AI Drama Creators Association workshop was held at the ByteDance Korea office in Gangnam, Seoul. About 80 association members attended."
         },
         {
           "type": "p",
-          "text": "Cubeberry took part as an official sponsor and provided attendees with **Seedance 2.0 credits** through the Xconda platform, set up so people could try it hands-on on the spot."
+          "text": "Cubeberry took part as the event's official sponsor, providing attendees with Seedance 2.0 credits through the XCONDA platform so they could try it hands-on right there."
         },
         {
           "type": "p",
-          "text": "CEO Jinseo Lee, who serves as a director of the association, explained why they supported the event."
+          "text": "CEO Jin-seo Lee, who serves as a director of the association, explained the reason for the support:"
         },
         {
           "type": "quote",
-          "text": "\"When I meet creators they say the same thing: AI tools are everywhere, but they have never carried one piece through to the end. I deeply related to the line that credits are too precious to press a single button."
+          "text": "\"Whenever I meet creators, they say similar things: there are tons of AI tools, but they've never actually finished anything. I deeply related when they said they hesitate to press a single button because credits feel too precious."
         },
         {
           "type": "h3",
-          "text": "A finished piece that pushes past the limits of AI video"
+          "text": "Watch a finished piece that overcame AI video's limits"
         },
         {
           "type": "p",
-          "text": "👉 **Watch the <Cold Sight> spin-off trailer**"
+          "text": "👉 Watch the Cold Sight spin-off trailer"
         },
         {
           "type": "p",
-          "text": "It adapts a disaster-SF original IP into the zombie genre. **Every cut was AI-generated**, with not a single live-action shot."
+          "text": "It adapts a disaster sci-fi IP into the zombie genre. Every cut was AI-generated; not a single live-action shot was used."
         },
         {
           "type": "p",
-          "text": "We are sharing Cubeberry's production pipeline: what was hard while making this trailer and how we solved it. The finished piece alone gets a \"that looks good\", but what matters is the part before it."
+          "text": "We're sharing Cubeberry's production pipeline: what obstacles came up while making this trailer and how we solved them. Looking only at the finished piece, you'd just think \"that came out well,\" but what really matters is what happens before."
         },
         {
           "type": "h3",
           "text": "⚙️ Cubeberry's AI video production pipeline"
         },
         {
-          "type": "p",
-          "text": "Plaintext"
-        },
-        {
           "type": "code",
-          "text": "[Space / cut consistency]\nTURN (build the virtual set) ➔ FLEXBOARD (lock the key image per cut)\n\n[Model use and generation]\nSeedance 2.0 (feed the references) ➔ generate a 15-second clip ➔ repeat N times ➔ finish the feature trailer"
+          "text": "[Securing space/cut consistency]\nTURN (virtual set creation) ➔ FLEXBOARD (lock key images per cut)\n\n[Using and generating with AI models]\n Seedance 2.0 (feed in references) ➔ generate 15-second clips ➔ repeat N times ➔ finish the full trailer",
+          "language": ""
         },
         {
           "type": "ul",
           "items": [
-            "**Seedance 2.0:** ByteDance's high-performance AI model",
-            "**TURN & FLEXBOARD:** Cubeberry's in-house causality-based directing engine",
-            "This was written against Seedance 2.0 at the time of the workshop; Xconda now offers Seedance 2.5."
+            "Seedance 2.0: ByteDance's high-performance AI model",
+            "TURN & FLEXBOARD: Causality-based directing engines developed in-house by Cubeberry",
+            "The workshop used Seedance 2.0; XCONDA now offers Seedance 2.5."
           ]
         },
         {
-          "type": "h3",
-          "text": "Fix ① Lock the space first — `TURN`"
-        },
-        {
-          "type": "p",
-          "text": "👉 **See how <Cold Sight> was built with TURN**"
-        },
-        {
-          "type": "p",
-          "text": "Feed in a single photo and you get a **360° virtual set**. You place characters inside the set and move the camera angle freely, so the same space holds perfectly as the cuts change."
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-background-consistency/e70be1858db76c35da26d477.png",
+          "caption": "image-4252eb"
         },
         {
           "type": "h3",
+          "text": "Solution ① Lock the space first: TURN"
+        },
+        {
+          "type": "p",
+          "text": "👉 Watch how Cold Sight was built with TURN"
+        },
+        {
+          "type": "p",
+          "text": "Feed in just one photo and a 360° virtual set is created. You can place characters inside the set and move the camera angle freely, so the same space is kept perfectly even as the cut changes."
+        },
+        {
+          "type": "p",
           "text": "Why did AI backgrounds keep jumping?"
         },
         {
           "type": "p",
-          "text": "Think about a live-action set and the answer is obvious. The director builds the set first and then shoots inside it for days, moving the camera. **Because the space is fixed, the camera can go anywhere.**"
+          "text": "Think of a live-action set and the answer is clear. A director builds the set first, then shoots inside it for days, changing camera angles. Because the space is fixed, the camera can move freely."
         },
         {
           "type": "p",
-          "text": "Existing AI video, by contrast, **imagines and generates a new space for every cut**. However precisely you write the prompt, the room in cut two cannot be the room in cut one."
+          "text": "Existing AI video, on the other hand, re-imagines and generates the space for every cut. No matter how carefully you write the prompt, the room in cut 2 can't help but differ from the room in cut 1."
         },
         {
           "type": "p",
-          "text": "Polishing the prompt has a ceiling, because **the order itself is wrong**. `TURN` is an engine that corrects the generation order to match a real set: lock the space first. (Currently in commercial beta as v1.0.)"
+          "text": "Refining prompts alone has limits, because the order itself is wrong. TURN is an engine that corrects the generation order to match a live-action set: \"fix the space first.\" (Currently running as a v1.0 commercial beta)"
         },
         {
           "type": "h3",
-          "text": "Fix ② Decide the directing intent before generating — `FLEXBOARD`"
+          "text": "Solution ② Lock directing intent before generating: FLEXBOARD"
         },
         {
           "type": "p",
-          "text": "👉 **See how <Cold Sight> was directed with FLEXBOARD**"
+          "text": "👉 Watch how Cold Sight's direction was designed with FLEXBOARD"
         },
         {
           "type": "p",
-          "text": "Design the storyboard for up to 36 cuts on one screen. You direct while seeing the whole narrative, and fix only the cuts that need it, one by one. The confirmed key images are passed to Seedance 2.0 as references."
+          "text": "Design a storyboard of up to 36 cuts on one screen. Plan the direction while seeing the flow of the whole story, and correct only the cuts that need it. Locked key images are passed to Seedance 2.0 as references."
         },
         {
-          "type": "h3",
+          "type": "p",
           "text": "Fewer regenerations"
         },
         {
           "type": "ul",
           "items": [
-            "**Fewer regenerations:** down from 6–7 to 3–4",
-            "**Budget saved:** the **same budget now makes roughly twice the video**"
+            "Fewer regenerations: down from 6–7 times to 3–4",
+            "Budget savings: about twice as much video for the same budget"
           ]
         },
         {
           "type": "quote",
-          "text": "\"The original purpose of a director's storyboard is to put the same picture in every crew member's head before the shoot. In AI video you have to convey the director's intent to the AI the same way.\""
+          "text": "\"The original purpose of a director drawing a storyboard is so the whole crew shares the same picture in their heads before shooting. In AI video production, we need to convey the director's intent to the AI in exactly the same way.\""
         },
         {
           "type": "h3",
-          "text": "Where the AI video market stands, and where Cubeberry sits"
+          "text": "Where the AI video market stands, and where Cubeberry fits"
         },
         {
           "type": "p",
-          "text": "Cubeberry divides the AI video market into **three stages**."
+          "text": "Cubeberry divides the current AI video market into three stages."
         },
         {
           "type": "ul",
           "items": [
-            "**Stage 1 | the short-clip era:** competing on the quality of a single cut (done)",
-            "**Stage 2 | the web-drama era:** securing consistency across cuts (under way)",
-            "**Stage 3 | the AI feature era:** the composition to carry one long narrative to the end"
+            "Stage 1 | The short-clip era: Competing on the quality of a single cut (already done)",
+            "Stage 2 | The web drama era: Securing consistency that connects cut to cut (in progress)",
+            "Stage 3 | The AI feature film era: The structural ability to carry a long story all the way through"
           ]
         },
         {
           "type": "p",
-          "text": "Most tools on the market are still at stage 1. Cubeberry is building **the tools stage 2 and 3 need to produce long-form narrative**."
+          "text": "Most tools on the market are still at stage 1. Cubeberry is building the tools needed for stages 2 and 3, long-form storytelling."
         },
         {
           "type": "quote",
-          "text": "\"People ask why a tool maker makes its own films. It is because the hard-won experience of getting stuck while producing becomes the next feature of the tool.\""
+          "text": "\"People sometimes ask why a tool maker makes its own works. It's because the hard-won experience of getting stuck while making videos ourselves becomes the features of our new tools.\""
         },
         {
           "type": "p",
-          "text": "The AI short film <In Love with Mir>, released last March, proved a 10-minute piece could hold up. <Cold Sight> is the next step: proving feature-length narrative capability."
+          "text": "If the AI short film Falling for Mir (미르에 반하다), released in March, validated the quality of a 10-minute piece, Cold Sight is the stage that proves the ability to produce long-form stories."
         },
         {
           "type": "quote",
-          "text": "\"I do not think this method is ours alone. For me, an AI feature coming out in Korea matters more than our own revenue.\""
+          "text": "\"I don't think this methodology belongs only to Cubeberry. For me, seeing an AI feature film come out of Korea comes before our company's revenue.\""
         },
         {
           "type": "p",
-          "text": "👉 **See the production case study for the AI film <In Love with Mir>**"
+          "text": "👉 See the making of the AI film Falling for Mir (in Korean)"
         },
         {
           "type": "h3",
-          "text": "🤝 Projects Cubeberry is running now"
+          "text": "🤝 Projects Cubeberry is currently pursuing"
         },
         {
           "type": "ul",
           "items": [
-            "**KOCCA New Media New Technology Content Lab operator:** producing 4 AI web dramas",
-            "**Contractor for the Korean Film Council (KOFIC):** demonstrating narrative workflows for AI feature animation",
-            "**BytePlus Seedance Authorized Dealer:** providing Seedance 2.5 today, with enterprise credit rates"
+            "Operating organization for the KOCCA New Media New Technology Content Lab: Producing four AI web dramas",
+            "Contractor for the Korean Film Council (KOFIC): Validating narrative workflows for AI feature-length animation",
+            "BytePlus Seedance Authorized Dealer: Currently offering Seedance 2.5, with enterprise credit pricing"
           ]
         },
         {
           "type": "h3",
-          "text": "Looking for partners to work with Cubeberry & Xconda"
+          "text": "Looking for partners to work with Cubeberry & XCONDA!"
         },
         {
           "type": "p",
-          "text": "** CPP promotion and marketing programme:** AI content influencers and creators to work with Xconda"
+          "text": "CPP promotion & marketing program: AI content influencers and creators to partner with XCONDA"
         },
         {
           "type": "p",
-          "text": "You can try Xconda's production pipeline yourself on the official site."
+          "text": "You can experience XCONDA's production pipeline yourself on the official website."
         },
         {
           "type": "p",
-          "text": "👉 **Go to the Xconda official site**"
+          "text": "👉 Go to the XCONDA website"
         },
         {
           "type": "ul",
           "items": [
-            "**Partnerships and enquiries:** product@cubeberry.ai"
+            "Partnerships & inquiries: cubeberry@cuberry.kr",
+            "Phone: +82-70-8095-2302 (weekdays 10:00 AM – 5:00 PM KST)"
           ]
         },
         {
           "type": "p",
-          "text": "Thank you for reading a long post today!"
+          "text": "Thanks for reading this long post!"
         },
         {
           "type": "p",
-          "text": "**Tags:** `#AIvideo` `#AIdrama` `#cutcontinuity` `#AIbackground` `#Seedance` `#virtualset` `#AIstoryboard` `#Xconda` `#Cubeberry` `#AIfeaturefilm` `#AIwebdrama` `#ByteDance` `#generativeAI`"
+          "text": "Tags: #AIVideoProduction #AIDrama #CutConsistency #AIBackground #Seedance #AIVirtualSet #AIStoryboard #XCONDA #Cubeberry #AIFeatureFilm #AIWebDrama #ByteDance #GenerativeAI"
         }
-      ]
+      ],
+      "seoTitle": "Why AI Video Backgrounds Jump and How to Fix It",
+      "seoDescription": "Why backgrounds change from cut to cut in AI video and how to fix cut consistency, based on Cubeberry's talk at a workshop held at ByteDance Korea.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "post/ai-video-motion-ideas": {
       "title": "Where to look when you run out of motion ideas for AI video",

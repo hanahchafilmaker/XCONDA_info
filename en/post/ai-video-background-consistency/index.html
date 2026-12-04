@@ -13,8 +13,8 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
     <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
       <!-- SEO:START -->
-    <title>Why AI video backgrounds jump — and how to hold cuts consistent | Xconda Hub — Q&amp;A, Guides and Notices</title>
-    <meta name="description" content="Why the background changes from cut to cut in AI video, and how to solve cut consistency, drawing on the ByteDance workshop and the Cubeberry pipeline." />
+    <title>Why Backgrounds Jump in AI Video: Fixing Cut Consistency (feat. ByteDance Workshop) | Xconda Hub — Q&amp;A, Guides and Notices</title>
+    <meta name="description" content="Why backgrounds change from cut to cut in AI video and how to fix cut consistency, based on Cubeberry&#39;s talk at a workshop held at ByteDance Korea." />
     <link rel="canonical" href="https://www.xconda.ai/hub/post/ai-video-background-consistency/" />
     <link rel="alternate" hreflang="ko" href="https://hub.xconda.ai/post/ai-video-background-consistency/" />
     <link rel="alternate" hreflang="en" href="https://www.xconda.ai/hub/post/ai-video-background-consistency/" />
@@ -24,18 +24,18 @@
     <meta property="og:type" content="article" />
     <meta property="og:site_name" content="Xconda Hub" />
     <meta property="og:locale" content="en_US" />
-    <meta property="og:title" content="Why AI video backgrounds jump — and how to hold cuts consistent" />
-    <meta property="og:description" content="Why the background changes from cut to cut in AI video, and how to solve cut consistency, drawing on the ByteDance workshop and the Cubeberry pipeline." />
+    <meta property="og:title" content="Why Backgrounds Jump in AI Video: Fixing Cut Consistency (feat. ByteDance Workshop)" />
+    <meta property="og:description" content="Why backgrounds change from cut to cut in AI video and how to fix cut consistency, based on Cubeberry&#39;s talk at a workshop held at ByteDance Korea." />
     <meta property="og:image" content="https://hub.xconda.ai/assets/img/og/posts/post-ai-video-background-consistency.png" />
     <meta property="og:url" content="https://www.xconda.ai/hub/post/ai-video-background-consistency/" />
     <meta property="article:published_time" content="2026-10-09" />
     <meta property="article:modified_time" content="2026-10-22" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Why AI video backgrounds jump — and how to hold cuts consistent" />
-    <meta name="twitter:description" content="Why the background changes from cut to cut in AI video, and how to solve cut consistency, drawing on the ByteDance workshop and the Cubeberry pipeline." />
+    <meta name="twitter:title" content="Why Backgrounds Jump in AI Video: Fixing Cut Consistency (feat. ByteDance Workshop)" />
+    <meta name="twitter:description" content="Why backgrounds change from cut to cut in AI video and how to fix cut consistency, based on Cubeberry&#39;s talk at a workshop held at ByteDance Korea." />
     <meta name="twitter:image" content="https://hub.xconda.ai/assets/img/og/posts/post-ai-video-background-consistency.png" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.cuberry.kr/#organization","name":"Cubeberry","alternateName":"큐브베리","legalName":"주식회사 큐브베리","description":"Xconda is an AI video and image production platform developed by Cubeberry.","url":"https://www.cuberry.kr/","logo":"https://www.cuberry.kr/images/logo-512.png","foundingDate":"2023-08","email":"cubeberry@cuberry.kr","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"product@cubeberry.ai","availableLanguage":["ko","en","ja","zh"]},"brand":{"@type":"Brand","name":"Xconda","alternateName":["엑스콘다"]},"sameAs":["https://www.xconda.ai","https://hub.xconda.ai","https://www.instagram.com/xconda_official/","https://www.threads.com/@xconda_official","https://www.youtube.com/@xconda_official","https://www.facebook.com/profile.php?id=61584980414012","https://www.instagram.com/xconda_korea/","https://www.threads.com/@xconda_korea","https://www.youtube.com/@xconda_korea","https://www.facebook.com/profile.php?id=61587791698809","https://x.com/Xconda_official/"]},{"@type":"Organization","@id":"https://www.cuberry.kr/#reseller-us","name":"Cubeberry Co., Ltd","description":"Authorized reseller of Xconda. Sells and bills Xconda purchases paid through Stripe under its own name; payments and contracts: info@cubeberry.ai. Xconda is developed and operated by Cubeberry Co., Ltd. (Korea).","email":"info@cubeberry.ai","address":{"@type":"PostalAddress","addressRegion":"DE","addressCountry":"US"}},{"@type":"WebSite","@id":"https://hub.xconda.ai/#website","url":"https://hub.xconda.ai/","name":"Xconda Hub","publisher":{"@id":"https://www.cuberry.kr/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://www.xconda.ai/hub/post/ai-video-background-consistency/#webpage","url":"https://www.xconda.ai/hub/post/ai-video-background-consistency/","name":"Why AI video backgrounds jump — and how to hold cuts consistent","inLanguage":"en","isPartOf":{"@id":"https://hub.xconda.ai/#website"}}]}</script>
-    <script type="application/ld+json" data-article-jsonld>{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.xconda.ai/hub/post/ai-video-background-consistency/#article","publisher":{"@id":"https://www.cuberry.kr/#organization"},"inLanguage":"en","headline":"Why AI video backgrounds jump — and how to hold cuts consistent","description":"Why the background changes from cut to cut in AI video, and how to solve cut consistency, drawing on the ByteDance workshop and the Cubeberry pipeline.","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.xconda.ai/hub/post/ai-video-background-consistency/"},"isPartOf":{"@id":"https://hub.xconda.ai/#website"},"image":["https://hub.xconda.ai/assets/img/og/posts/post-ai-video-background-consistency.png"],"datePublished":"2026-10-09","dateModified":"2026-10-22","author":{"@type":"Person","name":"Jinseo Lee, CEO"}}</script>
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.cuberry.kr/#organization","name":"Cubeberry","alternateName":"큐브베리","legalName":"주식회사 큐브베리","description":"Xconda is an AI video and image production platform developed by Cubeberry.","url":"https://www.cuberry.kr/","logo":"https://www.cuberry.kr/images/logo-512.png","foundingDate":"2023-08","email":"cubeberry@cuberry.kr","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"product@cubeberry.ai","availableLanguage":["ko","en","ja","zh"]},"brand":{"@type":"Brand","name":"Xconda","alternateName":["엑스콘다"]},"sameAs":["https://www.xconda.ai","https://hub.xconda.ai","https://www.instagram.com/xconda_official/","https://www.threads.com/@xconda_official","https://www.youtube.com/@xconda_official","https://www.facebook.com/profile.php?id=61584980414012","https://www.instagram.com/xconda_korea/","https://www.threads.com/@xconda_korea","https://www.youtube.com/@xconda_korea","https://www.facebook.com/profile.php?id=61587791698809","https://x.com/Xconda_official/"]},{"@type":"Organization","@id":"https://www.cuberry.kr/#reseller-us","name":"Cubeberry Co., Ltd","description":"Authorized reseller of Xconda. Sells and bills Xconda purchases paid through Stripe under its own name; payments and contracts: info@cubeberry.ai. Xconda is developed and operated by Cubeberry Co., Ltd. (Korea).","email":"info@cubeberry.ai","address":{"@type":"PostalAddress","addressRegion":"DE","addressCountry":"US"}},{"@type":"WebSite","@id":"https://hub.xconda.ai/#website","url":"https://hub.xconda.ai/","name":"Xconda Hub","publisher":{"@id":"https://www.cuberry.kr/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://www.xconda.ai/hub/post/ai-video-background-consistency/#webpage","url":"https://www.xconda.ai/hub/post/ai-video-background-consistency/","name":"Why Backgrounds Jump in AI Video: Fixing Cut Consistency (feat. ByteDance Workshop)","inLanguage":"en","isPartOf":{"@id":"https://hub.xconda.ai/#website"}}]}</script>
+    <script type="application/ld+json" data-article-jsonld>{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.xconda.ai/hub/post/ai-video-background-consistency/#article","publisher":{"@id":"https://www.cuberry.kr/#organization"},"inLanguage":"en","headline":"Why Backgrounds Jump in AI Video: Fixing Cut Consistency (feat. ByteDance Workshop)","description":"Why backgrounds change from cut to cut in AI video and how to fix cut consistency, based on Cubeberry's talk at a workshop held at ByteDance Korea.","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.xconda.ai/hub/post/ai-video-background-consistency/"},"isPartOf":{"@id":"https://hub.xconda.ai/#website"},"image":["https://hub.xconda.ai/assets/img/og/posts/post-ai-video-background-consistency.png"],"datePublished":"2026-10-09","dateModified":"2026-10-22","author":{"@type":"Person","name":"Jinseo Lee, CEO"}}</script>
     <script data-hub-moved>(function(){var c={"host":"hub.xconda.ai","to":"https://www.xconda.ai/hub/post/ai-video-background-consistency/"};if(location.hostname===c.host)location.replace(c.to+location.search+location.hash)})();</script>
     <!-- SEO:END -->
   </head>
@@ -45,68 +45,67 @@
 <nav aria-label="breadcrumb"><a href="../../">Home</a> / <a href="../">Xconda Blog</a></nav>
 <nav class="seo-langs" aria-label="Language"><strong aria-current="true">English</strong><a href="https://hub.xconda.ai/post/ai-video-background-consistency/" hreflang="ko">한국어</a><a href="https://hub.xconda.ai/ja/post/ai-video-background-consistency/" hreflang="ja">日本語</a><a href="https://hub.xconda.ai/zh/post/ai-video-background-consistency/" hreflang="zh-Hans">中文</a></nav>
 <article>
-<h1>Why AI video backgrounds jump — and how to hold cuts consistent</h1>
+<h1>Why Backgrounds Jump in AI Video: Fixing Cut Consistency (feat. ByteDance Workshop)</h1>
 <p class="seo-meta">Published <time datetime="2026-10-09">October 9, 2026</time> · Updated <time datetime="2026-10-22">October 22, 2026</time> · Jinseo Lee, CEO</p>
 <nav class="seo-cta" data-cta="top" aria-label="Go to Xconda"><a href="https://www.xconda.ai/studio/turn" data-cta-kind="tool">Try Turn</a><a href="https://www.xconda.ai/" data-cta-kind="start" lang="en" translate="no">Direct first, then generate.</a><a href="https://www.xconda.ai/pricing" data-cta-kind="pricing">See pricing</a></nav>
-<figure class="seo-cover"><img src="https://hub.xconda.ai/assets/img/covers/en-ai-video-background-consistency.png" alt="Why AI video backgrounds jump — and how to hold cuts consistent" loading="eager"></figure>
-<p>Why the background changes from cut to cut in AI video, and how to solve cut consistency, drawing on the ByteDance workshop and the Cubeberry pipeline.</p>
+<figure class="seo-cover"><img src="https://hub.xconda.ai/assets/img/covers/en-ai-video-background-consistency.png" alt="Why Backgrounds Jump in AI Video: Fixing Cut Consistency (feat. ByteDance Workshop)" loading="eager"></figure>
+<p>Why backgrounds change from cut to cut in AI video and how to fix cut consistency, based on Cubeberry&#39;s talk at a workshop held at ByteDance Korea.</p>
 <p class="notion-default">Hello, this is Xconda.</p>
-<p class="notion-default">If you have made video with AI, you have met a fatal frustration at least once.</p>
-<p class="notion-default">The first cut comes out exactly how you wanted, and then <strong>from the second cut the background shifts subtly, the character&#39;s jawline changes, and the room you had is suddenly a completely different room</strong>.</p>
-<p class="notion-default">In the end you hit regenerate six, seven times to get the scene you want.</p>
-<blockquote><p><strong>More regenerations means a higher production cost.</strong></p></blockquote>
-<p class="notion-default">Every credit spent is money, so people do not experiment freely, and most end up never finishing even a single video.</p>
-<p class="notion-default">On 31 July, Cubeberry CEO Jinseo Lee addressed exactly this &#39;cut consistency&#39; problem at a <strong>workshop of the Korea AI Drama Creators Association</strong>. It was a diagnosis grounded in the field, from a PD with 28 years directing dramas at KBS.</p>
-<blockquote><p>&quot;The line a director least wants to hear on set was &#39;the cut jumps&#39;. And the very same problem turns up on AI video sets.&quot;</p></blockquote>
-<p class="notion-default">This post shares the key points and the fixes presented at that workshop.</p>
-<h3>Sponsoring the association workshop &amp; Seedance 2.0 credits</h3>
-<p class="notion-default">On Friday 31 July 2026, the Korea AI Drama Creators Association workshop was held at the <strong>ByteDance Korea office</strong> in Gangnam, Seoul. Around 80 members attended.</p>
-<p class="notion-default">Cubeberry took part as an official sponsor and provided attendees with <strong>Seedance 2.0 credits</strong> through the Xconda platform, set up so people could try it hands-on on the spot.</p>
-<p class="notion-default">CEO Jinseo Lee, who serves as a director of the association, explained why they supported the event.</p>
-<blockquote><p>&quot;When I meet creators they say the same thing: AI tools are everywhere, but they have never carried one piece through to the end. I deeply related to the line that credits are too precious to press a single button.</p></blockquote>
-<h3>A finished piece that pushes past the limits of AI video</h3>
-<p class="notion-default">👉 <strong>Watch the &lt;Cold Sight&gt; spin-off trailer</strong></p>
-<p class="notion-default">It adapts a disaster-SF original IP into the zombie genre. <strong>Every cut was AI-generated</strong>, with not a single live-action shot.</p>
-<p class="notion-default">We are sharing Cubeberry&#39;s production pipeline: what was hard while making this trailer and how we solved it. The finished piece alone gets a &quot;that looks good&quot;, but what matters is the part before it.</p>
+<p class="notion-default">If you&#39;ve made video with AI, you&#39;ve probably run into this painful problem at least once.</p>
+<p class="notion-default">The first cut comes out just the way you wanted, but from the second cut on, the background shifts subtly, the character&#39;s facial lines change, and the room from before turns into a completely different room.</p>
+<p class="notion-default">In the end you keep hitting regenerate six or seven times to get the scene you want.</p>
+<blockquote><p>More regenerations mean higher production costs.</p></blockquote>
+<p class="notion-default">Since spending credits means spending money, the cost makes it hard to experiment freely, and many people never finish even a single video.</p>
+<p class="notion-default">On July 31, Cubeberry CEO Jin-seo Lee addressed exactly this &quot;cut consistency&quot; problem at a Korea AI Drama Creators Association workshop. As a former KBS drama director with 28 years of experience, he pinpointed the real concerns of people on the ground.</p>
+<blockquote><p>&quot;On a film set, the thing a director least wants to hear is &#39;the cut jumps.&#39; And the exact same problem is happening in AI video production.&quot;</p></blockquote>
+<p class="notion-default">In this article, we share the key points and solutions presented at the workshop.</p>
+<h3>Sponsoring the association workshop &amp; providing Seedance 2.0 credits</h3>
+<p class="notion-default">On Friday, July 31, 2026, the Korea AI Drama Creators Association workshop was held at the ByteDance Korea office in Gangnam, Seoul. About 80 association members attended.</p>
+<p class="notion-default">Cubeberry took part as the event&#39;s official sponsor, providing attendees with Seedance 2.0 credits through the Xconda platform so they could try it hands-on right there.</p>
+<p class="notion-default">CEO Jin-seo Lee, who serves as a director of the association, explained the reason for the support:</p>
+<blockquote><p>&quot;Whenever I meet creators, they say similar things: there are tons of AI tools, but they&#39;ve never actually finished anything. I deeply related when they said they hesitate to press a single button because credits feel too precious.</p></blockquote>
+<h3>Watch a finished piece that overcame AI video&#39;s limits</h3>
+<p class="notion-default">👉 Watch the Cold Sight spin-off trailer</p>
+<p class="notion-default">It adapts a disaster sci-fi IP into the zombie genre. Every cut was AI-generated; not a single live-action shot was used.</p>
+<p class="notion-default">We&#39;re sharing Cubeberry&#39;s production pipeline: what obstacles came up while making this trailer and how we solved them. Looking only at the finished piece, you&#39;d just think &quot;that came out well,&quot; but what really matters is what happens before.</p>
 <h3>⚙️ Cubeberry&#39;s AI video production pipeline</h3>
-<p class="notion-default">Plaintext</p>
-<pre><code>[Space / cut consistency]
-TURN (build the virtual set) ➔ FLEXBOARD (lock the key image per cut)
+<pre><code>[Securing space/cut consistency]
+TURN (virtual set creation) ➔ FLEXBOARD (lock key images per cut)
 
-[Model use and generation]
-Seedance 2.0 (feed the references) ➔ generate a 15-second clip ➔ repeat N times ➔ finish the feature trailer</code></pre>
-<ul><li><strong>Seedance 2.0:</strong> ByteDance&#39;s high-performance AI model</li><li><strong>TURN &amp; FLEXBOARD:</strong> Cubeberry&#39;s in-house causality-based directing engine</li><li>This was written against Seedance 2.0 at the time of the workshop; Xconda now offers Seedance 2.5.</li></ul>
-<figure><img src="https://www.notion.so/image/attachment%3Afa5cea7d-a972-41fc-a653-06df87c39d6d%3Aimage.png?table=block&amp;id=3f42ebc0-17ad-80bc-99ef-fccc8cb99dce&amp;cache=v2" alt="Why AI video backgrounds jump — and how to hold cuts consistent" loading="lazy" decoding="async"></figure>
-<h3>Fix ① Lock the space first — `TURN`</h3>
-<p class="notion-default">👉 <strong>See how &lt;Cold Sight&gt; was built with TURN</strong></p>
-<p class="notion-default">Feed in a single photo and you get a <strong>360° virtual set</strong>. You place characters inside the set and move the camera angle freely, so the same space holds perfectly as the cuts change.</p>
-<h3>Why did AI backgrounds keep jumping?</h3>
-<p class="notion-default">Think about a live-action set and the answer is obvious. The director builds the set first and then shoots inside it for days, moving the camera. <strong>Because the space is fixed, the camera can go anywhere.</strong></p>
-<p class="notion-default">Existing AI video, by contrast, <strong>imagines and generates a new space for every cut</strong>. However precisely you write the prompt, the room in cut two cannot be the room in cut one.</p>
-<p class="notion-default">Polishing the prompt has a ceiling, because <strong>the order itself is wrong</strong>. `TURN` is an engine that corrects the generation order to match a real set: lock the space first. (Currently in commercial beta as v1.0.)</p>
-<h3>Fix ② Decide the directing intent before generating — `FLEXBOARD`</h3>
-<p class="notion-default">👉 <strong>See how &lt;Cold Sight&gt; was directed with FLEXBOARD</strong></p>
-<p class="notion-default">Design the storyboard for up to 36 cuts on one screen. You direct while seeing the whole narrative, and fix only the cuts that need it, one by one. The confirmed key images are passed to Seedance 2.0 as references.</p>
-<h3>Fewer regenerations</h3>
-<ul><li><strong>Fewer regenerations:</strong> down from 6–7 to 3–4</li><li><strong>Budget saved:</strong> the <strong>same budget now makes roughly twice the video</strong></li></ul>
-<blockquote><p>&quot;The original purpose of a director&#39;s storyboard is to put the same picture in every crew member&#39;s head before the shoot. In AI video you have to convey the director&#39;s intent to the AI the same way.&quot;</p></blockquote>
-<h3>Where the AI video market stands, and where Cubeberry sits</h3>
-<p class="notion-default">Cubeberry divides the AI video market into <strong>three stages</strong>.</p>
-<ul><li><strong>Stage 1 | the short-clip era:</strong> competing on the quality of a single cut (done)</li><li><strong>Stage 2 | the web-drama era:</strong> securing consistency across cuts (under way)</li><li><strong>Stage 3 | the AI feature era:</strong> the composition to carry one long narrative to the end</li></ul>
-<p class="notion-default">Most tools on the market are still at stage 1. Cubeberry is building <strong>the tools stage 2 and 3 need to produce long-form narrative</strong>.</p>
-<blockquote><p>&quot;People ask why a tool maker makes its own films. It is because the hard-won experience of getting stuck while producing becomes the next feature of the tool.&quot;</p></blockquote>
-<p class="notion-default">The AI short film &lt;In Love with Mir&gt;, released last March, proved a 10-minute piece could hold up. &lt;Cold Sight&gt; is the next step: proving feature-length narrative capability.</p>
-<blockquote><p>&quot;I do not think this method is ours alone. For me, an AI feature coming out in Korea matters more than our own revenue.&quot;</p></blockquote>
-<p class="notion-default">👉 <strong>See the production case study for the AI film &lt;In Love with Mir&gt;</strong></p>
-<h3>🤝 Projects Cubeberry is running now</h3>
-<ul><li><strong>KOCCA New Media New Technology Content Lab operator:</strong> producing 4 AI web dramas</li><li><strong>Contractor for the Korean Film Council (KOFIC):</strong> demonstrating narrative workflows for AI feature animation</li><li><strong>BytePlus Seedance Authorized Dealer:</strong> providing Seedance 2.5 today, with enterprise credit rates</li></ul>
-<h3>Looking for partners to work with Cubeberry &amp; Xconda</h3>
-<p class="notion-default"><strong> CPP promotion and marketing programme:</strong> AI content influencers and creators to work with Xconda</p>
-<p class="notion-default">You can try Xconda&#39;s production pipeline yourself on the official site.</p>
-<h2>👉 Go to the Xconda official site</h2>
-<ul><li><strong>Partnerships and enquiries:</strong> product@cubeberry.ai</li></ul>
-<p class="notion-default">Thank you for reading a long post today!</p>
-<p class="notion-default"><strong>Tags:</strong> `#AIvideo` `#AIdrama` `#cutcontinuity` `#AIbackground` `#Seedance` `#virtualset` `#AIstoryboard` `#Xconda` `#Cubeberry` `#AIfeaturefilm` `#AIwebdrama` `#ByteDance` `#generativeAI`</p>
+[Using and generating with AI models]
+ Seedance 2.0 (feed in references) ➔ generate 15-second clips ➔ repeat N times ➔ finish the full trailer</code></pre>
+<ul><li>Seedance 2.0: ByteDance&#39;s high-performance AI model</li><li>TURN &amp; FLEXBOARD: Causality-based directing engines developed in-house by Cubeberry</li><li>The workshop used Seedance 2.0; Xconda now offers Seedance 2.5.</li></ul>
+<figure><img src="https://www.xconda.ai/hub/assets/en/ai-video-background-consistency/e70be1858db76c35da26d477.png" alt="image-4252eb" loading="lazy" decoding="async"></figure>
+<h3>Solution ① Lock the space first: TURN</h3>
+<p class="notion-default">👉 Watch how Cold Sight was built with TURN</p>
+<p class="notion-default">Feed in just one photo and a 360° virtual set is created. You can place characters inside the set and move the camera angle freely, so the same space is kept perfectly even as the cut changes.</p>
+<p class="notion-default">Why did AI backgrounds keep jumping?</p>
+<p class="notion-default">Think of a live-action set and the answer is clear. A director builds the set first, then shoots inside it for days, changing camera angles. Because the space is fixed, the camera can move freely.</p>
+<p class="notion-default">Existing AI video, on the other hand, re-imagines and generates the space for every cut. No matter how carefully you write the prompt, the room in cut 2 can&#39;t help but differ from the room in cut 1.</p>
+<p class="notion-default">Refining prompts alone has limits, because the order itself is wrong. TURN is an engine that corrects the generation order to match a live-action set: &quot;fix the space first.&quot; (Currently running as a v1.0 commercial beta)</p>
+<h3>Solution ② Lock directing intent before generating: FLEXBOARD</h3>
+<p class="notion-default">👉 Watch how Cold Sight&#39;s direction was designed with FLEXBOARD</p>
+<p class="notion-default">Design a storyboard of up to 36 cuts on one screen. Plan the direction while seeing the flow of the whole story, and correct only the cuts that need it. Locked key images are passed to Seedance 2.0 as references.</p>
+<h2>Fewer regenerations</h2>
+<ul><li>Fewer regenerations: down from 6–7 times to 3–4</li><li>Budget savings: about twice as much video for the same budget</li></ul>
+<blockquote><p>&quot;The original purpose of a director drawing a storyboard is so the whole crew shares the same picture in their heads before shooting. In AI video production, we need to convey the director&#39;s intent to the AI in exactly the same way.&quot;</p></blockquote>
+<h3>Where the AI video market stands, and where Cubeberry fits</h3>
+<p class="notion-default">Cubeberry divides the current AI video market into three stages.</p>
+<ul><li>Stage 1 | The short-clip era: Competing on the quality of a single cut (already done)</li><li>Stage 2 | The web drama era: Securing consistency that connects cut to cut (in progress)</li><li>Stage 3 | The AI feature film era: The structural ability to carry a long story all the way through</li></ul>
+<p class="notion-default">Most tools on the market are still at stage 1. Cubeberry is building the tools needed for stages 2 and 3, long-form storytelling.</p>
+<blockquote><p>&quot;People sometimes ask why a tool maker makes its own works. It&#39;s because the hard-won experience of getting stuck while making videos ourselves becomes the features of our new tools.&quot;</p></blockquote>
+<p class="notion-default">If the AI short film Falling for Mir (미르에 반하다), released in March, validated the quality of a 10-minute piece, Cold Sight is the stage that proves the ability to produce long-form stories.</p>
+<blockquote><p>&quot;I don&#39;t think this methodology belongs only to Cubeberry. For me, seeing an AI feature film come out of Korea comes before our company&#39;s revenue.&quot;</p></blockquote>
+<p class="notion-default">👉 See the making of the AI film Falling for Mir (in Korean)</p>
+<h3>🤝 Projects Cubeberry is currently pursuing</h3>
+<ul><li>Operating organization for the KOCCA New Media New Technology Content Lab: Producing four AI web dramas</li><li>Contractor for the Korean Film Council (KOFIC): Validating narrative workflows for AI feature-length animation</li><li>BytePlus Seedance Authorized Dealer: Currently offering Seedance 2.5, with enterprise credit pricing</li></ul>
+<h3>Looking for partners to work with Cubeberry &amp; Xconda!</h3>
+<p class="notion-default">CPP promotion &amp; marketing program: AI content influencers and creators to partner with Xconda</p>
+<p class="notion-default">You can experience Xconda&#39;s production pipeline yourself on the official website.</p>
+<h2>👉 Go to the Xconda website</h2>
+<ul><li>Partnerships &amp; inquiries: cubeberry@cuberry.kr</li><li>Phone: +82-70-8095-2302 (weekdays 10:00 AM – 5:00 PM KST)</li></ul>
+<p class="notion-default">Thanks for reading this long post!</p>
+<p class="notion-default">Tags: #AIVideoProduction #AIDrama #CutConsistency #AIBackground #Seedance #AIVirtualSet #AIStoryboard #XCONDA #Cubeberry #AIFeatureFilm #AIWebDrama #ByteDance #GenerativeAI</p>
 <nav class="seo-cta" data-cta="bottom" aria-label="Go to Xconda"><a href="https://www.xconda.ai/studio/turn" data-cta-kind="tool">Try Turn</a><a href="https://www.xconda.ai/" data-cta-kind="start" lang="en" translate="no">Direct first, then generate.</a><a href="https://www.xconda.ai/pricing" data-cta-kind="pricing">See pricing</a></nav>
 <p><a href="https://hub.xconda.ai/post/ai-video-background-consistency/" hreflang="ko">Read this in Korean</a></p>
 </article>
