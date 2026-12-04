@@ -24,6 +24,7 @@ import {
   shortTitle,
   toMarkdown,
   toText,
+  auditArticle,
   auditSnapshot,
 } from "./english-article-audit.mjs";
 
@@ -140,8 +141,23 @@ test("Q&A 117건이 'Type 없음 → 공지'로 잘못 잡히지 않는다", () 
 });
 
 test("Slug 없는 글은 오류로 보고한다 (주소를 만들 수 없음)", () => {
-  const missing = result.articles.filter((a) => a.issues.some((i) => i.code === "slug-missing"));
-  assert.equal(missing.length, 2); // News 2건 — reports/content-audit-20261108.md 에도 기록된 상태
+  // 노션에서 Slug 를 채우면 스냅샷의 건수는 바뀝니다. 건수를 고정하지 말고 판정 규칙만 봅니다.
+  const issue = auditArticle({
+    row: { id: "no-slug", Title: "Slug 없는 글", Type: "블로그" },
+    translations: new Map([
+      ["en", { entries: {} }],
+      ["ja", { entries: {} }],
+      ["zh", { entries: {} }],
+    ]),
+    pages: new Map([
+      ["", new Map()],
+      ["en", new Map()],
+      ["ja", new Map()],
+      ["zh", new Map()],
+    ]),
+  });
+  assert.equal(issue.key, "");
+  assert.ok(issue.issues.some((i) => i.code === "slug-missing"));
 });
 
 test("SEO 제목 60자 초과·설명=제목 을 잡는다", () => {

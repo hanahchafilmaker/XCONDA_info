@@ -343,3 +343,137 @@ test("Hub URL 만 채울 때 섹션은 영어 페이지 → 한국어 원문 →
     "https://www.xconda.ai/hub/post/unknown/",
   );
 });
+
+/* ------------------- Hub URL 단독 갱신(--links-only) ------------------- */
+
+function linkSandbox() {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), "en-links-"));
+  fs.writeFileSync(
+    path.join(dir, "notion-content.json"),
+    JSON.stringify({
+      rows: [
+        { Slug: "bg", __type: "blog" },
+        { Slug: "same-post", __type: "news" },
+        { Slug: "guide-post", __type: "guide" },
+      ],
+    }),
+  );
+  fs.mkdirSync(path.join(dir, "en/post/bg"), { recursive: true });
+  fs.mkdirSync(path.join(dir, "en/guide/guide-post"), { recursive: true });
+  return dir;
+}
+
+const linkPage = ({ id, slug, hubUrl = "" }) => ({
+  id,
+  properties: {
+    Slug: { rich_text: RICH(slug) },
+    "Hub URL": { url: hubUrl },
+  },
+});
+const LINK_P = { slug: "Slug", hubUrl: "Hub URL" };
+
+test("Hub URL 단독 갱신: dry-run 은 노션에 쓰지 않고 후보만 보여 준다", async () => {
+  const { syncHubLinks } = await import("../scripts/notion-en-sync.mjs");
+  const realFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url, init = {}) => {
+    calls.push({ url: String(url), method: init.method });
+    return json({ id: "p1" });
+  };
+  try {
+    process.env.NOTION_TOKEN = "t";
+    const logs = [];
+    const out = await syncHubLinks({
+      pages: [linkPage({ id: "p1", slug: "bg" })],
+      P: LINK_P,
+      dryRun: true,
+      root: linkSandbox(),
+      log: (m) => logs.push(m),
+    });
+    assert.equal(calls.length, 0, "dry-run 은 PATCH 를 보내지 않습니다");
+    assert.equal(out.linked, 0);
+    assert.equal(out.results[0].status, "dry-run");
+    assert.equal(out.results[0].url, "https://www.xconda.ai/hub/post/bg/");
+    assert.ok(logs.some((l) => l.includes("(dry-run)")));
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("Hub URL 단독 갱신: 이미 같은 주소면 호출하지 않는다 (끝 슬래시 차이 허용)", async () => {
+  const { syncHubLinks } = await import("../scripts/notion-en-sync.mjs");
+  const realFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url, init = {}) => {
+    calls.push({ url: String(url), method: init.method });
+    return json({ id: "p1" });
+  };
+  try {
+    process.env.NOTION_TOKEN = "t";
+    const out = await syncHubLinks({
+      pages: [linkPage({ id: "p1", slug: "same-post", hubUrl: "https://www.xconda.ai/hub/post/same-post" })],
+      P: LINK_P,
+      dryRun: false,
+      root: linkSandbox(),
+      log: () => {},
+    });
+    assert.equal(calls.length, 0);
+    assert.equal(out.results[0].status, "same");
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("Hub URL 단독 갱신: URL 속성 하나만 PATCH 하고 본문·다른 속성은 보내지 않는다", async () => {
+  const { syncHubLinks } = await import("../scripts/notion-en-sync.mjs");
+  const realFetch = globalThis.fetch;
+  const calls = [];
+  globalThis.fetch = async (url, init = {}) => {
+    calls.push({ path: new URL(String(url)).pathname, method: init.method, body: JSON.parse(init.body) });
+    return json({ id: "p1" });
+  };
+  try {
+    process.env.NOTION_TOKEN = "t";
+    const out = await syncHubLinks({
+      pages: [linkPage({ id: "p1", slug: "guide-post" })],
+      P: LINK_P,
+      dryRun: false,
+      root: linkSandbox(),
+      log: () => {},
+    });
+    assert.equal(out.linked, 1);
+    assert.equal(out.failed, 0);
+    assert.deepEqual(calls, [
+      {
+        path: "/v1/pages/p1",
+        method: "PATCH",
+        body: { properties: { "Hub URL": { url: "https://www.xconda.ai/hub/guide/guide-post/" } } },
+      },
+    ]);
+    assert.deepEqual(Object.keys(calls[0].body), ["properties"]);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
+
+test("Hub URL 단독 갱신: 403 이 나도 던지지 않고 실패로 보고한다", async () => {
+  const { syncHubLinks } = await import("../scripts/notion-en-sync.mjs");
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async () => new Response("forbidden", { status: 403 });
+  try {
+    process.env.NOTION_TOKEN = "t";
+    const out = await syncHubLinks({
+      pages: [linkPage({ id: "p1", slug: "bg" })],
+      P: LINK_P,
+      dryRun: false,
+      root: linkSandbox(),
+      log: () => {},
+    });
+    assert.equal(out.linked, 0);
+    assert.equal(out.failed, 1);
+    assert.equal(out.results[0].status, "failed");
+    assert.match(out.results[0].error, /HTTP 403/);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
+});
