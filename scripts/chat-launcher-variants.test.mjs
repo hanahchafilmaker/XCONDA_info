@@ -197,8 +197,8 @@ test("패널 안의 노랑도 로고 노랑(#FDCB1D)이다", () => {
  *   bubbles .cmsg  #222228 / user .cmsg.u #FDCB1D + #0C0C0C
  *   chips .cqs     border #3a3a42 + radius 999 + padding 3px 10px + 12px
  *   input .chi     border-top #2E2E2E + yellow send (.btn.y)
- * Hub keeps size (400x620), position (content-grid aligned) and copy (label/hint, chat.sub);
- * only colors, corners and bubbles follow the prototype. */
+ * Hub keeps width (400px) and copy (label/hint, chat.sub); colors, corners and bubbles follow the prototype.
+ * 2026-12-04: 데스크톱 패널은 플로팅 카드(400x620)에서 오른쪽 전체 높이 사이드바(오버레이)로 바뀌었습니다. */
 test("default launcher is the prototype white pill (.chb)", () => {
   const skin4 = SRC.slice(SRC.indexOf("  // 4 "), SRC.indexOf("  // 5 "));
   assert.ok(skin4.length > 0, "skin 4 not found");
@@ -209,14 +209,41 @@ test("default launcher is the prototype white pill (.chb)", () => {
   assert.match(SRC, /variant === 4 \? "font-extrabold" : "font-semibold"/, "skin 4 label is not 800");
 });
 
-test("panel is the prototype dark (.chp) - #17171b + #3a3a42 + radius 8", () => {
+test("panel is the prototype dark (.chp) - #17171b + #3a3a42 left edge", () => {
   const panel = SRC.slice(SRC.indexOf('data-testid="chat-panel"'));
   assert.match(panel, /bg-\[#17171b\]/, "panel bg is not #17171b");
-  assert.match(panel, /border-\[#3a3a42\]/, "panel border is not #3a3a42");
-  assert.match(panel, /rounded-\[8px\]/, "panel radius is not 8px");
-  assert.match(panel, /shadow-\[0_20px_60px_rgba\(0,0,0,0\.8\)\]/, "panel shadow is not prototype 0 20px 60px");
+  assert.match(panel, /sm:border-l sm:border-\[#3a3a42\]/, "panel border is not the #3a3a42 left edge");
+  assert.match(panel, /sm:shadow-\[-24px_0_60px_rgba\(0,0,0,0\.5\)\]/, "panel shadow is not cast to the left");
+  assert.doesNotMatch(panel, /sm:rounded-\[8px\]/, "docked sidebar must not keep the floating card radius");
+  assert.doesNotMatch(panel, /sm:border sm:border-/, "docked sidebar must not draw a border on all four sides");
   assert.match(panel, /border-\[#2E2E2E\]/, "header/composer border is not #2E2E2E");
   assert.match(panel, /\{t\("chat\.sub"\)\}/, "header subtitle is not chat.sub");
+});
+
+/* -- 10) 데스크톱 오른쪽 사이드바 (2026-12-04)
+ * 패널은 더 이상 플로팅 카드가 아니라 오른쪽 가장자리에 붙는 전체 높이 오버레이입니다.
+ *   · 위치·높이: .chat-panel (index.css) — 보이는 뷰포트 상단부터 하단까지, 본문은 밀지 않음
+ *   · 너비: sm:w-[400px] (모바일 < 640px 은 기존처럼 전체 화면)
+ *   · 여는 방법: 우측 하단 런처 버튼(chat-open), 닫는 방법: 헤더 ✕(chat-close) / Esc */
+test("desktop panel docks to the right edge at full viewport height", () => {
+  const panel = SRC.slice(SRC.indexOf('data-testid="chat-panel"'));
+  assert.match(panel, /sm:w-\[400px\]/, "sidebar width is not 400px on desktop");
+
+  const base = CSS.slice(CSS.indexOf(".chat-panel {"), CSS.indexOf("@media (min-width: 40rem) {\n  .chat-panel {"));
+  assert.ok(base.length > 0, ".chat-panel base rule not found");
+  assert.match(base, /inset: var\(--chat-view-top\) 0 auto;/, "base panel is not full-width from the visible top");
+  assert.match(base, /height: var\(--chat-view-height\);/, "base panel height is not the visible viewport height");
+
+  const desktop = CSS.slice(CSS.indexOf("@media (min-width: 40rem) {\n  .chat-panel {"));
+  const desktopRule = desktop.slice(0, desktop.indexOf("}\n}") + 3);
+  assert.ok(desktopRule.length > 0, ".chat-panel desktop rule not found");
+  assert.match(desktopRule, /inset: var\(--chat-view-top\) 0 auto auto;/, "desktop panel is not docked top/right");
+  assert.doesNotMatch(desktopRule, /min\(620px/, "floating card height cap is still applied on desktop");
+  assert.doesNotMatch(desktopRule, /80rem/, "sidebar must not be aligned to the content grid margin");
+
+  // 런처는 열려 있는 동안 숨겨지고, 헤더 ✕ 로 닫습니다.
+  assert.match(SRC, /\{!open && \(\s*<ChatLauncher/, "launcher must render only while the panel is closed");
+  assert.match(SRC, /data-testid="chat-close"/, "close button is missing");
 });
 
 test("bubbles are the prototype (.cmsg) - bot #222228, user yellow #FDCB1D", () => {

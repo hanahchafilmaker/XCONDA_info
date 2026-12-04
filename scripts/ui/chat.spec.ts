@@ -245,11 +245,15 @@ test("QA 07: mobile 390px keyboard resize, scroll lock, zero horizontal overflow
   expect(card.y + card.height).toBeLessThanOrEqual(280);
   await expectInputInsidePanel();
 
-  // 데스크톱 전환 시 배경 스크롤 잠금 해제 + 400x620 우측 패널 유지
+  // 데스크톱 전환 시 배경 스크롤 잠금 해제 + 오른쪽 전체 높이 사이드바(400x900) 유지
   await page.setViewportSize({ width: 1280, height: 900 });
   await setView("resize", 900, 0);
   await expect.poll(() => page.evaluate(() => document.body.style.overflow)).toBe("");
-  await expect.poll(() => panel.boundingBox()).toEqual({ x: 860, y: 260, width: 400, height: 620 });
+  await expect.poll(() => panel.boundingBox()).toEqual({ x: 880, y: 0, width: 400, height: 900 });
+  // 사이드바가 열려 있는 동안 런처는 숨겨집니다(헤더 ✕ 로 닫기).
+  await expect(page.getByTestId("chat-open")).toHaveCount(0);
+  // 오버레이라 본문 가로 폭은 그대로 — 가로 넘침 없음
+  expect(await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)).toBe(false);
 });
 
 test("chat falls back to the dynamic viewport when visualViewport is unavailable", async ({ page }) => {
@@ -261,7 +265,7 @@ test("chat falls back to the dynamic viewport when visualViewport is unavailable
   await page.setViewportSize({ width: 390, height: 500 });
   await expect.poll(() => panel.boundingBox()).toMatchObject({ y: 0, height: 500 });
   await page.setViewportSize({ width: 1280, height: 900 });
-  await expect.poll(() => panel.boundingBox()).toEqual({ x: 860, y: 260, width: 400, height: 620 });
+  await expect.poll(() => panel.boundingBox()).toEqual({ x: 880, y: 0, width: 400, height: 900 });
 });
 
 test("QA 08 & 09: IME composition guard, Shift+Enter newline, Esc focus restoration, session draft persistence & WCAG A/AA @a11y", async ({ page }) => {
