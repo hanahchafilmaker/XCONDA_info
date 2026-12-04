@@ -13,6 +13,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
+import os from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
@@ -83,15 +84,39 @@ test("영어 공개 주소는 hub.xconda.ai/en 이 아니라 www.xconda.ai/hub �
 const result = auditSnapshot(snapshot, { root: ROOT });
 
 test("번역이 없는 글은 enMissing 으로 표시된다 (영어 주소가 404 인 글)", () => {
-  const issue = result.articles.find((a) => a.slug === "ai-video-beginner-guide");
-  assert.ok(issue, "AI 영상 초보자 가이드 글이 스냅샷에 있어야 합니다");
-  assert.equal(issue.key, "post/ai-video-beginner-guide");
-  assert.equal(issue.enMissing, true);
-  assert.equal(issue.enUrl, "https://www.xconda.ai/hub/post/ai-video-beginner-guide/");
-  // 한국어 주소는 정상이어야 합니다(이번 이슈의 핵심).
-  assert.equal(issue.koUrl, "https://hub.xconda.ai/post/ai-video-beginner-guide/");
-  assert.ok(fs.existsSync(path.join(ROOT, "post/ai-video-beginner-guide/index.html")));
-  assert.ok(!fs.existsSync(path.join(ROOT, "en/post/ai-video-beginner-guide")));
+  // 저장소에 en/ 페이지가 생겼다 없어졌다 해도 판정 규칙은 같아야 합니다.
+  // 임시 폴더에 "한국어 페이지만 있는" 상태를 만들어 확인합니다.
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "xconda-audit-"));
+  try {
+    fs.mkdirSync(path.join(tmp, "post/ai-video-beginner-guide"), { recursive: true });
+    fs.writeFileSync(
+      path.join(tmp, "post/ai-video-beginner-guide/index.html"),
+      "<html><head><title>AI 영상 초보자 가이드</title></head></html>",
+    );
+    const target = snapshot.rows.find((r) => r.Slug === "ai-video-beginner-guide");
+    const local = auditSnapshot(
+      { rows: [target] },
+      {
+        root: tmp,
+        translations: new Map([
+          ["en", { entries: {} }],
+          ["ja", { entries: {} }],
+          ["zh", { entries: {} }],
+        ]),
+      },
+    );
+    const issue = local.articles.find((a) => a.slug === "ai-video-beginner-guide");
+    assert.ok(issue, "AI 영상 초보자 가이드 글이 스냅샷에 있어야 합니다");
+    assert.equal(issue.key, "post/ai-video-beginner-guide");
+    assert.equal(issue.enMissing, true);
+    assert.equal(issue.enUrl, "https://www.xconda.ai/hub/post/ai-video-beginner-guide/");
+    // 한국어 주소는 정상이어야 합니다(이번 이슈의 핵심).
+    assert.equal(issue.koUrl, "https://hub.xconda.ai/post/ai-video-beginner-guide/");
+    assert.ok(fs.existsSync(path.join(tmp, "post/ai-video-beginner-guide/index.html")));
+    assert.ok(!fs.existsSync(path.join(tmp, "en/post/ai-video-beginner-guide")));
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
 });
 
 test("영어로 공개된 글은 enMissing 이 아니다", () => {
