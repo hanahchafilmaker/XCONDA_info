@@ -14,6 +14,14 @@ import { buildChatIndex, searchChat, SCORE_GOOD } from "../src/content/chatSearc
 import { hasKoreanSupportContact, localizeChatContact, SUPPORT_EMAIL_GLOBAL, SUPPORT_EMAIL_KR, SUPPORT_PHONE_KR } from "../src/content/chatContact.js";
 import { BEGINNER_STEP_COUNT, getBeginnerGuide, matchBeginnerGuideIntent } from "../src/content/beginnerGuide.js";
 import { parseChatDeepLink } from "../src/content/chatDeepLink.js";
+import {
+  FLEXBOARD_SKILL_DOWNLOAD,
+  SKILL_DOWNLOAD_GUIDE_URL,
+  SKILL_SET_FOLDER_DOWNLOAD,
+  XCONDA_PROMPT_GUIDE_DOWNLOAD,
+  hasSkillDownloadLinks,
+  withSkillDownloadLinks,
+} from "../src/content/skillDownloads.js";
 import { createChatAnalytics } from "../src/content/chatAnalytics.js";
 import { wwwUrl } from "../src/content/cta.js";
 import { checkLink } from "./utm-check.mjs";
@@ -21,12 +29,17 @@ import { checkLink } from "./utm-check.mjs";
 const snap = JSON.parse(readFileSync(new URL("../notion-content.json", import.meta.url), "utf8"));
 const docs = snap.rows
   .filter((r) => ["faq", "notice", "guide"].includes(r.__type) && r.Slug)
-  .map((r) => ({
-    kind: r.__type,
-    slug: r.Slug,
-    title: String(r.Title || "").trim(),
-    text: [r.Summary, r["SEO 제목"], r["SEO 설명"], r.Category, ...(r.Tags || [])].filter(Boolean).join(" "),
-  }));
+  .map((r) => {
+    const text = [r.Summary, r["SEO 제목"], r["SEO 설명"], r.Category, ...(r.Tags || [])].filter(Boolean).join(" ");
+    // ChatBot.tsx(toEntryDoc)와 같은 규칙: 다운로드를 묻는 Q&A 에는 공식 링크를 덧붙입니다.
+    const summary = withSkillDownloadLinks(r.Slug, String(r.Summary ?? ""), "ko");
+    return {
+      kind: r.__type,
+      slug: r.Slug,
+      title: String(r.Title || "").trim(),
+      text: hasSkillDownloadLinks(r.Slug) ? `${text} ${summary}` : text,
+    };
+  });
 const ix = buildChatIndex(docs);
 const top = (q) => {
   const [hit] = searchChat(ix, q);
@@ -51,6 +64,12 @@ const CASES = [
   ["턴은 뭐예요", "what-is-turn"],
   ["미성년자 가입", "minors-eligibility"],
   ["크레딧 다음달로 넘어가?", "subscription-credit-rollover"],
+  // 2026-12-05: "스킬은 어디서 받을 수 있나요?" 답변에 공식 다운로드 링크를 붙인 뒤,
+  // 링크를 달라는 말투로 물어도 그 문서가 1등으로 잡히는지 확인합니다.
+  ["스킬 다운로드 링크 줘", "where-to-get-skills"],
+  ["클로드 스킬 zip 파일 어디서 받아요?", "where-to-get-skills"],
+  ["flexboard 스킬 다운받게 링크 주세요", "where-to-get-skills"],
+  ["skill download link", "where-to-get-skills"],
 ];
 
 test("snapshot has Q&A docs to search", () => {
@@ -73,6 +92,39 @@ test("a superseded grant is never offered as a source alongside the pause notice
   const pause = { kind: "notice", slug: "welcome-credit-pause", title: "웰컴 크레딧 지급 일시 중단", text: "신규 지급 중단" };
   const index = buildChatIndex([old, pause]);
   assert.deepEqual(searchChat(index, "무료 가입 크레딧").map((hit) => index.docs[hit.index].slug), [pause.slug]);
+});
+
+/* ---------------------------------------------------------------------------
+ * 스킬 다운로드 링크 (2026-12-05)
+ * "다운받게 링크 줘" 에 챗봇이 "문서에 다운로드 링크 URL 이 없다" 고 답하던 문제.
+ * 답변 문장에 공식 드라이브 URL 이 **그대로** 실려야 합니다.
+ * ------------------------------------------------------------------------- */
+test("스킬 다운로드를 묻는 Q&A 답변에는 공식 다운로드 URL 이 그대로 실린다", () => {
+  const answer = withSkillDownloadLinks("where-to-get-skills", "허브에서 내려받을 수 있습니다.");
+  assert.ok(answer.startsWith("허브에서 내려받을 수 있습니다."), "원문 답변이 사라졌습니다");
+  for (const link of [FLEXBOARD_SKILL_DOWNLOAD, XCONDA_PROMPT_GUIDE_DOWNLOAD, SKILL_SET_FOLDER_DOWNLOAD]) {
+    assert.ok(answer.includes(link.url), `${link.id} 주소가 답변에 없습니다`);
+  }
+  // 파일 이름을 함께 적어 두면, 받은 파일이 맞는지 사용자가 바로 대조할 수 있습니다.
+  for (const link of [FLEXBOARD_SKILL_DOWNLOAD, XCONDA_PROMPT_GUIDE_DOWNLOAD]) {
+    assert.ok(answer.includes(link.file), `${link.id} 파일 이름이 답변에 없습니다`);
+  }
+  assert.ok(answer.includes(SKILL_DOWNLOAD_GUIDE_URL), "안내 글 주소가 답변에 없습니다");
+  assert.match(answer, /zip/, "압축을 풀지 말라는 안내가 없습니다");
+});
+
+test("다운로드 안내는 해당 Q&A 문서에만 붙고, 다른 문서의 답변은 바뀌지 않는다", () => {
+  assert.equal(withSkillDownloadLinks("credit-packs-and-price", "가격 안내"), "가격 안내");
+  assert.equal(withSkillDownloadLinks(undefined, "제목만 있는 글"), "제목만 있는 글");
+  assert.equal(hasSkillDownloadLinks("where-to-get-skills"), true);
+  assert.equal(hasSkillDownloadLinks("credit-packs-and-price"), false);
+});
+
+test("영어 화면에서는 영어 문장으로, 주소는 같은 값으로 안내한다", () => {
+  const en = withSkillDownloadLinks("where-to-get-skills", "Download from the hub.", "en");
+  assert.match(en, /download links/i);
+  assert.ok(en.includes(FLEXBOARD_SKILL_DOWNLOAD.url));
+  assert.ok(en.includes(SKILL_SET_FOLDER_DOWNLOAD.url));
 });
 
 test("unrelated question is not answered confidently", () => {

@@ -63,6 +63,11 @@ export const HINTS = {
   "who-made-xconda": "회사 이름 운영사 만든 곳 큐브베리",
   "company-business-info": "회사 이름 사업자 등록번호 주소 대표",
   "contact-inquiry": "연락처 전화번호 이메일 고객센터 상담",
+  // 스킬 파일을 "어디서 받는지" 묻는 질문 — 답변에 공식 드라이브 링크가 붙습니다
+  // (src/content/skillDownloads.js). 링크를 달라는 말투를 넓게 받아 둡니다.
+  "where-to-get-skills":
+    "다운로드 링크 다운받기 다운 받기 내려받기 zip 파일 드라이브 skill download link drive file 받는 곳 어디",
+  "how-to-install-skills": "스킬 설치 업로드 upload skill customize skills 코드 실행",
   "what-is-xconda": "서비스 소개 플랫폼",
   "how-to-sign-up": "가입 계정 만들기 로그인",
   "welcome-credit-pause": "무료 공짜 체험 신규 가입 혜택 500 크레딧 500 credits welcome credits sign up today free trial 無料で試す 免费试用",
