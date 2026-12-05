@@ -2,6 +2,7 @@ export type ChatEntryPoint =
   | "hero_button"
   | "hero_example"
   | "floating_button"
+  | "header_button"
   | "direct_link"
   | "tool_guide";
 

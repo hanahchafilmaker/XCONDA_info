@@ -9,6 +9,7 @@ import {
   type FormEvent,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
+import { createPortal } from "react-dom";
 import type { Entry } from "../content/types";
 import { RichText } from "./common";
 import { useContent } from "../content/ContentContext";
@@ -420,6 +421,9 @@ function isMobileViewport(): boolean {
   return window.innerWidth < 640;
 }
 
+/** 이 너비부터 '질문하기' 버튼을 우측 하단 대신 상단 헤더에 놓습니다(Tailwind md = 48rem, Nav.tsx 의 자리도 md:flex). */
+const HEADER_LAUNCHER_MIN_WIDTH = 768;
+
 function isCoarsePointer(): boolean {
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
   return window.matchMedia("(pointer: coarse)").matches;
@@ -502,6 +506,7 @@ function ChatLauncher({
   onClick,
   buttonRef,
   panelId,
+  inHeader = false,
 }: {
   variant: LauncherVariant;
   label: string;
@@ -509,6 +514,8 @@ function ChatLauncher({
   onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
   buttonRef: React.RefObject<HTMLButtonElement | null>;
   panelId: string;
+  /** true 이면 우측 하단 고정이 아니라 상단 헤더의 한 줄 버튼으로 그립니다(크기·그림자는 index.css 의 .chat-launcher--header). */
+  inHeader?: boolean;
 }) {
   const iconOnly = variant === 2;
 
@@ -521,11 +528,12 @@ function ChatLauncher({
       aria-controls={panelId}
       data-testid="chat-open"
       data-launcher={variant}
+      data-launcher-place={inHeader ? "header" : "floating"}
       aria-label={iconOnly ? label : undefined}
-      className={`chat-launcher group fixed z-[60] inline-flex items-center text-left transition-all active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#806000] ${LAUNCHER_SKIN[variant]}`}
+      className={`chat-launcher group fixed z-[60] inline-flex items-center text-left transition-all active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#806000] ${LAUNCHER_SKIN[variant]} ${inHeader ? "chat-launcher--header" : ""}`}
     >
       {/* 공식 애니메이션 로고 — 2번에서도 유지(아이콘 역할). 다크 판 + 흰/노랑 두 획, 움직임 축소 설정 시 정적 마크 */}
-      <XcondaAiAvatar size="launcher" />
+      <XcondaAiAvatar size={inHeader ? "sm" : "launcher"} />
 
       {iconOnly ? (
         // 2번: 화면에는 안 보이지만 스크린리더·테스트가 읽도록 남깁니다.
@@ -541,7 +549,8 @@ function ChatLauncher({
               // 11px 작은 글씨는 AA 4.5:1 이 필요합니다. white/75 는 3.20:1 이라 미달 →
               // 흰색 100%(5.85:1)로 올렸습니다. 로고 노랑·흰 바탕은 70% 검정도 5.16:1 이상으로 충분합니다.
               // 4번(기본값)은 '질문하기' 한 줄 버튼이라 설명 줄은 화면에서 숨기고 스크린리더에만 남깁니다.
-              variant === 4 ? "sr-only" : variant === 5 ? "text-white" : variant === 1 ? "text-[#1c1c1a]/70" : "text-neutral-600"
+              // 헤더에서도 한 줄 버튼이므로 설명 줄은 스크린리더에만 남깁니다.
+              variant === 4 || inHeader ? "sr-only" : variant === 5 ? "text-white" : variant === 1 ? "text-[#1c1c1a]/70" : "text-neutral-600"
             }`}
           >
             {hint}
@@ -569,6 +578,9 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
   const [statusAnnouncement, setStatusAnnouncement] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
   const [mobileSheet, setMobileSheet] = useState(isMobileViewport);
+  // '질문하기' 버튼 위치 — 데스크톱(>= 768px)은 상단 헤더의 자리, 그 아래(모바일)는 우측 하단 고정.
+  const [wideViewport, setWideViewport] = useState(() => typeof window !== "undefined" && window.innerWidth >= HEADER_LAUNCHER_MIN_WIDTH);
+  const [headerSlot, setHeaderSlot] = useState<HTMLElement | null>(null);
 
   const nextId = useRef(1);
   const panelRef = useRef<HTMLElement>(null);
@@ -604,6 +616,20 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
     const onResize = () => setMobileSheet(isMobileViewport());
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  // '질문하기' 버튼을 헤더에 둘지(>= 768px) 우측 하단에 둘지 — 너비 변화에 따라 다시 판단합니다.
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    const onResize = () => setWideViewport(window.innerWidth >= HEADER_LAUNCHER_MIN_WIDTH);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  // 헤더의 빈 자리(Nav.tsx 의 data-chat-launcher-slot)를 찾아 그 안으로 버튼을 옮겨 붙입니다.
+  // 첫 그리기 전에 옮겨야 우측 하단에 잠깐 나타났다 사라지는 깜빡임이 없습니다.
+  useLayoutEffect(() => {
+    setHeaderSlot(document.querySelector<HTMLElement>("[data-chat-launcher-slot]"));
   }, []);
 
   // 데스크톱에서 패널이 열려 있으면 본문을 그만큼 밀어냅니다(도킹 — 허브 글 옆에 패널이 놓입니다).
@@ -1300,18 +1326,23 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
     </div>
   );
 
+  const inHeader = wideViewport && headerSlot !== null;
+  const launcher = (
+    <ChatLauncher
+      variant={launcherVariant}
+      label={t("chat.open")}
+      hint={t("chat.launcherHint")}
+      onClick={(e) => openPanel({ entryPoint: inHeader ? "header_button" : "floating_button", opener: e.currentTarget })}
+      buttonRef={openBtnRef}
+      panelId={panelId}
+      inHeader={inHeader}
+    />
+  );
+
   return (
     <>
-      {!open && (
-        <ChatLauncher
-          variant={launcherVariant}
-          label={t("chat.open")}
-          hint={t("chat.launcherHint")}
-          onClick={(e) => openPanel({ entryPoint: "floating_button", opener: e.currentTarget })}
-          buttonRef={openBtnRef}
-          panelId={panelId}
-        />
-      )}
+      {/* 데스크톱은 헤더의 자리로, 모바일은 우측 하단 고정으로. 패널이 열려 있으면 버튼은 없습니다(헤더 ✕ 로 닫기). */}
+      {!open && (wideViewport && headerSlot ? createPortal(launcher, headerSlot) : launcher)}
 
       {open && (
         <section

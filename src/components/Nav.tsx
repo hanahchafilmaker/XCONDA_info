@@ -113,6 +113,10 @@ export default function Nav({ onSearch }: { onSearch: () => void }) {
           </div>
 
           <div className="flex shrink-0 items-center gap-2">
+            {/* 챗봇 '질문하기' 버튼 자리 — 데스크톱(md 이상)에서는 ChatBot 이 이 안으로 버튼을 옮겨 붙입니다.
+                모바일(< 768px)은 우측 하단 고정 버튼 그대로. 패널이 열리면 버튼이 없어 빈 자리로 남습니다. */}
+            <div data-chat-launcher-slot className="hidden items-center md:flex" />
+
             <button
               onClick={() => { setOpen(false); onSearch(); }}
               aria-haspopup="dialog"
