@@ -16,6 +16,7 @@ export declare const SKILL_DOWNLOAD_GUIDE_URL: string;
 export declare const SKILL_DOWNLOAD_SLUGS: string[];
 
 export declare function skillDownloadText(lang?: string): string;
+export declare function hasSkillDownloadUrl(text: string): boolean;
 export declare function withSkillDownloadLinks(
   slug: string | undefined,
   summary: string,

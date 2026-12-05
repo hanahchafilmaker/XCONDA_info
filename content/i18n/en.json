@@ -4906,7 +4906,7 @@
     },
     "qna/where-to-get-skills": {
       "title": "Where do I get the skills?",
-      "summary": "The Claude skills for the Xconda production workflow (Flex Board skill and Xconda Prompt skill) are downloaded from the Xconda hub. Add the downloaded file to Claude using the installation steps."
+      "summary": "The Claude skills for the Xconda production workflow (Flex Board skill and Xconda Prompt skill) are downloaded from the Xconda hub. Add the downloaded file to Claude using the installation steps.\n\nYou can download the files from the links below. Upload the skill zip as it is — do not unzip it.\n- FLEXBOARD skill (flexboard-script-prompt-v1.3.0.zip): https://drive.google.com/uc?export=download&id=1CD4BmMVTtOK9nhBOJkD1CttBO4MGcix1\n- XCONDA prompt editor guide v5.4 (Xconda_prompt_guide_html_v5.4.txt): add this one to Claude project instructions, not Skills. https://drive.google.com/uc?export=download&id=1w5Mr8cE45xL0hoeUx-PKuSZN4t1sbNzR\n- Full set (Google Drive folder): https://drive.google.com/drive/folders/1Q134OnfFaTzv4ngOGPyl9khE_xVFW05r?usp=sharing\n- Install steps and the handbook: https://hub.xconda.ai/post/xconda-skill-set/"
     },
     "qna/who-made-xconda": {
       "title": "Who made Xconda?",

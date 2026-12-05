@@ -12,6 +12,10 @@
  *   그래서 링크를 **한 곳**(이 파일)에 모으고, 다운로드를 묻는 Q&A 문서의
  *   답변에만 덧붙입니다(`withSkillDownloadLinks`).
  *
+ *   같은 날 노션 `XCONDA 허브 Q&A` 답변에도 이 링크를 넣었습니다. 그 뒤로는
+ *   원문에 링크가 있으므로 덧붙이지 않고(`hasSkillDownloadUrl`), 번역본처럼
+ *   아직 링크가 없는 답변에만 아래 문장이 보충됩니다.
+ *
  * 링크의 출처 (임의로 만들지 마세요)
  *   전부 허브 글 `post/xconda-skill-set`(Xconda 스킬 3종 세트 무료 제공)과
  *   `post/ai-video-9-cut-curse-fix` 가 실제로 걸고 있는 구글 드라이브 파일입니다.
@@ -83,12 +87,26 @@ export function skillDownloadText(lang = "ko") {
 }
 
 /**
+ * 답변 안에 이미 공식 다운로드 링크가 실려 있는지.
+ *
+ * 2026-12-05: 노션 `XCONDA 허브 Q&A` 의 답변에도 같은 링크를 넣었습니다. 그 뒤로는
+ * 원문 요약에 링크가 이미 있으므로 **덧붙이지 않습니다**(같은 링크가 두 번 나오면 지저분합니다).
+ * 번역본(en·ja·zh)처럼 링크가 아직 없는 답변에만 아래 문장이 보충됩니다.
+ */
+export function hasSkillDownloadUrl(text) {
+  const value = String(text ?? "");
+  if (SKILL_DOWNLOADS.some((link) => value.includes(link.url))) return true;
+  return /drive\.google\.com/i.test(value);
+}
+
+/**
  * 다운로드를 묻는 Q&A 문서의 요약 뒤에 공식 링크를 덧붙입니다.
- * 대상이 아니면 원문을 그대로 돌려줍니다(다른 문서의 답변은 바뀌지 않습니다).
+ * 대상이 아니거나 링크가 이미 실려 있으면 원문을 그대로 돌려줍니다.
  */
 export function withSkillDownloadLinks(slug, summary, lang = "ko") {
   if (!slug || !SKILL_DOWNLOAD_SLUGS.includes(slug)) return summary;
   const base = String(summary ?? "").trim();
+  if (hasSkillDownloadUrl(base)) return summary;
   return base ? `${base}\n\n${skillDownloadText(lang)}` : skillDownloadText(lang);
 }
 
