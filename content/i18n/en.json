@@ -4098,7 +4098,7 @@
     },
     "qna/cancel-subscription": {
       "title": "How do I cancel my subscription?",
-      "summary": "You can cancel yourself at any time in Account Settings — no need to contact support. Cancelling stops automatic billing from the next renewal date. Charges already paid are not refunded pro rata, but you can request a refund within 7 days if the credits are unused, subject to our refund policy. After cancelling, remaining subscription credits stay usable for up to one year from the date they were granted.",
+      "summary": "You can cancel yourself at any time in Account Settings — no need to contact support. For individual subscriptions, automatic billing stops from the next renewal date and the amount already paid is not refunded pro rata. However, within 7 days of payment you can get back the unused portion of the credits that payment granted (the full amount if you used none), and the remaining credits stay usable until the billing period ends. Individual subscription credits expire when the billing period ends. If an annual organization contract is ended early, it stays active until the end of that month and then ends, with no pro-rata refund for the remaining term. But if it is within 7 days of payment and you have not used any credit from that payment at all, we refund the full amount.",
       "blocks": [
         {
           "type": "h2",
@@ -4196,7 +4196,7 @@
     },
     "qna/credit-expiry-and-refund-policy": {
       "title": "What are the credit validity and refund rules?",
-      "summary": "Subscription credits are valid for up to one year from the date they are granted, and credit packs for one year from purchase; unused credits then lapse automatically. A full refund can be requested within 7 days of payment if none of the credits from that purchase have been used. After 7 days, or if any credit has been used, no refund is available. On refund, only the credits from that purchase are reclaimed; credits rolled over from earlier are kept. Nothing in the terms limits statutory refund or withdrawal rights in your country of residence. See the refund section below for the process.",
+      "summary": "Credit packs are valid for one year from the payment date, and organization subscription credits for up to one year from the grant date; after that they expire automatically. Individual subscription credits expire when the billing period ends and do not carry over. Refunds are available within 7 days of payment for the unused portion of the credits that payment granted, calculated as unused credits × (amount paid ÷ credits granted) with no fees deducted; if none were used, the full amount is refunded. After 7 days there is no refund, and free credits are not refundable. A refund recovers only the credits from that payment and leaves previously rolled-over credits in place. Your statutory consumer rights are not limited by these terms. See the refund items below for the procedure.",
       "blocks": [
         {
           "type": "h2",
@@ -4238,7 +4238,7 @@
     },
     "qna/current-discount-events": {
       "title": "Are there any discounts running now?",
-      "summary": "There is no current Seedance promotion. The Seedance 2.5 promotion for the Flex Board launch ended at 11:00 on 6 November 2026 (KST). Welcome credits for new sign-ups are temporarily suspended. Credit packs bought in Korean won are 5–10% below list price. New promotions are announced in Xconda News.\n\nDirect first, then generate.",
+      "summary": "There is no current Seedance promotion. The Seedance 2.5 promotion for the Flex Board launch ended at 11:00 on 6 November 2026 (KST). Welcome credits for new sign-ups are temporarily suspended. Credit packs bought in Korean won are 5–10% below list price. New promotions are announced in Xconda News.",
       "blocks": [
         {
           "type": "h2",
@@ -4404,7 +4404,7 @@
     },
     "qna/how-to-request-refund": {
       "title": "How do I request a refund, and how long does it take?",
-      "summary": "Contact support (product@cubeberry.ai) with your account email, order number, payment date and reason. Requests are reviewed within 2–3 business days, and once approved the charge is reversed to the original payment method; the amount can take 7–14 business days to appear. The same rule applies to a first subscription payment, a renewal, an upgrade and credit packs: a full refund within 7 days if none of the credits from that purchase have been used. Refunds are processed by the company you bought from — the US entity for Stripe payments, the Korean entity for PortOne payments.",
+      "summary": "Contact support (cubeberry@cuberry.kr or +82-70-8095-2302, weekdays 10:00–17:00 KST) with your account email, order number, payment date, and reason. We review within 2–3 business days, and once approved the charge is cancelled through the original payment method; it can take 7–14 business days for the amount to appear. For first subscription payments, renewals, upgrades and credit packs alike, we refund the unused portion of the credits that payment granted within 7 days of payment (the full amount if none were used; no refund after 7 days). Refunds are processed by the selling entity (Cubeberry Co., Ltd. in the US for Stripe, Cubeberry Co., Ltd. in Korea for PortOne).",
       "blocks": [
         {
           "type": "h2",
@@ -4506,7 +4506,7 @@
     },
     "qna/non-refundable-cases": {
       "title": "When is a refund not available?",
-      "summary": "No refund is available after 7 days from payment, if any credit from that purchase has been used, or if the account was terminated for breaching the terms. These conditions are shown and agreed before payment. Credits lost to a service outage or a failed generation are restored automatically rather than refunded.",
+      "summary": "There is no refund if 7 days have passed since payment, or if the account was terminated for violating the terms. Even within 7 days, if you used credits from that payment, only the remaining unused credits are refunded, and free credits are not refundable. This is explained and agreed to before payment. Credits lost to a service outage or failed generation are restored automatically, not refunded.",
       "blocks": [
         {
           "type": "h2",
@@ -4716,7 +4716,7 @@
     },
     "qna/subscription-auto-renewal": {
       "title": "Does a subscription renew automatically?",
-      "summary": "Yes. Until you cancel, a subscription is charged automatically each month on the same date to the stored payment method. Before the first payment we show the price, billing cycle, renewal terms and how to cancel, and you agree to them; after purchase we send a confirmation email with the renewal terms and cancellation steps.",
+      "summary": "Yes. Individual subscriptions are charged automatically on the same day each month (or each year for annual plans) until cancelled. Organization plans are annual contracts: the one-year fee is paid once on the contract start date. Before the first payment we show the price, billing cycle, renewal terms and cancellation method and collect your consent; after purchase we send a confirmation email with the renewal terms and how to cancel.",
       "blocks": [
         {
           "type": "h2",
@@ -4730,7 +4730,7 @@
     },
     "qna/subscription-credit-rollover": {
       "title": "Do unused subscription credits roll over to the next month?",
-      "summary": "Yes. Unused subscription credits roll over to the next billing cycle and are valid for up to one year from the date they were granted. Expired credits lapse automatically, and credits are consumed starting with the earliest expiry date.",
+      "summary": "No. Individual subscription credits do not roll over to the next billing period — they expire when the period ends (one month for monthly plans, one year for annual plans). Organization subscription credits are valid for up to one year from the grant date, and remaining credits roll over only when an organization subscription is upgraded. Credits with the earliest expiry date are used first.",
       "blocks": [
         {
           "type": "h2",
@@ -5004,7 +5004,7 @@
     },
     "qna/workspace-organization-count": {
       "title": "How many organizations are included with a subscription?",
-      "summary": "Every subscription plan includes 1 organization. The count is the same across Lite, Plus, Pro, Studio and Max, so upgrading changes other limits but not this organization allowance."
+      "summary": "Any signed-in member can create an organization at no additional cost, and each organization can hold one organization plan. An organization without a plan keeps only the owner and cannot invite members, so an organization plan is required to add members. Only the owner can purchase an organization plan."
     },
     "qna/workspace-member-limit": {
       "title": "How many members can a Workspace include by plan?",
