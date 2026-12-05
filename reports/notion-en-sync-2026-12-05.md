@@ -4,7 +4,7 @@
 
 | 글 | 블록 | 이미지 | 주소 | 노션 Hub URL |
 |---|---:|---:|---|---|
-| ai-video-beginner-guide | 220 | 33 | https://www.xconda.ai/hub/post/ai-video-beginner-guide/ | 이미 같음 |
+| ai-video-beginner-guide | 235 | 33 | https://www.xconda.ai/hub/post/ai-video-beginner-guide/ | 이미 같음 |
 | video-upscaler | 16 | 1 | https://www.xconda.ai/hub/notice/video-upscaler/ | 이미 같음 |
 | opus-5-5-blender-game-3d-model | 7 | 0 | https://www.xconda.ai/hub/post/opus-5-5-blender-game-3d-model/ | 이미 같음 |
 | kling-4-0-release | 11 | 0 | https://www.xconda.ai/hub/post/kling-4-0-release/ | 이미 같음 |
