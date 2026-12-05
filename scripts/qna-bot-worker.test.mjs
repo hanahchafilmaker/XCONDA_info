@@ -357,6 +357,40 @@ test("buildMessages: 한국어(ko)는 한국 창구, 국제 언어(en·ja·zh-CN
   }
 });
 
+test("다운로드 링크 요청: 문서에 실린 공식 URL 을 그대로 쓰라는 규칙이 프롬프트에 있다", () => {
+  const ko = buildMessages("스킬 다운로드 링크 줘", SAMPLE_DOCS, "ko");
+  assert.match(ko.system, /다운로드 링크/);
+  assert.match(ko.system, /그대로 제시/);
+
+  const en = buildMessages("Give me the skill download link", SAMPLE_DOCS, "en");
+  assert.match(en.system, /download link/i);
+  assert.match(en.system, /exactly as written/);
+
+  // 일본어·중국어 화면도 같은 규칙(영어 문장)을 씁니다.
+  for (const lang of ["ja", "zh-CN"]) {
+    assert.match(buildMessages("skill zip", SAMPLE_DOCS, lang).system, /download link/i, `${lang}: 링크 규칙이 없습니다`);
+  }
+});
+
+test("다운로드 링크는 참고 문서 답변에 실린 채로 공급자에게 전달된다 (잘리거나 지워지지 않음)", () => {
+  const url = "https://drive.google.com/uc?export=download&id=1CD4BmMVTtOK9nhBOJkD1CttBO4MGcix1";
+  const payload = validatePayload({
+    question: "flexboard 스킬 다운로드 링크 줘",
+    lang: "ko",
+    docs: [
+      {
+        title: "스킬은 어디서 받을 수 있나요?",
+        answer: `스킬 파일 다운로드 링크입니다.\n· FLEXBOARD 스킬: ${url}`,
+        url: "https://hub.xconda.ai/qna/where-to-get-skills/",
+        kind: "qna",
+      },
+    ],
+  });
+  assert.equal(payload.ok, true);
+  const msgs = buildMessages(payload.question, payload.docs, payload.lang, payload.history);
+  assert.ok(msgs.user.includes(url), "구글 드라이브 다운로드 URL 이 프롬프트에서 사라졌습니다");
+});
+
 test("validatePayload·buildMessages·/ask: 후속 대화 history를 유지하고 제작 조건부 추천 규칙을 포함한다 (QA 03·04)", async () => {
   const valid = validatePayload({
     question: "배우는 앉아 있고 카메라만 움직이면요?",

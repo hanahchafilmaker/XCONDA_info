@@ -31,6 +31,7 @@ import { useLang } from "../i18n";
 import { routePathFor, routePrefixFor } from "../content/seo";
 import { aiLangOf, loadChatTranslations, type ChatTranslations } from "../content/chatI18n";
 import { askQnaAiDetailed, resolveQnaAiEndpoint, type AiDoc, type AiHistoryTurn } from "../content/qnaAi";
+import { hasSkillDownloadLinks, withSkillDownloadLinks } from "../content/skillDownloads";
 import { chatDock } from "../content/chatDock";
 import { wwwUrl } from "../content/cta";
 import { currentGuidePath, siteAssetUrl } from "../content/siteAssets";
@@ -401,15 +402,24 @@ const toEntryDoc = (entry: Entry, kind: "faq" | "notice" | "guide", tr: ChatTran
   const ko = [entry.summary, entry.seoTitle, entry.seoDescription, entry.category, ...entry.tags].filter(Boolean).join(" ");
   const rawSummary = local?.summary ?? entry.summary;
   const translated = target === "ko" ? true : Boolean(local);
+  // 스킬 파일을 어디서 받는지 묻는 Q&A 에는 공식 다운로드 링크를 붙입니다.
+  // (원문 요약에 URL 이 없어 챗봇이 "링크가 없다" 고 답하던 문제 — src/content/skillDownloads.js)
+  const summary = withSkillDownloadLinks(entry.slug, localizeChatContact(rawSummary, target, entry.slug ?? ""), target);
   return {
     id: entry.id,
     kind,
     slug: entry.slug ?? entry.id,
     title: local?.title ?? entry.title,
-    summary: localizeChatContact(rawSummary, target, entry.slug ?? ""),
+    summary,
     translated,
     // 번역문과 한국어 원문을 함께 넣어, 어느 언어로 물어도 찾을 수 있게 합니다.
-    text: local ? `${local.summary} ${entry.title} ${ko}` : ko,
+    // 다운로드 링크를 덧붙인 문서는 그 문장도 색인에 넣어 "다운로드 링크" 로도 찾히게 합니다.
+    text: [
+      local ? `${local.summary} ${entry.title} ${ko}` : ko,
+      hasSkillDownloadLinks(entry.slug) ? summary : "",
+    ]
+      .filter(Boolean)
+      .join(" "),
     docUrl: entry.slug ? hubUrlFor(entry, entry.slug, translated, target) : "",
     date: entry.modified ?? entry.date,
     entry,
