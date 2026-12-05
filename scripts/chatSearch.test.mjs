@@ -20,6 +20,7 @@ import {
   SKILL_SET_FOLDER_DOWNLOAD,
   XCONDA_PROMPT_GUIDE_DOWNLOAD,
   hasSkillDownloadLinks,
+  hasSkillDownloadUrl,
   withSkillDownloadLinks,
 } from "../src/content/skillDownloads.js";
 import { createChatAnalytics } from "../src/content/chatAnalytics.js";
@@ -125,6 +126,25 @@ test("영어 화면에서는 영어 문장으로, 주소는 같은 값으로 안
   assert.match(en, /download links/i);
   assert.ok(en.includes(FLEXBOARD_SKILL_DOWNLOAD.url));
   assert.ok(en.includes(SKILL_SET_FOLDER_DOWNLOAD.url));
+});
+
+test("원문에 이미 링크가 있으면 덧붙이지 않는다 — 같은 링크가 두 번 나오지 않게", () => {
+  // 2026-12-05: 노션 Q&A 답변에도 같은 링크를 넣었습니다. 그 뒤로는 원문이 그대로 답이 됩니다.
+  const fromNotion = `허브에서 내려받으실 수 있습니다.\n- FLEXBOARD 스킬 — ${FLEXBOARD_SKILL_DOWNLOAD.url}`;
+  assert.equal(withSkillDownloadLinks("where-to-get-skills", fromNotion), fromNotion);
+  assert.equal(hasSkillDownloadUrl(fromNotion), true);
+  assert.equal(hasSkillDownloadUrl("허브에서 내려받으실 수 있습니다."), false);
+});
+
+test("스냅샷의 실제 답변에는 다운로드 링크가 한 번씩만 실린다", () => {
+  const row = snap.rows.find((r) => r.Slug === "where-to-get-skills");
+  assert.ok(row, "where-to-get-skills 행이 스냅샷에 없습니다");
+  const answer = withSkillDownloadLinks(row.Slug, String(row.Summary ?? ""), "ko");
+  for (const link of [FLEXBOARD_SKILL_DOWNLOAD, XCONDA_PROMPT_GUIDE_DOWNLOAD, SKILL_SET_FOLDER_DOWNLOAD]) {
+    const count = answer.split(link.url).length - 1;
+    assert.equal(count, 1, `${link.id} 주소가 ${count}번 나옵니다 (1번이어야 함)`);
+  }
+  assert.ok(answer.includes(SKILL_DOWNLOAD_GUIDE_URL));
 });
 
 test("unrelated question is not answered confidently", () => {

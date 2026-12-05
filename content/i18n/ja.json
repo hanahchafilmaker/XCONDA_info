@@ -4899,7 +4899,7 @@
     },
     "qna/where-to-get-skills": {
       "title": "スキルはどこで入手できますか？",
-      "summary": "Xconda の制作ワークフロー用 Claude スキル（Flex Board スキル、Xconda プロンプトスキル）は Xconda ハブからダウンロードできます。ダウンロードしたファイルは以下のインストール手順に従って Claude に追加してください。"
+      "summary": "Xconda の制作ワークフロー用 Claude スキル（Flex Board スキル、Xconda プロンプトスキル）は Xconda ハブからダウンロードできます。ダウンロードしたファイルは以下のインストール手順に従って Claude に追加してください。\n\nファイルは次のリンクからダウンロードできます。スキルは解凍せず、zip ファイルのままアップロードしてください。\n- FLEXBOARD スキル（flexboard-script-prompt-v1.3.0.zip）: https://drive.google.com/uc?export=download&id=1CD4BmMVTtOK9nhBOJkD1CttBO4MGcix1\n- XCONDA プロンプト編集ガイド v5.4（Xconda_prompt_guide_html_v5.4.txt）: これはスキルではなく Claude のプロジェクト指示に入れます。https://drive.google.com/uc?export=download&id=1w5Mr8cE45xL0hoeUx-PKuSZN4t1sbNzR\n- セット全体（Google ドライブのフォルダ）: https://drive.google.com/drive/folders/1Q134OnfFaTzv4ngOGPyl9khE_xVFW05r?usp=sharing\n- インストール手順とマニュアル: https://hub.xconda.ai/post/xconda-skill-set/"
     },
     "qna/who-made-xconda": {
       "title": "Xconda は誰が作ったのですか？",
