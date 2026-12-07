@@ -47,6 +47,20 @@ const EXPAND = [
   [/배우\s*(?:위치|동선|앉아)|카메라\s*(?:이동|무브|동선|만\s*움직)|actor\s+positions?|actors?\s+(?:are\s+)?seated|camera\s+movement|only\s+the\s+camera\s+moves|top\s*view/i, " 블로킹보드 flexboard 카메라 동선 위치 "],
 ];
 
+/**
+ * 무료 체험을 묻는 말 — "무료로 써볼 수 있나요?"처럼 제품을 써 보는 일을 묻는 질문입니다.
+ * 지금 이 질문의 답이 되는 글(웰컴 크레딧 지급 일시 중단)의 낱말을 함께 더해, 정책 공지를
+ * 1등으로 잡습니다. 답변에는 그 공지가 그대로 나가므로, 없는 쳐사를 만들지 않습니다.
+ *
+ * 2026-12-08: DDP AI 페스티벌 부스 공지(요약: "참가비 무료, 현장 가입 시 웰컴 크레딧 500")가
+ * 들어온 뒤로 부스의 **현장 체험**(행사에서 해 보는 일)과 **무료 체험**(제품을 써 보는 일)이
+ * 같은 낱말로 겹쳐, 행사 공지가 이 질문의 1등이 되었습니다 — Notion 동기화·영어 승인
+ * 워크플로가 scripts/chatSearch.test.mjs 이 테스트에서 계속 실패한 원인입니다.
+ * “무료 베타”(블로킹 보드)처럼 체험을 묻는 말이 아닌 질문은 건드리지 않습니다.
+ */
+const TRIAL_ASK = /무료로?\s*(?:써|쓰|쓸|사용|이용|해)|무료\s*체험|무료\s*플랜|체험\s*판|공짜로|無料で試|免费试用|free\s*trial|for\s*free/i;
+const TRIAL_ANCHOR = " 웰컴 크레딧 신규 지급 일시 중단 welcome credit pause ";
+
 /** 영어 질문에서 뜻이 없는 낱말 (검색에서 뺌) */
 const EN_STOP = new Set("a an the is are was were be do does did can could i you we my your it its to of in on for and or how what when where why which who with me please tell about there this that".split(" "));
 
@@ -148,6 +162,8 @@ export function buildChatIndex(docs) {
 /** 점수 높은 순으로 [{ index, score }] 를 돌려줍니다. */
 export function searchChat(ix, question) {
   let q = String(question || "");
+  // 다른 확장이 붙기 전의 질문만 보고 판단합니다("무료" → "무료 체험" 이 스스로를 다시 잡지 않게).
+  if (TRIAL_ASK.test(q)) q += TRIAL_ANCHOR;
   for (const [re, add] of EXPAND) if (re.test(q)) q += add;
   const qg = [...new Set(grams(norm(q).replace(STOP, " ")))];
   const k1 = 1.2;
