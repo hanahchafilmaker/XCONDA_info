@@ -1,10 +1,9 @@
 # 노션 영어 DB → 허브 (반영) — 2026-12-07
 
-영어 글 DB 전체 **53건** · 승인 **30건** · 반영 **30건** · 보류 **0건**
+영어 글 DB 전체 **54건** · 승인 **30건** · 반영 **29건** · 보류 **1건**
 
 | 글 | 블록 | 이미지 | 주소 | 노션 Hub URL |
 |---|---:|---:|---|---|
-| ai-video-beginner-guide | 235 | 33 | https://www.xconda.ai/hub/post/ai-video-beginner-guide/ | 이미 같음 |
 | video-upscaler | 16 | 1 | https://www.xconda.ai/hub/notice/video-upscaler/ | 이미 같음 |
 | opus-5-5-blender-game-3d-model | 7 | 0 | https://www.xconda.ai/hub/post/opus-5-5-blender-game-3d-model/ | 이미 같음 |
 | kling-4-0-release | 11 | 0 | https://www.xconda.ai/hub/post/kling-4-0-release/ | 이미 같음 |
@@ -34,6 +33,10 @@
 | seedream-55-4k | 5 | 1 | https://www.xconda.ai/hub/notice/seedream-55-4k/ | 이미 같음 |
 | kocca-ai-webdrama-showcase | 16 | 2 | https://www.xconda.ai/hub/notice/kocca-ai-webdrama-showcase/ | 이미 같음 |
 | xconda-workspace-beta-open | 14 | 1 | https://www.xconda.ai/hub/notice/xconda-workspace-beta-open/ | 이미 같음 |
+
+## 보류
+
+- `ai-video-beginner-guide` — 처리 오류: Notion /blocks/4252ebc0-17ad-8183-bac7-e4903883cf98/children?page_size=100 HTTP 429 {"object":"error","status":429,"code":"rate_limited","message":"You have been rate limited. Please try again later.","additional_data":{"rate_limit_reason":"public_api_request_rate_limit","retry_after
 
 ## 다음 단계
 
