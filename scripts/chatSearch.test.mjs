@@ -55,6 +55,14 @@ const CASES = [
   ["구독 해지 방법", ["cancel-subscription", "subscription-auto-renewal"]],
   ["고객센터 전화번호", "contact-inquiry"],
   ["무료로 써볼 수 있나요", "welcome-credit-pause"],
+  // 2026-12-08: "무료 체험"을 묻는 말투도 같은 답으로 이어 줍니다. DDP AI 페스티벌 부스 공지가
+  // 들어온 뒤 "현장 체험"과 낱말이 겹쳐 이 계열 질문의 1등이 되면서 Notion 동기화·영어 승인
+  // 워크플로가 이 테스트에서 실패했습니다. 행사 안내는 행사를 물을 때만 1등이어야 합니다.
+  ["무료 체험 되나요?", "welcome-credit-pause"],
+  ["체험판 있나요?", "welcome-credit-pause"],
+  ["무료 플랜 있어요?", "welcome-credit-pause"],
+  ["AI 페스티벌 부스가 언제예요?", "ai-festival-2026-ddp-booth"],
+  ["전국민 AI 페스티벌 참가 신청", "ai-festival-2026-ddp-booth"],
   ["신규 가입하면 웰컴 크레딧을 받을 수 있나요?", "welcome-credit-pause"],
   ["가입하면 500크레딧 주나요?", "welcome-credit-pause"],
   ["블로킹 보드 무료 베타", "blocking-board-beta-free-open"],
@@ -93,6 +101,23 @@ test("a superseded grant is never offered as a source alongside the pause notice
   const pause = { kind: "notice", slug: "welcome-credit-pause", title: "웰컴 크레딧 지급 일시 중단", text: "신규 지급 중단" };
   const index = buildChatIndex([old, pause]);
   assert.deepEqual(searchChat(index, "무료 가입 크레딧").map((hit) => index.docs[hit.index].slug), [pause.slug]);
+});
+
+// 2026-12-08: 부스 공지의 "현장 체험"(행사에서 해 보는 일)과 "무료 체험"(제품을 써 보는 일)이
+// 같은 낱말이라, 판촉 문구가 붙은 행사 공지가 제품 정책 질문의 1등이 되었습니다.
+// 스냅샷과 무관하게, 행사 공지는 행사를 물을 때만 1등이어야 합니다.
+test("행사 부스 공지의 '현장 체험'은 무료 체험 질문의 답을 밀어내지 않는다", () => {
+  const pause = { kind: "notice", slug: "welcome-credit-pause", title: "웰컴 크레딧 지급 일시 중단", text: "신규 지급 중단" };
+  const booth = {
+    kind: "notice",
+    slug: "ai-festival-demo-booth",
+    title: "2026 전국민 AI 페스티벌 참가: Xconda 체험 부스",
+    text: "참가비 무료, 제작 체험 부스 운영. 5분 체험으로 웹드라마 장면을 만들어 봅니다.",
+  };
+  const index = buildChatIndex([booth, pause]);
+  assert.equal(index.docs[searchChat(index, "무료로 써볼 수 있나요")[0].index].slug, pause.slug);
+  // 행사를 물으면 그 행사 공지가 그대로 1등입니다.
+  assert.equal(index.docs[searchChat(index, "AI 페스티벌 체험 부스")[0].index].slug, booth.slug);
 });
 
 /* ---------------------------------------------------------------------------
