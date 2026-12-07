@@ -60,6 +60,7 @@
 - [Xconda 허브 챗봇 오픈 | 질문하기 위젯으로 바로 답변](https://hub.xconda.ai/notice/hub-chatbot/): Xconda 허브에 Q&A 챗봇(질문하기 위젯) 추가. 가이드·크레딧·기능 관련 질문에 바로 답변.
 - [Xconda 비디오 업스케일러 오픈 | AI 영상 화질 개선, 최대 4K](https://hub.xconda.ai/notice/video-upscaler/): 11월 30일(월)부터 비디오 업스케일러 이용 가능. Xconda에서 만든 영상이나 직접 올린 영상을 최대 4K까지 화질 개선.
 - [Xconda 웰컴 크레딧 지급 일시 중단 안내](https://hub.xconda.ai/notice/welcome-credit-pause/): 비정상적인 대량 가입이 확인되어 웰컴 크레딧 신규 지급을 일시 중단하고, 관련 계정의 크레딧 회수 및 차단 조치를 진행합니다. 정상 가입 회원의 이용에는 영향이 없습니다.
+- [Xconda 2026 전국민 AI 페스티벌 참가 | DDP AI 웹드라마 제작 체험 부스](https://hub.xconda.ai/notice/ai-festival-2026-ddp-booth/): 12월 11~13일 DDP 2026 전국민 AI 페스티벌에서 Xconda AI 웹드라마 제작 체험 부스 운영. 참가비 무료, 현장 가입 시 웰컴 크레딧 500.
 - [Wan 3.0 Xconda 오픈 | 가성비 영상 생성, 최대 30초·1080p](https://hub.xconda.ai/notice/wan-30-xconda/): 11월 30일 Wan 3.0 Xconda 오픈. Seedance 2.5보다 낮은 비용으로 다양한 장르와 장면을 최대 30초·1080p 영상으로.
 
 ## 뉴스
