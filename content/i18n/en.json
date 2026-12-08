@@ -5095,7 +5095,7 @@
       ]
     },
     "post/ai-video-beginner-guide": {
-      "title": "New to AI Video? Start in This Order (Proposed Title - AI Video Beginner Guide: How to Make AI Video with Xconda, From Script to Video)",
+      "title": "AI Video Beginner Guide: How to Make AI Video with Xconda, From Script to Video",
       "summary": "From writing a script to generating video, a beginner's guide to AI video on XCONDA, in plain language even if you're new to video and to AI. (Proposed - New to AI video? This beginner guide shows how to make AI video with Xconda, from writing a script and splitting cuts to making reference images and generating your first video.)",
       "blocks": [
         {
@@ -5121,7 +5121,7 @@
         },
         {
           "type": "p",
-          "text": "Follow along to the end and you'll walk through the basic process on real XCONDA screens: **write a story → split it into cuts → make assets (reference images) → make the video**.\n\n**[PROPOSED ADDITION:** This AI video beginner guide shows how to make AI video with Xconda: you write a story, split it into cuts, create reference images, and then generate each cut in the video generator. Every step is shown on real Xconda screens.**]**"
+          "text": "Follow along to the end and you'll walk through the basic process on real XCONDA screens: **write a story → split it into cuts → make assets (reference images) → make the video**.\n\nThis AI video beginner guide shows how to make AI video with Xconda: you write a story, split it into cuts, create reference images, and then generate each cut in the video generator. Every step is shown on real Xconda screens."
         },
         {
           "type": "quote",
@@ -5129,11 +5129,11 @@
         },
         {
           "type": "h2",
-          "text": "See the results first (Proposed - **Examples of AI web dramas made with Xconda)**"
+          "text": "**Examples of AI web dramas made with Xconda**"
         },
         {
           "type": "p",
-          "text": "Many people can't picture what \"AI video\" looks like. Start with the **four AI web dramas** Cubeberry made with XCONDA. The people, stories and moods are all different.\n**[INTERNAL LINK: added in Alt text - four AI web dramas, https://www.xconda.ai/hub/post/ai-web-drama-first-episode-guide/ (already in the live Related links)]**"
+          "text": "Many people can't picture what \"AI video\" looks like. Start with the **four AI web dramas** Cubeberry made with XCONDA. The people, stories and moods are all different."
         },
         {
           "type": "p",
@@ -5177,7 +5177,7 @@
         },
         {
           "type": "h2",
-          "text": "The basics: video, AI and AI video (Proposed - **What is AI video and how does it work?)**"
+          "text": "**What is AI video and how does it work?**"
         },
         {
           "type": "h3",
@@ -5272,7 +5272,7 @@
         },
         {
           "type": "h3",
-          "text": "Five ways to make AI video (Proposed - **5 ways to make AI video: text-to-video, image-to-video, reference-to-video and more)**"
+          "text": "**5 ways to make AI video: text-to-video, image-to-video, reference-to-video and more**"
         },
         {
           "type": "p",
@@ -5367,7 +5367,7 @@
         },
         {
           "type": "h2",
-          "text": "AI video is made in this order (Proposed - **AI video beginner guide: the 5-step workflow from story to finished video)**"
+          "text": "**AI video beginner guide: the 5-step workflow from story to finished video**"
         },
         {
           "type": "p",
@@ -5421,7 +5421,7 @@
         },
         {
           "type": "h2",
-          "text": "Step 2 · Splitting into cuts, and FlexBoard (Proposed - **Split your story into cuts and build an AI storyboard with FlexBoard)**"
+          "text": "**Split your story into cuts and build an AI storyboard with FlexBoard**"
         },
         {
           "type": "h3",
@@ -5454,7 +5454,7 @@
         },
         {
           "type": "p",
-          "text": "**FlexBoard** is a tool inside XCONDA. **Type in your story** and it splits it into cuts, notes how each cut should be shot, and even makes a **picture storyboard**. A storyboard is a **blueprint** that lays out scenes panel by panel, like a comic.\n**[INTERNAL LINK: added in Alt text - Flexboard, https://www.xconda.ai/hub/post/ai-web-drama-first-episode-guide/ ]**"
+          "text": "**FlexBoard** is a tool inside XCONDA. **Type in your story** and it splits it into cuts, notes how each cut should be shot, and even makes a **picture storyboard**. A storyboard is a **blueprint** that lays out scenes panel by panel, like a comic."
         },
         {
           "type": "table",
@@ -5508,7 +5508,7 @@
         },
         {
           "type": "p",
-          "text": "The FlexBoard screen, with its four-step menu numbered on the left **(In live post this is marked as H2 but in here it’s Normal text, maked it normal text in Live post as well)**"
+          "text": "The FlexBoard screen, with its four-step menu numbered on the left"
         },
         {
           "type": "img",
@@ -5530,7 +5530,7 @@
         },
         {
           "type": "h2",
-          "text": "Step 3 · Making assets (Proposed - **Make reference images (assets) for character consistency)**"
+          "text": "**Make reference images (assets) for character consistency**"
         },
         {
           "type": "p",
@@ -5685,7 +5685,7 @@
         },
         {
           "type": "p",
-          "text": "The image generator screen, with five areas numbered **(In live post this is marked as H2 but in here it’s Normal text, maked it normal text in Live post as well)**"
+          "text": "The image generator screen, with five areas numbered"
         },
         {
           "type": "img",
@@ -5788,15 +5788,15 @@
         },
         {
           "type": "h2",
-          "text": "Step 4 · Making the video (Proposed - **Generate your video with a prompt in Xconda)**"
+          "text": "**Generate your video with a prompt in Xconda**"
         },
         {
           "type": "h3",
-          "text": "A prompt is your \"order\" to AI (Proposed - **How to write an AI video prompt: your \"order\" to AI)**"
+          "text": "**How to write an AI video prompt: your \"order\" to AI**"
         },
         {
           "type": "p",
-          "text": "A prompt is **what you want to tell AI, written down as an order**. At a restaurant, if you say **\"something tasty, please,\"** you don't know what you'll get. You have to say **\"one kimchi stew, not too spicy.\"** AI is the same.\n\n**[INTERNAL LINK: added in Alt text - Prompt, https://www.xconda.ai/hub/post/ai-web-drama-first-episode-guide/]**"
+          "text": "A prompt is **what you want to tell AI, written down as an order**. At a restaurant, if you say **\"something tasty, please,\"** you don't know what you'll get. You have to say **\"one kimchi stew, not too spicy.\"** AI is the same."
         },
         {
           "type": "p",
@@ -5864,7 +5864,7 @@
         },
         {
           "type": "h3",
-          "text": "The video generator and its modes [Proposed - **The video generator and its modes (Seedance 2.5)]**"
+          "text": "**The video generator and its modes (Seedance 2.5)**"
         },
         {
           "type": "p",
@@ -5952,7 +5952,7 @@
         },
         {
           "type": "h3",
-          "text": "What is resolution (quality)? (Proposed - **What is video resolution)**"
+          "text": "**What is video resolution**"
         },
         {
           "type": "p",
@@ -5990,7 +5990,7 @@
         },
         {
           "type": "h3",
-          "text": "Credits and Draft mode (Proposed - **AI video credits and Draft mode: how to save credits)**"
+          "text": "**AI video credits and Draft mode: how to save credits**"
         },
         {
           "type": "p",
@@ -6036,7 +6036,7 @@
         },
         {
           "type": "p",
-          "text": "Turn Draft on and it's fixed at 480p **(In live post this is marked as H2 but in here it’s Normal text, maked it normal text in Live post as well)**"
+          "text": "Turn Draft on and it's fixed at 480p"
         },
         {
           "type": "img",
@@ -6336,7 +6336,7 @@
         },
         {
           "type": "p",
-          "text": "If you're just starting, try a quick practice run with **Try a sample project** in XCONDA FlexBoard.\n\n**[PROPOSED ADDITION – CTA:** Ready to try it? Open FlexBoard in Xconda and start with a sample project, or explore more guides in the Xconda Hub.**]**"
+          "text": "If you're just starting, try a quick practice run with **Try a sample project** in XCONDA FlexBoard.\n\nReady to try it? Open FlexBoard in Xconda and start with a sample project, or explore more guides in the Xconda Hub."
         },
         {
           "type": "h2",
