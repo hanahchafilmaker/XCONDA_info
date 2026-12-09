@@ -102,6 +102,7 @@
 - [AI 영상 제작 온보딩 — 시나리오에서 Seedance 프롬프트까지](https://hub.xconda.ai/post/ai-prompt-editor/): 이 문서를 처음부터 차례대로 따라 하면, 짧은 이야기 한 편으로 영상 하나를 만들 수 있어요. 영상 만들기는 요리와 비슷해요. 재료를 고르고, 레시피를 쓰고, 맛을 보고, 마지막에 요리를 완성하죠.
 - [대본 쓰기부터 영상 생성까지, 엑스콘다(Xconda)로 따라하는 AI 영상 초보자 가이드, 영상도 AI도 처음이어도 쉬운 말로 따라 할 수 있어요.](https://hub.xconda.ai/post/ai-video-beginner-guide/): AI 영상, 처음이라면 이 순서로 시작하세요
 - [Blocking Board로 블로킹 먼저 잡기 | Xconda 제작기](https://hub.xconda.ai/post/blocking-board-blocking-first/): 블로킹을 먼저 잡으면 무엇이 달라지는지, 웨비나 시연 화면 5컷을 순서대로 따라가며 Blocking Board의 공간·동선·카메라·화각·영상 생성 연결 5단계를 정리했다.
+- [AI 영상 기술 시연을 넘어 산업으로 | 한국형 AI 영화제와 창작 생태계](https://hub.xconda.ai/post/pd-ai-production-note-02-ai-film-festival-ecosystem/): AI 영상 행사가 단발성 시연과 상금에 머무는 한계를 짚고, 교육·제작 인프라·상영·산업 연계가 한 바퀴 도는 한국형 AI 영화제와 창작 생태계의 조건을 이진서 대표가 정리했습니다.
 
 ## Q&A
 
