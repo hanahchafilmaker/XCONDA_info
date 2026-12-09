@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sourceBlocks, blocksToMarkdown, snapshotToMarkdown, candidates, validateSchema, validateTranslation, createPayload, run } from './notion-auto-translate.mjs';
+import { sourceBlocks, blocksToMarkdown, snapshotToMarkdown, candidates, validateSchema, validateTranslation, createPayload, run, englishTypeFor } from './notion-auto-translate.mjs';
 
 const P = { title: 'Title', slug: 'Slug', summary: 'Summary', seoTitle: 'SEO Title', seoDesc: 'SEO Description', approve: '승인', source: '한국어 원문 URL', type: 'Type', status: 'Status' };
 const schema = Object.fromEntries(Object.entries({ Title: 'title', Slug: 'rich_text', Summary: 'rich_text', 'SEO Title': 'rich_text', 'SEO Description': 'rich_text', '승인': 'checkbox', '한국어 원문 URL': 'url' }).map(([k, v]) => [k, { type: v }]));
-schema.Type = { type: 'select', select: { options: [{ name: '블로그' }] } };
+schema.Type = { type: 'select', select: { options: [{ name: 'Hub Post' }, { name: 'Q&A' }, { name: 'YouTube Script' }, { name: 'Social Repurpose' }] } };
 schema.Status = { type: 'status', status: { options: [{ name: 'Draft' }] } };
 const row = { id: 'page', Published: true, __type: 'blog', Type: '블로그', Slug: 'sample', Title: '제목', Summary: '요약' };
 const page = { page: { value: { content: ['a', 'b'] } }, a: { value: { type: 'sub_header', properties: { title: [['소제목']] } } }, b: { value: { type: 'text', properties: { title: [['본문']] } } } };
@@ -19,9 +19,22 @@ test('본문과 번역 구조를 검증하고 서식·이미지는 누락하지 
   assert.throws(() => validateTranslation({ ...translated, blocks: [] }, blocks), /블록 수/);
   assert.throws(() => validateTranslation({ ...translated, blocks: [{ type: 'paragraph', text: 'wrong' }, translated.blocks[1]] }, blocks), /번역 블록/);
 });
+test('Q&A(faq) 행은 번역 대상에서 제외한다', () => {
+  const qna = candidates({ ...snapshot, rows: [{ ...row, id: 'faq1', __type: 'faq', Slug: 'faq-sample' }] }, new Set());
+  assert.match(qna[0].reason, /Q&A/);
+});
 test('발행된 유효 슬러그만 검사하고 기존·중복 행은 건너뛴다', () => {
   assert.match(candidates(snapshot, new Set(['sample']))[0].reason, /이미 있음/);
   assert.equal(candidates({ ...snapshot, rows: [row, { ...row, id: 'two' }, { ...row, Published: false }] }, new Set()).filter((x) => x.reason.includes('중복')).length, 2);
+});
+test('영어 Type 은 한국어 Type 칸과 무관하게 허브 섹션으로 정하고, 섹션이 없으면 보류', () => {
+  for (const [type, section] of [['블로그', 'blog'], ['공지', 'notice'], ['News', 'news'], ['가이드', 'guide'], ['', 'blog']]) {
+    assert.equal(englishTypeFor({ Type: type, __type: section }), 'Hub Post', `${type || '(빈 값)'} / ${section}`);
+  }
+  assert.equal(englishTypeFor({ Type: '블로그', __type: 'unknown' }), '');
+  assert.throws(() => createPayload({ databaseId: 'db', schema, P, row: { ...row, __type: 'unknown' }, slug: 'sample', translated }), /Type 옵션 없음/);
+  const blank = createPayload({ databaseId: 'db', schema, P, row: { ...row, Type: undefined }, slug: 'sample', translated });
+  assert.deepEqual(blank.properties.Type, { select: { name: 'Hub Post' } });
 });
 test('스키마 확인 후 승인 꺼진 Draft만 생성', () => {
   validateSchema(schema, P);
@@ -29,6 +42,7 @@ test('스키마 확인 후 승인 꺼진 Draft만 생성', () => {
   const payload = createPayload({ databaseId: 'db', schema, P, row, slug: 'sample', translated });
   assert.deepEqual(payload.properties['승인'], { checkbox: false });
   assert.deepEqual(payload.properties.Status, { status: { name: 'Draft' } });
+  assert.deepEqual(payload.properties.Type, { select: { name: 'Hub Post' } });
   assert.equal(payload.properties['한국어 원문 URL'].url, 'https://hub.xconda.ai/post/sample/');
   assert.equal(payload.children[1].paragraph.rich_text[0].text.content, 'Body');
 });

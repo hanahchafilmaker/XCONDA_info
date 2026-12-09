@@ -8,6 +8,12 @@ import { DEFAULT_EN_DATABASE_ID, dashId } from './notion-en-sync.mjs';
 
 const props = () => ({ title: process.env.NOTION_EN_TITLE_PROP || 'Title', slug: process.env.NOTION_EN_SLUG_PROP || 'Slug', summary: process.env.NOTION_EN_SUMMARY_PROP || 'Summary', seoTitle: process.env.NOTION_EN_SEO_TITLE_PROP || 'SEO Title', seoDesc: process.env.NOTION_EN_SEO_DESC_PROP || 'SEO Description', approve: process.env.NOTION_EN_APPROVE_PROP || '승인', source: process.env.NOTION_EN_SOURCE_PROP || '한국어 원문 URL', type: process.env.NOTION_EN_TYPE_PROP || 'Type', status: process.env.NOTION_EN_STATUS_PROP || 'Status' });
 const TYPES = { text: 'paragraph', header: 'heading_1', sub_header: 'heading_2', sub_sub_header: 'heading_3', bulleted_list: 'bulleted_list_item', numbered_list: 'numbered_list_item', quote: 'quote', divider: 'divider' };
+/**
+ * 영어 DB의 Type 옵션. 한국어 Type 칸(블로그·공지·News·가이드, 비어 있음 포함)은 쓰지 않고
+ * 허브 섹션(routePrefixFor)으로 정합니다. 영어 DB에는 뉴스 계열 옵션이 `Hub Post` 하나뿐입니다.
+ * 허브 섹션이 없는 행은 '' 가 되어 보류됩니다.
+ */
+export const englishTypeFor = (row) => (routePrefixFor(row?.__type) ? 'Hub Post' : '');
 const plain = (x) => Array.isArray(x) ? x.map((v) => v?.plain_text ?? v?.text?.content ?? '').join('') : '';
 const rt = (s) => [{ type: 'text', text: { content: s } }];
 
@@ -61,7 +67,8 @@ export function candidates(snapshot, existing) {
   return matches.map((row) => {
     const slug = normalizeSlug(textOf(row.Slug));
     let reason = '';
-    if (!isValidSlug(slug)) reason = '슬러그 오류';
+    if (routePrefixFor(row.__type) === 'qna') reason = 'Q&A는 자동 번역 대상이 아님';
+    else if (!isValidSlug(slug)) reason = '슬러그 오류';
     else if (!seoEligibility(row, row.__type).eligible) reason = '한국어 대표 URL 생성 조건 불충족';
     else if (counts.get(slug) > 1) reason = '한국어 슬러그 중복';
     else if (existing.has(slug)) reason = '영어 행이 이미 있음';
@@ -85,9 +92,9 @@ export function validateTranslation(output, blocks) {
 }
 
 export function createPayload({ databaseId, schema, P, row, slug, translated }) {
-  const typeName = textOf(row.Type);
+  const typeName = englishTypeFor(row);
   const typeProperty = schema[P.type];
-  if (!(typeProperty[typeProperty.type]?.options || []).some((x) => x.name === typeName)) throw new Error(`영어 DB에 Type 옵션 없음: ${typeName}`);
+  if (!(typeProperty[typeProperty.type]?.options || []).some((x) => x.name === typeName)) throw new Error(`영어 DB에 Type 옵션 없음: ${typeName || row?.__type}`);
   const section = routePrefixFor(row.__type);
   const fields = {
     [P.title]: { title: rt(translated.title) }, [P.slug]: { rich_text: rt(slug) },
@@ -132,8 +139,8 @@ export async function run({ snapshot, dbId, token, apiKey, model, write = false,
     try {
       blocks = sourceBlocks(snapshot.pages[row.id], row.id);
       // 옵션 오류는 번역 비용 발생 전에 발견한다.
-      const t = textOf(row.Type); const prop = db.properties[P.type];
-      if (!(prop[prop.type]?.options || []).some((x) => x.name === t)) throw new Error(`Type 옵션 없음: ${t}`);
+      const t = englishTypeFor(row); const prop = db.properties[P.type];
+      if (!(prop[prop.type]?.options || []).some((x) => x.name === t)) throw new Error(`Type 옵션 없음: ${t || row.__type}`);
     } catch (err) { log(`보류: ${slug} — ${err.message}`); continue; }
     if (count >= max) { log(`대기: ${slug} — 실행당 한도`); continue; }
     count++;
