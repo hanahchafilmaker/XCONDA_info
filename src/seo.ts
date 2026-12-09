@@ -110,11 +110,11 @@ function applyHead(v: HeadValues) {
 }
 
 /** 홈 화면 — 언어별 사이트 기본 메타 */
-export function applySiteMeta(target: string): void {
+export function applySiteMeta(target: string, options: { dropArticleLd?: boolean } = {}): void {
   if (typeof document === "undefined") return;
   // 글별 구조화 데이터(JSON-LD)는 정적 페이지가 기준입니다. 홈으로 돌아오면 이전 글의
   // 명찰이 남지 않게 걷어 냅니다(사이트 공통 명찰은 data-article-jsonld 가 없어 유지됨).
-  document.head.querySelectorAll("script[data-article-jsonld]").forEach((el) => el.remove());
+  if (options.dropArticleLd ?? true) document.head.querySelectorAll("script[data-article-jsonld]").forEach((el) => el.remove());
   const m = siteMetaFor(target);
   // `/post/` 같은 섹션 목록 주소에서는 그 목록 자신이 정식 주소입니다.
   // (홈 주소로 덮어쓰면 정적 페이지의 canonical 과 어긋납니다 — 빌드와 같은 규칙 유지)
@@ -146,6 +146,18 @@ export function applyArticleMeta(entry: Entry): void {
     },
     { defaultImageUrl: defaultImage() }
   );
+  // 서버 JSON-LD의 @id 경로로 일치 여부를 확인합니다. 도메인과 프록시 접두사는 다를 수 있습니다.
+  // 본문에 우연히 다른 글 URL이 등장해도 잘못된 명찰이 남지 않도록 JSON을 파싱합니다.
+  const route = entry.slug ? routePathFor(entry.type, entry.slug) : null;
+  document.head.querySelectorAll("script[data-article-jsonld]").forEach((el) => {
+    try {
+      const id = JSON.parse(el.textContent ?? "")["@id"];
+      const pathname = new URL(id).pathname;
+      if (!route || !pathname.endsWith(`/${route}`)) el.remove();
+    } catch {
+      el.remove();
+    }
+  });
   applyHead({
     title: meta.title,
     description: meta.description,
