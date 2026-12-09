@@ -30,7 +30,7 @@ npm run build        # dist/dev.html → index.html + 글별 페이지 · sitema
 - `src/components/ui/`: shadcn/ui에서 가져와 기존 Xconda 테마에 맞춘 Button · Dialog · Command · Sonner 래퍼. 원본 MIT 고지는 같은 폴더의 `LICENSE.shadcn.md`에 있습니다.
 - 통합검색은 cmdk로 키보드 탐색을 제공하며, 콘텐츠 검색·정렬은 `SearchOverlay.tsx`에서 처리합니다. React/Vite 앱이므로 Next.js나 서버는 필요하지 않습니다.
 - 새 UI를 추가할 때 `components.json`의 경로를 사용하되, CLI의 `--overwrite`로 기존 커스텀 스타일을 덮어쓰지 마세요.
-- PR에서 `.github/workflows/ui-checks.yml`이 UI 상호작용·axe-core 검사를 실행합니다. 상세 범위와 제한은 [UI 개선 검증 기록](./reports/ui-ux-2026-11-15.md)을 참고하세요.
+- PR에서 `.github/workflows/ui-checks.yml`이 UI 상호작용·axe-core 검사를 실행합니다. 상세 범위와 제한은 비공개 보관 문서 `ui-ux-2026-11-15`(UI 개선 검증 기록)를 참고하세요.
 
 ```bash
 npx playwright install --with-deps chromium  # 브라우저 최초 설치
@@ -49,7 +49,7 @@ npm run test:a11y                           # axe-core 검사만
 | [`admin-guide.html`](./admin-guide.html) | 운영자 | 콘텐츠 관리 실무 매뉴얼(색인 제외) |
 | [`user-guide.html`](./user-guide.html) | 사용자 | 스튜디오 19개 툴 사용 가이드(공개·색인) |
 | [`www/README.md`](./www/README.md) | 개발자 | www.xconda.ai 기능 페이지 원고·산출물·이관 절차 |
-| [`reports/`](./reports) | 의사결정자 | SEO/GEO 감사 · 개선 리포트 · 번역 QC · 사고 대응 보고(색인 차단) |
+| `reports/` (비공개) | 의사결정자 | 저장소에는 올리지 않습니다(`.gitignore`). SEO/GEO 감사·번역 QC·사고 대응 보고는 비공개 보관소에서 관리 — 스크립트가 로컬에 만든 파일도 커밋되지 않습니다 |
 
 ## 자동화
 
@@ -61,7 +61,7 @@ npm run test:a11y                           # axe-core 검사만
 | **pages build and deployment** | main 푸시 | GitHub Pages 배포 |
 
 `npm run content:audit` 는 **발행 전 점검**입니다 — 노션 스냅샷만 읽어(읽기 전용) 게시된 글의 `Slug`·`SEO 제목`·`SEO 설명`·커버 누락과 중복 후보를 표로 보여 줍니다. 대시보드 없이 114건을 30초에 확인할 수 있고, 판정 기준은 빌드와 같은 `src/content/seo.js`·`src/content/classify.js` 를 씁니다(`-- --check` 는 오류가 있으면 exit 1).
-`npm run i18n:qc` 는 번역 초안의 연락처·숫자·통화·제목 중복을 점검합니다(`-- --write` 로 `reports/` 갱신).
+`npm run i18n:qc` 는 번역 초안의 연락처·숫자·통화·제목 중복을 점검합니다(`-- --write` 로 로컬 `reports/` 갱신 — 커밋되지 않음).
 `npm run i18n:progress` 는 **검수 진행률**을 셉니다 — 현재 `notion-content.json` 의 원문 수 × 3언어를 기준으로 `YYYY-MM-DD 검수 완료(검수자)` 로 표시된 항목 수와, 기계 점검이 문제를 찾은 항목을 묶어 `reports/i18n-progress-<날짜>.md` 로 남깁니다. CI(`build-site.yml`)는 이 스크립트를 `-- --summary` 로 불러 **실행 요약에 진행률과 "번역이 없는 원문(새 글)"** 을 남깁니다.
 공유 미리보기 카드는 언어별로 따로 있습니다 — `npm run og:cards` 가 언어 홈 · 목록 · 커버 없는 글의 1200×630 카드를 `assets/img/og/lang/` 에 그리고 목록(manifest)을 갱신합니다(카드는 커밋되는 산출물이라 CI 에 Pillow 가 필요 없습니다).
 
@@ -97,7 +97,7 @@ Q&A 표에서 `2d3c8b52…eab9` 는 공개 페이지의 컬렉션 **뷰 ID**(`?v
 
 **화면의 언어 목록은 영어가 먼저, 한국어가 두 번째**입니다(2026-11-15 대표 결정 — 제품 사이트 xconda.ai 와 같은 순서).
 콘텐츠 원문과 대표 주소(`x-default`)는 아직 한국어이고, 영어 원문 발행은 내년 정식버전부터입니다
-([`reports/language-policy-20261115.md`](./reports/language-policy-20261115.md)).
+(비공개 보관 문서 `language-policy-20261115`).
 
 | 언어 | 주소 | 범위 |
 |---|---|---|
