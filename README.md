@@ -120,3 +120,9 @@ Q&A 는 `summary`(답변 전문)만 있고, 블로그·가이드·공지는 `blo
 |---|---|---|
 | 한국 | `cuberry.kr` | `cubeberry@cuberry.kr` (한국어 화면) |
 | 글로벌·미국 | `cubeberry.ai` | 제품 `product@cubeberry.ai` · 결제·계약 `info@cubeberry.ai` (영어·일본어·중국어 화면) |
+
+### 허브 사이트맵 SEO 검사
+
+`npm ci` 후 `npm run seo:audit`를 실행하면 생성된 허브 및 이동된 언어 사이트맵의 XML, 중복 URL, 로컬 HTML 존재 여부, canonical 일치, noindex·이동 페이지 포함 여부와 JSON-LD 문법을 검사합니다. 사이트 빌드 워크플로에서도 생성 후와 게시 직전 실행합니다. 영어 공개 URL은 설정된 프록시 주소에서 `en/` 산출물로 대응합니다. `SITE_URL`을 지정하면 기본 허브 URL 대신 해당 기준 경로를 사용합니다.
+
+이 검사는 **로컬 빌드 결과만** 확인하므로 실제 HTTP 상태, Cloudflare 프록시·리다이렉트, hreflang 상호성, 구조화 데이터의 의미 적합성이나 색인 여부는 별도 확인이 필요합니다.
