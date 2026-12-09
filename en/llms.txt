@@ -2,7 +2,7 @@
 
 > Xconda is an AI video and image production platform developed by Cubeberry. English answers about pricing and refunds, privacy and payments, and FLEXBOARD, Turn and Blocking Board.
 
-Reference date: 2026-12-07 · Source: https://www.xconda.ai/hub/sitemap.xml
+Reference date: 2026-12-09 · Source: https://www.xconda.ai/hub/sitemap.xml
 The list below is the build as of the reference date. A post not listed here may still be in the sitemap, and values that change — numbers, prices, credits — follow each article and the pricing page. Treat anything you cannot confirm as "not available", not 0.
 
 ## Sections
@@ -53,6 +53,8 @@ The list below is the build as of the reference date. A post not listed here may
 - [OpenAI Releases Images 2.6 Image Model with 50% Faster Generation](https://www.xconda.ai/hub/post/openai-images-2-6-release/): OpenAI's Images 2.6 generates 50% faster, adds looping GIFs and steadier edits. Weekly image output has reached 4 billion across ChatGPT, Codex and the API.
 - [A week after Opus 5.5, 8 of GitHub's top 10 are video and animation — a film made only with code, 'OPUSCAR 98'](https://www.xconda.ai/hub/post/opus-5-5-github-trending/): Within a week of Claude Opus 5.5's release, most of GitHub's trending repos shifted to video and animation, led by Lemo-Opuscar's 43 film styles in code and O…
 - ['The Pinterest of AI video': Skillry publishes the real prompt next to the result](https://www.xconda.ai/hub/post/skillry-ai-video-prompt-reference/): Skillry is a reference site that shows high-end 3D and motion-graphics results side by side with the actual prompts used and the remakes they produce.
+- [Cubeberry launches Xconda, an AI video production platform](https://www.xconda.ai/hub/post/xconda-global-beta-launch/): Cubeberry has begun the global beta of its AI video production SaaS, Xconda. It brings together eight of its own AI tools plus Veo3, Kling 2.6 Pro and Runway…
+- [Xconda’s March 2026 launch offer included 100 credits for new users](https://www.xconda.ai/hub/post/xconda-open-100-credits/): At the launch of its all-in-one AI video platform Xconda, Cubeberry offered new users 100 free credits. The 9-cut auto storyboard 'Art Director Pro', the firs…
 
 ## Blog
 

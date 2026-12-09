@@ -2,7 +2,7 @@
 
 > Xconda허브에서 공지사항, 타 SNS 뉴스, 툴 사용법, 블로그, Q&A를 한곳에 확인하세요.
 
-기준일: 2026-12-08 · 출처: https://hub.xconda.ai/sitemap.xml
+기준일: 2026-12-09 · 출처: https://hub.xconda.ai/sitemap.xml
 이 파일의 목록은 위 기준일 빌드 결과입니다. 목록에 없는 글도 사이트맵에 있을 수 있고, 숫자·요금·크레딧처럼 바뀌는 값은 각 글의 본문과 요금 페이지가 기준입니다 — 확인할 수 없는 값은 0 이 아니라 "확인 불가" 로 다루세요.
 
 ## 섹션
@@ -65,6 +65,8 @@
 
 ## 뉴스
 
+- [큐브베리 엑스콘다 런칭, AI 영상 제작 플랫폼](https://hub.xconda.ai/post/xconda-global-beta-launch/): 큐브베리가 AI 영상 제작 SaaS 플랫폼 엑스콘다(Xconda)의 글로벌 베타 서비스를 시작했습니다. 9컷 오토 스토리보드 '디렉터스 컷'을 비롯해 자체 AI 툴 8종과 Veo3·Kling 2.6 Pro·Runway Gen 4.5를 통합 제공합니다.
+- [엑스콘다 오픈 기념 신규가입 크레딧 100 증정](https://hub.xconda.ai/post/xconda-open-100-credits/): 큐브베리가 AI 영상제작 올인원 플랫폼 엑스콘다 오픈을 기념해 신규가입자 전원에게 크레딧 100을 무료 지급합니다. 세계 최초 '기초인과율'을 반영한 9컷 오토스토리보드 '아트디렉터 프로'도 정식 탑재됩니다.
 - [Opus 5.5 공개 후 GitHub 영상·애니메이션 쏠림](https://hub.xconda.ai/post/opus-5-5-github-trending/): Claude Opus 5.5 공개 일주일 만에 GitHub 인기 레포의 대부분이 영상·애니메이션 쪽으로 쏠렸습니다. 43가지 영화 스타일을 코드만으로 구현한 Lemo-Opuscar와 98년 치 작품상 수상작을 6분 25초에 담은 'OPUSCAR 98'이 대표 사례로…
 - [Skillry, AI 영상 결과물과 프롬프트 함께 공개](https://hub.xconda.ai/post/skillry-ai-video-prompt-reference/): 고퀄 3D·모션그래픽 결과물과 실제 사용 프롬프트를 원본과 나란히 비교해 볼 수 있는 레퍼런스 사이트 Skillry가 X에서 화제가 되고 있습니다.
 - [DeepSeek 공식 하네스 공개, 모든 것이 플러그인](https://hub.xconda.ai/post/deepseek-official-harness/): DeepSeek의 공식 하네스가 발표됐습니다! MIT 라이선스로 공개됐으니 마음껏 뜯어보세요. 아키텍처 변태 연구소 답게, 이번에는 “모든 것이 플러그인” 설계입니다. 모델, 도구, 스킬, 세션, 샌드박스, 저장소, 루프, 스케줄링, UI까지 플러그인으로 조합하고…
