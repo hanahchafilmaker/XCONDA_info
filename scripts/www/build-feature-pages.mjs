@@ -39,7 +39,6 @@ const argOf = (name, fallback) => {
 
 const OUT = path.resolve(ROOT, argOf("out", "www/dist"));
 const SITE = String(argOf("site", "https://www.xconda.ai")).replace(/\/+$/, "");
-const LAST_MODIFIED = "2026-10-25";
 
 const data = JSON.parse(fs.readFileSync(path.join(ROOT, "www/feature-pages.json"), "utf8"));
 const pages = data.pages ?? [];
@@ -54,11 +53,13 @@ const escapeHtml = (v) =>
     .replace(/'/g, "&#39;");
 const escapeXml = (v) => escapeHtml(v).replace(/&apos;/g, "&apos;");
 
-const urlFor = (lang, p = "") => `${SITE}${lang === "ko" ? "/ko/" : "/"}${String(p).replace(/^\/+/, "")}`;
-const alternates = (p) => [
-  { hreflang: "en", href: urlFor("en", p) },
-  { hreflang: "ko", href: urlFor("ko", p) },
-  { hreflang: "x-default", href: urlFor("en", p) },
+const urlFor = (lang, p = "") => {
+  const clean = String(p).replace(/^\/+/, "");
+  return lang === "ko" ? `${SITE}/ko${clean ? `/${clean}` : ""}` : `${SITE}/${clean}`;
+};
+const alternates = (p, langs = ["en", "ko"]) => [
+  ...langs.map((lang) => ({ hreflang: lang, href: urlFor(lang, p) })),
+  ...(langs.includes("en") ? [{ hreflang: "x-default", href: urlFor("en", p) }] : []),
 ];
 
 const LABELS = {
@@ -135,7 +136,7 @@ ${body}
 <footer>
       <a href="${escapeHtml(urlFor(lang, base))}">${escapeHtml(LABELS[lang].allFeatures)}</a> · 
       <a href="https://hub.xconda.ai/${lang === "ko" ? "" : "en/"}">Xconda Hub</a> ·
-      <a href="${escapeHtml(urlFor(lang, "pricing"))}">Pricing</a>
+      <a href="${escapeHtml(urlFor(lang, "pricing"))}">${lang === "ko" ? "요금" : "Pricing"}</a>
 </footer>
 </main>
 </body>
@@ -166,7 +167,7 @@ function featureBody({ page, lang }) {
   const L = LABELS[lang];
   const studio = `${lang === "ko" ? "/ko" : ""}/studio/${page.studio}`;
   const hubPost = `https://hub.xconda.ai/${lang === "ko" ? "" : "en/"}${page.hubSection}/${page.hub}/`;
-  const related = pages.filter((p) => p.slug !== page.slug).slice(0, 4);
+  const related = pages.filter((p) => p.slug !== page.slug && hasBody(p, lang)).slice(0, 4);
 
   return [
     `<nav class="crumb"><a href="${escapeHtml(urlFor(lang, ""))}">${escapeHtml(L.home)}</a> / <a href="${escapeHtml(urlFor(lang, base))}">${escapeHtml(L.features)}</a> / ${escapeHtml(page.name)}</nav>`,
@@ -207,7 +208,7 @@ for (const page of pages) {
     const copy = page[lang];
     const p = `${base}/${page.slug}/`;
     const url = urlFor(lang, p);
-    const ogUrl = `${SITE}/${p}og.png`;
+    const ogUrl = `${url}og.png`;
     const body = featureBody({ page, lang });
     const appLd = {
       "@context": "https://schema.org",
@@ -220,7 +221,6 @@ for (const page of pages) {
       operatingSystem: "Web",
       inLanguage: lang === "ko" ? "ko-KR" : "en-US",
       publisher: { "@type": "Organization", name: "Cubeberry Co., Ltd.", alternateName: "주식회사 큐브베리", url: `${SITE}/` },
-      offers: { "@type": "Offer", price: "0", priceCurrency: "USD", description: lang === "ko" ? "무료로 시작하고 크레딧을 구매해 사용" : "Start free, buy credits as you go", url: urlFor(lang, "pricing") },
     };
     const faqLd = {
       "@context": "https://schema.org",
@@ -244,7 +244,7 @@ for (const page of pages) {
     ].join("\n    ");
     write(
       `${lang === "ko" ? "ko/" : ""}${p}index.html`,
-      pageHtml({ lang, title: copy.title, description: copy.description, url, alt: alternates(p), body, extraHead }),
+      pageHtml({ lang, title: copy.title, description: copy.description, url, alt: alternates(p, ["en", "ko"].filter((l) => hasBody(page, l))), body, extraHead }),
     );
     write(`${lang === "ko" ? "ko/" : ""}${p}og.svg`, ogSvg({ lang, name: page.name, copy, slug: page.slug }));
   }
@@ -283,7 +283,7 @@ for (const lang of ["ko", "en"]) {
 /* 목록 페이지 */
 for (const lang of ["ko", "en"]) {
   const L = LABELS[lang];
-  const url = urlFor(lang, base);
+  const url = urlFor(lang, `${base}/`);
   const body = [
     `<nav class="crumb"><a href="${escapeHtml(urlFor(lang, ""))}">${escapeHtml(L.home)}</a> / ${escapeHtml(L.features)}</nav>`,
     `<h1>${escapeHtml(L.allFeatures)}</h1>`,
@@ -306,7 +306,7 @@ for (const lang of ["ko", "en"]) {
       url,
       alt: alternates(`${base}/`),
       body,
-      extraHead: `<meta property="og:image" content="${escapeHtml(`${SITE}/${base}/og.png`)}" />`,
+      extraHead: `<meta property="og:image" content="${escapeHtml(`${url}og.png`)}" />`,
     }),
   );
 }
@@ -316,12 +316,12 @@ const sitemapEntries = [];
 for (const lang of ["ko", "en"]) {
   const slugs = pages.filter((p) => hasBody(p, lang)).map((p) => p.slug);
   for (const rel of ["", base + "/", ...slugs.map((slug) => `${base}/${slug}/`)]) {
-    const alts = alternates(rel);
+    const page = pages.find((p) => rel === `${base}/${p.slug}/`);
+    const alts = alternates(rel, page ? ["en", "ko"].filter((l) => hasBody(page, l)) : undefined);
     sitemapEntries.push(
       [
         "  <url>",
         `    <loc>${escapeXml(urlFor(lang, rel))}</loc>`,
-        `    <lastmod>${LAST_MODIFIED}</lastmod>`,
         `    <changefreq>${rel === "" ? "weekly" : "monthly"}</changefreq>`,
         `    <priority>${rel === "" ? "1.0" : rel === base + "/" ? "0.8" : "0.7"}</priority>`,
         ...alts.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.hreflang}" href="${escapeXml(a.href)}" />`),
@@ -370,7 +370,7 @@ const appRoutes = ["/studio/", "/ko/studio/", "/login", "/ko/login", "/pricing",
 for (const rel of written.filter((f) => f.endsWith(".html"))) {
   const html = fs.readFileSync(path.join(OUT, rel), "utf8");
   // og:image 가 실제 파일을 가리키는지
-  const ogImage = /<meta property="og:image" content="https:\/\/[^"]+\/(features\/[^"]*og\.(?:png|svg))"/.exec(html)?.[1];
+  const ogImage = /<meta property="og:image" content="https:\/\/[^"]+\/((?:ko\/)?features\/[^"]*og\.(?:png|svg))"/.exec(html)?.[1];
   if (ogImage && !fs.existsSync(path.join(OUT, ogImage))) errors.push(`${rel}: og:image 파일 없음 (${ogImage})`);
   for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
     try {
@@ -383,7 +383,8 @@ for (const rel of written.filter((f) => f.endsWith(".html"))) {
   const canonical = /<link rel="canonical" href="([^"]+)"/.exec(html)?.[1];
   if (!canonical) errors.push(`${rel}: canonical 없음`);
   const hrefs = [...html.matchAll(/hreflang="([^"]+)" href="([^"]+)"/g)].map((m) => m[1]);
-  for (const need of ["en", "ko", "x-default"]) if (!hrefs.includes(need)) errors.push(`${rel}: hreflang ${need} 없음`);
+  const expectedLang = rel.startsWith("ko/") ? "ko" : "en";
+  if (!hrefs.includes(expectedLang)) errors.push(`${rel}: 자기 언어 hreflang 없음`);
   // 내부 링크 해석
   for (const m of html.matchAll(/<a[^>]+href="([^"]+)"/g)) {
     const href = m[1];

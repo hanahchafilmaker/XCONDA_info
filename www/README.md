@@ -148,3 +148,21 @@ cp <XCONDA_info>/www/snippets/llms.txt  public/llms.txt
 - Search Console·네이버 서치어드바이저에 기능 페이지 색인 요청, IndexNow 는 허브만 연결되어 있음
 - 기능 페이지용 제품 스크린샷·GIF(현재 OG 카드는 텍스트 카드)
 - GEO 모니터링: Perplexity·ChatGPT 에서 "xconda flexboard" 류 질의 추적
+
+## 2026-12-09 적용 주의사항: 운영 www 소스가 없는 상태
+
+이 저장소의 빌드는 **운영 www를 수정하거나 전체 사이트맵을 재생성하지 않습니다.**
+`www/dist/sitemap.xml`은 홈 2개와 이 패키지의 기능 페이지 42개만 포함하는 부분 산출물입니다.
+운영 `/sitemap.xml`이나 `robots.txt`를 이 파일로 덮어쓰면 기존 공개 페이지와 언어가 누락될 수 있으므로,
+운영 사이트의 실제 공개·200·indexable·자기 canonical URL 목록에 병합해야 합니다.
+기능 페이지가 실제 배포되기 전에는 해당 URL을 운영 사이트맵에 추가하지 마세요.
+`www/snippets/sitemap.ts`의 과거 URL 목록과 날짜 역시 운영 현황으로 간주하지 마세요.
+
+운영 Nuxt 소스에서 할 일:
+
+1. `/ko`의 서버 렌더링 HTML이 실제 한국어 본문과 `lang="ko"`를 제공하는지 점검하고 번역합니다. `/ko` canonical과 `og:url`은 `https://www.xconda.ai/ko`, 영어 홈은 `https://www.xconda.ai/`로 설정합니다. 각 언어 페이지에서 동일한 en/ko/x-default 대체 링크를 출력하되 실제 존재하고 색인 가능한 번역만 연결합니다. ja/zh도 실제 동등 페이지가 확인되면 양쪽에 추가합니다.
+2. 실제 라우트, 응답 코드, robots/noindex, canonical, 리다이렉트와 언어별 본문을 확인해 사이트맵을 생성합니다. 로그인·리다이렉트·중복 URL은 제외하고, `lastmod`는 실제 콘텐츠 수정일을 알 때만 넣습니다. 사이트맵의 URL과 canonical 표기(슬래시 포함)를 일치시킵니다.
+3. 화면에 실제 표시되는 내용과 일치하는 `Organization`/`WebSite`, 제품 페이지의 `SoftwareApplication`, 실제 FAQ의 `FAQPage`, 표시되는 탐색 경로의 `BreadcrumbList`를 서버 HTML에 JSON-LD로 추가합니다. 가격/Offer는 **현재 화면과 청구 통화가 확인된 경우에만** 넣습니다. `seo.tsx`의 2026년 10월 가격 예시는 오래되었으므로 그대로 배포하지 마세요.
+4. 배포 후 운영 `/sitemap.xml`의 모든 URL과 hreflang을 확인하고, `/`, `/ko` 및 주요 페이지의 HTML·canonical·구조화 데이터와 Google URL 검사 결과를 검증합니다.
+
+이 패키지의 기능 페이지는 `/ko` 홈으로 링크할 때 슬래시 없는 대표 URL을 사용하며, 한국어 기능 페이지의 푸터와 OG 이미지를 해당 언어로 출력합니다. 기능 페이지 JSON-LD는 확인되지 않은 무료 가격을 표시하지 않습니다.

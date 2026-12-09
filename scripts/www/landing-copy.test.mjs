@@ -135,3 +135,33 @@ test("www 빌드는 robots.txt(같은 AI 정책)와 llms.txt 를 함께 내보�
   assert.match(llms, /https:\/\/hub\.xconda\.ai\/guide\/flexboard-storyboard-guide\//);
   assert.match(llms, /https:\/\/www\.xconda\.ai\/pricing/);
 });
+
+test("www 산출물의 한국어 대표 URL, 사이트맵과 구조화 데이터가 일치한다", (t) => {
+  const root = fileURLToPath(new URL("../../", import.meta.url));
+  const out = mkdtempSync(path.join(tmpdir(), "xconda-www-seo-"));
+  t.after(() => rmSync(out, { recursive: true, force: true }));
+  const result = spawnSync(process.execPath, ["scripts/www/build-feature-pages.mjs", "--out", out], {
+    cwd: root, encoding: "utf8", env: { ...process.env, WWW_NO_PNG: "1" },
+  });
+  assert.equal(result.status, 0, result.stdout + result.stderr);
+  const sitemap = readFileSync(path.join(out, "sitemap.xml"), "utf8");
+  assert.match(sitemap, /<loc>https:\/\/www\.xconda\.ai\/ko<\/loc>/);
+  assert.doesNotMatch(sitemap, /<lastmod>/);
+  for (const file of ["features/index.html", "ko/features/index.html", "features/flexboard/index.html", "ko/features/flexboard/index.html"]) {
+    const html = readFileSync(path.join(out, file), "utf8");
+    const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)[1];
+    assert.ok(sitemap.includes(`<loc>${canonical}</loc>`), canonical);
+    if (file.startsWith("ko/")) {
+      assert.match(html, /href="https:\/\/www\.xconda\.ai\/ko">홈/);
+      assert.match(html, />요금<\/a>/);
+      assert.match(html, /og:image" content="https:\/\/www\.xconda\.ai\/ko\/features\//);
+    }
+    for (const match of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      const data = JSON.parse(match[1]);
+      if (data["@type"] === "SoftwareApplication") {
+        assert.equal(data.url, canonical);
+        assert.equal(data.offers, undefined);
+      }
+    }
+  }
+});

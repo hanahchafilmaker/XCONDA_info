@@ -17,7 +17,7 @@ export type Lang = "ko" | "en";
 /** 사이트 안 경로 → 언어별 절대 주소 (영어는 접두사 없음, 한국어는 /ko) */
 export function localeUrl(lang: Lang, path = ""): string {
   const clean = String(path).replace(/^\/+/, "");
-  return `${SITE}${lang === "ko" ? "/ko/" : "/"}${clean}`;
+  return lang === "ko" ? `${SITE}/ko${clean ? `/${clean}` : ""}` : `${SITE}/${clean}`;
 }
 
 /**
@@ -68,14 +68,7 @@ export function softwareApplicationJsonLd({
       alternateName: "주식회사 큐브베리",
       url: `${SITE}/`,
     },
-    // 무료로 시작할 수 있는 범위가 있으면 넣습니다(스튜디오 진입 자체는 무료).
-    offers: {
-      "@type": "Offer",
-      price: "0",
-      priceCurrency: "USD",
-      description: lang === "ko" ? "무료로 시작하고 크레딧을 구매해 사용" : "Start free, buy credits as you go",
-      url: localeUrl(lang, "pricing"),
-    },
+
   };
 }
 
