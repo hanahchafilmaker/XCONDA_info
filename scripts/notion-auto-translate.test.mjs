@@ -1,0 +1,61 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { sourceBlocks, candidates, validateSchema, validateTranslation, createPayload, run } from './notion-auto-translate.mjs';
+
+const P = { title: 'Title', slug: 'Slug', summary: 'Summary', seoTitle: 'SEO Title', seoDesc: 'SEO Description', approve: '승인', source: '한국어 원문 URL', type: 'Type', status: 'Status' };
+const schema = Object.fromEntries(Object.entries({ Title: 'title', Slug: 'rich_text', Summary: 'rich_text', 'SEO Title': 'rich_text', 'SEO Description': 'rich_text', '승인': 'checkbox', '한국어 원문 URL': 'url' }).map(([k, v]) => [k, { type: v }]));
+schema.Type = { type: 'select', select: { options: [{ name: '블로그' }] } };
+schema.Status = { type: 'status', status: { options: [{ name: 'Draft' }] } };
+const row = { id: 'page', Published: true, __type: 'blog', Type: '블로그', Slug: 'sample', Title: '제목', Summary: '요약' };
+const page = { page: { value: { content: ['a', 'b'] } }, a: { value: { type: 'sub_header', properties: { title: [['소제목']] } } }, b: { value: { type: 'text', properties: { title: [['본문']] } } } };
+const snapshot = { rows: [row], pages: { page } };
+const blocks = [{ type: 'heading_2', text: '소제목' }, { type: 'paragraph', text: '본문' }];
+const translated = { title: 'Title', summary: 'Summary', seoTitle: 'SEO title', seoDescription: 'Description', blocks: [{ type: 'heading_2', text: 'Heading' }, { type: 'paragraph', text: 'Body' }] };
+
+test('본문과 번역 구조를 검증하고 서식·이미지는 누락하지 않고 보류', () => {
+  assert.deepEqual(sourceBlocks(page, 'page'), blocks);
+  assert.throws(() => sourceBlocks({ ...page, b: { value: { type: 'image' } } }, 'page'), /지원하지/);
+  assert.throws(() => sourceBlocks({ ...page, b: { value: { type: 'text', properties: { title: [['링크', [['a', 'https://example.test']]]] } } } }, 'page'), /서식/);
+  assert.throws(() => validateTranslation({ ...translated, blocks: [] }, blocks), /블록 수/);
+  assert.throws(() => validateTranslation({ ...translated, blocks: [{ type: 'paragraph', text: 'wrong' }, translated.blocks[1]] }, blocks), /번역 블록/);
+});
+test('발행된 유효 슬러그만 검사하고 기존·중복 행은 건너뛴다', () => {
+  assert.match(candidates(snapshot, new Set(['sample']))[0].reason, /이미 있음/);
+  assert.equal(candidates({ ...snapshot, rows: [row, { ...row, id: 'two' }, { ...row, Published: false }] }, new Set()).filter((x) => x.reason.includes('중복')).length, 2);
+});
+test('스키마 확인 후 승인 꺼진 Draft만 생성', () => {
+  validateSchema(schema, P);
+  assert.throws(() => validateSchema({ ...schema, 승인: { type: 'rich_text' } }, P), /checkbox/);
+  const payload = createPayload({ databaseId: 'db', schema, P, row, slug: 'sample', translated });
+  assert.deepEqual(payload.properties['승인'], { checkbox: false });
+  assert.deepEqual(payload.properties.Status, { status: { name: 'Draft' } });
+  assert.equal(payload.properties['한국어 원문 URL'].url, 'https://hub.xconda.ai/post/sample/');
+  assert.equal(payload.children[1].paragraph.rich_text[0].text.content, 'Body');
+});
+test('쓰기 시 전체 영어 행을 조회하고 번역 성공 후 페이지를 한 번만 생성', async () => {
+  let creates = 0; let calls = 0;
+  const notionRequest = async (url, init) => {
+    calls++;
+    if (url.endsWith('/query')) return { results: [], has_more: false };
+    if (url.endsWith('/pages')) { creates++; const b = JSON.parse(init.body); assert.equal(b.properties['승인'].checkbox, false); return { id: 'new' }; }
+    return { properties: schema };
+  };
+  const translateRequest = async () => ({ stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(translated) }] });
+  const result = await run({ snapshot, token: 'test', apiKey: 'test', model: 'model', write: true, notionRequest, translateRequest, log: () => {} });
+  assert.equal(creates, 1); assert.equal(calls, 3); assert.equal(result.failed, 0);
+});
+test('번역 실패와 dry-run은 영어 페이지를 만들지 않는다', async () => {
+  let creates = 0;
+  const notionRequest = async (url) => { if (url.endsWith('/pages')) { creates++; } if (url.endsWith('/query')) return { results: [], has_more: false }; return { properties: schema }; };
+  const result = await run({ snapshot, token: 'test', apiKey: 'test', model: 'model', write: true, notionRequest, translateRequest: async () => { throw Error('translation failed'); }, log: () => {} });
+  assert.equal(result.failed, 1); assert.equal(creates, 0);
+  await run({ snapshot, token: 'test', notionRequest, translateRequest: async () => { throw Error('must not call'); }, log: () => {} });
+  assert.equal(creates, 0);
+});
+test('페이지 생성 응답 불명 시 뒤의 글도 생성하지 않는다', async () => {
+  let creates = 0;
+  const notionRequest = async (url) => { if (url.endsWith('/pages')) { creates++; throw Error('network'); } if (url.endsWith('/query')) return { results: [], has_more: false }; return { properties: schema }; };
+  const two = { rows: [row, { ...row, id: 'page2', Slug: 'second' }], pages: { page, page2: { ...page, page2: page.page } } };
+  await assert.rejects(run({ snapshot: two, token: 'test', apiKey: 'test', model: 'model', write: true, notionRequest, translateRequest: async () => ({ stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(translated) }] }), log: () => {} }), /생성 결과 불명/);
+  assert.equal(creates, 1);
+});

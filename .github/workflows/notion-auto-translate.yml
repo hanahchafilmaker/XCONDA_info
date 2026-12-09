@@ -1,0 +1,58 @@
+name: 한국어 발행 글 → 영어 검수 초안
+
+# 별도 실행. 운영자가 ENABLE_AUTO_TRANSLATION=true 로 켜기 전에는 예약 실행하지 않습니다.
+# 수동 실행은 기본 dry-run. 원고는 Notion에 Draft/승인 false 로만 생성됩니다.
+on:
+  schedule:
+    - cron: '13,43 * * * *'
+  workflow_dispatch:
+    inputs:
+      write:
+        description: '실제 번역 및 영어 DB에 Draft 생성 (끄면 dry-run)'
+        type: boolean
+        default: false
+
+concurrency:
+  group: notion-auto-translate
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  translate:
+    if: github.ref == 'refs/heads/main' && (github.event_name == 'workflow_dispatch' || vars.ENABLE_AUTO_TRANSLATION == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: 초안 생성 안전 테스트
+        run: node --test scripts/notion-auto-translate.test.mjs
+      - name: 번역 또는 dry-run
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC_MODEL: ${{ vars.ANTHROPIC_MODEL }}
+          NOTION_EN_DATABASE_ID: ${{ vars.NOTION_EN_DATABASE_ID }}
+          NOTION_EN_TITLE_PROP: ${{ vars.NOTION_EN_TITLE_PROP }}
+          NOTION_EN_SLUG_PROP: ${{ vars.NOTION_EN_SLUG_PROP }}
+          NOTION_EN_SUMMARY_PROP: ${{ vars.NOTION_EN_SUMMARY_PROP }}
+          NOTION_EN_SEO_TITLE_PROP: ${{ vars.NOTION_EN_SEO_TITLE_PROP }}
+          NOTION_EN_SEO_DESC_PROP: ${{ vars.NOTION_EN_SEO_DESC_PROP }}
+          NOTION_EN_APPROVE_PROP: ${{ vars.NOTION_EN_APPROVE_PROP }}
+          NOTION_EN_SOURCE_PROP: ${{ vars.NOTION_EN_SOURCE_PROP }}
+          NOTION_EN_TYPE_PROP: ${{ vars.NOTION_EN_TYPE_PROP }}
+          NOTION_EN_STATUS_PROP: ${{ vars.NOTION_EN_STATUS_PROP }}
+          TRANSLATION_BATCH_SIZE: ${{ vars.TRANSLATION_BATCH_SIZE }}
+          WRITE_DRAFTS: ${{ github.event_name == 'schedule' || inputs.write }}
+        run: |
+          if [ "$WRITE_DRAFTS" = "true" ]; then
+            node scripts/notion-auto-translate.mjs --write
+          else
+            node scripts/notion-auto-translate.mjs
+          fi
