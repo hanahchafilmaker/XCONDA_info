@@ -195,12 +195,17 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   }, [entries, active, activeToolSlug]);
 
   /* 페이지 메타 — 글을 열면 글별 값, 홈이면 언어별 사이트 값 (빌드된 HTML 의 기본값과 같은 규칙) */
+  // 첫 로딩 동안 서버가 만든 글 JSON-LD는 보존하고, 글을 닫을 때만 정리합니다.
+  const hadActiveRef = useRef(false);
   useEffect(() => {
-    if (active) applyArticleMeta(localizeEntry(active, lang));
-    // 검색용 메타(제목·설명·canonical)는 사용자가 직접 언어를 고른 경우에만 그 언어로 바꿉니다.
-    // 자동 감지 언어까지 메타에 반영하면 검색엔진·AI 봇(저장값 없음)이 영어 제목으로 색인해
-    // "허브 = 한국어 사이트" 신호와 어긋납니다 (보고서 A6). 화면 번역 동작은 그대로입니다.
-    else applySiteMeta(hasSaved ? target : "ko");
+    if (active) {
+      hadActiveRef.current = true;
+      applyArticleMeta(localizeEntry(active, lang));
+    } else {
+      // 검색용 메타는 사용자가 명시적으로 선택한 언어만 반영합니다.
+      applySiteMeta(hasSaved ? target : "ko", { dropArticleLd: hadActiveRef.current });
+      hadActiveRef.current = false;
+    }
   }, [active, target, lang, hasSaved]);
 
   const value = useMemo<Ctx>(() => {

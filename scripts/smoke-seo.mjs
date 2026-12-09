@@ -63,7 +63,11 @@ const reply = (status, body) => ({
   text: async () => (typeof body === "string" ? body : JSON.stringify(body)),
 });
 
-async function openPage(urlPath, language = "ko-KR") {
+const SITE_LD = `<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","name":"Xconda허브"}</script>`;
+const ARTICLE_LD = `<script type="application/ld+json" data-article-jsonld>{"@context":"https://schema.org","@type":"NewsArticle","@id":"https://hub.xconda.ai/post/deepseek-official-harness/#article"}</script>`;
+const OTHER_ARTICLE_LD = `<script type="application/ld+json" data-article-jsonld>{"@context":"https://schema.org","@type":"FAQPage","@id":"https://hub.xconda.ai/qna/other-page/#faq","description":"/post/deepseek-official-harness/"}</script>`;
+
+async function openPage(urlPath, language = "ko-KR", headHtml = "") {
   const problems = [];
   const navigations = [];
   const vc = new VirtualConsole();
@@ -76,7 +80,7 @@ async function openPage(urlPath, language = "ko-KR") {
   vc.on("error", (...a) => problems.push(`console.error: ${a.join(" ")}`));
 
   const dom = new JSDOM(
-    `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>t</title></head><body><div id="root"></div></body></html>`,
+    `<!doctype html><html lang="ko"><head><meta charset="utf-8"><title>t</title>${headHtml}</head><body><div id="root"></div></body></html>`,
     { runScripts: "dangerously", pretendToBeVisual: true, url: `http://localhost${urlPath}`, virtualConsole: vc }
   );
   const { window } = dom;
@@ -134,7 +138,11 @@ const checkTrue = (name, actual) => results.push({ name, ok: !!actual, actual, e
 
 /* 1) 주소로 직접 열기 */
 {
-  const { window, doc, problems, copied } = await openPage(`${BASE}post/deepseek-official-harness/`);
+  const { window, doc, problems, copied } = await openPage(`${BASE}post/deepseek-official-harness/`, "ko-KR", SITE_LD + ARTICLE_LD + OTHER_ARTICLE_LD);
+  const articleLd = [...doc.querySelectorAll("script[data-article-jsonld]")];
+  check("열린 글의 JSON-LD만 남는다", articleLd.length, 1);
+  checkTrue("남은 JSON-LD는 현재 글의 것이다", articleLd[0]?.textContent.includes("/post/deepseek-official-harness/"));
+  check("사이트 공통 JSON-LD 유지", doc.querySelectorAll('script[type="application/ld+json"]:not([data-article-jsonld])').length, 1);
   const dialog = doc.querySelector('[role="dialog"]');
   checkTrue("주소로 직접 열면 글 상세가 열린다", dialog && dialog.textContent.includes("DeepSeek의 공식 하네스가 발표됐습니다!"));
   check("글 제목 탭 제목 = SEO 제목 | Xconda허브", doc.title, "DeepSeek 공식 하네스 공개, 모든 것이 플러그인 | Xconda허브");
@@ -164,6 +172,8 @@ const checkTrue = (name, actual) => results.push({ name, ok: !!actual, actual, e
   await wait(50);
   check("닫으면 주소가 홈으로", window.location.pathname, BASE);
   check("홈 제목은 사이트 기본값", doc.title, SITE_TITLE_KO);
+  check("닫으면 글 JSON-LD 제거", doc.querySelectorAll("script[data-article-jsonld]").length, 0);
+  check("닫아도 사이트 공통 JSON-LD 유지", doc.querySelectorAll('script[type="application/ld+json"]:not([data-article-jsonld])').length, 1);
   window.close();
 }
 
