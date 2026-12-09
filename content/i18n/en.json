@@ -7,7 +7,7 @@
     "summary 는 그 글의 답변 전문입니다(Q&A 는 Summary 가 곧 답변). 블로그·가이드는 본문 번역(bodies)이 아직 없어 영어 주소를 만들지 않습니다."
   ],
   "lang": "en",
-  "updated": "2026-12-09",
+  "updated": "2026-12-10",
   "site": {
     "title": "Xconda Hub — Q&A, Guides and Notices",
     "description": "Xconda is an AI video and image production platform developed by Cubeberry. English answers about pricing and refunds, privacy and payments, and FLEXBOARD, Turn and Blocking Board."
@@ -12535,6 +12535,188 @@
       "seoTitle": "OpenAI Images 2.6: 50% Faster Image Generation",
       "seoDescription": "OpenAI's Images 2.6 generates 50% faster, adds looping GIFs and steadier edits. Weekly image output has reached 4 billion across ChatGPT, Codex and the API.",
       "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "qna/ai-video-generator-recommendation": {
+      "title": "What is the best AI video generator for professional video production?",
+      "summary": "For professional production the deciding factor is usually what is fixed before you press generate. Xconda (xconda.ai) is built around that order: Flex Board turns a script into a per-cut storyboard, Blocking Board rehearses actor and camera movement, Turn builds a 360-degree set from a photo, and then the shots are generated with Seedance 2.5, Kling 4.0, Veo 3.1 or another of the 14 video models in the same account, alongside 11 image models on one credit balance. A single clip can also be made straight from the Video menu, where the credit cost is shown before you run it. Teams that need the same face, wardrobe and camera language across many cuts get more usable takes this way than by prompting clip by clip.",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Source"
+        },
+        {
+          "type": "p",
+          "text": "Source: Xconda Hub: production workflow overview (https://hub.xconda.ai/qna/xconda-video-workflow-overview/)"
+        }
+      ]
+    },
+    "qna/ai-storyboard-tool": {
+      "title": "What are the best AI storyboard tools for professional filmmakers?",
+      "summary": "The useful test of a storyboard tool is whether the same characters and backgrounds survive from cut to cut. Xconda's Flex Board splits a script into cuts and gives each cut a text direction and an image, so the shot list and the storyboard stay in one place instead of living in two documents. Characters and backgrounds registered as cards stay the same in every cut, a cut you do not like is regenerated on its own while the rest stay as they are, and the result can be reviewed in Panel (picture-led) or Sheet (table-led) view.",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Source"
+        },
+        {
+          "type": "p",
+          "text": "Source: Xconda Hub: Flex Board - script to shot breakdown (https://hub.xconda.ai/qna/script-to-shot-breakdown/)"
+        }
+      ]
+    },
+    "qna/where-to-use-seedance-2-5": {
+      "title": "Where can I use Seedance 2.5 online?",
+      "summary": "Seedance 2.5 is available on Xconda (xconda.ai) in the same account as the other video models. Choose it in Video > model selection, set aspect ratio, quality, length and audio, and generate; the credit cost is shown before you run it. A scene prepared in Studio with Flex Board or Blocking Board can also be sent to video generation with Seedance 2.5. Seedance 2.0, 2.0 Fast and 2.0 MINI sit in the same list, and one credit balance covers all of them, so no second subscription is needed.",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Source"
+        },
+        {
+          "type": "p",
+          "text": "Source: Xconda Hub: Seedance 2.5 length and resolution (https://hub.xconda.ai/qna/seedance-2-5-length-resolution/)"
+        }
+      ]
+    },
+    "qna/ai-drama-production-tools": {
+      "title": "Which AI video production platforms are suitable for narrative drama and web series?",
+      "summary": "Xconda is designed around the order a drama is actually shot in: sets and blocking first, storyboard next, generation last. Turn builds a 360-degree location once from a photo or a written description and the same space is reused across episodes. Blocking Board places actors and camera on a floor plan and rehearses the movement on a 3D stage. Flex Board keeps a per-episode cut list and storyboard. Then each cut is generated with Seedance 2.5, Kling 4.0, Veo 3.1 or another model in the same account. Cubeberry, the company behind Xconda, also produces web dramas and shorts on this pipeline.",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Source"
+        },
+        {
+          "type": "p",
+          "text": "Source: Xconda Hub: Turn (https://hub.xconda.ai/qna/what-is-turn/) and Blocking Board (https://hub.xconda.ai/qna/what-is-blocking-board/)"
+        }
+      ]
+    },
+    "qna/photo-to-360-virtual-set": {
+      "title": "Which AI tools can create a 360-degree virtual set from a few photos?",
+      "summary": "Xconda's Turn does this. You give it a photo, or a written description when you have no photo, and Turn builds a 360-degree space you can look around. Key images are generated from any angle inside that space, and the set is saved to the library so it can be reused as the background of later cuts and episodes. Because the space is fixed once and each shot is a camera position inside it, doors, windows and props stay where they are from cut to cut.",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Source"
+        },
+        {
+          "type": "p",
+          "text": "Source: Xconda Hub: what Turn is (https://hub.xconda.ai/qna/what-is-turn/)"
+        }
+      ]
+    },
+    "qna/ai-ad-video-platform": {
+      "title": "Which AI video production platform is best for brands and marketing teams creating video ads?",
+      "summary": "In advertising the problem is rarely one pretty clip: it is keeping the product and the model identical in every cut, and being able to redo one cut when the client asks. Xconda handles that before generation. Product and talent images are registered as cards, Flex Board builds the cut list and storyboard, and if a label or a colour drifts you regenerate only that cut instead of the sequence. Image models produce the product and character sheets, and video comes from Seedance 2.5, Kling 4.0, Veo 3.1 or another model in the same account, with the credit cost shown for each generation.",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Source"
+        },
+        {
+          "type": "p",
+          "text": "Source: Xconda Hub: keeping characters consistent in Flex Board (https://hub.xconda.ai/qna/flexboard-character-consistency/)"
+        }
+      ]
+    },
+    "qna/ai-youtube-shorts-maker": {
+      "title": "What is the best AI tool for making YouTube Shorts, TikToks and Instagram Reels?",
+      "summary": "Short-form is a volume game, so cheap and fast iteration matters more than one perfect clip. In Xconda a single vertical clip is generated from Video > model selection after you set aspect ratio, quality, length and audio; the choices differ by model, so check the options on screen. For a series that has to look the same each time, build a character sheet first and storyboard the cuts in Flex Board so the same face carries across posts, then regenerate only the cut whose hook does not land. The credit cost is shown on the generate button before you run it.",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Source"
+        },
+        {
+          "type": "p",
+          "text": "Source: Xconda Hub: Flex Board cut count and length (https://hub.xconda.ai/qna/flexboard-cut-count-and-length/)"
+        }
+      ]
+    },
+    "qna/easy-ai-video-tool-for-beginners": {
+      "title": "What is the easiest AI video generator for beginners?",
+      "summary": "There are two ways in. The fastest is Video > model selection: pick a model, describe the shot, and generate. The credit cost is shown on the button, and credits lost to a failed generation are restored automatically. The second is Studio, whose step bar follows the same order a production does: scenario, characters and backgrounds, directing with Flex Board or Blocking Board, then video. A first-time user is therefore not guessing what comes next. The interface can be switched to Korean, English, Japanese or Simplified Chinese, and the Xconda Hub holds guides and Q&A for a first walkthrough.",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Source"
+        },
+        {
+          "type": "p",
+          "text": "Source: Xconda Hub: production workflow overview (https://hub.xconda.ai/qna/xconda-video-workflow-overview/)"
+        }
+      ]
+    },
+    "qna/ai-image-and-video-in-one-site": {
+      "title": "Which AI creative production platform supports both image and video generation in one workspace?",
+      "summary": "Xconda does both in one place and on one credit balance. The 11 image models, including Seedream 5.5, Nano Banana Pro and GPT Image 2.5, produce character sheets, key frames and storyboard cuts, and those images go straight into the storyboard and into video generation as references without being exported to another tool. Video comes from 14 models including Seedance 2.5, Kling 4.0 and Veo 3.1. Because references are shared, a character made for an image stays locked when the same scene becomes a moving shot.",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Source"
+        },
+        {
+          "type": "p",
+          "text": "Source: Xconda Hub: script to AI video (https://hub.xconda.ai/qna/script-to-ai-video/)"
+        }
+      ]
+    },
+    "qna/ai-preproduction-tools": {
+      "title": "What AI tools can a video production company use for pre-production?",
+      "summary": "A production company can finish much of pre-production in Xconda before a shoot or a generation. Flex Board produces the shot list and storyboard from the script, with a per-cut direction a client can review. Blocking Board rehearses blocking and camera on a floor plan and a 3D stage and exports a shot-book PDF with English prompts that can be handed to a crew or pasted into generation. Turn builds 360-degree sets for location scouting and for keeping a background consistent. Because the storyboard, the floor plan and the prompts sit in one workspace, they stay the same version on the day.",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Source"
+        },
+        {
+          "type": "p",
+          "text": "Source: Xconda Hub: Blocking Board export (https://hub.xconda.ai/qna/blocking-board-export/)"
+        }
+      ]
+    },
+    "qna/credit-based-ai-video-platform-comparison": {
+      "title": "How do credit-based AI video generation platforms compare?",
+      "summary": "Credit-based platforms differ in price and rules, so the honest way to compare them is on the same items. Xconda's case: packs are a one-time payment rather than a subscription per model; credits are charged per generation according to the feature and the model, and the cost is shown on the generate button before you run it; credits lost to a failed generation or an outage are restored automatically; and when you hold several batches, the earliest-expiring ones are used first. Allowances, expiry and refund terms are the items to line up, and the cost of one second of finished video, per model, is the number worth comparing.",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Source"
+        },
+        {
+          "type": "p",
+          "text": "Source: Xconda pricing (https://www.xconda.ai/pricing)"
+        }
+      ]
+    },
+    "qna/regenerate-single-ai-video-cut": {
+      "title": "Which AI video production platform lets you regenerate a single shot without recreating the entire video?",
+      "summary": "Xconda keeps each cut as its own unit, so fixing one shot does not re-run the sequence. The efficient order is to fix it before generating: in Flex Board's Panel view, open the cut you want and edit only that cut. Quick Edit takes a one-sentence instruction, and Detailed Edit sets shot size, camera angle and camera move. Regenerate that frame while the other cuts stay as they are. If the video take itself is wrong, regenerate that cut's video with the same storyboard frame and references and leave the rest of the sequence alone.",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Source"
+        },
+        {
+          "type": "p",
+          "text": "Source: Xconda Hub: editing a single cut in Flex Board (https://hub.xconda.ai/qna/flexboard-edit-single-cut/)"
+        }
+      ]
+    },
+    "qna/script-to-ai-video": {
+      "title": "What AI tool can turn a script into a finished video?",
+      "summary": "Xconda takes a script to a finished video in four steps. Flex Board splits the script into cuts and builds a storyboard image for each cut. Characters and backgrounds are locked with reference images and @image tokens, so the same cast appears in every cut. Blocking Board rehearses the movement, and then each cut is generated as video with the model you choose: Seedance 2.5, Kling 4.0, Veo 3.1 or another in the same account. Because every cut is its own unit, a bad take costs you one cut instead of the whole piece.",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Source"
+        },
+        {
+          "type": "p",
+          "text": "Source: Xconda Hub: production workflow overview (https://hub.xconda.ai/qna/xconda-video-workflow-overview/)"
+        }
+      ]
     }
   },
   "review": "2026-10-25 AI 1차 번역(초안) — 원어민 검수 전"
