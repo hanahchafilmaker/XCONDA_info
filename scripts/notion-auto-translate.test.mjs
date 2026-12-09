@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { sourceBlocks, candidates, validateSchema, validateTranslation, createPayload, run } from './notion-auto-translate.mjs';
+import { sourceBlocks, blocksToMarkdown, snapshotToMarkdown, candidates, validateSchema, validateTranslation, createPayload, run } from './notion-auto-translate.mjs';
 
 const P = { title: 'Title', slug: 'Slug', summary: 'Summary', seoTitle: 'SEO Title', seoDesc: 'SEO Description', approve: '승인', source: '한국어 원문 URL', type: 'Type', status: 'Status' };
 const schema = Object.fromEntries(Object.entries({ Title: 'title', Slug: 'rich_text', Summary: 'rich_text', 'SEO Title': 'rich_text', 'SEO Description': 'rich_text', '승인': 'checkbox', '한국어 원문 URL': 'url' }).map(([k, v]) => [k, { type: v }]));
@@ -58,4 +58,28 @@ test('페이지 생성 응답 불명 시 뒤의 글도 생성하지 않는다', 
   const two = { rows: [row, { ...row, id: 'page2', Slug: 'second' }], pages: { page, page2: { ...page, page2: page.page } } };
   await assert.rejects(run({ snapshot: two, token: 'test', apiKey: 'test', model: 'model', write: true, notionRequest, translateRequest: async () => ({ stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(translated) }] }), log: () => {} }), /생성 결과 불명/);
   assert.equal(creates, 1);
+});
+
+
+test('스냅샷 본문을 마크다운으로 변환하며 지원하지 않는 이미지는 보류', () => {
+  assert.equal(snapshotToMarkdown(page, 'page'), '## 소제목\n\n본문');
+  assert.equal(blocksToMarkdown([
+    { type: 'heading_1', text: '제목' }, { type: 'bulleted_list_item', text: '첫째' },
+    { type: 'numbered_list_item', text: '둘째' }, { type: 'quote', text: '인용\n두 줄' },
+    { type: 'paragraph', text: '가 * 나' }, { type: 'divider', text: '' },
+  ]), '# 제목\n\n- 첫째\n\n1. 둘째\n\n> 인용\n> 두 줄\n\n가 \\* 나\n\n---');
+  assert.throws(() => snapshotToMarkdown({ ...page, b: { value: { type: 'image' } } }, 'page'), /지원하지/);
+});
+
+test('번역 요청에 본문 마크다운과 구조화된 블록을 함께 전달', async () => {
+  const notionRequest = async (url) => url.endsWith('/query') ? { results: [], has_more: false } : url.endsWith('/pages') ? { id: 'ok' } : { properties: schema };
+  const translateRequest = async (_url, init) => {
+    const body = JSON.parse(init.body);
+    const input = JSON.parse(body.messages[0].content);
+    assert.equal(input.bodyMarkdown, '## 소제목\n\n본문');
+    assert.deepEqual(input.blocks, blocks);
+    return { stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify(translated) }] };
+  };
+  const result = await run({ snapshot, token: 'test', apiKey: 'test', model: 'test', write: true, notionRequest, translateRequest, log: () => {} });
+  assert.equal(result.failed, 0);
 });
