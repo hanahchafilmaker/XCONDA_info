@@ -47,6 +47,7 @@ import {
   SEO_DESCRIPTION_MAX,
   SEO_TITLE_MAX,
   SITE_NAME,
+  WWW_URL,
   siteNameFor,
   absoluteUrl,
   appJsonLd,
@@ -2119,13 +2120,31 @@ function renderSeoSiteWith({ rows, pages = {}, template: inputTemplate, siteUrl 
   files.set("sitemap.xml", sitemapXml(sitemapUrls));
 
   files.set("robots.txt", robotsTxt(site));
-  // llms.txt — AI 도우미용 사이트 안내문(섹션 + 대표 글). 사이트맵과 같은 목록에서 만들어 항상 일치합니다.
+  // llms.txt — AI 도우미용 사이트 안내문(섹션 + 전체 글 목록 + 요금·환불 핵심 기준).
+  // 사이트맵과 같은 목록에서 만들어 항상 일치하고, 목록은 이제 자르지 않습니다(2026-12-11).
   files.set(
     "llms.txt",
     llmsTxt({
       siteUrl: site,
       title: home.title,
       description: home.description,
+      // 요금·크레딧·환불 핵심 기준 — AI 가 글 목록으로 내려가지 않아도 바로 읽는 부분.
+      // 문장은 저장소 문서에서 확인한 내용만 씁니다(2026-12-10 확인):
+      //   구독/크레딧 병행 — PR #262 · qna/subscription-auto-renewal · qna/credit-packs-and-price
+      //   환불 7일·미사용분 — qna/how-to-request-refund · qna/credit-expiry-and-refund-policy · qna/non-refundable-cases
+      //   크레딧 유효기간 — qna/credit-expiry-and-refund-policy · qna/subscription-credit-rollover
+      // 금액·단가는 바뀌므로 숫자를 박지 않고 요금 페이지·단가표를 기준으로 안내합니다(추측 금지).
+      facts: {
+        heading: "요금 · 크레딧 · 환불 핵심 기준",
+        lines: [
+          "과금 구조: Xconda는 월·연간 구독 플랜과 1회 결제 크레딧 팩을 함께 제공합니다. 개인 구독은 해지 전까지 매월(연간 구독은 매년) 자동 결제되고, 크레딧 팩은 한 번 결제하면 정해진 크레딧을 받으며 자동으로 갱신되지 않습니다.",
+          "환불 기준: 구독 첫 결제·갱신·업그레이드와 크레딧 팩 모두 결제 후 7일 이내에 그 결제로 받은 크레딧 중 쓰지 않은 만큼을 환불합니다. 하나도 쓰지 않았으면 전액이고, 7일이 지나면 환불되지 않으며, 무료 크레딧은 환불 대상이 아닙니다.",
+          "크레딧 유효기간: 크레딧 팩은 결제일로부터 1년, 개인 구독 크레딧은 결제 주기가 끝나면 소멸해 다음 주기로 넘어가지 않습니다. 조직 구독 크레딧은 지급일로부터 최대 1년입니다.",
+          "환불 요청: 고객센터(cubeberry@cuberry.kr)로 계정 이메일·주문 번호·결제일·사유를 보내면 영업일 2~3일 안에 검토하고, 승인 후 처음 결제한 수단으로 환불합니다(금액이 보이기까지 영업일 7~14일).",
+          `금액·단가: 가격과 크레딧 단가는 바뀌므로 [Xconda 요금 페이지](${WWW_URL}/pricing)와 [Seedance 크레딧 단가표](${absoluteUrl(site, "notice/seedance-credit-pricing/")})가 기준입니다. 확인할 수 없는 값은 추측하지 마세요.`,
+          `정책 원문: [환불 요청 Q&A](${absoluteUrl(site, "qna/how-to-request-refund/")}) · [환불정책](${WWW_URL}/legal/refund) · [이용약관](${WWW_URL}/legal/terms)`,
+        ],
+      },
       sections: [
         { heading: "Xconda허브 홈", url: site, description: home.description },
         ...sectionRecords.map((s) => ({ heading: s.heading, url: s.url, description: s.description })),

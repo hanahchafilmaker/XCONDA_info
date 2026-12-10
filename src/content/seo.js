@@ -856,16 +856,33 @@ export function robotsTxt(siteUrl) {
  * 형식: llmstxt.org (H1 제목 · 인용 요약 · 섹션별 링크 목록).
  *   - 링크는 **절대 주소**로 적습니다(AI 가 인용할 때 그대로 쓰기 때문).
  *   - 순서는 입력 순서를 고정(섹션 정의 순 → 최신순)해 같은 입력이면 같은 파일이 됩니다.
+ *   - 섹션별 목록은 기본값으로 **자르지 않습니다**(perSection 상한 없음, 2026-12-11).
+ *     예전에는 20건만 싣고 `… 외 N건은 sitemap.xml 참고`로 줄여, AI 가 목록에 없는 글을
+ *     없는 것으로 읽었습니다. 필요하면 호출부에서 perSection 을 숫자로 넘겨 다시 제한할 수 있습니다.
+ *   - `facts` 는 AI 가 본문으로 들어가지 않아도 알아야 하는 핵심 기준(요금·크레딧·환불)을
+ *     링크 목록 앞에 그대로 읽히게 넣습니다. 값은 **저장소 문서에서 확인한 문장만** 넘깁니다.
  * @param {{ siteUrl: string, title: string, description: string,
  *           sections: Array<{heading: string, url: string, description?: string}>,
  *           pages: Array<{type: string, title: string, url: string, summary?: string}>,
- *           perSection?: number, referenceDate?: string, sourceUrl?: string }} input
+ *           perSection?: number, referenceDate?: string, sourceUrl?: string,
+ *           facts?: {heading: string, lines: string[]} | null }} input
  *
  * 데이터 신뢰 규칙(2026-11-26): AI 가 이 파일을 인용할 때 **언제 기준인지**를 함께 읽도록
  * 기준일(`referenceDate`)과 출처(`sourceUrl`)를 머리말에 적습니다. 확정되지 않은 숫자는
  * 애초에 넣지 않고, 모르는 값은 0 으로 채우지 않습니다(요금·크레딧은 확정 전까지 대외 문구 금지).
  */
-export function llmsTxt({ siteUrl, title, description, sections = [], pages = [], perSection = 20, referenceDate = "", sourceUrl = "", lang = "ko" }) {
+export function llmsTxt({
+  siteUrl,
+  title,
+  description,
+  sections = [],
+  pages = [],
+  perSection = Number.POSITIVE_INFINITY,
+  referenceDate = "",
+  sourceUrl = "",
+  lang = "ko",
+  facts = null,
+}) {
   const bySection = new Map();
   for (const p of pages) {
     if (!bySection.has(p.type)) bySection.set(p.type, []);
@@ -884,6 +901,13 @@ export function llmsTxt({ siteUrl, title, description, sections = [], pages = []
     lines.push(meta.join(" · "));
     lines.push(TEXT.note, "");
   }
+  // 핵심 기준(요금·크레딧·환불) — AI 가 링크를 따라가지 않아도 첫 화면에서 바로 읽도록
+  // 섹션 목록보다 앞에 둡니다. 문장은 호출부(scripts/build-seo.mjs)가 확인된 근거로만 만듭니다.
+  if (facts?.lines?.length) {
+    lines.push(`## ${facts.heading}`, "");
+    for (const line of facts.lines) lines.push(`- ${line}`);
+    lines.push("");
+  }
   if (sections.length) {
     lines.push(`## ${TEXT.sectionHeading}`, "");
     for (const s of sections) {
@@ -895,13 +919,17 @@ export function llmsTxt({ siteUrl, title, description, sections = [], pages = []
     const items = bySection.get(type);
     if (!items?.length) continue;
     lines.push(`## ${LABEL[type] ?? type}`, "");
-    for (const p of items.slice(0, perSection)) {
+    // 기본값(무한)이면 전체를 싣습니다 — 목록이 잘리면 AI 가 없는 글로 오해합니다.
+    const shown = Number.isFinite(perSection) ? items.slice(0, perSection) : items;
+    for (const p of shown) {
       // 한 줄 160자 안팎 — AI 가 통째로 읽기 좋은 길이로 자릅니다.
       const full = String(p.summary ?? "").replace(/\s+/g, " ").trim();
       const desc = full.length > 160 ? `${full.slice(0, 158).trimEnd()}…` : full;
       lines.push(`- [${p.title}](${p.url})${desc ? `: ${desc}` : ""}`);
     }
-    if (items.length > perSection) lines.push(TEXT.more(items.length - perSection, absoluteUrl(siteUrl, "sitemap.xml")));
+    if (Number.isFinite(perSection) && items.length > perSection) {
+      lines.push(TEXT.more(items.length - perSection, absoluteUrl(siteUrl, "sitemap.xml")));
+    }
     lines.push("");
   }
   return `${lines.join("\n").replace(/\n{3,}/g, "\n\n").trimEnd()}\n`;
@@ -1127,11 +1155,15 @@ export function listJsonLd({ url, name, description, items = [], siteUrl = DEFAU
 export function articleJsonLd({ type, url, headline, description, image, date, dateModified, author, answerText, siteUrl = DEFAULT_SITE_URL }) {
   const base = { publisher: { "@id": ORG_ID }, inLanguage: "ko-KR" };
   if (type === "faq") {
-    return {
+    // Q&A 페이지 명찰 — 질문·답변(FAQPage)에 더해 **작성일·수정일**을 싣습니다(2026-12-11).
+    // 예전에는 FAQPage 에 날짜가 없어, AI·검색엔진이 이 답변이 언제 기준인지 알 수 없었습니다.
+    // 값 규칙은 Article 과 같습니다 — 수정일이 작성일과 같으면 dateModified 를 넣지 않습니다.
+    const faq = {
       "@type": "FAQPage",
       "@id": `${url}#faq`,
       url,
       ...base,
+      isPartOf: { "@id": `${absoluteUrl(siteUrl, "")}#website` },
       mainEntity: [
         {
           "@type": "Question",
@@ -1143,6 +1175,10 @@ export function articleJsonLd({ type, url, headline, description, image, date, d
         },
       ],
     };
+    if (textOf(image)) faq.image = [textOf(image)];
+    if (/^\d{4}-\d{2}-\d{2}/.test(textOf(date))) faq.datePublished = textOf(date).slice(0, 10);
+    if (/^\d{4}-\d{2}-\d{2}/.test(textOf(dateModified))) faq.dateModified = textOf(dateModified).slice(0, 10);
+    return faq;
   }
   const article = {
     "@type": type === "blog" ? "BlogPosting" : type === "news" ? "NewsArticle" : "Article",
