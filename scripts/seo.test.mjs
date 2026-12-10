@@ -64,6 +64,7 @@ import {
   isProxiedLocalePath,
   langAliasTarget,
   summarize,
+  llmsTxt,
 } from "../src/content/seo.js";
 import { blocksToHtml, cleanFaqBlocks, parseLegacyRecordMap } from "../src/content/body.js";
 import { AI_CRAWLERS } from "../src/content/seo.js";
@@ -566,10 +567,43 @@ test("구조화 데이터: 글 종류별 명찰 — 뉴스 NewsArticle · 블로
   assert.equal(faq.mainEntity[0].name, "환불은 어떻게 하나요?");
   assert.match(faq.mainEntity[0].acceptedAnswer.text, /마이페이지에서 요청할 수 있습니다/);
   assert.doesNotMatch(faq.mainEntity[0].acceptedAnswer.text, /답변 본문입니다/);
+  // Q&A 명찰에도 작성일·수정일을 싣습니다(2026-12-11) — 없으면 AI 가 답변의 기준일을 모릅니다.
+  assert.equal(faq.datePublished, "2026-10-04");
+  assert.equal(faq["@id"], "https://example.test/XCONDA_info/qna/refund-policy/#faq");
+  // 단위: 수정일이 있으면 dateModified 까지, 없으면 작성일만
+  const dated = articleJsonLd({
+    type: "faq",
+    url: "https://example.test/qna/x/",
+    headline: "질문인가요?",
+    answerText: "답변입니다.",
+    date: "2026-10-11",
+    dateModified: "2026-12-05",
+  });
+  assert.equal(dated.datePublished, "2026-10-11");
+  assert.equal(dated.dateModified, "2026-12-05");
+  assert.deepEqual(dated.isPartOf, { "@id": "https://hub.xconda.ai/#website" });
+  const undated = articleJsonLd({ type: "faq", url: "https://example.test/qna/y/", headline: "질문", date: "2026-10-11" });
+  assert.equal(undated.datePublished, "2026-10-11");
+  assert.equal(undated.dateModified, undefined);
 
   // 단위: 작성자가 없으면 운영사를 저자로 둔다
   const bare = articleJsonLd({ type: "notice", url: "https://example.test/notice/x/", headline: "공지" });
   assert.deepEqual(bare.author, { "@id": "https://www.cuberry.kr/#organization" });
+});
+
+test("llms.txt 요금·크레딧·환불 핵심 기준 — 목록보다 앞에 확인된 기준과 링크를 싣는다", () => {
+  const txt = pageOf("llms.txt");
+  assert.match(txt, /^## 요금 · 크레딧 · 환불 핵심 기준$/m);
+  // 과금 구조 · 환불 기준 · 유효기간 — 저장소 Q&A/PR #262 에서 확인한 문장
+  assert.match(txt, /구독 플랜과 1회 결제 크레딧 팩을 함께 제공/);
+  assert.match(txt, /결제 후 7일 이내에 그 결제로 받은 크레딧 중 쓰지 않은 만큼을 환불/);
+  assert.match(txt, /크레딧 팩은 결제일로부터 1년/);
+  // 상세 요금·단가 안내 링크 (사이트 주소를 바꾸면 허브 쪽 링크도 따라갑니다)
+  assert.match(txt, /\[Xconda 요금 페이지\]\(https:\/\/www\.xconda\.ai\/pricing\)/);
+  assert.match(txt, /\[Seedance 크레딧 단가표\]\(https:\/\/example\.test\/XCONDA_info\/notice\/seedance-credit-pricing\/\)/);
+  assert.match(txt, /\[환불정책\]\(https:\/\/www\.xconda\.ai\/legal\/refund\)/);
+  // AI 가 섹션 목록으로 내려가기 전에 읽도록 기준이 더 앞에 있습니다
+  assert.ok(txt.indexOf("## 요금 · 크레딧 · 환불 핵심 기준") < txt.indexOf("## 섹션"));
 });
 
 test("404.html 이 함께 만들어지고 noindex 와 메인·최근 글 링크를 담는다 (A7)", () => {
@@ -807,6 +841,41 @@ test("수정일이 작성일과 다를 때만 dateModified 를 넣는다", () =>
   assert.doesNotMatch(untouched, /article:modified_time/);
   // 사이트맵 lastmod 는 수정일을 우선합니다
   assert.match(out.files.get("sitemap.xml"), /post\/edited-post\/<\/loc>\n    <lastmod>2026-10-20<\/lastmod>/);
+});
+
+test("Q&A 페이지도 수정일이 다를 때만 dateModified 를 FAQPage 에 넣는다 (2026-12-11)", () => {
+  const rows = [
+    {
+      id: "88888888-0000-4000-8000-000000000003",
+      Title: "환불은 어떻게 하나요?",
+      __type: "faq",
+      Published: true,
+      Date: "2026-10-11",
+      __modified: "2026-12-05",
+      Slug: "refund-edited",
+      Summary: "답변 요약입니다.",
+    },
+    {
+      id: "88888888-0000-4000-8000-000000000004",
+      Title: "크레딧은 언제 사라지나요?",
+      __type: "faq",
+      Published: true,
+      Date: "2026-10-11",
+      수정일: "2026-10-11",
+      Slug: "credit-untouched",
+      Summary: "답변 요약입니다.",
+    },
+  ];
+  const out = renderSeoSite({ rows, pages: {}, template: TEMPLATE, siteUrl: SITE });
+  const edited = ldJsonOf(out.files.get("qna/refund-edited/index.html"), true);
+  assert.equal(edited["@type"], "FAQPage");
+  assert.equal(edited.datePublished, "2026-10-11");
+  assert.equal(edited.dateModified, "2026-12-05");
+  assert.equal(edited.mainEntity[0].name, "환불은 어떻게 하나요?");
+  // 작성일과 같으면 dateModified 신호를 만들지 않습니다(Article 과 같은 규칙)
+  const untouched = ldJsonOf(out.files.get("qna/credit-untouched/index.html"), true);
+  assert.equal(untouched.datePublished, "2026-10-11");
+  assert.equal(untouched.dateModified, undefined);
 });
 
 /* ---------------------------------------------------------------------------
@@ -1075,13 +1144,15 @@ test("llms.txt — 사이트 요약 · 섹션 · 대표 글 링크를 절대 주
   assert.ok(txt, "llms.txt 가 생성되지 않았습니다");
   assert.match(txt, /^# Xconda허브/);
   assert.match(txt, /^> /m);
-  // 모든 링크는 절대 주소
-  for (const m of txt.matchAll(/\]\(([^)]+)\)/g)) assert.match(m[1], /^https:\/\/example\.test\//);
+  // 모든 링크는 절대 주소 — 이 사이트 목록은 허브 주소, 요금·정책 원문은 운영사 www 주소입니다.
+  for (const m of txt.matchAll(/\]\(([^)]+)\)/g)) {
+    assert.match(m[1], /^https:\/\/(?:example\.test\/XCONDA_info|www\.xconda\.ai)\//);
+  }
   assert.match(txt, /\[뉴스 · 블로그\]\(https:\/\/example\.test\/XCONDA_info\/post\/\)/);
   // 데이터 신뢰 규칙(2026-11-26) — 기준일·출처를 머리말에 적고, 모르는 값은 0 이 아니라 "확인 불가" 로 다루라고 밝힙니다.
   assert.match(txt, /^기준일: \d{4}-\d{2}-\d{2} · 출처: https:\/\/example\.test\/XCONDA_info\/sitemap\.xml$/m);
   assert.match(txt, /확인할 수 없는 값은 0 이 아니라 "확인 불가"/);
-  // 섹션별 상한(20건)을 넘으면 사이트맵으로 안내합니다
+  // 섹션별 목록은 자르지 않습니다(2026-12-11) — 25건을 모두 싣고 사이트맵 안내로 줄이지 않습니다.
   const many = Array.from({ length: 25 }, (_, i) => ({
     id: `77777777-0000-4000-8000-${String(i).padStart(12, "0")}`,
     Title: `블로그 글 ${i}`,
@@ -1092,7 +1163,20 @@ test("llms.txt — 사이트 요약 · 섹션 · 대표 글 링크를 절대 주
     Summary: "요약",
   }));
   const big = renderSeoSite({ rows: many, pages: {}, template: TEMPLATE, siteUrl: SITE, ogManifest: {} });
-  assert.match(big.files.get("llms.txt"), /- … 외 5건은 https:\/\/example\.test\/XCONDA_info\/sitemap\.xml 참고/);
+  const bigTxt = big.files.get("llms.txt");
+  assert.match(bigTxt, /\[블로그 글 0\]/);
+  assert.match(bigTxt, /\[블로그 글 24\]/);
+  assert.doesNotMatch(bigTxt, /외 \d+건은/);
+  // 호출부가 perSection 을 숫자로 넘기면 그때만 자르고 사이트맵으로 안내합니다(기능 보존).
+  const capped = llmsTxt({
+    siteUrl: SITE,
+    title: "Xconda허브",
+    description: "요약",
+    pages: many.map((r) => ({ type: "blog", title: r.Title, url: `${SITE}post/${r.Slug}/`, summary: r.Summary })),
+    perSection: 20,
+  });
+  assert.doesNotMatch(capped, /블로그 글 24/);
+  assert.match(capped, /- … 외 5건은 https:\/\/example\.test\/XCONDA_info\/sitemap\.xml 참고/);
   // 사이트맵에 있는 글 주소가 llms.txt 에도 있어야 합니다(두 목록이 어긋나지 않게)
   const sitemapLocs = [...out.files.get("sitemap.xml").matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
   const firstArticle = sitemapLocs.find((u) => /\/post\/[^/]+\/$/.test(u)) ?? sitemapLocs[0];
@@ -2508,10 +2592,11 @@ test("사이트맵에 현재 가이드 101개가 들어가고 lastmod 는 현재
 test("llms.txt 툴 사용법 섹션에 현재 가이드(한국어)가 함께 실린다", () => {
   const txt = pageOf("llms.txt");
   assert.match(txt, /\[이미지 제너레이터 — 사용자 가이드\]\(https:\/\/example\.test\/XCONDA_info\/assets\/guides\/current\/ko\/image\.html\)/);
-  // 한국어 문서는 **섹션 상한(perSection=20)** 까지만 싣고, 넘치면 사이트맵으로 안내합니다
-  // (llmsTxt 의 다른 섹션과 같은 규칙). 현재 가이드는 24개이므로 상한에 걸립니다.
-  const koGuides = [...txt.matchAll(/assets\/guides\/current\/ko\/[a-z0-9-]+\.html/g)];
-  assert.equal(koGuides.length, 20);
-  // 넘친 문서 수는 툴 사용법 섹션 안내문에 사이트맵과 함께 적힙니다.
-  assert.match(txt, /^## 툴 사용법[\s\S]*?- … 외 \d+건은 https:\/\/example\.test\/XCONDA_info\/sitemap\.xml 참고/m);
+  // 한국어 문서는 상한 없이 **전부** 싣습니다(2026-12-11). 현재 가이드가 24개이므로 24개 모두 나옵니다.
+  const manifest = JSON.parse(fs.readFileSync(path.join(REPO_ROOT, "assets/guides/current/manifest.json"), "utf8"));
+  const koDocs = (manifest.docs ?? []).filter((d) => d.lang === "ko" || !d.lang);
+  const koGuides = [...new Set([...txt.matchAll(/assets\/guides\/current\/ko\/[a-z0-9-]+\.html/g)].map((m) => m[0]))];
+  assert.equal(koGuides.length, koDocs.length);
+  // 넘치는 문서를 사이트맵으로 안내하던 "… 외 N건" 줄은 없어야 합니다.
+  assert.doesNotMatch(txt, /^## 툴 사용법[\s\S]*?- … 외 \d+건은/m);
 });
