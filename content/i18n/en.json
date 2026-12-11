@@ -7,7 +7,7 @@
     "summary 는 그 글의 답변 전문입니다(Q&A 는 Summary 가 곧 답변). 블로그·가이드는 본문 번역(bodies)이 아직 없어 영어 주소를 만들지 않습니다."
   ],
   "lang": "en",
-  "updated": "2026-12-10",
+  "updated": "2026-12-11",
   "site": {
     "title": "Xconda Hub — Q&A, Guides and Notices",
     "description": "Xconda is an AI video and image production platform developed by Cubeberry. English answers about pricing and refunds, privacy and payments, and FLEXBOARD, Turn and Blocking Board."
@@ -5096,11 +5096,11 @@
     },
     "post/ai-video-beginner-guide": {
       "title": "AI Video Beginner Guide: How to Make AI Video with Xconda, From Script to Video",
-      "summary": "From writing a script to generating video, a beginner's guide to AI video on XCONDA, in plain language even if you're new to video and to AI. (Proposed - New to AI video? This beginner guide shows how to make AI video with Xconda, from writing a script and splitting cuts to making reference images and generating your first video.)",
+      "summary": "From writing a script to generating video, a beginner's guide to AI video on Xconda, in plain language even if you're new to video and to AI. (Proposed - New to AI video? This beginner guide shows how to make AI video with Xconda, from writing a script and splitting cuts to making reference images and generating your first video.)",
       "blocks": [
         {
           "type": "p",
-          "text": "A beginner's guide to XCONDA, from writing a script to generating video"
+          "text": "A beginner's guide to Xconda, from writing a script to generating video"
         },
         {
           "type": "p",
@@ -5108,12 +5108,12 @@
         },
         {
           "type": "p",
-          "text": "Scenes from the AI web dramas Cubeberry made with XCONDA"
+          "text": "Scenes from the AI web dramas Cubeberry made with Xconda"
         },
         {
           "type": "img",
           "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/6826a7d5ac0de7fba389b0d3.png",
-          "caption": "Scenes from the AI web dramas Cubeberry made with XCONDA"
+          "caption": "Scenes from the AI web dramas Cubeberry made with Xconda"
         },
         {
           "type": "p",
@@ -5121,11 +5121,11 @@
         },
         {
           "type": "p",
-          "text": "Follow along to the end and you'll walk through the basic process on real XCONDA screens: **write a story → split it into cuts → make assets (reference images) → make the video**.\n\nThis AI video beginner guide shows how to make AI video with Xconda: you write a story, split it into cuts, create reference images, and then generate each cut in the video generator. Every step is shown on real Xconda screens."
+          "text": "Follow along to the end and you'll walk through the basic process on real Xconda screens: **write a story → split it into cuts → make assets (reference images) → make the video**.\n\nThis AI video beginner guide shows how to make AI video with Xconda: you write a story, split it into cuts, create reference images, and then generate each cut in the video generator. Every step is shown on real Xconda screens."
         },
         {
           "type": "quote",
-          "text": "📌 **How to read this guide**\n\nYou'll see boxes like this throughout. **Why is this needed?** explains why professionals do it, **What if you skip it?** shows the problem you'll hit if you leave it out, and **How professionals do it** is the fix they actually use.\n\nYou don't have to read it all at once, and it's fine to skip parts you don't understand. There's a glossary at the bottom. **English words in the screenshots are the actual labels on the XCONDA screen.**"
+          "text": "📌 **How to read this guide**\n\nYou'll see boxes like this throughout. **Why is this needed?** explains why professionals do it, **What if you skip it?** shows the problem you'll hit if you leave it out, and **How professionals do it** is the fix they actually use.\n\nYou don't have to read it all at once, and it's fine to skip parts you don't understand. There's a glossary at the bottom. **English words in the screenshots are the actual labels on the Xconda screen.**"
         },
         {
           "type": "h2",
@@ -5133,7 +5133,7 @@
         },
         {
           "type": "p",
-          "text": "Many people can't picture what \"AI video\" looks like. Start with the **four AI web dramas** Cubeberry made with XCONDA. The people, stories and moods are all different."
+          "text": "Many people can't picture what \"AI video\" looks like. Start with the **four AI web dramas** Cubeberry made with Xconda. The people, stories and moods are all different."
         },
         {
           "type": "p",
@@ -5317,7 +5317,7 @@
         },
         {
           "type": "p",
-          "text": "※ Available methods differ by service and model. We'll show where to choose a method on XCONDA in the video generator in Step 4."
+          "text": "※ Available methods differ by service and model. We'll show where to choose a method on Xconda in the video generator in Step 4."
         },
         {
           "type": "h3",
@@ -5454,7 +5454,7 @@
         },
         {
           "type": "p",
-          "text": "**FlexBoard** is a tool inside XCONDA. **Type in your story** and it splits it into cuts, notes how each cut should be shot, and even makes a **picture storyboard**. A storyboard is a **blueprint** that lays out scenes panel by panel, like a comic."
+          "text": "**FlexBoard** is a tool inside Xconda. **Type in your story** and it splits it into cuts, notes how each cut should be shot, and even makes a **picture storyboard**. A storyboard is a **blueprint** that lays out scenes panel by panel, like a comic."
         },
         {
           "type": "table",
@@ -5495,7 +5495,7 @@
         },
         {
           "type": "p",
-          "text": "Open it from **Flex Board** in XCONDA's top menu. If it's your first time, you can practice with **Try a sample project** on the screen."
+          "text": "Open it from **Flex Board** in Xconda's top menu. If it's your first time, you can practice with **Try a sample project** on the screen."
         },
         {
           "type": "p",
@@ -5602,7 +5602,7 @@
         },
         {
           "type": "p",
-          "text": "A **reference image** is a picture you show AI to say **\"draw it like this.\"** If you register images you use often in XCONDA, they're called **assets**. An asset is a **\"material\"** you pull in when making video."
+          "text": "A **reference image** is a picture you show AI to say **\"draw it like this.\"** If you register images you use often in Xconda, they're called **assets**. An asset is a **\"material\"** you pull in when making video."
         },
         {
           "type": "p",
@@ -5626,11 +5626,11 @@
             ],
             [
               "Reference image",
-              "Same meaning. The Reference tab on the XCONDA screen means the same thing"
+              "Same meaning. The Reference tab on the Xconda screen means the same thing"
             ],
             [
               "Asset",
-              "That image registered with a name in the XCONDA Library (you can register video and audio too)"
+              "That image registered with a name in the Xconda Library (you can register video and audio too)"
             ]
           ]
         },
@@ -5644,7 +5644,7 @@
         },
         {
           "type": "p",
-          "text": "The **image generator** is a tool that makes **a single image** when you describe it in words (with a reference picture if needed). Open it from **Image** in XCONDA's top menu. Just remember: it makes **images (pictures)**, not video."
+          "text": "The **image generator** is a tool that makes **a single image** when you describe it in words (with a reference picture if needed). Open it from **Image** in Xconda's top menu. Just remember: it makes **images (pictures)**, not video."
         },
         {
           "type": "quote",
@@ -5724,12 +5724,12 @@
         },
         {
           "type": "p",
-          "text": "The XCONDA Library screen, with the Uploads tab, Add asset button and a named card numbered"
+          "text": "The Xconda Library screen, with the Uploads tab, Add asset button and a named card numbered"
         },
         {
           "type": "img",
           "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/c0b852f345c96c885f61640b.png",
-          "caption": "The XCONDA Library screen, with the Uploads tab, Add asset button and a named card numbered"
+          "caption": "The Xconda Library screen, with the Uploads tab, Add asset button and a named card numbered"
         },
         {
           "type": "ol",
@@ -5766,12 +5766,12 @@
         },
         {
           "type": "p",
-          "text": "An example of XCONDA's New Asset window (the name and note on screen are examples)"
+          "text": "An example of Xconda's New Asset window (the name and note on screen are examples)"
         },
         {
           "type": "img",
           "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/bc62fbdf910637ce7152de68.png",
-          "caption": "An example of XCONDA's New Asset window (the name and note on screen are examples)"
+          "caption": "An example of Xconda's New Asset window (the name and note on screen are examples)"
         },
         {
           "type": "ol",
@@ -5860,7 +5860,7 @@
         },
         {
           "type": "quote",
-          "text": "📌 **On XCONDA**\n\nThe prompt box holds **up to 30,000 characters**. You point to reference images with **\"@image number\"**. It also helps to write **the conditions that must not change in the prompt itself**. The screen is shown below."
+          "text": "📌 **On Xconda**\n\nThe prompt box holds **up to 30,000 characters**. You point to reference images with **\"@image number\"**. It also helps to write **the conditions that must not change in the prompt itself**. The screen is shown below."
         },
         {
           "type": "h3",
@@ -5914,7 +5914,7 @@
         },
         {
           "type": "quote",
-          "text": "📌 **What is Seedance 2.5?**\n\nA **model** is a type of AI that draws video. Besides Seedance 2.5, XCONDA offers models such as Seedance 2.0, Google Veo 3.1 and Kling 3.0. This guide is based on the **Seedance 2.5** screens. It makes up to **30 seconds at up to 1080p** in one go, and supports sound and start/end frames."
+          "text": "📌 **What is Seedance 2.5?**\n\nA **model** is a type of AI that draws video. Besides Seedance 2.5, Xconda offers models such as Seedance 2.0, Google Veo 3.1 and Kling 3.0. This guide is based on the **Seedance 2.5** screens. It makes up to **30 seconds at up to 1080p** in one go, and supports sound and start/end frames."
         },
         {
           "type": "quote",
@@ -6015,7 +6015,7 @@
         },
         {
           "type": "quote",
-          "text": "💡 **Why make a draft first?**\n\nIf you go straight to a sharp video and don't like it, you **spend a lot and throw it away**. Checking with a draft first lets you **catch mistakes with fewer credits** and make the final version only of what you like. On XCONDA, you can request the 1080p final from the draft result card."
+          "text": "💡 **Why make a draft first?**\n\nIf you go straight to a sharp video and don't like it, you **spend a lot and throw it away**. Checking with a draft first lets you **catch mistakes with fewer credits** and make the final version only of what you like. On Xconda, you can request the 1080p final from the draft result card."
         },
         {
           "type": "h3",
@@ -6260,7 +6260,7 @@
             ],
             [
               "Asset",
-              "A reference image registered with a name in XCONDA (video and audio too). Register once and reuse it."
+              "A reference image registered with a name in Xconda (video and audio too). Register once and reuse it."
             ],
             [
               "Consistency",
@@ -6304,7 +6304,7 @@
             ],
             [
               "Seedance 2.5",
-              "One of the video AI models you can choose on XCONDA. Up to 30 seconds at 1080p."
+              "One of the video AI models you can choose on Xconda. Up to 30 seconds at 1080p."
             ],
             [
               "Library",
@@ -6336,7 +6336,7 @@
         },
         {
           "type": "p",
-          "text": "If you're just starting, try a quick practice run with **Try a sample project** in XCONDA FlexBoard.\n\nReady to try it? Open FlexBoard in Xconda and start with a sample project, or explore more guides in the Xconda Hub."
+          "text": "If you're just starting, try a quick practice run with **Try a sample project** in Xconda FlexBoard.\n\nReady to try it? Open FlexBoard in Xconda and start with a sample project, or explore more guides in the Xconda Hub."
         },
         {
           "type": "h2",
@@ -6408,11 +6408,11 @@
         },
         {
           "type": "p",
-          "text": "Cubeberry · XCONDA. The story and image examples in this guide were created to help explain, and the credit numbers and prices shown on screen may vary with settings or change."
+          "text": "Cubeberry · Xconda. The story and image examples in this guide were created to help explain, and the credit numbers and prices shown on screen may vary with settings or change."
         }
       ],
-      "seoTitle": "AI Video for Beginners: A Step-by-Step XCONDA Guide (Proposed - AI Video Beginner Guide: How to Make AI Videos)",
-      "seoDescription": "From writing a script to generating video, a beginner's guide to AI video on XCONDA, in plain language even if you're new to video and to AI. (Proposed - New to AI video? This beginner guide shows how to make AI video with Xconda, from writing a script and splitting cuts to making reference images and generating your first video.)",
+      "seoTitle": "AI Video for Beginners: A Step-by-Step Xconda Guide (Proposed - AI Video Beginner Guide: How to Make AI Videos)",
+      "seoDescription": "From writing a script to generating video, a beginner's guide to AI video on Xconda, in plain language even if you're new to video and to AI. (Proposed - New to AI video? This beginner guide shows how to make AI video with Xconda, from writing a script and splitting cuts to making reference images and generating your first video.)",
       "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "notice/video-upscaler": {
