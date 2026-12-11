@@ -6416,8 +6416,8 @@
       "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "notice/video-upscaler": {
-      "title": "Video Upscaler Opens November 30: Enhance AI Video Quality up to 4K",
-      "summary": "From Nov 30, XCONDA's Video Upscaler enhances your XCONDA or uploaded videos up to 4K, with scene presets, frame interpolation and 10/12-bit color.",
+      "title": "AI Video Upscaler Now Live on Xconda: Enhance Video Quality up to 4K",
+      "summary": "Xconda's AI video upscaler enhances videos made on Xconda or uploaded up to 4K, with scene presets, frame interpolation and 10-bit or 12-bit color.",
       "blocks": [
         {
           "type": "img",
@@ -6426,38 +6426,38 @@
         },
         {
           "type": "p",
-          "text": "XCONDA Video Upscaler opens on Monday, November 30 🎬"
+          "text": "Xconda Video Upscaler opens on Monday, November 30 🎬"
         },
         {
           "type": "p",
-          "text": "Pick a video you made on XCONDA or upload your own, and AI analyzes each scene to clean up noise, blur and compression damage, then enhances it up to 4K. It doesn't just make the picture bigger; it also improves sharpness and color."
+          "text": "Pick a video you made on Xconda or upload your own, and AI analyzes each scene to clean up noise, blur and compression damage, then enhances it up to 4K. It doesn't just make the picture bigger; it also improves sharpness and color."
         },
         {
-          "type": "h3",
-          "text": "Great for"
+          "type": "h2",
+          "text": "**What the AI video upscaler is great for**"
         },
         {
           "type": "ul",
           "items": [
-            "Polishing AI videos you made on XCONDA so they look sharper",
+            "Polishing AI videos you made on Xconda so they look sharper",
             "Turning low-resolution footage into high quality",
             "Restoring compression-damaged or old footage"
           ]
         },
         {
-          "type": "h3",
-          "text": "Two modes"
+          "type": "h2",
+          "text": "**Two modes: Standard and Professional**"
         },
         {
           "type": "ul",
           "items": [
             "Standard: A balance of quality and speed",
-            "Professional: Top quality through large-model restoration, with selectable color depth"
+            "Professional: Top quality through restoration with a larger AI model, with selectable color depth"
           ]
         },
         {
-          "type": "h3",
-          "text": "Settings"
+          "type": "h2",
+          "text": "**Video Upscaler settings**"
         },
         {
           "type": "ul",
@@ -6470,33 +6470,33 @@
           ]
         },
         {
-          "type": "h3",
-          "text": "How to use it"
+          "type": "h2",
+          "text": "**How to upscale a video in Xconda**"
         },
         {
           "type": "ol",
           "items": [
-            "Under Source Video, choose a video made on XCONDA or upload one",
+            "Under Source Video, choose a video made on Xconda or upload one",
             "Choose a mode and Target Resolution",
             "Adjust Frame Rate, Scene, Bitrate and Color Depth if needed",
             "Click Generate, then download the result"
           ]
         },
         {
-          "type": "h3",
-          "text": "Upload requirements"
+          "type": "h2",
+          "text": "**Video Upscaler upload requirements**"
         },
         {
           "type": "ul",
           "items": [
-            "File format: mp4, mov",
+            "File format: MP4 and MOV",
             "Length: 30 seconds or less",
             "Size: 40 MB or less",
             "Resolution: 2K or less (long side 2560 px, short side 1440 px max)"
           ]
         },
         {
-          "type": "h3",
+          "type": "h2",
           "text": "Good to know"
         },
         {
@@ -6509,11 +6509,11 @@
         },
         {
           "type": "p",
-          "text": "👉 Go to xconda.ai"
+          "text": "👉 Go to Xconda.ai"
         }
       ],
-      "seoTitle": "XCONDA Video Upscaler: Enhance AI Video up to 4K",
-      "seoDescription": "From Nov 30, XCONDA's Video Upscaler enhances your XCONDA or uploaded videos up to 4K, with scene presets, frame interpolation and 10/12-bit color.",
+      "seoTitle": "AI Video Upscaler: Enhance Video up to 4K",
+      "seoDescription": "Xconda's AI video upscaler enhances videos made on Xconda or uploaded up to 4K, with scene presets, frame interpolation and 10-bit or 12-bit color.",
       "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "post/opus-5-5-blender-game-3d-model": {
