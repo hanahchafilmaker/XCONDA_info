@@ -169,6 +169,20 @@ export const REDIRECTS = {
   "post/xconda-open-100-credits/": "notice/welcome-credit-pause/", // 옛 '웰컴 크레딧 100' 글 주소 — 현재는 지급 중단 정책으로 안내
   "post/xconda-production-map/": "post/scenario-to-final-video/", // 2026-11-02 중복 글 통합
   "post/flexboard-storyboard-7-steps/": "guide/flexboard-storyboard-guide/", // 2026-11-02 가이드로 통합 (SNS 배포 글)
+
+  "qna/best-ai-tools-for-short-films/": "en/qna/best-ai-tools-for-short-films/", // 2026-12-12 영문 전용 Q&A 로 이동
+  "qna/ai-previsualization-tool-for-directors/": "en/qna/ai-previsualization-tool-for-directors/", // 2026-12-12 영문 전용 Q&A 로 이동
+  "qna/runway-alternatives-for-professional-video-production/": "en/qna/runway-alternatives-for-professional-video-production/", // 2026-12-12 영문 전용 Q&A 로 이동
+  "qna/ai-video-generation-platform-for-enterprise-teams/": "en/qna/ai-video-generation-platform-for-enterprise-teams/", // 2026-12-12 영문 전용 Q&A 로 이동
+  "qna/consistent-characters-in-ai-video/": "en/qna/consistent-characters-in-ai-video/", // 2026-12-12 영문 전용 Q&A 로 이동
+  "qna/seedance-kling-veo-one-platform/": "en/qna/seedance-kling-veo-one-platform/", // 2026-12-12 영문 전용 Q&A 로 이동
+  "qna/ai-storyboard-generator-from-script/": "en/qna/ai-storyboard-generator-from-script/", // 2026-12-12 영문 전용 Q&A 로 이동
+  "qna/ai-video-platform-for-film-and-tv-studios/": "en/qna/ai-video-platform-for-film-and-tv-studios/", // 2026-12-12 영문 전용 Q&A 로 이동
+  "qna/ai-video-platform-for-marketing-teams-shared-projects/": "en/qna/ai-video-platform-for-marketing-teams-shared-projects/", // 2026-12-12 영문 전용 Q&A 로 이동
+  "qna/best-korean-ai-video-platform/": "en/qna/best-korean-ai-video-platform/", // 2026-12-12 영문 전용 Q&A 로 이동
+  "qna/best-ai-video-generator-for-filmmakers/": "en/qna/best-ai-video-generator-for-filmmakers/", // 2026-12-12 영문 전용 Q&A 로 이동
+  "qna/ai-tool-blocking-actors-camera-before-shooting/": "en/qna/ai-tool-blocking-actors-camera-before-shooting/", // 2026-12-12 영문 전용 Q&A 로 이동
+  "qna/plan-direct-generate-ai-video-in-one-place/": "en/qna/plan-direct-generate-ai-video-in-one-place/", // 2026-12-12 영문 전용 Q&A 로 이동
 };
 
 export function redirectHtml(targetUrl, htmlLang = "ko") {
@@ -2136,7 +2150,13 @@ function renderSeoSiteWith({ rows, pages = {}, template: inputTemplate, siteUrl 
       if (prefix && !builtLangs.has(lang.code)) continue; // 번역 사이트가 없는 언어는 건너뜀
       if (files.has(`${prefix}${from}index.html`)) continue; // 같은 주소에 실제 글이 있으면 글이 우선
       // 번역본이 있으면 그 언어의 새 글로(공개 주소 스위치 반영), 없으면 한국어 새 글로 보냅니다.
-      const targetUrl = prefix && files.has(`${prefix}${to}index.html`) ? localizedUrl(site, lang.code, to) : absoluteUrl(site, to);
+      // 새 주소가 번역 폴더(`en/…`)에 있으면 그 언어의 **공개 주소**로 보냅니다(예: www.xconda.ai/hub/…).
+      const targetLang = SITE_LANGS.find((l) => l.prefix && to.startsWith(l.prefix));
+      const targetUrl = targetLang
+        ? localizedUrl(site, targetLang.code, to.slice(targetLang.prefix.length))
+        : prefix && files.has(`${prefix}${to}index.html`) ? localizedUrl(site, lang.code, to) : absoluteUrl(site, to);
+      // 영문 전용 주소로 가는 이동은 한국어 주소에만 만듭니다(ja·zh 폴더에 영어 이동 페이지를 만들지 않음).
+      if (targetLang && prefix) continue;
       files.set(`${prefix}${from}index.html`, redirectHtml(targetUrl));
     }
   }
