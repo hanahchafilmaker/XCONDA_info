@@ -66,7 +66,8 @@ const CASES = [
   ["신규 가입하면 웰컴 크레딧을 받을 수 있나요?", "welcome-credit-pause"],
   ["가입하면 500크레딧 주나요?", "welcome-credit-pause"],
   ["블로킹 보드 무료 베타", "blocking-board-beta-free-open"],
-  ["시댄스 1080p 몇 크레딧?", "seedance-credit-pricing"],
+  // 모델별 단가 Q&A에도 Seedance 1080p 단가가 있어 둘 다 맞는 답입니다.
+  ["시댄스 1080p 몇 크레딧?", ["seedance-credit-pricing", "video-model-credit-pricing"]],
   ["연예인 얼굴 써도 돼?", "real-person-celebrity-reference"],
   ["한국어로 프롬프트 써도 돼?", "seedance-prompt-language"],
   ["엑스콘다가 뭐예요", "what-is-xconda"],
