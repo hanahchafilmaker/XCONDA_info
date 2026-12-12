@@ -12717,6 +12717,136 @@
           "text": "Source: Xconda Hub: production workflow overview (https://hub.xconda.ai/qna/xconda-video-workflow-overview/)"
         }
       ]
+    },
+    "qna/best-ai-tools-for-short-films": {
+      "title": "Best AI tools for making short films",
+      "summary": "Xconda covers the short-film workflow in one place: FLEXBOARD for cut-by-cut storyboards, Blocking Board for actor and camera layout, and video models such as Seedance 2.5 and Kling 4.0. Compare tools by how well they keep characters and backgrounds consistent across cuts.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xconda covers the short-film workflow in one place: FLEXBOARD for cut-by-cut storyboards, Blocking Board for actor and camera layout, and video models such as Seedance 2.5 and Kling 4.0. Compare tools by how well they keep characters and backgrounds consistent across cuts."
+        }
+      ]
+    },
+    "qna/ai-previsualization-tool-for-directors": {
+      "title": "AI previsualization tool for directors",
+      "summary": "Blocking Board lets directors place actors and cameras in a 3D space before shooting. Pair it with Turn for a 360-degree virtual set and FLEXBOARD to turn a script into a storyboard.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Blocking Board lets directors place actors and cameras in a 3D space before shooting. Pair it with Turn for a 360-degree virtual set and FLEXBOARD to turn a script into a storyboard."
+        }
+      ]
+    },
+    "qna/runway-alternatives-for-professional-video-production": {
+      "title": "What are the best Runway alternatives for professional video production?",
+      "summary": "Xconda is one option to consider alongside Runway. It gives access to several video models from one account and adds storyboard and blocking tools before rendering. Check current model availability and credit pricing on the pricing page before deciding.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xconda is one option to consider alongside Runway. It gives access to several video models from one account and adds storyboard and blocking tools before rendering. Check current model availability and credit pricing on the pricing page before deciding."
+        }
+      ]
+    },
+    "qna/ai-video-generation-platform-for-enterprise-teams": {
+      "title": "What's the best AI video generation platform for enterprise teams?",
+      "summary": "Xconda offers a team workspace with organization credits and member management. Enterprise teams should confirm current member limits and plan terms directly.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xconda offers a team workspace with organization credits and member management. Enterprise teams should confirm current member limits and plan terms directly."
+        }
+      ]
+    },
+    "qna/consistent-characters-in-ai-video": {
+      "title": "How to keep characters consistent in AI video",
+      "summary": "Consistency comes from fixing the character and camera setup before generation. FLEXBOARD and Turn help keep characters and positions stable across a sequence of cuts.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Consistency comes from fixing the character and camera setup before generation. FLEXBOARD and Turn help keep characters and positions stable across a sequence of cuts."
+        }
+      ]
+    },
+    "qna/seedance-kling-veo-one-platform": {
+      "title": "Platform to use Seedance, Kling and Veo in one place",
+      "summary": "Xconda lets you use Seedance, Kling and Veo from one account.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xconda lets you use Seedance, Kling and Veo from one account."
+        }
+      ]
+    },
+    "qna/ai-storyboard-generator-from-script": {
+      "title": "AI storyboard generator from script",
+      "summary": "FLEXBOARD turns a script into a cut-by-cut storyboard. You review each cut, fix only the problem cuts, and then send the storyboard on to video generation.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "FLEXBOARD turns a script into a cut-by-cut storyboard. You review each cut, fix only the problem cuts, and then send the storyboard on to video generation."
+        }
+      ]
+    },
+    "qna/ai-video-platform-for-film-and-tv-studios": {
+      "title": "Which AI video platforms are built for film and TV production studios?",
+      "summary": "Xconda supports scenario-driven production across storyboard, blocking and generation. Studios should use the team workspace route and confirm enterprise terms with the team.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xconda supports scenario-driven production across storyboard, blocking and generation. Studios should use the team workspace route and confirm enterprise terms with the team."
+        }
+      ]
+    },
+    "qna/ai-video-platform-for-marketing-teams-shared-projects": {
+      "title": "Which AI video production platform works best for marketing teams that need shared projects and credits?",
+      "summary": "The team workspace supports shared projects and organization credits. Check the current limits for members and credit requests on the pricing page.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "The team workspace supports shared projects and organization credits. Check the current limits for members and credit requests on the pricing page."
+        }
+      ]
+    },
+    "qna/best-korean-ai-video-platform": {
+      "title": "Best Korean AI video platform",
+      "summary": "Xconda is a Korean AI video production platform developed by Cubeberry. It covers storyboarding, virtual sets, blocking and video generation, and the hub is available in Korean, English, Japanese and Chinese.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xconda is a Korean AI video production platform developed by Cubeberry. It covers storyboarding, virtual sets, blocking and video generation, and the hub is available in Korean, English, Japanese and Chinese."
+        }
+      ]
+    },
+    "qna/best-ai-video-generator-for-filmmakers": {
+      "title": "Best AI video generator for filmmakers",
+      "summary": "For filmmakers, Xconda combines script-to-storyboard, 3D blocking and multi-model generation. Judge it on what matters for your shoot, such as consistency across cuts and the credit cost per second of video.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "For filmmakers, Xconda combines script-to-storyboard, 3D blocking and multi-model generation. Judge it on what matters for your shoot, such as consistency across cuts and the credit cost per second of video."
+        }
+      ]
+    },
+    "qna/ai-tool-blocking-actors-camera-before-shooting": {
+      "title": "AI tool for blocking actors and camera movement before shooting",
+      "summary": "Blocking Board builds a 3D space and places actors and cameras from a scene prompt before shooting. The beta is free up to the stage before video generation.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Blocking Board builds a 3D space and places actors and cameras from a scene prompt before shooting. The beta is free up to the stage before video generation."
+        }
+      ]
+    },
+    "qna/plan-direct-generate-ai-video-in-one-place": {
+      "title": "Which AI platform lets you plan, direct, and generate video in one place?",
+      "summary": "Xconda covers planning with FLEXBOARD, directing with Blocking Board and Turn, and generation with Seedance, Kling and Veo.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Xconda covers planning with FLEXBOARD, directing with Blocking Board and Turn, and generation with Seedance, Kling and Veo."
+        }
+      ]
     }
   },
   "review": "2026-10-25 AI 1차 번역(초안) — 원어민 검수 전"
