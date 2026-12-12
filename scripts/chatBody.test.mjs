@@ -9,7 +9,7 @@
  */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { blocksToChatChunks, pickRelevantChunks, buildAiAnswerText } from "../src/content/chatBody.js";
+import { blocksToChatChunks, pickRelevantChunks, buildAiAnswerText, stripMasterPackMentions } from "../src/content/chatBody.js";
 import { buildChatIndex, searchChat } from "../src/content/chatSearch.js";
 
 const PRICING_BLOCKS = [
@@ -81,4 +81,22 @@ test("본문에만 있는 모델 가격 질문이 단가 글을 1등으로 찾�
     const [hit] = searchChat(ix, q);
     assert.equal(ix.docs[hit.index].slug, "video-model-credit-pricing", q);
   }
+});
+
+// 2026-12-12 라이브 검수: Master 팩(B2B 전용)이 일반 고객 근거에 섞여
+// 원화 환산 하한이 Master 기준(약 1,350원)으로 계산됐습니다.
+test("Master 팩은 일반 질문 근거에서 빠지고, B2B 질문에서는 남습니다", () => {
+  const packText =
+    "Starter V1 ₩10,450(2,020cr), Pro V2 ₩99,000(21,500cr), Master Pack ₩495,000(114,000cr)입니다.";
+  const general = stripMasterPackMentions(packText, "미니맥스 768p 10초 한화로 얼마예요?");
+  assert.ok(!general.includes("Master"), general);
+  assert.ok(!general.includes("495,000"), general);
+  assert.ok(general.includes("Starter V1"), general);
+  assert.ok(general.includes("Pro V2"), general);
+
+  const b2b = stripMasterPackMentions(packText, "Master 팩 B2B 가격은 얼마예요?");
+  assert.ok(b2b.includes("Master Pack"), b2b);
+
+  const aiText = buildAiAnswerText(packText, "크레딧 팩 가격 알려주세요", []);
+  assert.ok(!aiText.includes("114,000"), aiText);
 });

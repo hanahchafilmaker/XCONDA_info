@@ -117,7 +117,7 @@ type Msg =
   | { id: number; who: "user"; text: string }
   | { id: number; who: "bot"; text: string; options?: string[]; clarify?: boolean }
   /** 이미지 생성부터 시작하는 단계별 초보자 가이드 카드 */
-  | { id: number; who: "guide"; stepIndex: number }
+  | { id: number; who: "guide"; stepIndex: number; guideTarget?: string }
   /** AI 답변 턴 — 생성 중 → 완료(AI 답변 + 공식 출처 + 관련 FAQ) / 실패(복구 버튼 + 공식 출처) */
   | {
       id: number;
@@ -946,14 +946,23 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
 
   /** 이미지 생성부터 시작하는 단계별 초보자 가이드 카드 표시 */
   const showGuideStep = useCallback(
-    (stepIndex: number, customUserText?: string, inputSource: ChatInputSource = "beginner_guide") => {
+    (
+      stepIndex: number,
+      customUserText?: string,
+      inputSource: ChatInputSource = "beginner_guide",
+      guideTarget?: string,
+    ) => {
+      // 가이드 카드 언어는 화면 언어가 아니라 질문 언어를 따릅니다
+      // (2026-12-12 검수: 한국어 질문에 영어 가이드 카드가 떴습니다).
+      const cardTarget = guideTarget ?? target;
+      const guide = getBeginnerGuide(cardTarget);
       const clamped = Math.max(0, Math.min(BEGINNER_STEP_COUNT - 1, stepIndex));
-      const step = beginnerGuide.steps[clamped];
-      const promptText = customUserText ?? beginnerGuide.ui.userPrompt(step.number, step.shortTitle);
+      const step = guide.steps[clamped];
+      const promptText = customUserText ?? guide.ui.userPrompt(step.number, step.shortTitle);
       trackChatFirstQuestion({ inputSource, lang: target, entryPoint: entryPointRef.current });
-      push({ who: "user", text: promptText }, { who: "guide", stepIndex: clamped });
+      push({ who: "user", text: promptText }, { who: "guide", stepIndex: clamped, guideTarget: cardTarget });
     },
-    [beginnerGuide, push, target],
+    [push, target],
   );
 
   /** 특정 턴 ID에 대해 AI 요청을 실행하고 결과를 해당 턴에 반영합니다 (최초 전송·다시 시도 공용). */
@@ -1006,7 +1015,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
 
       const beginnerIntent = matchBeginnerGuideIntent(question);
       if (beginnerIntent.matched) {
-        showGuideStep(beginnerIntent.stepIndex, question, inputSource);
+        showGuideStep(beginnerIntent.stepIndex, question, inputSource, /[가-힣]/.test(question) ? "ko" : target);
         return;
       }
 
@@ -1649,15 +1658,17 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                     )}
                   </div>
                 ) : (() => {
+                  const guideTarget = m.guideTarget ?? target;
+                  const beginnerGuide = getBeginnerGuide(guideTarget);
                   const step = beginnerGuide.steps[m.stepIndex] ?? beginnerGuide.steps[0];
                   const nextStep = beginnerGuide.steps[m.stepIndex + 1];
-                  const isIntl = target !== "ko";
+                  const isIntl = guideTarget !== "ko";
                   return (
                     <div
                       key={m.id}
                       data-msg={m.id}
                       className={`flex flex-col gap-2${isIntl ? " notranslate" : ""}`}
-                      lang={isIntl ? target : undefined}
+                      lang={isIntl ? guideTarget : undefined}
                     >
                       <article
                         data-testid="chat-guide"
@@ -1683,7 +1694,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                                 key={s.id}
                                 type="button"
                                 aria-current={activeStep ? "step" : undefined}
-                                onClick={() => !activeStep && showGuideStep(idx)}
+                                onClick={() => !activeStep && showGuideStep(idx, undefined, "beginner_guide", guideTarget)}
                                 className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
                                   activeStep
                                     ? "bg-[#FDCB1D] text-[#0C0C0C]"
@@ -1789,7 +1800,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                           {m.stepIndex > 0 ? (
                             <button
                               type="button"
-                              onClick={() => showGuideStep(m.stepIndex - 1)}
+                              onClick={() => showGuideStep(m.stepIndex - 1, undefined, "beginner_guide", guideTarget)}
                               data-testid="chat-guide-prev"
                               className="inline-flex items-center gap-1 rounded-[8px] border border-[#3a3a42] bg-[#17171b] px-3 py-1.5 text-xs font-medium text-[#EDEDEF] transition hover:border-[#FDCB1D] hover:text-white"
                             >
@@ -1802,7 +1813,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                           {nextStep ? (
                             <button
                               type="button"
-                              onClick={() => showGuideStep(m.stepIndex + 1)}
+                              onClick={() => showGuideStep(m.stepIndex + 1, undefined, "beginner_guide", guideTarget)}
                               data-testid="chat-guide-next"
                               className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#FDCB1D] px-3 py-1.5 text-xs font-semibold text-[#0C0C0C] transition hover:bg-[#FFD546]"
                             >
@@ -1812,7 +1823,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                           ) : (
                             <button
                               type="button"
-                              onClick={() => showGuideStep(0)}
+                              onClick={() => showGuideStep(0, undefined, "beginner_guide", guideTarget)}
                               data-testid="chat-guide-restart"
                               className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#FDCB1D] px-3 py-1.5 text-xs font-semibold text-[#0C0C0C] transition hover:bg-[#FFD546]"
                             >

@@ -572,6 +572,16 @@ export function matchBeginnerGuideIntent(query) {
 
   // 특정 툴 Q&A("초보자가 쓰기 쉬운 툴은?", "블로킹 보드 시작")나 결제·크레딧 질문은 일반 검색으로 보냄
   if (SPECIFIC_QNA_GUARD.test(q)) return { matched: false, stepIndex: 0 };
+  // 제작 상담 질문("2분짜리 드라마 예고편 만들고 싶은데 어떻게 시작하면 좋을까요?")은
+  // 초보자 가이드 카드가 아니라 상담형 AI 답변으로 보냅니다 (2026-12-12 검수 P-01:
+  // "어떻게 시작" 패턴에 걸려 영어 가이드 카드만 떴습니다).
+  if (
+    /예고편|드라마|영화|숏폼|뮤직비디오|광고\s*영상|\d+\s*분(?:짜리)?|컷\s*(?:으로|을|수|나눠)|몇\s*컷|예산|캐릭터\s*일관성|얼굴\s*(?:이|을)?\s*(?:바뀌|유지)|상담|trailer|drama|how\s+many\s+shots|shots?\s+(?:do\s+you\s+)?recommend|character\s+consistency|budget/i.test(
+      q,
+    )
+  ) {
+    return { matched: false, stepIndex: 0 };
+  }
   if (/쓰기\s*쉬운\s*툴|블로킹\s*보드|blocking\s*board/i.test(q)) return { matched: false, stepIndex: 0 };
 
   for (const re of BEGINNER_PATTERNS) {

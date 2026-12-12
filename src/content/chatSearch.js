@@ -49,6 +49,12 @@ const EXPAND = [
   [/대화\s*장면|실내\s*대화|dialogue\s+scene|15초|15[\s-]*second|어떤\s*도구부터|which\s+tool\s+should\s+i\s+start/i, " flexboard 블로킹보드 스토리보드 컷 동선 카메라 "],
   [/한\s*장의?\s*사진|사진\s*(?:한|1)\s*장|같은\s*공간|여러\s*앵글|one\s+photo|single\s+photo|several\s+angles|same\s+space|360/i, " turn 360 가상 공간 앵글 cube map "],
   [/배우\s*(?:위치|동선|앉아)|카메라\s*(?:이동|무브|동선|만\s*움직)|actor\s+positions?|actors?\s+(?:are\s+)?seated|camera\s+movement|only\s+the\s+camera\s+moves|top\s*view/i, " 블로킹보드 flexboard 카메라 동선 위치 "],
+  // 제작 상담(예고편·컷 분할·예산) — 단가표와 도구 가이드가 함께 근거로 잡혀야
+  // 컷 분할안·모델 선택·예상 비용을 상담형으로 답할 수 있습니다 (2026-12-12 검수 P-01·P-02·P-07).
+  [/예고편|드라마|분짜리|컷\s*(?:으로|을|수|나눠)|몇\s*컷|예산|캐릭터\s*일관성|얼굴\s*(?:이|을)?\s*(?:바뀌|유지)|trailer|how\s+many\s+shots|character\s+consistency|budget/i,
+    " 영상 모델별 크레딧 단가 초당 해상도 flexboard 블로킹보드 turn 캐릭터 일관성 참조 스토리보드 "],
+  // 환불 시행일 — 부분환불 선시행(2026-12-02)·약관 개정(2027-01-01) 근거 문서를 끌어옵니다 (검수 R-07).
+  [/시행|언제부터\s*적용|부분\s*환불|effective|when\s+does.*(?:apply|start)/i, " 환불 규정 시행일 부분환불 유효기간 "],
 ];
 
 /**

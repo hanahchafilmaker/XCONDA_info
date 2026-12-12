@@ -80,7 +80,12 @@ export function localizeChatContact(text, target, slug = "") {
     return INTERNATIONAL_CONTACT_INQUIRY[intlKey(target)];
   }
 
-  if (!raw || isKoreanTarget(target)) return raw;
+  if (!raw) return raw;
+  if (isKoreanTarget(target)) {
+    // 한국어 질문의 문의처는 한국 고객센터로 통일합니다 (2026-12-12 검수 R-02:
+    // 한국어 환불 답변에 글로벌 메일 product@cubeberry.ai 가 그대로 나갔습니다).
+    return raw.replace(/product@cubeberry\.ai/gi, SUPPORT_EMAIL_KR);
+  }
   const lang = intlKey(target);
 
   let out = raw;

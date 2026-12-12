@@ -7,6 +7,7 @@ export function pickRelevantChunks(
   chunks: string[],
   options?: { limit?: number; maxChars?: number },
 ): string[];
+export function stripMasterPackMentions(text: string, question?: string): string;
 export function buildAiAnswerText(
   summary: string,
   question: string,
