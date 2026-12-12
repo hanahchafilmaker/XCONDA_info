@@ -14,6 +14,8 @@ import type { Entry } from "../content/types";
 import { RichText } from "./common";
 import { useContent } from "../content/ContentContext";
 import { buildChatIndex, searchChat, SCORE_GOOD, SCORE_MAYBE } from "../content/chatSearch";
+import { blocksToChatChunks, buildAiAnswerText } from "../content/chatBody";
+import { fetchBlocks } from "../notion";
 import { localizeChatContact } from "../content/chatContact";
 import { BEGINNER_STEP_COUNT, getBeginnerGuide, matchBeginnerGuideIntent } from "../content/beginnerGuide";
 import { parseChatDeepLink } from "../content/chatDeepLink";
@@ -77,7 +79,11 @@ export interface ChatOpenRequest {
   opener?: HTMLElement | null;
 }
 
-type Kind = "faq" | "notice" | "guide" | "tool";
+type Kind = "faq" | "notice" | "guide" | "blog" | "news" | "tool";
+
+/** 분석·출처 카드용 종류 — 블로그·뉴스는 가이드로 셉니다. */
+const sourceKindOf = (kind: Kind): ChatSourceKind =>
+  kind === "blog" || kind === "news" ? "guide" : kind;
 
 /** title·summary 는 화면 언어로 보여 줄 글자, translated 는 해당 화면 언어 번역이 있는지 여부 */
 type Doc = {
@@ -89,6 +95,8 @@ type Doc = {
   summary: string;
   translated: boolean;
   text: string;
+  /** 본문 청크 — 검색 색인과 AI 답변 근거에 요약과 함께 들어갑니다 (chatBody.js) */
+  bodyChunks?: string[];
   docUrl: string;
   date?: string;
   entry?: Entry;
@@ -396,7 +404,7 @@ function hubUrlFor(entry: Entry, slug: string, translated: boolean, target: stri
   return `https://hub.xconda.ai/${path}`;
 }
 
-const toEntryDoc = (entry: Entry, kind: "faq" | "notice" | "guide", tr: ChatTranslations, target: string): Doc => {
+const toEntryDoc = (entry: Entry, kind: Exclude<Kind, "tool">, tr: ChatTranslations, target: string, bodyChunks: string[] = []): Doc => {
   const prefix = routePrefixFor(entry.type);
   const local = prefix && entry.slug ? tr.get(`${prefix}/${entry.slug}`) : undefined;
   const ko = [entry.summary, entry.seoTitle, entry.seoDescription, entry.category, ...entry.tags].filter(Boolean).join(" ");
@@ -414,9 +422,12 @@ const toEntryDoc = (entry: Entry, kind: "faq" | "notice" | "guide", tr: ChatTran
     translated,
     // 번역문과 한국어 원문을 함께 넣어, 어느 언어로 물어도 찾을 수 있게 합니다.
     // 다운로드 링크를 덧붙인 문서는 그 문장도 색인에 넣어 "다운로드 링크" 로도 찾히게 합니다.
+    bodyChunks,
     text: [
       local ? `${local.summary} ${entry.title} ${ko}` : ko,
       hasSkillDownloadLinks(entry.slug) ? summary : "",
+      // 본문 전체를 색인에 넣어야 표·문단 속 숫자와 표현으로도 글이 잡힙니다.
+      bodyChunks.join(" "),
     ]
       .filter(Boolean)
       .join(" "),
@@ -575,7 +586,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
   const { t, lang, target } = useLang();
   // 답을 못 찾았을 때 안내하는 문의 메일도 화면 언어(시장)를 따릅니다 — ko=cuberry.kr, 그 밖=cubeberry.ai.
   const supportEmail = supportEmailFor(target);
-  const { faqs, notices, guides, openEntry, openTool, active } = useContent();
+  const { faqs, notices, guides, blogs, news, endpoint, openEntry, openTool, active } = useContent();
   const [open, setOpen] = useState(false);
   // 사이드 패널 너비(360/380/420)와 시안 검토용 미리보기(?chat=preview) — 둘 다 첫 렌더에서 한 번만 읽습니다.
   const [panelWidth, setPanelWidth] = useState<PanelWidth>(readPanelWidth);
@@ -665,6 +676,36 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
     };
   }, [open, mobileSheet]);
 
+  // 본문 청크: 패널을 처음 열 때 전 글 본문을 읽어 색인에 넣습니다.
+  // 스냅샷(notion-content.json)이 이미 내려받아져 있어 추가 네트워크 없이 파싱만 합니다.
+  // 본문이 준비되기 전에는 기존처럼 요약만으로 답하고, 준비되면 색인이 다시 만들어집니다.
+  const [bodyChunksById, setBodyChunksById] = useState<Record<string, string[]>>({});
+  const bodyLoadKeyRef = useRef("");
+  useEffect(() => {
+    if (!open) return;
+    const all = [...faqs, ...notices, ...guides, ...blogs, ...news];
+    const key = all.map((e) => e.id).join(",");
+    if (!all.length || bodyLoadKeyRef.current === key) return;
+    let alive = true;
+    void Promise.allSettled(
+      all.map(async (entry) => {
+        const blocks = entry.blocks ?? (endpoint && entry.remote ? await fetchBlocks(endpoint, entry.id) : []);
+        return [entry.id, blocksToChatChunks(blocks)] as const;
+      }),
+    ).then((results) => {
+      if (!alive) return;
+      bodyLoadKeyRef.current = key;
+      const next: Record<string, string[]> = {};
+      for (const r of results) {
+        if (r.status === "fulfilled" && r.value[1].length) next[r.value[0]] = r.value[1];
+      }
+      if (Object.keys(next).length) setBodyChunksById(next);
+    });
+    return () => {
+      alive = false;
+    };
+  }, [open, faqs, notices, guides, blogs, news, endpoint]);
+
   const trMap = tr.target === target ? tr.map : null;
 
   const toolDocs = useMemo<Doc[]>(() => {
@@ -691,17 +732,21 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
   const index = useMemo(() => {
     const m = trMap ?? new Map();
     return buildChatIndex([
-      ...faqs.map((e) => toEntryDoc(e, "faq", m, target)),
-      ...notices.map((e) => toEntryDoc(e, "notice", m, target)),
-      ...guides.map((e) => toEntryDoc(e, "guide", m, target)),
+      ...faqs.map((e) => toEntryDoc(e, "faq", m, target, bodyChunksById[e.id])),
+      ...notices.map((e) => toEntryDoc(e, "notice", m, target, bodyChunksById[e.id])),
+      ...guides.map((e) => toEntryDoc(e, "guide", m, target, bodyChunksById[e.id])),
+      ...blogs.map((e) => toEntryDoc(e, "blog", m, target, bodyChunksById[e.id])),
+      ...news.map((e) => toEntryDoc(e, "news", m, target, bodyChunksById[e.id])),
       ...toolDocs,
     ]);
-  }, [faqs, notices, guides, toolDocs, trMap, target]);
+  }, [faqs, notices, guides, blogs, news, toolDocs, trMap, target, bodyChunksById]);
 
   const kindLabel: Record<Kind, string> = {
     faq: t("nav.qna"),
     notice: t("nav.notices"),
     guide: t("nav.tools"),
+    blog: t("nav.blog"),
+    news: t("nav.news"),
     tool: t("nav.tools"),
   };
 
@@ -918,7 +963,9 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
       setIsGenerating(true);
       setStatusAnnouncement(t("chat.aiPending"));
 
-      const result = await askQnaAiDetailed(question, aiDocs, aiLangOf(target), {
+      // 화면 언어가 영어여도 한국어로 물으면 한국어로 답합니다 (문의처도 한국 기준).
+      const answerTarget = /[가-힣]/.test(question) ? "ko" : target;
+      const result = await askQnaAiDetailed(question, aiDocs, aiLangOf(answerTarget), {
         history: historySnapshot,
       });
 
@@ -926,7 +973,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
       setIsGenerating(false);
 
       if (result.ok) {
-        const cleanAnswer = localizeChatContact(result.answer, target);
+        const cleanAnswer = localizeChatContact(result.answer, answerTarget);
         setMsgs((prev) =>
           prev.map((m) =>
             m.id === turnId && m.who === "turn"
@@ -1008,7 +1055,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
 
         const sources: SourceLink[] = pickedDocs.slice(0, 4).map((d) => ({
           id: d.id,
-          kind: d.kind === "tool" ? "tool" : d.kind,
+          kind: sourceKindOf(d.kind),
           slug: d.toolSlug ?? d.slug,
           title: d.title,
           url: d.docUrl,
@@ -1021,9 +1068,10 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
         const followUps = buildFollowUpsFor(question, pickedDocs, lang);
         const aiDocs: AiDoc[] = pickedDocs.map((d) => ({
           title: d.title,
-          answer: d.summary,
+          // 요약만 보내면 본문 표의 숫자를 인용하지 못합니다 — 질문 관련 본문 청크를 함께 보냅니다.
+          answer: buildAiAnswerText(d.summary, question, d.bodyChunks ?? []),
           url: d.docUrl,
-          kind: d.kind === "tool" ? "guide" : d.kind,
+          kind: d.kind === "tool" || d.kind === "blog" || d.kind === "news" ? "guide" : d.kind,
           date: d.date,
         }));
 
@@ -1312,7 +1360,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
             onClick={() =>
               openSource({
                 id: doc.id,
-                kind: doc.kind === "tool" ? "tool" : doc.kind,
+                kind: sourceKindOf(doc.kind),
                 slug: doc.toolSlug ?? doc.slug,
                 title: doc.title,
                 url: doc.docUrl,
