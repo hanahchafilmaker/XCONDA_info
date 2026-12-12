@@ -73,7 +73,7 @@ const STOP = /(싶어요|싶은데|싶으면|싶다|뭐야|인가요|있나요|�
 
 /** 검색이 잘 되도록 글(Slug)마다 손님이 쓸 법한 말을 덧붙임. 화면에 보이는 답변은 바뀌지 않습니다. */
 export const HINTS = {
-  "credit-packs-and-price": "가격 요금 비용 얼마 요금제 가격표 플랜 상품 구매 원 달러",
+  "credit-packs-and-price": "가격 요금 비용 얼마 요금제 가격표 플랜 상품 구매 원 달러 pricing credits price check where",
   "how-to-request-refund": "환불 신청 요청 돌려받기 환불 받고 받기 방법 refund refund request get money back",
   "non-refundable-cases": "환불 불가 안되는",
   "credit-expiry-and-refund-policy": "환불 규정 유효기간 만료",
