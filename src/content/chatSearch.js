@@ -21,6 +21,10 @@ const SAME_WORDS = [
   [/시드림|seedream/g, " seedream "],
   [/드래프트|초안|draft/g, " draft "],
   [/클링|kling/g, " kling "],
+  [/미니맥스|minimax/g, " minimax "],
+  [/베리\s*1\.0|berry/g, " berry "],
+  [/비두|vidu/g, " vidu "],
+  [/그록|grok/g, " grok "],
   [/(?<![가-힣])턴|turn/g, " turn "],
   [/워크\s*스페이스|workspace/g, " 워크스페이스 "],
   [/엑스콘다|xconda/g, " "],
@@ -86,6 +90,9 @@ export const HINTS = {
   "how-to-sign-up": "가입 계정 만들기 로그인",
   "welcome-credit-pause": "무료 공짜 체험 신규 가입 혜택 500 크레딧 500 credits welcome credits sign up today free trial 無料で試す 免费试用",
   "seedance-credit-pricing": "시댄스 가격 크레딧 단가 초당 해상도 몇 크레딧",
+  // 모델별 단가 Q&A — 모델 이름+가격 질문은 크레딧 팩 가격이 아니라 이 글이 답입니다.
+  "video-model-credit-pricing":
+    "모델별 단가 가격 크레딧 초당 해상도 몇 크레딧 minimax 미니맥스 seedance 시댄스 berry 베리 veo 베오 kling 클링 vidu 비두 grok 그록 gemini 제미나이 480p 720p 768p 1080p",
   "what-is-turn": "턴 뜻 정의 turn 한 장의 사진 같은 공간 여러 앵글 360 one photo several angles same space",
   "photo-to-360-virtual-set-ai": "한 장의 사진 같은 공간 여러 앵글 360 가상 세트 one photo several angles same space turn",
   "flexboard-storyboard-guide": "대화 장면 실내 대화 컷 순서 9컷 스토리보드 flexboard dialogue scene storyboard",
@@ -160,11 +167,21 @@ export function buildChatIndex(docs) {
 }
 
 /** 점수 높은 순으로 [{ index, score }] 를 돌려줍니다. */
+/** 영상 모델 이름을 대고 가격을 묻는 질문 — 크레딧 팩 가격 확장을 끄고 모델 단가로 이끕니다. */
+const MODEL_PRICE_ASK =
+  /(미니맥스|minimax|시댄스|씨댄스|seedance|베리|berry|베오|veo|클링|kling|비두|vidu|그록|grok|제미나이|gemini)/i;
+const PRICE_ASK = /가격|요금|비용|얼마|단가|몇\s*크레딧|price|pricing|cost|how\s*much/i;
+
 export function searchChat(ix, question) {
   let q = String(question || "");
+  const modelPriceAsk = MODEL_PRICE_ASK.test(q) && PRICE_ASK.test(q);
+  if (modelPriceAsk) q += " 영상 모델별 크레딧 단가 초당 해상도 ";
   // 다른 확장이 붙기 전의 질문만 보고 판단합니다("무료" → "무료 체험" 이 스스로를 다시 잡지 않게).
   if (TRIAL_ASK.test(q)) q += TRIAL_ANCHOR;
-  for (const [re, add] of EXPAND) if (re.test(q)) q += add;
+  for (const [re, add] of EXPAND) {
+    if (modelPriceAsk && add.includes("크레딧 팩")) continue;
+    if (re.test(q)) q += add;
+  }
   const qg = [...new Set(grams(norm(q).replace(STOP, " ")))];
   const k1 = 1.2;
   const b = 0.75;
