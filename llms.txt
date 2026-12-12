@@ -2,7 +2,7 @@
 
 > Xconda허브에서 공지사항, 타 SNS 뉴스, 툴 사용법, 블로그, Q&A를 한곳에 확인하세요.
 
-기준일: 2026-12-10 · 출처: https://hub.xconda.ai/sitemap.xml
+기준일: 2026-12-12 · 출처: https://hub.xconda.ai/sitemap.xml
 이 파일의 목록은 위 기준일 빌드 결과입니다. 목록에 없는 글도 사이트맵에 있을 수 있고, 숫자·요금·크레딧처럼 바뀌는 값은 각 글의 본문과 요금 페이지가 기준입니다 — 확인할 수 없는 값은 0 이 아니라 "확인 불가" 로 다루세요.
 
 ## 요금 · 크레딧 · 환불 핵심 기준
@@ -121,6 +121,7 @@
 
 ## Q&A
 
+- [영상 모델별 크레딧 단가는 얼마인가요?](https://hub.xconda.ai/qna/video-model-credit-pricing/): 영상 생성 크레딧은 모델·해상도·길이에 따라 초당 단가로 차감됩니다. 아래는 1초당 크레딧(cr/초) 기준입니다. 예를 들어 MiniMax-H3 768p로 10초를 만들면 31cr × 10초 = 310cr이고, Seedance 2.5 480p로 10초를 만들면…
 - [What's the best AI video generation platform for enterprise teams?](https://hub.xconda.ai/qna/ai-video-generation-platform-for-enterprise-teams/)
 - [Which AI video production platform works best for marketing teams that need shared projects and credits?](https://hub.xconda.ai/qna/ai-video-platform-for-marketing-teams-shared-projects/)
 - [What are the best Runway alternatives for professional video production?](https://hub.xconda.ai/qna/runway-alternatives-for-professional-video-production/)
