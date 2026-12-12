@@ -176,10 +176,13 @@ export function searchChat(ix, question) {
   let q = String(question || "");
   const modelPriceAsk = MODEL_PRICE_ASK.test(q) && PRICE_ASK.test(q);
   if (modelPriceAsk) q += " 영상 모델별 크레딧 단가 초당 해상도 ";
+  // 원화로 묻는 질문은 크레딧 팩 가격(환산 근거)이 함께 잡혀야 답할 수 있습니다.
+  const krwAsk = /한화|원화|몇\s*원|원\s*(?:이야|인가요|예요|이에요)/.test(q);
+  if (krwAsk) q += " 크레딧 팩 가격 원화 부가세 포함 ";
   // 다른 확장이 붙기 전의 질문만 보고 판단합니다("무료" → "무료 체험" 이 스스로를 다시 잡지 않게).
   if (TRIAL_ASK.test(q)) q += TRIAL_ANCHOR;
   for (const [re, add] of EXPAND) {
-    if (modelPriceAsk && add.includes("크레딧 팩")) continue;
+    if (modelPriceAsk && !krwAsk && add.includes("크레딧 팩")) continue;
     if (re.test(q)) q += add;
   }
   const qg = [...new Set(grams(norm(q).replace(STOP, " ")))];
