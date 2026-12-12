@@ -162,16 +162,38 @@ export function pickRelevantChunks(question, chunks, { limit = 3, maxChars = 160
 }
 
 /**
+ * Master 팩(B2B 전용)은 일반 고객 질문의 근거에서 걷어냅니다.
+ *
+ * 2026-12-12 검수: 팩 가격 문서에 Master(495,000원/114,000cr)가 함께 실려 있어
+ * 원화 환산 하한이 Master 기준(약 1,350원)으로 계산되거나, 일반 고객 답변에
+ * Master 팩이 그대로 나열됐습니다. 사용자가 Master·B2B·기업 대량을 직접 물을
+ * 때만 남기고, 그 외에는 Master 절(clause)만 제거해 일반 팩 정보는 유지합니다.
+ * 워커(qna-bot-worker/worker.js)에도 같은 규칙이 있습니다 — 함께 고치세요.
+ */
+export function stripMasterPackMentions(text, question = "") {
+  if (/master|마스터|b2b|기업|대량\s*구매|조직\s*팩/i.test(String(question ?? ""))) return String(text ?? "");
+  return String(text ?? "")
+    .replace(/(?:^|[,·]\s*)(?:Master(?:\s*Pack)?|마스터\s*팩)\b[^.;\n]*?(?=(?:,\s*(?:Starter|Pro)\b)|[.;\n]|$)/gi, "")
+    .replace(/(?:^|[,·]\s*)[^,.;\n]*?(?:495,000|114,000)[^.;\n]*?(?=(?:,\s*(?:Starter|Pro)\b)|[.;\n]|$)/g, "")
+    .replace(/[ \t]{2,}/g, " ")
+    .replace(/\s+([.,;!?])/g, "$1")
+    .replace(/^[,·]\s*/, "")
+    .trim();
+}
+
+/**
  * AI 워커에 보낼 근거 텍스트: 요약 + 질문 관련 본문 청크.
  * 워커가 문서당 2,200자에서 자르므로 그 안에 맞춥니다.
  * 요약에 이미 들어 있는 청크는 중복해서 넣지 않습니다.
  */
 export function buildAiAnswerText(summary, question, chunks, { maxChars = 2200 } = {}) {
-  const base = String(summary ?? "").trim();
+  const base = stripMasterPackMentions(String(summary ?? "").trim(), question);
   const relevant = pickRelevantChunks(question, chunks ?? [], {
     limit: 4,
     maxChars: Math.max(0, maxChars - base.length - 40),
-  }).filter((chunk) => !base.includes(chunk.slice(0, 60)));
+  })
+    .map((chunk) => stripMasterPackMentions(chunk, question))
+    .filter((chunk) => chunk && !base.includes(chunk.slice(0, 60)));
   if (!relevant.length) return base.slice(0, maxChars);
   const body = relevant.map((chunk) => `- ${chunk}`).join("\n");
   return `${base}\n\n[본문 발췌]\n${body}`.slice(0, maxChars);

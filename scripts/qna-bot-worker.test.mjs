@@ -552,3 +552,46 @@ test("허브 위젯 주소·Worker 허용 출처·README 배포 주소가 서로
   assert.ok(deployed, "위젯 주소가 *.workers.dev 형식이 아닙니다");
   assert.ok(readme.includes("workers.dev"), "README 에 배포 주소 안내가 있어야 합니다");
 });
+
+// 2026-12-12 라이브 검수(35문항) 실패 항목 회귀 방지: 프롬프트 규칙과
+// 근거 정리가 실제로 buildMessages 결과에 들어가는지 확인합니다.
+test("buildMessages: 검수 실패 항목 규칙(Master 제외·MiniMax 가산·상담·환불 계산/시행일·문의처·단가 우선순위)을 포함한다", () => {
+  const packDocs = [
+    {
+      title: "크레딧 팩은 무엇이고 얼마인가요?",
+      answer:
+        "Starter V1 ₩10,450(2,020cr), Pro V2 ₩99,000(21,500cr), Master Pack ₩495,000(114,000cr)입니다. 문의는 product@cubeberry.ai 입니다.",
+      url: "https://hub.xconda.ai/qna/credit-packs-and-price/",
+      kind: "qna",
+    },
+  ];
+  const ko = buildMessages("미니맥스 768p 10초 한화로 얼마예요?", packDocs, "ko");
+  // 근거에서 Master 절과 글로벌 메일이 빠지고 일반 팩은 남습니다 (W-01·C-03·R-02).
+  assert.ok(!ko.user.includes("Master Pack"), ko.user);
+  assert.ok(!ko.user.includes("495,000"), ko.user);
+  assert.ok(ko.user.includes("Starter V1"), ko.user);
+  assert.ok(!ko.user.includes("product@cubeberry.ai"), ko.user);
+  assert.ok(ko.user.includes("cubeberry@cuberry.kr"), ko.user);
+  // 시스템 규칙: 일반 팩 4종 환산, MiniMax 5장 무료·6장째부터 과금 (M-03).
+  assert.match(ko.system, /Master 팩은 B2B 전용/);
+  assert.match(ko.system, /Starter V1 10,450원\/2,020cr/);
+  assert.match(ko.system, /5장까지 무료이고 6장째부터 장당 16cr/);
+  assert.match(ko.system, /'6장까지 무료'라고 말하지 마세요/);
+  // 제작 상담 + 미확정 가격 단정 금지 (P-01·P-02·P-07).
+  assert.match(ko.system, /제작 상담/);
+  assert.match(ko.system, /5초×24컷 또는 10초×12컷/);
+  assert.match(ko.system, /FlexBoard AI 가격/);
+  assert.match(ko.system, /2026-12-30 시행 예정/);
+  // 환불 가정 계산 + 시행일 + Org 단정 금지 (R-03·R-07).
+  assert.match(ko.system, /가정 조건 기준 예시/);
+  assert.match(ko.system, /2026-12-02부터 선시행/);
+  assert.match(ko.system, /2027-01-01 시행 예정/);
+  assert.match(ko.system, /조직\(Org\) 플랜 환불은 확정되지 않은 구간/);
+  // 단가 문서 우선순위·불일치 고지 (M-06 Veo — 숫자는 바꾸지 않음).
+  assert.match(ko.system, /영상 모델별 크레딧 단가' 문서를 다른 문서보다 우선/);
+  assert.match(ko.system, /문서 간 숫자가 다르다는 사실/);
+
+  // B2B 질문에서는 Master 근거를 남깁니다.
+  const b2b = buildMessages("Master 팩 B2B 가격은 얼마예요?", packDocs, "ko");
+  assert.ok(b2b.user.includes("Master Pack"), b2b.user);
+});

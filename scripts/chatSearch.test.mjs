@@ -484,3 +484,26 @@ test("위젯은 백업 답변이 늦어도 오류로 바꾸지 않고, 끝내 �
     globalThis.fetch = original;
   }
 });
+
+// 2026-12-12 라이브 검수 P-01·P-02·P-07·R-02: 제작 상담 질문이 초보자 가이드
+// 카드로 빠지지 않고 단가표 근거를 잡아야 하며, 한국어 답변 문의처는 한국
+// 고객센터로 통일돼야 합니다.
+test("제작 상담 질문은 가이드 카드가 아니라 상담 근거(단가표)를 찾는다", () => {
+  for (const q of [
+    "2분짜리 드라마 예고편을 만들고 싶은데 어떻게 시작하면 좋을까요?",
+    "예산이 절반이면 어떻게 줄여요?",
+    "I want to make a 2-minute drama trailer. Which model and how many shots do you recommend, and what would it cost?",
+  ]) {
+    assert.equal(matchBeginnerGuideIntent(q).matched, false, q);
+    const slugs = searchChat(ix, q).slice(0, 5).map((h) => ix.docs[h.index].slug);
+    assert.ok(slugs.includes("video-model-credit-pricing"), `${q} → ${slugs}`);
+  }
+  // 명시적 초보자 가이드 요청은 그대로 가이드로 갑니다.
+  assert.equal(matchBeginnerGuideIntent("초보자 가이드 보여주세요").matched, true);
+});
+
+test("한국어 답변의 글로벌 문의 메일은 한국 고객센터로 바뀐다", () => {
+  const out = localizeChatContact("고객센터(product@cubeberry.ai)로 보내주세요.", "ko");
+  assert.ok(out.includes(SUPPORT_EMAIL_KR), out);
+  assert.ok(!out.includes(SUPPORT_EMAIL_GLOBAL), out);
+});
