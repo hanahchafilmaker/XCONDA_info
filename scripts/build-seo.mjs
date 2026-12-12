@@ -124,6 +124,26 @@ export const LOCALE_PREFIXES = SITE_LANGS.map((l) => l.prefix).filter(Boolean);
 export const SITEMAP_SKIP_LOCALIZED_SECTIONS = { en: [], ja: ["qna"], zh: ["qna"] };
 
 /**
+ * 영문 원문 Q&A — 한국어 `/qna/` 에는 만들지 않고 영어 `/en/qna/` 에만 냅니다. (2026-12-12)
+ * 목록·사이트맵·llms.txt 의 한국어 쪽에서도 빠집니다. 영문 본문은 content/i18n/en.json 에 있습니다.
+ */
+export const EN_ONLY_QNA_SLUGS = new Set([
+  "best-ai-tools-for-short-films",
+  "ai-previsualization-tool-for-directors",
+  "runway-alternatives-for-professional-video-production",
+  "ai-video-generation-platform-for-enterprise-teams",
+  "consistent-characters-in-ai-video",
+  "seedance-kling-veo-one-platform",
+  "ai-storyboard-generator-from-script",
+  "ai-video-platform-for-film-and-tv-studios",
+  "ai-video-platform-for-marketing-teams-shared-projects",
+  "best-korean-ai-video-platform",
+  "best-ai-video-generator-for-filmmakers",
+  "ai-tool-blocking-actors-camera-before-shooting",
+  "plan-direct-generate-ai-video-in-one-place",
+]);
+
+/**
  * 언어별 주소 중 사이트맵에서 뺄 주소인가 (`/ja/qna/…` · `/ja/qna/`).
  * `siteUrl` 은 사이트 주소(끝 `/` 허용), `code` 는 언어 코드(ko·en·ja·zh).
  */
@@ -1682,6 +1702,8 @@ function renderSeoSiteWith({ rows, pages = {}, template: inputTemplate, siteUrl 
   const langsForPath = (p) => ["ko", ...(translatedKeys.get(String(p).replace(/^\/+|\/+$/g, "")) ?? [])];
 
   const pageRecords = [];
+  // 영문 전용 Q&A 기록 — 영어 페이지 만들 때만 쓰고, 한국어 목록·사이트맵·llms.txt 에서는 뺍니다.
+  const enOnlyRecords = [];
   const files = new Map();
   if (assetSplit.js) files.set("assets/app.js", assetSplit.js);
   if (assetSplit.css) files.set("assets/app.css", assetSplit.css);
@@ -1875,8 +1897,9 @@ function renderSeoSiteWith({ rows, pages = {}, template: inputTemplate, siteUrl 
       tool: relatedSubject.tool,
     });
     const html = injectRoot(applyHead(template, head), body);
-    files.set(`${c.prefix}/${slug}/index.html`, html);
-    pageRecords.push({
+    const enOnly = c.prefix === "qna" && EN_ONLY_QNA_SLUGS.has(slug);
+    if (!enOnly) files.set(`${c.prefix}/${slug}/index.html`, html);
+    (enOnly ? enOnlyRecords : pageRecords).push({
       title,
       type,
       slug,
@@ -2062,7 +2085,7 @@ function renderSeoSiteWith({ rows, pages = {}, template: inputTemplate, siteUrl 
     site,
     translations: translations ?? {},
     template, // 인라인 번들을 이미 걷어 낸(외부화된) 템플릿
-    pageRecords,
+    pageRecords: [...pageRecords, ...enOnlyRecords],
     defaultImageUrl,
     ogLangManifest,
     localeBases: appliedBases,
