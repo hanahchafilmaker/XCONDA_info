@@ -130,6 +130,17 @@ Secret(`ANTHROPIC_API_KEY`)을 등록하면 `providers`에 `claude`가 뜨고, �
 
 ---
 
+## 1-B. 가격 기준 블록 (정책시트 동기화)
+
+시스템 프롬프트 맨 뒤에는 `worker.js` 의 `PRICING_POLICY` 상수가 `[가격 기준]` 블록으로 주입됩니다 (2026-12-17 추가).
+
+- **근거 문서:** Google 시트 `XCONDA_정책시트_v0.9_20261205` — `구독 요금제` · `크레딧 팩` · `정책 조항` 탭 (기준일 2026-12-17 · 정책 v4.26)
+- **우선순위:** 가격·환불·유효기간 질문에서는 이 블록의 숫자가 `[참고 문서]` 보다 **우선**합니다 (정책시트 00_안내: "정본은 이 시트"). 모델별 크레딧 단가만은 규칙 16대로 단가표 문서를 따릅니다.
+- **빠지는 항목 (의도적):** Master Pack 가격(B2B 전용·대외 미게시)과 모델 단가는 블록에 넣지 않습니다. Master 는 규칙 10이 처리합니다.
+- **갱신 방법:** 시트 가격이 바뀌면 `PRICING_POLICY` 의 숫자와 상단 기준일을 함께 수정 → `node --test scripts/qna-bot-worker.test.mjs` (가격 블록 회귀 테스트 포함) → 재배포.
+
+---
+
 ## 2. 공급자 구조 (Claude + Workers AI 백업)
 
 `PROVIDER_ORDER` 기본값은 `"claude,workers-ai"`입니다. `callClaude`가 429·401·오류로 실패하면 Workers AI(`@cf/meta/llama-3.3-70b-instruct-fp8-fast`, 계정 무료 한도 하루 10,000 Neurons)로 답하고, 둘 다 실패해야 Worker가 503 + BM25 폴백을 돌려줍니다. Secret이 없어도 Workers AI 백업은 동작합니다.

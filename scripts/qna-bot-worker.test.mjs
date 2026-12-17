@@ -595,3 +595,34 @@ test("buildMessages: 검수 실패 항목 규칙(Master 제외·MiniMax 가산·
   const b2b = buildMessages("Master 팩 B2B 가격은 얼마예요?", packDocs, "ko");
   assert.ok(b2b.user.includes("Master Pack"), b2b.user);
 });
+
+// 2026-12-17: 정책시트(XCONDA_정책시트_v0.9) 가격 근거를 시스템 프롬프트에 주입했습니다.
+// 시트 가격이 바뀌어 PRICING_POLICY 를 갱신할 때 숫자가 빠지거나 되돌아가지 않도록 회귀 방지합니다.
+test("buildMessages: 정책시트 가격 기준 블록(구독 5종·팩 4종·유효기간·환불·무료 크레딧)을 포함한다", () => {
+  const msg = buildMessages("Xconda 가격이 얼마예요?", SAMPLE_DOCS, "ko");
+
+  // 블록 존재 + 규칙 1이 이 블록을 근거로 인정한다.
+  assert.match(msg.system, /\[가격 기준 · XCONDA 정책시트 v0\.9/);
+  assert.match(msg.system, /\[가격 기준\] 블록에 명시된 정책 기준/);
+  // 구독 요금제 5종(부가세 포함 원화 + 연간 총액 + 월 크레딧).
+  assert.match(msg.system, /Lite ₩9,900\/월\(연 ₩118,800\)·월 2,000cr/);
+  assert.match(msg.system, /Plus ₩24,900\/월\(연 ₩298,800\)·월 5,100cr/);
+  assert.match(msg.system, /Pro ₩49,900\/월\(연 ₩598,800\)·월 10,500cr/);
+  assert.match(msg.system, /Studio ₩99,900\/월\(연 ₩1,198,800\)·월 22,500cr/);
+  assert.match(msg.system, /Max ₩199,000\/월\(연 ₩2,388,000\)·월 46,800cr/);
+  // 크레딧 팩 4종(판매가 기준).
+  assert.match(msg.system, /Starter Pack V1 2,020cr ₩10,450/);
+  assert.match(msg.system, /Starter Pack V2 6,200cr ₩31,350/);
+  assert.match(msg.system, /Pro Pack V1 10,500cr ₩52,250/);
+  assert.match(msg.system, /Pro Pack V2 21,500cr ₩99,000/);
+  // 유효기간·환불·무료 크레딧 현황.
+  assert.match(msg.system, /크레딧 팩은 결제일로부터 1년/);
+  assert.match(msg.system, /결제 후 7일 이내/);
+  assert.match(msg.system, /미사용 크레딧 × \(결제액 ÷ 지급 크레딧\)/);
+  assert.match(msg.system, /본인인증 500cr은 일시 중단\(2026-11-29~/);
+  // 선행 규칙과의 정합성: 우선순위는 가격 블록, 모델 단가는 규칙 16 단가표 문서.
+  assert.match(msg.system, /영상 모델 단가는 규칙 16에 따라 단가표 문서를 따릅니다/);
+  // Master Pack 가격은 B2B 전용·대외 미게시이므로 시스템 프롬프트에 넣지 않는다(규칙 10이 처리).
+  assert.ok(!msg.system.includes("495,000"), "Master 가격(495,000)이 시스템 프롬프트에 있습니다");
+  assert.ok(!msg.system.includes("114,000"), "Master 크레딧(114,000)이 시스템 프롬프트에 있습니다");
+});
