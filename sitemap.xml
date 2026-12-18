@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://hub.xconda.ai/notice/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/</loc>
@@ -229,10 +229,6 @@
     <lastmod>2026-11-27</lastmod>
   </url>
   <url>
-    <loc>https://hub.xconda.ai/notice/welcome-credit-pause/</loc>
-    <lastmod>2026-11-29</lastmod>
-  </url>
-  <url>
     <loc>https://hub.xconda.ai/post/blocking-board-blocking-first/</loc>
     <lastmod>2026-12-08</lastmod>
   </url>
@@ -243,6 +239,10 @@
   <url>
     <loc>https://hub.xconda.ai/notice/wan-30-xconda/</loc>
     <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/notice/welcome-credit-resume/</loc>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/post/pd-ai-production-note-02-ai-film-festival-ecosystem/</loc>
@@ -1148,10 +1148,6 @@
     <lastmod>2026-11-13</lastmod>
   </url>
   <url>
-    <loc>https://hub.xconda.ai/ja/notice/welcome-credit-pause/</loc>
-    <lastmod>2026-11-29</lastmod>
-  </url>
-  <url>
     <loc>https://hub.xconda.ai/ja/post/ai-video-9-cut-curse-fix/</loc>
     <lastmod>2026-11-29</lastmod>
   </url>
@@ -1242,10 +1238,6 @@
   <url>
     <loc>https://hub.xconda.ai/zh/notice/seedance-30-off-package-quantities/</loc>
     <lastmod>2026-11-13</lastmod>
-  </url>
-  <url>
-    <loc>https://hub.xconda.ai/zh/notice/welcome-credit-pause/</loc>
-    <lastmod>2026-11-29</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/zh/post/ai-video-9-cut-curse-fix/</loc>
