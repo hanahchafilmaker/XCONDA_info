@@ -25,7 +25,7 @@ export const TOOL_EN: Record<string, ToolTranslation> = {
       "Select Director Style and Art Style presets.",
       "Click Generate to create the 3×3 nine-cut grid storyboard.",
       "Select any cut to modify its prompt and regenerate only that frame.",
-      "Export the 9-cut board directly into Seedance 2.5 / Kling video generation.",
+      "Export the 9-cut board directly into Seedance 2.6 / Kling video generation.",
     ],
     tips: [
       "Regenerate problematic frames individually without restarting the entire storyboard.",
@@ -202,8 +202,8 @@ export const TOOL_EN: Record<string, ToolTranslation> = {
     ],
   },
   video: {
-    tagline: "14 video models · 14 I2V / 13 T2V options",
-    desc: "Generate video with models including Kling 4.0, Seedance 2.5, and Veo 3.1. Supported inputs, durations, and resolutions vary by model.",
+    tagline: "15 video models · 15 I2V / 14 T2V options",
+    desc: "Generate video with models including Kling 4.0, Seedance 2.6, and Veo 3.1. Supported inputs, durations, and resolutions vary by model.",
     steps: [
       "Choose a video model.",
       "Enter a prompt or upload a starting image.",

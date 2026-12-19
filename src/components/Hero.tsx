@@ -115,7 +115,7 @@ export default function Hero({
 
             <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs">
               <span className="font-medium text-neutral-600">{t("home.quickSearch")}</span>
-              {["Flex Board", "Seedance 2.5", "Turn"].map((keyword) => (
+              {["Flex Board", "Seedance 2.6", "Turn"].map((keyword) => (
                 <button
                   type="button"
                   key={keyword}

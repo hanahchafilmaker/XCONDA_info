@@ -17,7 +17,7 @@ export const TOOL_GUIDES: Partial<Record<string, LocalizedGuide>> = {
   flexboard: {
     ko: [
       { type: "p", text: "시나리오를 입력해 3×3 구성의 9컷 시네마틱 스토리보드를 생성하고, 원하는 컷만 선택 재생성(Selective Regeneration)하여 완성도를 높이는 Xconda의 핵심 스토리보드 도구입니다." },
-      callout("Xconda 핵심 워크플로우 · 시나리오 → 9컷 보드 생성 → 개별 컷 선택 재생성 → Seedance 2.5 / Kling 영상화 연계", "🎬"),
+      callout("Xconda 핵심 워크플로우 · 시나리오 → 9컷 보드 생성 → 개별 컷 선택 재생성 → Seedance 2.6 / Kling 영상화 연계", "🎬"),
       { type: "h2", text: "빠른 시작" },
       {
         type: "ol",
@@ -43,11 +43,11 @@ export const TOOL_GUIDES: Partial<Record<string, LocalizedGuide>> = {
       { type: "p", text: "전체 9컷 중 특정 컷의 인물 구도나 소품이 어색할 경우, 전체를 다시 생성하지 않고 해당 컷의 펜 아이콘을 클릭해 프롬프트를 수정한 뒤 개별 재생성합니다. 컷 간 맥락과 연속성이 유지됩니다." },
       callout("선택 재생성은 횟수 제한 없이 원하는 만큼 반복 수정할 수 있어 프로덕션 시간을 대폭 단축합니다."),
       { type: "h2", text: "3. Claude 스킬 및 씨댄스(Seedance) 연계" },
-      { type: "p", text: "완성된 9컷 보드는 Claude 프롬프트 스킬(xconda-new-prompt)과 연계하여 10블록 프롬프트로 변환되며, Seedance 2.5/2.0 엔진으로 즉시 렌더링할 수 있습니다." },
+      { type: "p", text: "완성된 9컷 보드는 Claude 프롬프트 스킬(xconda-new-prompt)과 연계하여 10블록 프롬프트로 변환되며, Seedance 2.6/2.5/2.0 엔진으로 즉시 렌더링할 수 있습니다." },
     ],
     en: [
       { type: "p", text: "Xconda's core storyboard tool that generates a 3×3 nine-frame cinematic storyboard from a scenario, allowing individual frame selective regeneration for seamless production." },
-      callout("Core Workflow · Scenario → 9-Cut Board → Selective Regeneration → Seedance 2.5 / Kling Video Rendering", "🎬"),
+      callout("Core Workflow · Scenario → 9-Cut Board → Selective Regeneration → Seedance 2.6 / Kling Video Rendering", "🎬"),
       { type: "h2", text: "Quick Start" },
       {
         type: "ol",
@@ -64,7 +64,7 @@ export const TOOL_GUIDES: Partial<Record<string, LocalizedGuide>> = {
       { type: "h2", text: "2. Selective Regeneration" },
       { type: "p", text: "Fix problematic frames one by one without losing the global continuity of the entire board." },
       { type: "h2", text: "3. Video Pipeline Integration" },
-      { type: "p", text: "Pass completed 9-cut storyboard frames directly into Seedance 2.5 or Kling video models." },
+      { type: "p", text: "Pass completed 9-cut storyboard frames directly into Seedance 2.6 or Kling video models." },
     ],
   },
   "blocking-board": {
@@ -760,8 +760,8 @@ export const TOOL_GUIDES: Partial<Record<string, LocalizedGuide>> = {
   },
   video: {
     ko: [
-      { type: "p", text: "텍스트 또는 이미지에서 영상을 생성합니다. 입력 모드에 따라 I2V 14종, T2V 13종을 지원하며 모델별 입력·길이·해상도 옵션이 다릅니다." },
-      callout("현재 영상 모델 14종: Kling 4.0, Seedance 2.5, Seedance 2.0, Seedance 2.0 Fast, Seedance 2.0 MINI, Kling 3.0 Pro, Kling 3.0 4K, Kling OMNI (O3 Pro), Veo 3.1, Veo 3.1 Fast, Gemini Omni Flash, Grok Imagine Video, Grok Imagine Video 1.5, Vidu Q3.", "🧭"),
+      { type: "p", text: "텍스트 또는 이미지에서 영상을 생성합니다. 입력 모드에 따라 I2V 15종, T2V 14종을 지원하며 모델별 입력·길이·해상도 옵션이 다릅니다." },
+      callout("현재 영상 모델 15종: Kling 4.0, Seedance 2.6, Seedance 2.5, Seedance 2.0, Seedance 2.0 Fast, Seedance 2.0 MINI, Kling 3.0 Pro, Kling 3.0 4K, Kling OMNI (O3 Pro), Veo 3.1, Veo 3.1 Fast, Gemini Omni Flash, Grok Imagine Video, Grok Imagine Video 1.5, Vidu Q3.", "🧭"),
       { type: "h2", text: "빠른 시작" },
       { type: "ol", items: [
         "상단 Tools 메뉴 → 사이드바 2번째 아이콘으로 Video Generator를 엽니다.",
@@ -797,8 +797,8 @@ export const TOOL_GUIDES: Partial<Record<string, LocalizedGuide>> = {
       ] },
     ],
     en: [
-      { type: "p", text: "Generate videos from text or images. The selector provides 14 image-to-video (I2V) models and 13 text-to-video (T2V) options; supported inputs, durations, and resolutions vary by model." },
-      callout("14 video models: Kling 4.0, Seedance 2.5, Seedance 2.0, Seedance 2.0 Fast, Seedance 2.0 MINI, Kling 3.0 Pro, Kling 3.0 4K, Kling OMNI (O3 Pro), Veo 3.1, Veo 3.1 Fast, Gemini Omni Flash, Grok Imagine Video, Grok Imagine Video 1.5, and Vidu Q3.", "🧭"),
+      { type: "p", text: "Generate videos from text or images. The selector provides 15 image-to-video (I2V) models and 14 text-to-video (T2V) options; supported inputs, durations, and resolutions vary by model." },
+      callout("15 video models: Kling 4.0, Seedance 2.6, Seedance 2.5, Seedance 2.0, Seedance 2.0 Fast, Seedance 2.0 MINI, Kling 3.0 Pro, Kling 3.0 4K, Kling OMNI (O3 Pro), Veo 3.1, Veo 3.1 Fast, Gemini Omni Flash, Grok Imagine Video, Grok Imagine Video 1.5, and Vidu Q3.", "🧭"),
       { type: "h2", text: "Quick start" },
       { type: "ol", items: [
         "Open Video Generator from the Tools menu — the second icon in the sidebar.",
