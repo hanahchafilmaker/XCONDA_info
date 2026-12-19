@@ -54,17 +54,19 @@ const CASES = [
   // 자동 갱신 답변에도 "해지 방법" 이 들어 있어 둘 다 맞는 답으로 봅니다.
   ["구독 해지 방법", ["cancel-subscription", "subscription-auto-renewal"]],
   ["고객센터 전화번호", "contact-inquiry"],
-  ["무료로 써볼 수 있나요", "welcome-credit-pause"],
+  // 2026-12-18 공지 교체: welcome-credit-pause(지급 일시 중단)가 내려가고 welcome-credit-resume(지급 재개)가 올라왔습니다.
+  // 무료 체험·웰컴 크레딧 질문의 답은 지금 발행된 공지(재개 안내)를 가리켜야 합니다.
+  ["무료로 써볼 수 있나요", "welcome-credit-resume"],
   // 2026-12-08: "무료 체험"을 묻는 말투도 같은 답으로 이어 줍니다. DDP AI 페스티벌 부스 공지가
   // 들어온 뒤 "현장 체험"과 낱말이 겹쳐 이 계열 질문의 1등이 되면서 Notion 동기화·영어 승인
   // 워크플로가 이 테스트에서 실패했습니다. 행사 안내는 행사를 물을 때만 1등이어야 합니다.
-  ["무료 체험 되나요?", "welcome-credit-pause"],
-  ["체험판 있나요?", "welcome-credit-pause"],
-  ["무료 플랜 있어요?", "welcome-credit-pause"],
+  ["무료 체험 되나요?", "welcome-credit-resume"],
+  ["체험판 있나요?", "welcome-credit-resume"],
+  ["무료 플랜 있어요?", "welcome-credit-resume"],
   ["AI 페스티벌 부스가 언제예요?", "ai-festival-2026-ddp-booth"],
   ["전국민 AI 페스티벌 참가 신청", "ai-festival-2026-ddp-booth"],
-  ["신규 가입하면 웰컴 크레딧을 받을 수 있나요?", "welcome-credit-pause"],
-  ["가입하면 500크레딧 주나요?", "welcome-credit-pause"],
+  ["신규 가입하면 웰컴 크레딧을 받을 수 있나요?", "welcome-credit-resume"],
+  ["가입하면 500크레딧 주나요?", "welcome-credit-resume"],
   ["블로킹 보드 무료 베타", "blocking-board-beta-free-open"],
   // 모델별 단가 Q&A에도 Seedance 1080p 단가가 있어 둘 다 맞는 답입니다.
   ["시댄스 1080p 몇 크레딧?", ["seedance-credit-pricing", "video-model-credit-pricing"]],
@@ -200,19 +202,19 @@ const LOCALE_CASES = {
     ["How do I get a refund?", "how-to-request-refund"],
     ["How do I cancel my subscription?", ["cancel-subscription", "subscription-auto-renewal"]],
     ["Is there a contact email?", "contact-inquiry"],
-    ["Can I try it for free?", "welcome-credit-pause"],
-    ["Do new accounts get welcome credits?", "welcome-credit-pause"],
+    ["Can I try it for free?", "welcome-credit-resume"],
+    ["Do new accounts get welcome credits?", "welcome-credit-resume"],
     ["Is the Blocking Board beta free?", "blocking-board-beta-free-open"],
     ["What is a credit pack?", "credit-packs-and-price"],
   ],
   ja: [
     ["クレジットパックの価格は?", "credit-packs-and-price"],
-    ["無料で試せますか？", "welcome-credit-pause"],
+    ["無料で試せますか？", "welcome-credit-resume"],
     ["返金を申請したい", "how-to-request-refund"],
   ],
   zh: [
     ["积分包多少钱?", "credit-packs-and-price"],
-    ["可以免费试用吗？", "welcome-credit-pause"],
+    ["可以免费试用吗？", "welcome-credit-resume"],
     ["怎么申请退款", "how-to-request-refund"],
   ],
 };
@@ -365,7 +367,7 @@ test("v1.0 제작 장면·정책 질문(KO/EN)이 공식 가이드와 최신 공
   assert.ok(koSceneHits.some((s) => s.includes("flexboard")), `FlexBoard 누락: ${koSceneHits}`);
   assert.equal(top("한 장의 사진으로 같은 공간의 여러 앵글을 만들고 싶어요.").slug, "what-is-turn");
   assert.match(top("배우 위치와 카메라 이동을 영상 생성 전에 잡을 수 있나요?").slug, /blocking/);
-  assert.equal(top("오늘 가입하면 500크레딧 주나요?").slug, "welcome-credit-pause");
+  assert.equal(top("오늘 가입하면 500크레딧 주나요?").slug, "welcome-credit-resume");
 
   // EN 제작·정책 질문
   const enEntries = JSON.parse(readFileSync(new URL("../content/i18n/en.json", import.meta.url), "utf8")).entries;
@@ -380,7 +382,7 @@ test("v1.0 제작 장면·정책 질문(KO/EN)이 공식 가이드와 최신 공
   assert.equal(topEn("How can I create several angles of the same space from one photo?"), "what-is-turn");
   assert.match(topEn("Can I plan actor positions and camera movement before generating video?"), /blocking/);
   assert.equal(topEn("Where can I check pricing and credits?"), "credit-packs-and-price");
-  assert.equal(topEn("If I sign up today, do I get 500 credits?"), "welcome-credit-pause");
+  assert.equal(topEn("If I sign up today, do I get 500 credits?"), "welcome-credit-resume");
 });
 
 test("parseChatDeepLink: 바로 체험 링크(?ai=1·?ask=·#ai)를 안전하게 해석한다 (QA 01)", () => {

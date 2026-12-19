@@ -6,7 +6,7 @@
     "summary 는 그 글의 답변 전문입니다(Q&A 는 Summary 가 곧 답변)."
   ],
   "lang": "zh",
-  "updated": "2026-11-29",
+  "updated": "2026-12-19",
   "site": {
     "title": "Xconda Hub — 问答、指南与公告",
     "description": "关于 Xconda 的中文解答：价格与退款、隐私与支付，以及 FLEXBOARD、Turn、Blocking Board 工具的使用方法。由 Cubeberry 发布。"
@@ -5086,6 +5086,10 @@
           "text": "Go to Xconda: https://www.xconda.ai/"
         }
       ]
+    },
+    "notice/welcome-credit-resume": {
+      "title": "新注册会员欢迎点数 500 恢复发放 — 完成 Verify 验证后自动到账",
+      "summary": "Xconda 恢复发放此前暂停的新注册会员欢迎点数 500。新会员注册后完成 Verify 验证（邮箱或手机号），即可自动获得 500 欢迎点数。现有会员不在发放范围内。"
     }
   },
   "review": "2026-10-25 AI 1차 번역(초안) — 원어민 검수 전"
