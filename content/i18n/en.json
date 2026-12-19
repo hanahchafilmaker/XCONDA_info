@@ -49,64 +49,78 @@
   "_comment_authors": "본인 확인 완료(2026-11-14). 차하나 PD 만 하이픈 없이 Cha Hana — 오타가 아니므로 Ha-na 로 고치지 마세요. 표기를 바꾸면 영어 페이지 전체의 글쓴이가 바뀝니다.",
   "entries": {
     "guide/flexboard-storyboard-guide": {
-      "title": "FLEXBOARD Storyboards in 7 Steps - AI Video Production Workflow",
-      "summary": "How to make a cut-by-cut storyboard from one scenario, fix only the cuts that have problems, and hand it to Seedance 2.5 - the FLEXBOARD workflow in seven steps.",
+      "title": "AI Video Storyboard: How to Use FLEXBOARD in 7 Steps",
+      "summary": "Create an AI video storyboard in FLEXBOARD: turn one scenario into cuts, fix only the problem cuts, and hand it off to Seedance 2.5 in 7 steps.",
       "blocks": [
         {
           "type": "quote",
-          "text": "**What this article covers**: how to make a cut-by-cut storyboard from one scenario, fix only the cuts that have problems, and hand it over to Seedance 2.5"
+          "text": "**What you'll learn**: How to turn a scenario into a cut-by-cut storyboard, fix only the cuts with problems, and hand it off to Seedance 2.5"
         },
         {
           "type": "quote",
-          "text": "**Who it is for**: people making AI video for the first time, and anyone who has burned credits re-rolling video"
+          "text": "**Who it's for**: People making AI video for the first time, and anyone who's wasted credits running video"
         },
         {
           "type": "quote",
-          "text": "**What you need**: an Xconda account with credits, one scene of your scenario and, if you have one, a background image made in Turn. The credit cost is shown on the image generation and regenerate buttons."
+          "text": "**What you need**: An Xconda account and credits, one scene of a scenario, and (if you have them) background images made with Turn. The credits needed for image generation and regeneration are shown on the buttons."
         },
         {
           "type": "p",
-          "text": "This is the storyboard episode of the AI video production workflow series. It uses the backgrounds and key images made in the previous post, \"Building a 360-degree set with Xconda Turn\"."
+          "text": "This is the storyboard installment of our \"AI Video Production Course\" series. Here we use the backgrounds and key images made in the previous article, \"Building a 360-Degree Set with Xconda Turn.\""
+        },
+        {
+          "type": "h2",
+          "text": "Where to Find FLEXBOARD in Xconda"
         },
         {
           "type": "p",
-          "text": "**Where is FLEXBOARD**\n\nIn Xconda, open Studio then Storyboard from the left menu and the FLEXBOARD card appears — the one labelled \"a storyboard tool tuned for Seedance 2.5\". Click the card and choose New Project."
+          "text": "In Xconda's left menu, go to Studio and open Storyboard, and you'll see the FLEXBOARD card. It's the card labeled \"Storyboard tool optimized for Seedance 2.5.\" Click the card and choose New Project to begin."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/flexboard-storyboard-guide/e8ea0b34b9482684d1c27373.png",
+          "caption": "image-4252eb"
         },
         {
           "type": "h3",
-          "text": "**Step 1: Project settings**"
+          "text": "Step 1: Set Up Your Project"
         },
         {
           "type": "p",
-          "text": "The top of the screen shows the three working stages as buttons."
+          "text": "At the top of the screen, the workflow is shown as three buttons."
         },
         {
           "type": "ol",
           "items": [
-            "**Project settings**: the basic setup of the project",
-            "**Scene Settings**: scenario, cast and backgrounds, number of cuts",
-            "**Edit Panel**: review and fix the cuts you generated"
+            "Project settings: Basic project setup",
+            "Scene Settings: Scenario, characters and backgrounds, number of cuts",
+            "Edit Panel: Review and fix the generated cuts"
           ]
         },
         {
           "type": "p",
-          "text": "Steps 1-5 of this article live in the first two buttons; steps 6-7 live in Edit Panel. Start with three choices."
+          "text": "Steps 1–5 in this article correspond to the first two buttons, and steps 6–7 to Edit Panel. First, decide three things."
         },
         {
           "type": "ul",
           "items": [
-            "**Working method**",
-            "**Image model**: pick the model that draws the cut images from the dropdown at the top left. Four models are available today.",
-            "**Project name**: something you can find in the list later. Example: \"webdrama_ep1_daecheongmaru_scene\""
+            "Working mode",
+            "Image model: Choose the model that draws your cut images from the dropdown at the top left. Four models are currently available.",
+            "Project name: Use a name that's easy to find in the list later. Example: \"WebDrama_Ep1_DaecheongMaruScene\""
           ]
         },
         {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/flexboard-storyboard-guide/cd69f796cc82f67fb02e1425.png",
+          "caption": "image-4252eb"
+        },
+        {
           "type": "h3",
-          "text": "**Step 2: Write the scenario, genre and mood**"
+          "text": "Step 2: Write the Scenario, Genre, and Mood"
         },
         {
           "type": "p",
-          "text": "Write the scene in the **Scenario** field. If it answers who, where, what and with what feeling, the cuts are easier to review. When several things happen, write them in order."
+          "text": "Write the scene in the **Scenario** field. Including \"who, where, what, and with what emotion\" makes the cuts easier to review. If several things happen, write them in order."
         },
         {
           "type": "p",
@@ -114,115 +128,140 @@
         },
         {
           "type": "quote",
-          "text": "A rainy night on a hanok's wooden veranda. Suyeon stands holding a shard of broken pottery. Footsteps approach from the gate and she hides the shard behind her back. The door opens and her mother walks in. The two look at each other without a word."
+          "text": "A rainy night on the wooden main floor (daecheong maru) of a hanok. Su-yeon stands holding a shard of broken pottery. Footsteps sound from the direction of the gate, and Su-yeon hides the shard behind her back. The door opens and her mother walks in. The two look at each other without a word."
         },
         {
           "type": "p",
-          "text": "Then choose **Genre** (for example, Suspense) and **Tone / Mood** (for example, Tense), and save with **Save project**."
+          "text": "Then choose a **Genre** (e.g., Suspense) and **Tone / Mood** (e.g., Tense), and save with **Save project**."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/flexboard-storyboard-guide/d6a81bd91177ffbee9e2fe27.png",
+          "caption": "image-4252eb"
         },
         {
           "type": "h3",
-          "text": "**Step 3: Register the cast and backgrounds (Reference Assets)**"
+          "text": "Step 3: Register Characters and Backgrounds (Reference Assets)"
         },
         {
           "type": "p",
-          "text": "This is the step that keeps the same person and the same place across cuts. In the **Reference Assets** area you register **Cast** cards and **Background** cards."
+          "text": "This step keeps the same characters and the same location even when cuts change. Register **Cast** (character) cards and **Background** cards in the **Reference Assets** area."
         },
         {
           "type": "ol",
           "items": [
-            "Click **Add Cast** to create a cast card. Each card automatically gets a label (a token) such as **@image1** or **@image2**.",
-            "Add a face image and an easy-to-recognise name to the card. Example: Suyeon, Mother",
-            "Props that come back can be registered as cards too. Example: broken pottery",
-            "Add a Background card. This is a good place for the space image you made in Turn in the previous post."
+            "Click Add Cast to create a character card. Each card automatically gets a name tag (token) like @image1, @image2.",
+            "Add a face image and an easy-to-recognize name to the card. Example: Su-yeon, Mother",
+            "You can also register recurring props as cards. Example: broken pottery",
+            "Add a background card (Background). This is a good place for the space images you made with Turn in the previous article."
           ]
         },
         {
           "type": "p",
-          "text": "**What the tokens do**: a cut description shows \"@image1\", so you can see at a glance who appears in that cut. Video prompts point at characters the same way."
+          "text": "**What tokens do**: They appear in cut descriptions as \"@image1,\" so you can see at a glance who's in each cut. Video prompts refer to characters the same way."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/flexboard-storyboard-guide/f04a1c52eebdfa6d573ddc19.png",
+          "caption": "image-4252eb"
         },
         {
           "type": "p",
-          "text": "**Caution**: register one card per person. After you replace or delete a card, check again that the token numbers still match the cut descriptions."
+          "text": "**Caution**: Register each person with only one card. After replacing or deleting a card, double-check that token numbers and cut descriptions still match."
         },
         {
           "type": "h3",
-          "text": "**Step 4: Set the number of cuts and the shot length**"
+          "text": "Step 4: Set the Number and Length of Cuts"
         },
         {
           "type": "ul",
           "items": [
-            "**Number of Panels**: how many cuts you want. The example screen uses 9.",
-            "**Shot Length**: the length of one cut, adjustable between 4 and 30 seconds."
+            "Number of Panels: Sets the number of cuts. The example on screen uses 9 cuts.",
+            "Shot Length: Sets the length of a single cut, adjustable from 4 to 30 seconds."
           ]
         },
         {
           "type": "p",
-          "text": "For example, 9 cuts x 15 seconds adds up to about 2 minutes 15 seconds. The finished length depends on what you do in the video stage."
+          "text": "For example, 9 cuts × 15 seconds adds up to about 2 minutes 15 seconds. The actual final length may vary depending on later video work."
         },
         {
           "type": "p",
-          "text": "Choose cut counts at the points where the scene changes. With the example above you could split it as \"Suyeon holding the pottery / footsteps / the hand hiding it / the door opens / the mother enters / the two facing each other\"."
+          "text": "Set the number of cuts based on where the scene changes. In the example above, you could split it as \"Su-yeon holding the pottery / footsteps / hiding hand / door opens / mother enters / the two facing each other.\""
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/flexboard-storyboard-guide/f04a1c52eebdfa6d573ddc19.png",
+          "caption": "image-4252eb"
         },
         {
           "type": "h3",
-          "text": "**Step 5: Check the text before you spend on images (Text Preview)**"
+          "text": "Step 5: Check the Text Before Generating Images (Text Preview)"
         },
         {
           "type": "p",
-          "text": "Press the yellow **Text Preview Generate** button at the bottom of the screen and you get a written storyboard for each cut before any image is made. On each CUT card, check three things."
+          "text": "Click the yellow **Text Preview Generate** button at the bottom, and a text storyboard for each cut appears before any images are made. Check three things on each CUT card."
         },
         {
           "type": "ul",
           "items": [
-            "Do the scene descriptions come in the order you intended?",
-            "Do the @image tokens point at the right people?",
-            "Does the SFX note underneath match the mood of the scene?"
+            "Did the scene descriptions come out in the intended order?",
+            "Does each @image token point to the right character?",
+            "Does the SFX (sound effects) description at the bottom fit the mood of the scene?"
           ]
         },
         {
           "type": "p",
-          "text": "If the cut order, the cast or the transitions feel wrong, go back to the scenario or the cut count and fix it **before you generate images**. Fixing at the text stage is always the cheapest."
+          "text": "If the cut order, characters or scene transitions feel off, go back to the scenario or number of cuts and fix them **before making images**. Fixing at the text stage is fastest."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/flexboard-storyboard-guide/314d6a50574f7a4dea40aba8.png",
+          "caption": "image-4252eb"
         },
         {
           "type": "h3",
-          "text": "**Step 6: Review the cuts in Edit Panel (Panel and Sheet views)**"
+          "text": "Step 6: Review Cuts in Edit Panel (Panel and Sheet Views)"
         },
         {
           "type": "p",
-          "text": "Generating images moves you to the **Edit Panel** stage. The **Panel / Sheet** buttons next to the model selector switch how you look at the result."
+          "text": "Once images are generated, you move to the **Edit Panel** step. Switch views with the **Panel / Sheet** buttons next to the model selector."
         },
         {
           "type": "table",
           "rows": [
             [
-              "**View**",
-              "**What you see**",
-              "**When to use it**"
+              "View",
+              "Screen",
+              "When to use it"
             ],
             [
-              "**Panel**",
-              "One card per cut, with an Edit button, the scene description, dialogue and SFX under the image",
-              "Reading and fixing cuts one by one"
+              "Panel",
+              "One card per cut, with an Edit button, scene description, dialogue and SFX below the image",
+              "When reading and fixing cuts one by one"
             ],
             [
-              "**Sheet**",
-              "All cut images in one large sheet, without the text",
-              "Seeing the whole flow at a glance"
+              "Sheet",
+              "Only the cut images, large, gathered on one sheet with no descriptions",
+              "When viewing the overall flow at a glance"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "**Start with Sheet to read the flow.** Looking at the pictures alone, with no text, makes it easier to judge whether the cuts play like an actual video."
+          "text": "**Check the overall flow in Sheet view first.** Looking at just the images in sequence, without text, makes it easier to judge whether the cuts connect like a real video."
         },
         {
           "type": "ul",
           "items": [
-            "Is any cut out of order or missing?",
-            "Do neighbouring cuts connect naturally (costume, props, lighting, eyeline)?",
-            "Does the same person have the same face in every cut?"
+            "Are any cuts out of order or missing?",
+            "Do adjacent cuts connect naturally (costume, props, lighting, eyelines)?",
+            "Does the same character have the same face in every cut?"
           ]
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/flexboard-storyboard-guide/27df8cfb8a4e627d09adf806.png",
+          "caption": "image-4252eb"
         },
         {
           "type": "p",
@@ -231,171 +270,258 @@
         {
           "type": "ul",
           "items": [
-            "**Download CUT ZIP** (Panel view) / **Download Sheet** (Sheet view): download all cut images at once, or the sheet as one image. Useful for sharing a storyboard with teammates or a client.",
-            "**Regenerate images**: generate the images again. The button shows the credits it costs, so check before you press it.",
-            "**Clear Sheet**: empties the sheet. It may be hard to undo, so download first."
+            "Download CUT ZIP (Panel view) / Download Sheet (Sheet view): Download all cut images at once, or as a single sheet. Use these to share the storyboard with teammates or clients.",
+            "Regenerate images: Regenerates the images. The button shows the credits needed, so check before clicking.",
+            "Clear Sheet: Empties the sheet. It may be hard to undo, so it's safer to use after downloading."
           ]
         },
         {
           "type": "h3",
-          "text": "**Step 7: Fix only the cuts that need it**"
+          "text": "Step 7: Fix Only the Cuts with Problems"
         },
         {
           "type": "p",
-          "text": "Leave the good cuts alone and fix only the ones with problems. In **Panel view**, press **Edit** on the cut you want to change and you can revise that cut by itself. Each cut card has these tools."
+          "text": "Leave the good cuts as they are and fix only the problem cuts. In **Panel view**, click **Edit** on the cut card you want to fix to edit just that cut. Each cut card has these tools:"
         },
         {
           "type": "table",
           "rows": [
             [
-              "**Tool**",
-              "**What it does**"
+              "Tool",
+              "What it does"
             ],
             [
               "Edit",
-              "Open the quick edit window"
+              "Opens the quick edit window"
             ],
             [
               "+",
-              "Add an element used by the cut"
+              "Adds elements used in the cut"
             ],
             [
               "Trash",
-              "Delete the cut"
+              "Deletes the cut"
             ],
             [
-              "Down / Up arrows",
-              "Download the cut image / replace it with an outside image"
+              "↓ / ↑",
+              "Download the cut image / replace it with an external image"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "The upload button (up arrow) lets you drop a key image made in Turn straight into that cut. It is handy when a prompt will not produce the composition you want."
+          "text": "With ↑ (upload), you can drop a key image made in Turn straight into that cut. It's useful for compositions that are hard to get with prompts."
         },
         {
           "type": "p",
-          "text": "**Quick Edit**"
+          "text": "Quick Edit"
         },
         {
           "type": "ol",
           "items": [
-            "Press **Edit** on the cut and check that the cut number at the top of the window (for example CUT 04) is the one you meant.",
-            "Add reference images under **Reference images** if you need them.",
-            "Write the change in one sentence in **Edit prompt**. You can point at a person with an @ token.",
-            "Check the target cut, the instruction and the credit notice, then press **Apply edit**."
+            "Click Edit on the cut to fix, and check that the cut number at the top of the window (e.g., CUT 04) is right.",
+            "If needed, add reference images in Reference images.",
+            "Write what to change in one sentence in Edit prompt. You can refer to characters with @tokens.",
+            "Check the target cut, your instruction and the credit notice, then click Apply edit."
           ]
         },
         {
           "type": "quote",
-          "text": "**How to write the instruction**: state what changes and what stays. Example: \"change only the glasses, keep the pose and the background\". Example: \"only @image1's expression becomes surprised, keep the pottery in hand and the background\"."
+          "text": "**Tips for writing instructions**: Write both what to change and what to keep. Example: \"Change only the glasses; keep the pose and background as is.\" Example: \"Change only @image1's expression to surprised; keep the pottery in hand and the background as is.\""
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/flexboard-storyboard-guide/3d7893b82c13d519d3704871.png",
+          "caption": "image-4252eb"
         },
         {
           "type": "p",
-          "text": "**Detailed Edit** is for changing the camera. Adjust three things on the right."
+          "text": "Detailed Edit"
+        },
+        {
+          "type": "p",
+          "text": "Use this when you want to change the camera. Adjust three things on the right."
         },
         {
           "type": "ul",
           "items": [
-            "**Shot Size**: how much of the scene fills the frame (for example Extreme Wide Shot, Close-up)",
-            "**Camera Angle**: camera height and tilt (for example Low Angle, Dutch Angle)",
-            "**Camera Movement**: how the camera moves (for example Handheld, Track Out)"
+            "Shot Size: How much to fit in the frame (e.g., Extreme Wide Shot, Close-up)",
+            "Camera Angle: Camera height and tilt (e.g., Low Angle, Dutch Angle)",
+            "Camera Movement: Camera motion (e.g., Handheld, Track Out)"
           ]
         },
         {
           "type": "p",
-          "text": "In the example screen, a tense close composition of \"POV - Low Angle - Handheld\" was rebuilt as \"Extreme Wide Shot - Dutch Angle - Track Out\": a wide, tilted frame with the camera pulling back. Check the settings and press **Regenerate**, and again watch the credits shown on screen."
+          "text": "In the on-screen example, a tense close composition of \"POV · Low Angle · Handheld\" was changed to \"Extreme Wide Shot · Dutch Angle · Track Out,\" regenerating it as a wide, tilted frame with the camera pulling back. Check the settings and click **Regenerate**; again, check the credits shown on screen."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/flexboard-storyboard-guide/677f060e0fc85716c82306ae.png",
+          "caption": "image-4252eb"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/flexboard-storyboard-guide/614aa6aeb3ed8b5d13238557.png",
+          "caption": "image-4252eb"
         },
         {
           "type": "p",
-          "text": "**Reordering the reference images** The cast and background cards used to generate cuts are managed as lists. You can drag cast among cast and background among background to change the order, and **Reset to automatic selection** returns to the default selection. After reordering, regenerate the cut images for the change to take effect."
+          "text": "Reordering reference images"
+        },
+        {
+          "type": "p",
+          "text": "The character and background cards used for cut generation are managed as a list. You can drag to reorder characters among characters and backgrounds among backgrounds, and click **Reset to automatic selection** to return to the default. After reordering, regenerate the cut images for the change to take effect."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/flexboard-storyboard-guide/0540273a3301e9b06050602d.png",
+          "caption": "image-4252eb"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/flexboard-storyboard-guide/f63c5da7e11b397cac10698d.png",
+          "caption": "image-4252eb"
         },
         {
           "type": "h3",
-          "text": "**Final check before you hand over to Seedance**"
+          "text": "**Final check before handing off to Seedance**"
         },
         {
           "type": "p",
-          "text": "When the storyboard is finished you move to the video stage. Check the list below first."
-        },
-        {
-          "type": "todo",
-          "items": [
-            "Did you check in Sheet view that the cuts connect naturally?",
-            "Do the image and the description match on every cut?",
-            "Are the cast tokens correct on every cut?",
-            "Is any cut missing?",
-            "Do shot length, frame size, camera angle and camera movement match the intent of the cut?"
-          ]
+          "text": "Once the storyboard is complete, you move to the video stage. Before handing off, check the following."
         },
         {
           "type": "p",
-          "text": "The cut images you approve here become the reference for the video prompt. Fixing composition is cheapest at this stage: once you are in video, a composition fix means re-rolling the video several times."
+          "text": "The cut images you confirm here become the standard for the video prompt. This is the cheapest stage to fix composition, because fixing composition after moving to video means rerunning the video several times."
         },
         {
-          "type": "h3",
-          "text": "**Common mistakes**"
+          "type": "h2",
+          "text": "Common Storyboard Mistakes"
         },
         {
           "type": "ul",
           "items": [
-            "**Skipping the written storyboard and generating images straight away**: if the cut order is wrong, the images have to be made again.",
-            "**Registering the same person on several cards**: the tokens get confusing and faces get mixed.",
-            "**Writing only what changes in the edit instruction**: if you do not say what to keep, other parts change too.",
-            "**Regenerating cuts that already work**: pick the problem cuts and fix them with Edit in Panel view.",
-            "**Reviewing only in Panel view**: reading text makes it easy to miss whether the pictures actually connect. Always take the step of reading the pictures alone in Sheet view.",
-            "**Switching image models halfway**: the look can shift from cut to cut."
+            "Skipping the text storyboard and going straight to images: If you make images with the cut order wrong, you have to remake them.",
+            "Registering the same character with multiple cards: Tokens get confusing and faces may blend.",
+            "Writing only what to change in edit instructions: If you don't write what to keep, other parts may change too.",
+            "Regenerating cuts that came out fine: Pick only the problem cuts and fix them with Edit in Panel view.",
+            "Reviewing only in Panel view: While reading text, it's easy to miss whether the images actually flow. Always include a pass in Sheet view looking at just the images in sequence.",
+            "Switching image models midway: The look may differ from cut to cut."
           ]
         },
         {
+          "type": "h2",
+          "text": "FAQs"
+        },
+        {
           "type": "h3",
-          "text": "**Next episode**"
+          "text": "What is FLEXBOARD?"
         },
         {
           "type": "p",
-          "text": "The next post covers **building a puppet video in the Blocking Board to fix screen direction**, for scenes where several characters move and their paths would otherwise tangle."
+          "text": "FLEXBOARD is Xconda’s storyboard tool optimized for Seedance 2.5. It splits a scenario into cuts that you can review and fix before making video."
+        },
+        {
+          "type": "h3",
+          "text": "How do I make an AI video storyboard in FLEXBOARD?"
         },
         {
           "type": "p",
-          "text": "**AI video production workflow series**"
+          "text": "Set up a project, write your scenario, register characters and backgrounds, and choose the number and length of cuts. Check the text preview, review the images, and fix only the problem cuts."
+        },
+        {
+          "type": "h3",
+          "text": "How do I keep characters consistent across cuts?"
+        },
+        {
+          "type": "p",
+          "text": "Register one card for each character in Reference Assets. Then use Sheet view to check that each face, costume, and prop stays consistent. Edit any cut that does not match."
+        },
+        {
+          "type": "h3",
+          "text": "Can I fix one cut without regenerating the whole storyboard?"
+        },
+        {
+          "type": "p",
+          "text": "Yes. In Panel view, click Edit on that cut, describe what to change and what to keep, and apply the edit."
+        },
+        {
+          "type": "h3",
+          "text": "Which image models can I use?"
+        },
+        {
+          "type": "p",
+          "text": "The article lists GPT Image 2 (default), Seedream 5.0 Pro, GPT Image 2.5 Flare, and GPT Image 2.5 Sunburst. The Korean Hub home page lists the same four."
+        },
+        {
+          "type": "h3",
+          "text": "How long can each cut be?"
+        },
+        {
+          "type": "p",
+          "text": "You can set each cut from 4 to 30 seconds."
+        },
+        {
+          "type": "h3",
+          "text": "Does regenerating images use credits?"
+        },
+        {
+          "type": "p",
+          "text": "Yes. Check the credit amount shown on the button before you click."
+        },
+        {
+          "type": "h3",
+          "text": "**If you're just getting started**"
+        },
+        {
+          "type": "p",
+          "text": "Xconda gives new sign-ups 500 credits. Check Xconda News for current promotions."
+        },
+        {
+          "type": "h2",
+          "text": "**Coming up next**"
+        },
+        {
+          "type": "p",
+          "text": "In the next article, we'll cover **how to set blocking by making puppet videos in Blocking Board**, so that movement doesn't get tangled in scenes with multiple characters."
+        },
+        {
+          "type": "h2",
+          "text": "**AI Video Production Course series**"
         },
         {
           "type": "ul",
           "items": [
-            "EP.00 The whole map: from one scenario to a finished video",
-            "EP.02 References: building a 360-degree set with Xconda Turn",
-            "EP.03 Storyboard: cut-by-cut storyboards in FLEXBOARD (this article)",
-            "EP.04 Blocking: fixing screen direction with the Blocking Board (upcoming)",
-            "EP.05 Video generation: the four things you feed Seedance (upcoming)"
+            "EP.00 The big picture: From One Scenario to a Finished Video",
+            "EP.02 References: Building a 360-Degree Set with Xconda Turn",
+            "EP.03 Storyboard: Cut-by-Cut Storyboards with FLEXBOARD (this article)",
+            "EP.04 Blocking: Setting Blocking with Blocking Board (coming soon)",
+            "EP.05 Video generation: Four Things to Put into Seedance (coming soon)"
           ]
         },
         {
-          "type": "h3",
-          "text": "**If you want to start now**"
+          "type": "p",
+          "text": "👉 Get Started with Xconda: https://www.Xconda.ai/"
         },
         {
           "type": "p",
-          "text": "The Seedance 2.5 discount for the FLEXBOARD launch ran from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). In Korea it combined 30% off usage and 10% off price, up to 40% in total. In the US it offered up to 30% off usage in USD.\n\nDirect first, then generate. See Xconda News for current promotions."
-        },
-        {
-          "type": "p",
-          "text": "Go to Xconda: https://www.xconda.ai/"
-        },
-        {
-          "type": "p",
-          "text": "For adoption or partnership enquiries, contact us below."
+          "text": "For adoption or collaboration inquiries, contact us below."
         },
         {
           "type": "ul",
           "items": [
-            "Email: product@cubeberry.ai"
+            "Email: cubeberry@cuberry.kr",
+            "Phone: +82-70-8095-2302 (weekdays 10:00 AM – 5:00 PM KST)"
           ]
         },
         {
           "type": "p",
-          "text": "Thank you for reading another long one today!"
+          "text": "Thanks for reading this long post!"
         }
-      ]
+      ],
+      "seoTitle": "AI Video Storyboard: 7 Steps with FLEXBOARD",
+      "seoDescription": "Create an AI video storyboard in FLEXBOARD: turn one scenario into cuts, fix only the problem cuts, and hand it off to Seedance 2.5 in 7 steps.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "notice/blocking-board-beta-free-open": {
       "title": "Blocking Board beta is free: 3D blocking from a prompt, straight through to Seedance",
@@ -759,76 +885,96 @@
       ]
     },
     "post/ai-video-9-cut-curse-fix": {
-      "title": "Nine Cuts Without the Curse: Five Steps That Keep AI Video Consistent",
-      "summary": "Video AI does not remember the previous cut. Five steps: space in Turn, faces and framing in FLEXBOARD, then references and prompts to pin whatever has to stay consistent.",
+      "title": "AI Video Cut Consistency: 5 Steps to Stop the 9-Cut Curse",
+      "summary": "AI video cut consistency in 5 steps: stop bandages, props and backgrounds from changing between cuts with TURN, a continuity log, FLEXBOARD and Seedance.",
       "blocks": [
         {
           "type": "p",
-          "text": "Hello, this is Jinseo Lee, CEO of Cubeberry, the team building Xconda."
+          "text": "Hello, I'm Jin-seo Lee, CEO of Cubeberry, the company behind Xconda."
         },
         {
           "type": "p",
-          "text": "In the previous post, \"The curse of nine cuts in AI video\", we showed bandages switching to the wrong arm, blood stains disappearing and window frames changing from wood to metal as the video moved from cut to cut. We promised a follow-up with the fix."
+          "text": "When you make video with AI, it's common for a bandage to jump to the other arm, a bloodstain to vanish, or a window frame to change from wood to metal every time the cut changes. Even in a short scene, something jumps once or twice within about nine cuts, so we call it the \"9-Cut Curse.\" Here's a real case from one of our productions."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse-fix/896cf8289445755cbfcc9c79.png",
+          "caption": "A wounded-soldier reenactment from the KBS documentary <Korean War Mobile Trauma Center>"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse-fix/ae657eec7cdd149330927d25.png",
+          "caption": "From the next cut on, the bandage position and bloodstains have changed"
         },
         {
           "type": "p",
-          "text": "**Here is the short answer.** Video AI does not remember the previous cut. So do not leave memory to the AI: decide it yourself and restate it on every cut. Space is fixed in Turn, faces and framing in FLEXBOARD, and anything that has to stay consistent is pinned with references and prompts. Everything below can be done with the tools Xconda already has."
+          "text": "**Let me start with the conclusion.** Video AI doesn't remember previous cuts. So don't leave memory to the AI; a person has to decide and tell it again in every cut. Lock the space with TURN, faces and composition with **FLEXBOARD**, and states that must carry over with references and prompts. This article lays out that order so you can follow it using only the tools Xconda has today."
         },
         {
-          "type": "h3",
-          "text": "Why does the AI forget the previous cut?"
-        },
-        {
-          "type": "p",
-          "text": "Video AI draws every cut from scratch. It does not keep the fact that the tactical light on the rifle was switched on in the previous cut. Even if the prompt says \"the same Hyunwoo\", the AI simply imagines a picture that fits the name Hyunwoo. So the tactical light goes out, the radio moves to the other shoulder, and a jacket appears over a vest that never had one."
+          "type": "h2",
+          "text": "Why does AI forget previous cuts?"
         },
         {
           "type": "p",
-          "text": "On a real drama set a person solves this. The set has a script supervisor. Cut by cut they note the actor's clothing, the rifle in hand, where the radio sits, which layers are worn, even how wet the costume is, and they match it before the next cut. Cuts do not jump because the actor has a good memory, but because somebody writes it down and compares."
+          "text": "Video AI draws every cut from scratch. It doesn't separately remember that a rifle's tactical light was switched on in the previous cut. Even if you write \"the same Hyun-woo\" in the prompt, the AI just re-imagines a picture that fits the name \"Hyun-woo.\" So the tactical light goes off, the radio moves to the other shoulder, and a jacket that wasn't there appears over the vest."
         },
         {
           "type": "p",
-          "text": "AI video needs that role too. The five steps below are a way to split the script supervisor's job across Xconda."
-        },
-        {
-          "type": "h3",
-          "text": "Step 1. Fix the space first: Turn"
+          "text": "On a drama set, people solve this. There's a crew member called the script supervisor. For each cut, they note the actor's wardrobe, the rifle in hand, the radio's position, what they're wearing, even how wet they are from the rain, and match it all before the next cut is shot. Cuts don't jump because actors have good memories; they don't jump because someone records and cross-checks."
         },
         {
           "type": "p",
-          "text": "The window frame that changes on every cut usually comes from letting the AI re-imagine the space each time. Just as a real set is built first and shot inside for days, an AI video needs its space built first."
+          "text": "AI video needs this role too. The 5 steps below divide the script supervisor's job up within Xconda."
+        },
+        {
+          "type": "h2",
+          "text": "**Step 1: Lock the space first with Xconda Turn**"
+        },
+        {
+          "type": "p",
+          "text": "Window frames changing between cuts mostly happen because the space is left to be re-imagined every time. Just as a live-action shoot builds the set first and shoots in it for days, AI video should build the space first."
         },
         {
           "type": "ul",
           "items": [
-            "Put photos of the space into the Reference stage of Turn. You can add Front, Left, Right and Back photos, or use only a Description if you have no photos.",
-            "Press Generate to build a 360-degree virtual set, then set the camera position in 3D Preview.",
-            "Save the viewpoints the cuts need as Freeze Frames. Those images become the background reference for every cut."
+            "Put photos of the space into TURN's Reference step. You can add front, left, right and back photos (Front, Left, Right, Back); if you have no photos, a Description alone works.",
+            "Click Generate to create a 360-degree virtual set, and set camera positions in 3D Preview.",
+            "Save the viewpoints you need for each cut with Freeze Frame. These images become the background reference for every cut."
           ]
         },
         {
-          "type": "p",
-          "text": "<Xconda \"TURN\" preview screen>"
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse-fix/f88d606ca6a60f3cb20024de.png",
+          "caption": "image-4252eb"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse-fix/c7e0e5210b5ca179642faddf.png",
+          "caption": "image-4252eb"
         },
         {
           "type": "p",
-          "text": "Here is how we use it on real work. This is the space of our Cold Site spin-off, built in Turn."
+          "text": "<Xconda \"TURN\" PREVIEW screen>"
         },
         {
           "type": "p",
-          "text": "For the over-the-shoulder scene in Cold Site, build the room the heroine walks into in Turn first, then pull the view from the male lead's side and the view from the heroine's side out of the same set. It is one room with the camera moved, so the window frame has no reason to change."
-        },
-        {
-          "type": "h3",
-          "text": "Step 2. Write the state ledger first"
+          "text": "Here's how it's used in a real production: the process of building the space for our Cold Sight spin-off with TURN."
         },
         {
           "type": "p",
-          "text": "This step is a habit, not a tool. And it has the biggest effect."
+          "text": "For an over-the-shoulder scene in Cold Sight, you first build the room the heroine opens the door into with TURN, then pull the view from the hero's side and the view from the heroine's side inside the same set. Since you've only rotated the camera in the same room, there's no reason for the window frame to change."
+        },
+        {
+          "type": "h2",
+          "text": "**Step 2: Write the continuity log first**"
         },
         {
           "type": "p",
-          "text": "Before you build the scene, write down briefly what must not change during it. It is the script supervisor's sheet, written in advance. For scene 4 of our Division Zero (outside an abandoned warehouse, a rainy night) it looks like this."
+          "text": "This step is a habit, not a tool. And it has the biggest impact."
+        },
+        {
+          "type": "p",
+          "text": "Before making a scene, jot down what must not change during it. It's like filling out the script supervisor's log in advance. For scene 4 (S#4) of our DIVISION 0 (outside an abandoned warehouse, rainy night), it looks like this:"
         },
         {
           "type": "table",
@@ -839,135 +985,156 @@
               "How to check"
             ],
             [
-              "Rifle tactical light",
-              "Fitted to every rifle and on from the first frame",
-              "Is the light visible in every cut?"
+              "Rifle tactical lights",
+              "On every rifle, switched on from the first frame",
+              "Check that the light is visible in every cut"
             ],
             [
               "Radio",
-              "Fixed to the character's right shoulder strap (screen left in a frontal shot)",
-              "Check the strap position on the key image"
+              "Fixed to the character's right shoulder strap (left side of the screen in a front view)",
+              "Check the strap position in key images"
             ],
             [
               "Formation",
-              "Hyunwoo leads, Junki and Agent 1 two metres behind on either side, Agent 2 3.5 metres behind",
-              "Check the four positions in the long shot"
+              "Hyun-woo in front, Jun-gi and Agent 1 two meters behind on either side, Agent 2 three and a half meters behind",
+              "Check all four positions in the long shot"
             ],
             [
               "Costume",
-              "White shirt, black tie, black vest, black trousers, combat boots (no jacket)",
-              "Check colour and layers in every cut"
+              "White shirt, black tie, black vest, black pants, combat boots (no jacket)",
+              "Check colors and pieces in every cut"
             ],
             [
               "Weather",
-              "Heavy rain, early winter so no breath vapour",
-              "Is any breath vapour showing?"
+              "Heavy rain, between seasons so no visible breath",
+              "Check for visible breath"
             ],
             [
-              "Red hairline crack",
-              "Appears only in the last cut of scene 4, absent before that",
-              "Did it appear early in an earlier cut?"
+              "Thin red line",
+              "Appears only in the last cut of S#4, not in earlier cuts",
+              "Check it doesn't show up early"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "One thing to be careful about here. **Decide whether left and right mean \"the character's\" or \"the screen's\" and write that down.** A character's right shoulder strap appears on screen left in a frontal shot. Mix the two and people get confused, and the AI gets more confused. We write both: \"the character's right shoulder strap (screen left in a frontal shot)\"."
+          "text": "One thing to watch out for: **always specify whether left and right are \"from the character's perspective\" or \"from the screen's perspective.\"** A character's right shoulder strap appears on the left of the screen in a front-facing shot. Mix them up and people get confused, and the AI even more so. We write both, like \"the character's right shoulder strap (left side of the screen in a front view).\""
         },
         {
           "type": "p",
-          "text": "This ledger is used as a checklist in steps 3 and 4, and copied into the prompt in step 5."
+          "text": "This log is used as a checklist in steps 3 and 4, and in step 5 it gets copied straight into the prompt."
         },
         {
-          "type": "h3",
-          "text": "Step 3. Lay the key images out on one screen and compare: FLEXBOARD"
+          "type": "h2",
+          "text": "**Step 3: Spread out the key images on one screen and cross-check with FLEXBOARD**"
         },
         {
           "type": "p",
-          "text": "Before you run video, pull every cut as an image first. When one cut is wrong the video has to be re-run whole, but an image only needs that one frame pulled again."
+          "text": "This is the step where you pull all the cuts as images before running any video. When one cut is off, a video has to be rerun in full, but with images you only regenerate that one."
         },
         {
           "type": "ul",
           "items": [
-            "Put the scenario in and FLEXBOARD splits it into cuts and makes a key image for each. Up to 36 cuts fit on one screen.",
-            "Attach the cast photos as references and the same face runs from the first cut to the last. The Turn images from step 1 go in as background references too.",
-            "In the Sheet view, see all cuts at once and compare them with the state ledger from step 2."
+            "Put in a scenario and FLEXBOARD splits it into cuts and creates a key image for each. You can lay out up to 36 cuts on one screen.",
+            "Attach character photos as references and the same face appears from the first cut to the last. Add the TURN images from step 1 as background references too.",
+            "In the Sheet view, look at all the cuts at once and cross-check them against the continuity log from step 2."
           ]
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse-fix/b6fc4b110ab1ddfd854e57c9.png",
+          "caption": "image-4252eb"
         },
         {
           "type": "ul",
           "items": [
-            "Open only the wrong cuts in the Panel view and pull them again. Leave the rest alone."
+            "Open only the wrong cuts in the Panel view and regenerate them. Leave the rest as is."
           ]
         },
         {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse-fix/8c6df0f04cb92ee0ebc6b83c.png",
+          "caption": "image-4252eb"
+        },
+        {
           "type": "p",
-          "text": "Checking nine cuts as video takes ages just to find the wrong one. Laid out as images, it takes seconds. The point of this step is to keep the \"15 to 20 minutes of fixing per cut\" from the first post out of the video stage. You can also watch the Cold Site trailer being designed cut by cut in FLEXBOARD."
+          "text": "Checking nine cuts as video takes a long time just to find the wrong one. Laid out as images, you can spot it in seconds. The goal of this step is to keep the common \"15–20 minutes of fixing per cut\" in AI video production from ever reaching the video stage. You can also watch how we designed the same Cold Sight trailer cut by cut in FLEXBOARD."
         },
         {
           "type": "callout",
           "icon": "💡",
-          "text": "**If splitting a scenario into cuts is hard: the FLEXBOARD Claude skill**\n\nWriting the prompt that goes into FLEXBOARD from scratch is not easy. We packaged the method we use in production as a Claude skill. Install the skill in Claude and paste in a scenario, and it builds two things at once.\n\n\n\nThe order follows a real production. First it locks the cast, background and prop references, then splits the cuts, and finally hands you a copy-ready file after your confirmation. It also checks that the cut lengths add up, that no single cut is crammed with too much action, and that the number of characters is right.\n\nYou can download the FLEXBOARD skill from \"Download the FLEXBOARD skill\" further down this article."
+          "text": "**If splitting a scenario into cuts is hard: the FLEXBOARD Claude skill**\n\nWriting prompts for FLEXBOARD from scratch isn't easy. We've packaged the method we use in real productions as a Claude skill. Install the skill in Claude, paste in a scenario, and it creates two things together.\n\n- **FLEXBOARD prompt:** Organizes one scene into a single prompt document. This is the only thing you paste into FLEXBOARD.\n\n- **Written storyboard:** A table listing length, camera, action, dialogue, sound effects and references to use (@assets) for each cut. It doesn't go into FLEXBOARD; you use it to check whether key images came out as intended, or when editing. It plays the same role as the continuity log from step 2.\n\nThe order follows a real set, too. First lock the character, background and prop references, then split the cuts, and finally, after confirmation, it gives you a copy-ready file. It also checks whether the cut lengths add up, whether too much action is crammed into a single cut, and whether the number of characters is right.\n\nYou can get the FLEXBOARD skill, with installation instructions, under \"Download the FLEXBOARD skill\" below. Direct download:  flexboard-script-prompt.zip"
         },
         {
-          "type": "h3",
-          "text": "Step 4. Feed in references that carry the state: Seedance 2.5"
+          "type": "h2",
+          "text": "**Step 4: Add references that carry the state in Seedance 2.5**"
         },
         {
           "type": "p",
-          "text": "Once the key images are final you move to video generation in Xconda and use Seedance 2.5. What matters here is not feeding in \"a photo of the character\" but **\"an image that has the state drawn into it\"**. On Division Zero we do not just add Hyunwoo's face: we add the full-body board with the white shirt, black tie, black plate carrier vest and the rifle with its tactical light on."
+          "text": "Once key images are locked, move on to Seedance 2.5 in Xconda's Video Generator. The key here is not to add just \"photos of characters\" but **\"images that show the state.\"** In DIVISION 0, we don't add only Hyun-woo's face photo; we also add a full-body board with the white shirt, black tie, black plate-carrier vest and a rifle with its tactical light on."
         },
         {
           "type": "ul",
           "items": [
-            "Choose the reference mode (Ref-to-video). You can attach up to 30 images, 10 videos and 10 audio files at once.",
-            "References stay uploaded and can be switched on and off. Only the images ticked (check mark) in the Reference tab are numbered @Image1, @Image2 and enter generation. A cross means the image is kept but inactive for this run. Switch on only the references a cut needs and leave the rest waiting.",
-            "Cast, props and spaces you use often can be saved to the Asset Library and loaded straight into other scenes. On Division Zero we save the character boards for Hyunwoo and Minhee and load them scene by scene.",
-            "Add the key image you finalised in FLEXBOARD. On Division Zero, the cut that shows the diamond formation - Hyunwoo at the front, Junki and Agent 1 two metres behind on either side, Agent 2 covering 3.5 metres back - is the evidence of the state.",
-            "If a prop matters, add an image of the prop alone. The tactical light has to be on from the first frame, and the radio has to sit on the right shoulder strap. Details like these change less from cut to cut when you add a close-up of the rifle and of the strap as separate images.",
-            "In the prompt, type @ to say which reference is what. On Division Zero we split face and costume. For example: \"@image1: Hyunwoo's face and hair only. @image2: Hyunwoo's costume only. The face follows @image1. @image4: only the seats and materials of the car interior, do not reference people or lighting\" - every reference says what alone to reference. Split the roles like this and face, costume and background do not bleed into each other."
+            "Choose the reference mode (Ref-to-video). You can add up to 30 images, 10 videos and 10 audio files at once.",
+            "References can be toggled on and off while uploaded. Only images checked (✓) in the Reference tab get numbered like @Image1, @Image2 and go into generation. An X means an image excluded from this generation only (Inactive), not deleted. Turn on only the references each cut needs and leave the rest on standby.",
+            "Save frequently used characters, props and spaces to the Asset Library to call them up in other scenes. In DIVISION 0, we save the Hyun-woo and Min-hee character boards and call them up for each scene.",
+            "Add the key images you locked in FLEXBOARD. In DIVISION 0, the cut showing the diamond formation, with Hyun-woo in front, Jun-gi and Agent 1 two meters behind on either side, and Agent 2 backing them three and a half meters behind, is itself the proof of state.",
+            "If a prop matters, add an image of just the prop too. The rifle's tactical light must be on from the first frame, and the radio must hang on the right shoulder strap. Details like these change less from cut to cut if you add separate close-ups of the rifle and the shoulder strap.",
+            "Type @ in the prompt to specify which reference is what. In DIVISION 0, we separate face and costume. For example: \"@Image1: Hyun-woo's face and hair only. @Image2: Hyun-woo's costume only; the face follows @Image1. @Image4: the seats and materials of the car interior only; don't reference people or lighting.\" Write down \"reference only this\" for each reference. Splitting roles this way keeps face, costume and background from blending into each other."
           ]
         },
         {
-          "type": "p",
-          "text": "The FLEXBOARD launch advert was made this way. Fifteen key images went in as references, fifteen cuts of 30 seconds were generated in Seedance 2.5 in one run, then trimmed to 26 seconds."
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse-fix/dd18b4dcbfc7cd428004caa1.png",
+          "caption": "image-4252eb"
         },
         {
-          "type": "h3",
-          "text": "Step 5. Move the ledger into the prompt and look once more before you assemble"
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse-fix/4a985d58dc97d9682e24d962.png",
+          "caption": "image-4252eb"
         },
         {
-          "type": "p",
-          "text": "Copy the ledger from step 2 into the prompt. A Seedance prompt takes up to 30,000 characters, so length is not a concern. Aspect ratio, resolution, duration and High Quality are chosen in the Options tab. The yellow High Quality button is on, and pressing it switches it off."
-        },
-        {
-          "type": "p",
-          "text": "With the Xconda prompt skill you can build a Seedance prompt from the key image and edit Korean and English side by side. Write the ledger in Korean and just confirm that the English carried it over."
-        },
-        {
-          "type": "p",
-          "text": "When the video comes back, hold the ledger and look once more before you join the cuts."
-        },
-        {
-          "type": "todo",
-          "items": [
-            "Are the props in hand and around them unchanged?",
-            "Are the costume colour, buttons and sleeves the same?",
-            "Are the windows, doors and furniture in the background in the same place?",
-            "Is the number of people right in every cut?"
-          ]
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse-fix/1c0b0a48f4d461d02775c7c4.png",
+          "caption": "image-4252eb"
         },
         {
           "type": "p",
-          "text": "If a cut is off, regenerate only that scene. Here too it costs fewer credits to go back to step 3, fix one key image and feed it in again than to rewrite the prompt and run it several times."
+          "text": "An example made this way is the FLEXBOARD launch ad. We added 15 key images as references, generated a 30-second, 15-cut video with Seedance 2.5 in one go, and trimmed it to 26 seconds."
+        },
+        {
+          "type": "h2",
+          "text": "**Step 5: Copy the log into the prompt, and check once more before joining**"
         },
         {
           "type": "p",
-          "text": "For scenes with complicated blocking - several characters crossing paths, for example - it helps to set the positions and paths first in the Blocking Board. The Blocking Board is now available on the web in Xconda. We will cover how to use it in a separate post."
+          "text": "Copy the log from step 2 straight into the prompt. Seedance prompts can be up to 30,000 characters, so don't worry about length. Choose aspect ratio, resolution, length and High Quality in the Options tab. The yellow High Quality button means it's on; click it to turn it off."
         },
         {
-          "type": "h3",
-          "text": "In summary"
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse-fix/4d020cccf17647457d21be33.png",
+          "caption": "image-4252eb"
+        },
+        {
+          "type": "p",
+          "text": "If you use the Xconda prompt skill, it writes a Seedance prompt based on your key images and lets you edit with Korean and English side by side. Just enter the log in Korean and check that the English sentences carried over correctly."
+        },
+        {
+          "type": "p",
+          "text": "When the video comes out, take the log and look one last time before joining the cuts."
+        },
+        {
+          "type": "p",
+          "text": "If a cut is off, regenerate just that scene. Again, going back to step 3 to fix one key image and feeding it back in costs fewer credits than changing only the prompt and running it many times."
+        },
+        {
+          "type": "p",
+          "text": "For scenes with complex blocking, for example several characters crossing paths, it helps to set character positions and movement paths first in Blocking Board. Blocking Board is now available on the web in Xconda. We'll cover how to use it in detail in a separate article."
+        },
+        {
+          "type": "h2",
+          "text": "Summary"
         },
         {
           "type": "table",
@@ -975,87 +1142,143 @@
             [
               "Step",
               "What you do",
-              "What it prevents"
+              "Problem it prevents"
             ],
             [
-              "1. Turn",
-              "Fix the space as a 360-degree set first",
+              "1. TURN",
+              "Lock the space first as a 360-degree set",
               "Window frames, walls and furniture changing"
             ],
             [
-              "2. State ledger",
-              "Record what has to stay the same in advance",
+              "2. Continuity log",
+              "Record in advance the states that must carry over",
               "Tactical lights, radios and costumes changing"
             ],
             [
               "3. FLEXBOARD",
-              "Lay out key images, compare with the ledger, fix only the wrong cuts",
+              "Lay out key images, cross-check against the log, fix only wrong cuts",
               "Repeated regeneration at the video stage"
             ],
             [
               "4. Seedance references",
-              "Point at state-carrying images and prop images with @",
-              "State dropping out during generation"
+              "Specify state-bearing images and prop images with @",
+              "States dropping out during generation"
             ],
             [
               "5. Prompt and check",
-              "Copy the ledger into the prompt and check before joining",
-              "Missed mismatches surviving into the final cut"
+              "Copy the log into the prompt and check before joining",
+              "Missed mismatches staying in the final cut"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "The curse of nine cuts is not the AI being lazy. It comes from nobody remembering. Just as a drama set has a script supervisor, AI video needs an order for recording and comparing - and the cuts jump far less."
+          "text": "The 9-Cut Curse doesn't happen because AI is lazy. It happens because no one is remembering. Just as a drama set has a script supervisor, AI video with an order for recording and cross-checking jumps far less."
         },
         {
-          "type": "h3",
+          "type": "h2",
           "text": "Download the FLEXBOARD skill"
         },
         {
           "type": "p",
-          "text": "This is the FLEXBOARD Claude skill from step 3. Download the zip file below and install it in Claude. Do not unzip it: upload the zip as it is."
+          "text": "This is the FLEXBOARD Claude skill introduced in step 3. Download the zip file below and install it in Claude. Don't unzip it; upload it as is."
         },
         {
           "type": "ol",
           "items": [
-            "Download `flexboard-script-prompt.zip` below.",
-            "In Claude, open **Customize > Skills**.",
-            "Press **+**, choose **Create skill > Upload a skill**, and upload the zip file.",
-            "In a new chat, paste in a scenario and type \"make me a written storyboard\". If you call the skill without a scenario it first tells you what to prepare."
+            "Download flexboard-script-prompt.zip. Click the link, then the download button at the top right. If you need the installation guide, also get flexboard-skill-guide (zip).",
+            "In Claude (claude.ai), go to Customize > Skills.",
+            "Click +, choose Create skill > Upload a skill, and upload the zip file.",
+            "In a new chat, paste a scenario and type \"Make a written storyboard.\" Even if you call the skill without a scenario, it first tells you what to prepare."
           ]
         },
         {
+          "type": "h2",
+          "text": "**Frequently asked questions**"
+        },
+        {
           "type": "h3",
-          "text": "To close"
+          "text": "What is the 9-Cut Curse?"
         },
         {
           "type": "p",
-          "text": "I will finish with one finished piece made this way: the Cold Site spin-off trailer, every cut made with AI."
+          "text": "The 9-Cut Curse is Cubeberry's name for what happens when a detail changes between cuts in AI video, such as a bandage moving to the other arm, a bloodstain vanishing or a window frame changing from wood to metal. Even in a short scene, something often changes once or twice within about nine cuts."
+        },
+        {
+          "type": "h3",
+          "text": "Why does AI video forget what happened in the previous cut?"
         },
         {
           "type": "p",
-          "text": "Direct first, then generate. See Xconda News for current promotions. The FLEXBOARD launch discount on Seedance ended at 11:00 on 6 November (KST). In Korea it offered 30% off usage plus 10% off price, up to 40%. The Xconda prompt skill from step 5 is also being prepared for download from the Xconda Hub."
+          "text": "Video AI draws every cut from scratch and doesn't remember details from the previous cut. Even if the prompt says \"the same Hyun-woo\", the AI re-imagines a picture that fits the name, so a tactical light can go off or a radio can move to the other shoulder. A person has to decide what carries over and tell the AI again in every cut."
+        },
+        {
+          "type": "h3",
+          "text": "What is a continuity log, and what goes in it?"
         },
         {
           "type": "p",
-          "text": "Go to Xconda"
+          "text": "A continuity log is a list, written before you make a scene, of what must not change in it, like a script supervisor's log on a set. For each item, record the state and how to check it. Typical items are props, costume, formation, weather and story details that should appear only in certain cuts. You use it as a checklist in FLEXBOARD and copy it into the Seedance prompt."
+        },
+        {
+          "type": "h3",
+          "text": "How do I write left and right in an AI video prompt?"
+        },
+        {
+          "type": "p",
+          "text": "Always say whether left and right are from the character's perspective or from the screen's perspective. A character's right shoulder strap appears on the left of the screen in a front-facing shot. Write both, for example \"the character's right shoulder strap (left side of the screen in a front view)\"."
+        },
+        {
+          "type": "h3",
+          "text": "How do I use Seedance references to keep props and costumes the same?"
+        },
+        {
+          "type": "p",
+          "text": "Add images that show the state, such as a full-body board with the costume and a rifle with its light on, plus close-ups of props that matter. In the Reference tab, checked references are numbered @Image1, @Image2 and used in generation, and an X marks a reference excluded from this generation only. In the prompt, say what each reference is for, such as face only or costume only."
+        },
+        {
+          "type": "h3",
+          "text": "**What should I check in the video before joining the cuts?**"
+        },
+        {
+          "type": "p",
+          "text": "Check four things in every cut: props in hand and surrounding props, costume colors, buttons and sleeves, window, door and furniture positions, and the number of characters. If a cut is off, fix one key image in FLEXBOARD and regenerate just that scene."
+        },
+        {
+          "type": "h2",
+          "text": "**See it in action: the Cold Sight spin-off trailer**"
+        },
+        {
+          "type": "p",
+          "text": "I'll close with a finished piece made in this order: the Cold Sight spin-off trailer, made entirely with AI."
+        },
+        {
+          "type": "p",
+          "text": "Xconda gives new sign-ups 500 credits. Check Xconda News for current promotions. We're also preparing the Xconda prompt skill introduced in step 5 for download on the Xconda Hub."
+        },
+        {
+          "type": "p",
+          "text": "👉 **Try these 5 steps in Xconda**"
         },
         {
           "type": "ul",
           "items": [
-            "**Enquiries:** product@cubeberry.ai"
+            "Contact: cubeberry@cuberry.kr",
+            "Phone: +82-70-8095-2302 (weekdays 10:00 AM – 5:00 PM KST)"
           ]
         }
-      ]
+      ],
+      "seoTitle": "AI Video Cut Consistency: Fix the 9-Cut Curse",
+      "seoDescription": "AI video cut consistency in 5 steps: stop bandages, props and backgrounds from changing between cuts with TURN, a continuity log, FLEXBOARD and Seedance.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "post/ai-video-background-consistency": {
-      "title": "Why Backgrounds Jump in AI Video: Fixing Cut Consistency (feat. ByteDance Workshop)",
-      "summary": "Why backgrounds change from cut to cut in AI video and how to fix cut consistency, based on Cubeberry's talk at a workshop held at ByteDance Korea.",
+      "title": "AI Video Background Consistency: Why Backgrounds Jump and How to Fix It (feat. ByteDance Workshop)",
+      "summary": "Why backgrounds change from cut to cut in AI video and how to fix it with TURN and FLEXBOARD, based on Cubeberry's talk at a ByteDance Korea workshop.",
       "blocks": [
         {
           "type": "p",
-          "text": "Hello, this is XCONDA."
+          "text": "Hello, this is Xconda."
         },
         {
           "type": "p",
@@ -1063,7 +1286,7 @@
         },
         {
           "type": "p",
-          "text": "The first cut comes out just the way you wanted, but from the second cut on, the background shifts subtly, the character's facial lines change, and the room from before turns into a completely different room."
+          "text": "The first cut comes out just the way you wanted, but **from the second cut on, the background shifts subtly, the character's facial lines change, and the room from before turns into a completely different room**."
         },
         {
           "type": "p",
@@ -1071,7 +1294,7 @@
         },
         {
           "type": "quote",
-          "text": "More regenerations mean higher production costs."
+          "text": "**More regenerations mean higher production costs.**"
         },
         {
           "type": "p",
@@ -1079,27 +1302,27 @@
         },
         {
           "type": "p",
-          "text": "On July 31, Cubeberry CEO Jin-seo Lee addressed exactly this \"cut consistency\" problem at a Korea AI Drama Creators Association workshop. As a former KBS drama director with 28 years of experience, he pinpointed the real concerns of people on the ground."
+          "text": "On July 31 2026, Cubeberry CEO Jin-seo Lee addressed exactly this \"**cut consistency**\" problem at a **Korea AI Drama Creators Association workshop**. As a former KBS drama director with 28 years of experience, he pinpointed the real concerns of people on the ground."
         },
         {
           "type": "quote",
-          "text": "\"On a film set, the thing a director least wants to hear is 'the cut jumps.' And the exact same problem is happening in AI video production.\""
+          "text": "\"On a film set, the thing a director least wants to hear is 'the cut jumps.' And the exact same problem is happening in **AI video production**.\""
         },
         {
           "type": "p",
           "text": "In this article, we share the key points and solutions presented at the workshop."
         },
         {
-          "type": "h3",
+          "type": "h2",
           "text": "Sponsoring the association workshop & providing Seedance 2.0 credits"
         },
         {
           "type": "p",
-          "text": "On Friday, July 31, 2026, the Korea AI Drama Creators Association workshop was held at the ByteDance Korea office in Gangnam, Seoul. About 80 association members attended."
+          "text": "On Friday, July 31, 2026, the Korea AI Drama Creators Association workshop was held at the **ByteDance Korea office** in Gangnam, Seoul. About 80 association members attended."
         },
         {
           "type": "p",
-          "text": "Cubeberry took part as the event's official sponsor, providing attendees with Seedance 2.0 credits through the XCONDA platform so they could try it hands-on right there."
+          "text": "Cubeberry took part as the event's official sponsor, providing attendees with **Seedance 2.0 credits** through the XCONDA platform so they could try it hands-on right there."
         },
         {
           "type": "p",
@@ -1107,27 +1330,27 @@
         },
         {
           "type": "quote",
-          "text": "\"Whenever I meet creators, they say similar things: there are tons of AI tools, but they've never actually finished anything. I deeply related when they said they hesitate to press a single button because credits feel too precious."
+          "text": "\"Whenever I meet creators, they say similar things: there are tons of AI tools, but they've never actually finished anything. I deeply related when they said they hesitate to press a single button because credits feel too precious.\n\nSo we sponsored credits so that, at least for today, they could stop counting and feel free to fail and experiment.\""
         },
         {
-          "type": "h3",
-          "text": "Watch a finished piece that overcame AI video's limits"
-        },
-        {
-          "type": "p",
-          "text": "👉 Watch the Cold Sight spin-off trailer"
+          "type": "h2",
+          "text": "**Cold Sight: an AI trailer made without a single live-action shot**"
         },
         {
           "type": "p",
-          "text": "It adapts a disaster sci-fi IP into the zombie genre. Every cut was AI-generated; not a single live-action shot was used."
+          "text": "👉 **Watch the** **Cold Sight** **spin-off trailer**"
+        },
+        {
+          "type": "p",
+          "text": "It adapts a disaster sci-fi intellectual property (IP) into the zombie genre. **Every cut was AI-generated**; not a single live-action shot was used."
         },
         {
           "type": "p",
           "text": "We're sharing Cubeberry's production pipeline: what obstacles came up while making this trailer and how we solved them. Looking only at the finished piece, you'd just think \"that came out well,\" but what really matters is what happens before."
         },
         {
-          "type": "h3",
-          "text": "⚙️ Cubeberry's AI video production pipeline"
+          "type": "h2",
+          "text": "⚙️ **Cubeberry's AI video production pipeline**"
         },
         {
           "type": "code",
@@ -1138,7 +1361,7 @@
           "type": "ul",
           "items": [
             "Seedance 2.0: ByteDance's high-performance AI model",
-            "TURN & FLEXBOARD: Causality-based directing engines developed in-house by Cubeberry",
+            "TURN & FLEXBOARD: Directing tools developed in-house by Cubeberry",
             "The workshop used Seedance 2.0; XCONDA now offers Seedance 2.5."
           ]
         },
@@ -1148,59 +1371,59 @@
           "caption": "image-4252eb"
         },
         {
-          "type": "h3",
-          "text": "Solution ① Lock the space first: TURN"
+          "type": "h2",
+          "text": "**Solution 1: Lock the space first with Xconda Turn**"
         },
         {
           "type": "p",
-          "text": "👉 Watch how Cold Sight was built with TURN"
+          "text": "👉 **Watch how** **Cold Sight** **was built with TURN**"
         },
         {
           "type": "p",
-          "text": "Feed in just one photo and a 360° virtual set is created. You can place characters inside the set and move the camera angle freely, so the same space is kept perfectly even as the cut changes."
-        },
-        {
-          "type": "p",
-          "text": "Why did AI backgrounds keep jumping?"
-        },
-        {
-          "type": "p",
-          "text": "Think of a live-action set and the answer is clear. A director builds the set first, then shoots inside it for days, changing camera angles. Because the space is fixed, the camera can move freely."
-        },
-        {
-          "type": "p",
-          "text": "Existing AI video, on the other hand, re-imagines and generates the space for every cut. No matter how carefully you write the prompt, the room in cut 2 can't help but differ from the room in cut 1."
-        },
-        {
-          "type": "p",
-          "text": "Refining prompts alone has limits, because the order itself is wrong. TURN is an engine that corrects the generation order to match a live-action set: \"fix the space first.\" (Currently running as a v1.0 commercial beta)"
+          "text": "Feed in just one photo and a **360° virtual set** is created. You can place characters inside the set and move the camera angle freely, so the same space is kept perfectly even as the cut changes."
         },
         {
           "type": "h3",
-          "text": "Solution ② Lock directing intent before generating: FLEXBOARD"
+          "text": "**Why do AI video backgrounds keep jumping?**"
         },
         {
           "type": "p",
-          "text": "👉 Watch how Cold Sight's direction was designed with FLEXBOARD"
+          "text": "Think of a live-action set and the answer is clear. A director builds the set first, then shoots inside it for days, changing camera angles. **Because the space is fixed, the camera can move freely.**"
+        },
+        {
+          "type": "p",
+          "text": "Most existing AI video tools, on the other hand, **re-imagines and generates the space for every cut**. No matter how carefully you write the prompt, the room in cut 2 can't help but differ from the room in cut 1."
+        },
+        {
+          "type": "p",
+          "text": "Refining prompts alone has limits, **because the order of the process is the problem.** TURN is an engine that corrects the generation order to match a live-action set: \"fix the space first.\" (Currently running as a v1.0 commercial beta)"
+        },
+        {
+          "type": "h3",
+          "text": "**Solution 2: Lock your directing intent before generating with FLEXBOARD**"
+        },
+        {
+          "type": "p",
+          "text": "👉 **Watch how** **Cold Sight****'s direction was designed with FLEXBOARD**"
         },
         {
           "type": "p",
           "text": "Design a storyboard of up to 36 cuts on one screen. Plan the direction while seeing the flow of the whole story, and correct only the cuts that need it. Locked key images are passed to Seedance 2.0 as references."
         },
         {
-          "type": "p",
-          "text": "Fewer regenerations"
+          "type": "h3",
+          "text": "**Results: fewer regenerations and lower costs**"
         },
         {
           "type": "ul",
           "items": [
-            "Fewer regenerations: down from 6–7 times to 3–4",
+            "Regenerations: down from 6–7 times to 3–4",
             "Budget savings: about twice as much video for the same budget"
           ]
         },
         {
           "type": "quote",
-          "text": "\"The original purpose of a director drawing a storyboard is so the whole crew shares the same picture in their heads before shooting. In AI video production, we need to convey the director's intent to the AI in exactly the same way.\""
+          "text": "\"The original purpose of a director drawing a **storyboard** is so the whole crew shares the same picture in their heads before shooting. In AI video production, we need to convey the director's intent to the AI in exactly the same way.\""
         },
         {
           "type": "h3",
@@ -1208,7 +1431,7 @@
         },
         {
           "type": "p",
-          "text": "Cubeberry divides the current AI video market into three stages."
+          "text": "Cubeberry divides the current AI video market into **three stages**."
         },
         {
           "type": "ul",
@@ -1220,7 +1443,7 @@
         },
         {
           "type": "p",
-          "text": "Most tools on the market are still at stage 1. Cubeberry is building the tools needed for stages 2 and 3, long-form storytelling."
+          "text": "Most tools on the market are still at stage 1. Cubeberry is building **the tools needed for stages 2 and 3, long-form storytelling**."
         },
         {
           "type": "quote",
@@ -1228,7 +1451,7 @@
         },
         {
           "type": "p",
-          "text": "If the AI short film Falling for Mir (미르에 반하다), released in March, validated the quality of a 10-minute piece, Cold Sight is the stage that proves the ability to produce long-form stories."
+          "text": "If the AI short film Falling for Mir (미르에 반하다), released in March 2026, validated the quality of a 10-minute piece, Cold Sight is the stage that proves the ability to produce long-form stories."
         },
         {
           "type": "quote",
@@ -1236,11 +1459,11 @@
         },
         {
           "type": "p",
-          "text": "👉 See the making of the AI film Falling for Mir (in Korean)"
+          "text": "👉 **See the making of the AI film** **Falling for Mir** (in Korean)"
         },
         {
-          "type": "h3",
-          "text": "🤝 Projects Cubeberry is currently pursuing"
+          "type": "h2",
+          "text": "Projects Cubeberry is currently pursuing"
         },
         {
           "type": "ul",
@@ -1251,12 +1474,56 @@
           ]
         },
         {
+          "type": "h2",
+          "text": "**Frequently asked questions**"
+        },
+        {
           "type": "h3",
-          "text": "Looking for partners to work with Cubeberry & XCONDA!"
+          "text": "**Why do AI video backgrounds change from cut to cut?**"
         },
         {
           "type": "p",
-          "text": "CPP promotion & marketing program: AI content influencers and creators to partner with XCONDA"
+          "text": "Most existing AI video tools re-imagine and generate the space for every cut. No matter how carefully you write the prompt, the room in cut 2 can differ from the room in cut 1."
+        },
+        {
+          "type": "h3",
+          "text": "**What is cut consistency in AI video?**"
+        },
+        {
+          "type": "p",
+          "text": "Cut consistency means faces, clothes and rooms stay the same when the cut changes. When it breaks, the same character or room looks different in the next cut, and viewers lose track of the story."
+        },
+        {
+          "type": "h3",
+          "text": "**How can I keep the same background across AI video cuts?**"
+        },
+        {
+          "type": "p",
+          "text": "Fix the space first. With Xconda Turn, one photo creates a 360-degree virtual set where you can place characters and move the camera, so the space stays the same as the cut changes. Then lock the key image of each cut in FLEXBOARD and pass those images to Seedance as references."
+        },
+        {
+          "type": "h3",
+          "text": "**What is Xconda Turn?**"
+        },
+        {
+          "type": "p",
+          "text": "Xconda Turn creates a virtual set you can rotate 360 degrees from a photo. You build one space and choose camera angles inside it."
+        },
+        {
+          "type": "h3",
+          "text": "**How does FLEXBOARD reduce regenerations?**"
+        },
+        {
+          "type": "p",
+          "text": "FLEXBOARD lets you design a storyboard of up to 36 cuts on one screen, see the flow of the whole story, and correct only the cuts that need it. The locked key images then go to Seedance as references. In Cubeberry's production of Cold Sight, regenerations dropped from 6–7 to 3–4."
+        },
+        {
+          "type": "h2",
+          "text": "**Partner with Cubeberry and Xconda**"
+        },
+        {
+          "type": "p",
+          "text": "**CPP promotion & marketing program:** AI content influencers and creators to partner with XCONDA"
         },
         {
           "type": "p",
@@ -1264,7 +1531,7 @@
         },
         {
           "type": "p",
-          "text": "👉 Go to the XCONDA website"
+          "text": "👉 **Try the Xconda production pipeline**"
         },
         {
           "type": "ul",
@@ -1279,11 +1546,11 @@
         },
         {
           "type": "p",
-          "text": "Tags: #AIVideoProduction #AIDrama #CutConsistency #AIBackground #Seedance #AIVirtualSet #AIStoryboard #XCONDA #Cubeberry #AIFeatureFilm #AIWebDrama #ByteDance #GenerativeAI"
+          "text": "**Tags:** #AIVideoProduction #AIDrama #CutConsistency #AIBackground #Seedance #AIVirtualSet #AIStoryboard #XCONDA #Cubeberry #AIFeatureFilm #AIWebDrama #ByteDance #GenerativeAI"
         }
       ],
-      "seoTitle": "Why AI Video Backgrounds Jump and How to Fix It",
-      "seoDescription": "Why backgrounds change from cut to cut in AI video and how to fix cut consistency, based on Cubeberry's talk at a workshop held at ByteDance Korea.",
+      "seoTitle": "AI Video Background Consistency: How to Fix It",
+      "seoDescription": "Why backgrounds change from cut to cut in AI video and how to fix it with TURN and FLEXBOARD, based on Cubeberry's talk at a ByteDance Korea workshop.",
       "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "post/ai-video-motion-ideas": {
@@ -2465,39 +2732,44 @@
       ]
     },
     "post/scenario-to-final-video": {
-      "title": "From Scenario to Finished Video: Xconda Production in 7 Steps",
-      "summary": "Cubeberry's AI video starts from a scenario, is generated in Xconda, gets sound from Suno and is finished in Premiere Pro. One map plus the seven steps: what goes in, what comes out, what to check.",
+      "title": "AI Video Production Workflow: From Scenario to Finished Video in 7 Steps",
+      "summary": "The AI video production workflow in 7 steps: scenario, references, storyboard, Seedance video, Suno sound and a Premiere Pro finish.",
       "blocks": [
         {
-          "type": "p",
-          "text": "**The AI video production workflow, EP.00: the whole map** - start here if this is your first read"
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/396a55b8011b3845f69546b8.png",
+          "caption": "image-4252eb"
         },
         {
           "type": "p",
-          "text": "Hello, this is Xconda. Cubeberry's AI video starts from a scenario, is generated in Xconda, gets sound from Suno, and is finished in Premiere Pro. This article shows the whole order as one map plus a step-by-step explanation. The details of each step follow in the series."
+          "text": "**AI Video Production Course EP.00: The Big Picture** · New here? Start with this one"
+        },
+        {
+          "type": "p",
+          "text": "Hello, this is Xconda. Cubeberry's AI videos start from a scenario, are made on Xconda, get sound with Suno, and are finished in Premiere Pro. This article shows that whole process as a single map with step-by-step explanations. Detailed methods for each step continue in the series installments below."
         },
         {
           "type": "callout",
           "icon": "📌",
-          "text": "**In short** The whole thing is seven steps: preparation (01-04), video (05), finishing (06-07). For each step this article sets out what goes in, what comes out, and what to check before moving on. If you get stuck on a step, jump to the detailed post for it."
+          "text": "**Key takeaway** The AI video production workflow has 7 steps: scenario, reference images, written storyboard, storyboard and blocking, video generation, sound, and edit. This guide shows what goes in, what comes out, and what to check at each step."
         },
         {
           "type": "p",
-          "text": "**Who it is for**: people making AI video for the first time, people who have used the tools but struggle to make cuts connect, and teams that need to share a production order."
+          "text": "**Who it's for**: **People making AI video** for the first time, people who've used the tools but struggled with cuts not connecting, and teams that need to share a production order"
         },
         {
-          "type": "h3",
-          "text": "The flow at a glance"
+          "type": "h2",
+          "text": "**What are the 7 steps of AI video production? The workflow at a glance**"
         },
         {
           "type": "p",
-          "text": "**Scenario -> references -> written storyboard -> storyboard and blocking -> video generation -> sound -> edit and finish**"
+          "text": "**Scenario → References → Written storyboard → Storyboard & blocking → Video generation → Sound → Edit & finish**"
         },
         {
           "type": "table",
           "rows": [
             [
-              "Stage",
+              "Phase",
               "Step",
               "What you do",
               "Tools"
@@ -2505,66 +2777,66 @@
             [
               "Prep",
               "01 Scenario",
-              "Finalise the scenario that everything starts from",
+              "Lock the scenario that everything starts from",
               "Scenario, script"
             ],
             [
               "Prep",
-              "02 Reference images",
-              "Make the reference images for cast and space (character sheets, background sheets)",
-              "Claude, Flexboard skill, GPT image, Xconda Turn"
+              "02 Secure reference images",
+              "Create reference images for characters and spaces (character sheets, background sheets)",
+              "Claude, Flexboard skill, GPT Image, Xconda Turn"
             ],
             [
               "Prep",
-              "03 Written storyboard and Flexboard prompt",
-              "Work out the cuts in text first",
+              "03 Written storyboard & Flexboard prompt",
+              "Lay out each cut in text first",
               "Claude, Flexboard skill"
             ],
             [
               "Prep",
-              "04 Storyboard and blocking video",
-              "Check the key image for each cut and set the paths as video",
+              "04 Storyboard & blocking video",
+              "Check key images per cut and set character movement as video",
               "Xconda FLEXBOARD, Xconda Blocking Board"
             ],
             [
               "Video",
-              "05 Seedance prompt and video generation",
-              "Feed in everything from the previous steps and generate",
+              "05 Seedance prompt & video generation",
+              "Feed in all earlier outputs and generate the video",
               "Claude, Seedance prompt skill, prompt editor, Xconda"
             ],
             [
-              "Finish",
+              "Post",
               "06 Sound",
-              "Make the sound for the video",
+              "Create the sound for the video",
               "Suno"
             ],
             [
-              "Finish",
-              "07 Combine video and sound",
-              "Put video and sound together to finish",
+              "Post",
+              "07 Combine video & sound",
+              "Combine video and sound to finish",
               "Premiere Pro"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "On the map, the yellow outline marks 04 storyboard and blocking. It is the link between preparation and video: the output of the earlier steps gathers here, and the key images finalised here become the basis of the 05 prompt. If you dislike the result at 05, you fix the problem part and generate again - that loop is the normal way to work."
+          "text": "On the map, 04 Storyboard & blocking is outlined in yellow, because it's the link between prep and video. The outputs of earlier steps converge here, and the key images you lock here become the standard for the 05 prompt. If you don't like the result in 05, a loop forms where you fix the problem and regenerate."
         },
         {
-          "type": "h3",
-          "text": "Why four steps of preparation before generating video?"
-        },
-        {
-          "type": "p",
-          "text": "Put text alone into video AI and you get a different face, different clothes and different framing every time. Join the cuts and it looks like a different actor in each one. The preparation steps pin that wobble down before any video is made."
+          "type": "h2",
+          "text": "Why prepare four steps before generating video?"
         },
         {
           "type": "p",
-          "text": "The easiest comparison is how our CEO used to direct dramas at KBS. Before the camera rolls on set you cast the actors, build the set, and check cut order and framing on a storyboard. Fixing on paper costs almost nothing, while fixing after the shoot means shooting again. AI video also spends credits every time you run it. Checking a video with the wrong framing and starting over is the same as shooting the whole day again."
+          "text": "If you feed video AI only text, you get a different face, different clothes and different composition every time. Join the cuts together and it looks like a different actor played each one. The prep steps lock down that variation before you make any video."
         },
         {
           "type": "p",
-          "text": "The key here is the division of labour between text and image. Each does what the other cannot."
+          "text": "The easiest analogy comes from our CEO's years directing dramas at KBS. On set, before rolling the camera, you cast the actors, build the set, and use a storyboard to work out the order and composition of cuts. Fixing things on paper costs almost nothing, but fixing them after shooting means reshooting. AI video costs credits every time you run it, too. Checking a video with the wrong composition and running it again from scratch is like reshooting the whole thing."
+        },
+        {
+          "type": "p",
+          "text": "The key here is how text and images split the work. Each handles what the other can't."
         },
         {
           "type": "table",
@@ -2574,27 +2846,27 @@
               "What images are responsible for"
             ],
             [
-              "Cut order, framing, blocking, action, timing",
-              "Faces, costume, texture, period detail"
+              "Cut order, composition, blocking, action, timing",
+              "Faces, costumes, textures, period accuracy"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "However carefully you describe a face or an outfit in words, it never lands as precisely as an image, and cut order and timing are hard to convey with images. So cast and space are carried by images, and flow and movement by text."
+          "text": "No matter how carefully you describe a face or outfit in text, it doesn't come across as accurately as an image; and conversely, cut order and timing are hard to convey with images. So characters and spaces go to images, and flow and movement go to text."
         },
         {
           "type": "callout",
-          "icon": "📌",
-          "text": "Why cuts jump is covered in more depth at ‣, and the practical fix at ‣."
+          "icon": "🔎",
+          "text": "Why cuts jump is covered in more detail in \"The '**9-Cut Curse' of AI Video**: Are You OK with 20 Minutes of Fixing per Cut?\", and practical fixes in \"The 9-Cut Curse and How to Reduce It with Xconda: 5 Steps to Keep Cuts from Jumping.\""
         },
         {
-          "type": "h3",
-          "text": "Step by step"
+          "type": "h2",
+          "text": "**The 7 steps of AI video production in detail**"
         },
         {
           "type": "p",
-          "text": "Each step is set out as **input -> output -> check before moving on**. The check is what you verify yourself before going to the next step."
+          "text": "Each step is organized as **Input → Output → Check before moving on**. \"Check before moving on\" is a checklist item to review yourself before going to the next step."
         },
         {
           "type": "h3",
@@ -2603,45 +2875,60 @@
         {
           "type": "ul",
           "items": [
-            "**Input**: idea, pitch",
-            "**Output**: a final scenario",
-            "**Check**: are the characters and locations decided?"
+            "Input: Idea, concept proposal",
+            "Output: Locked scenario",
+            "Check before moving on: Are the characters and locations decided?"
           ]
         },
         {
           "type": "p",
-          "text": "Everything starts here. If the characters and places are not settled you cannot make the references for the next step. Do not write an emotion as a label (\"sad\"); write a visible action such as \"hides the shard of broken pottery behind her back\", which makes splitting into cuts much easier later."
+          "text": "Everything starts here. If characters and locations aren't decided, you can't create references in the next step. Instead of just naming an emotion like \"sad,\" write it as a visible action, like \"hides a shard of broken pottery behind her back,\" which makes it easier to split into cuts later."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/d6a81bd91177ffbee9e2fe27.png",
+          "caption": "In the scenario, write who does what, where, and choose a genre and mood (FLEXBOARD input screen)"
         },
         {
           "type": "h3",
-          "text": "02. Get the reference images"
+          "text": "02. **Secure reference images for consistent characters and spaces**"
         },
         {
           "type": "ul",
           "items": [
-            "**Tools**: Claude, the Xconda Flexboard skill, GPT image, Xconda Turn",
-            "**Input**: the scenario",
-            "**Output**: a face image per character (character sheet), location images (background sheets), and cut images made in Turn where needed",
-            "**Check**: does every character have a face image, is there a location image, and were the hard cuts made in Turn?"
+            "Tools: Claude, Xconda Flexboard skill, GPT Image, Xconda Turn",
+            "Input: Scenario",
+            "Output: Face images per character (character sheets), location images (background sheets), and if needed, cut images made with Turn",
+            "Check before moving on: Does each character have a face image? Is there a location image? Were hard-to-achieve cuts made with Turn?"
           ]
         },
         {
           "type": "p",
-          "text": "If you already have references, put them in with the scenario as they are. If not, the Flexboard skill reads the scenario and writes the prompts that create character sheets and background sheets. Copy those prompts, make the images in GPT image, then feed the images back in."
+          "text": "If you already have references, just add them along with the scenario. If not, the Flexboard skill reads the scenario and writes prompts to create character and background sheets. Copy those prompts, create the images in GPT Image, and feed the images back in."
         },
         {
           "type": "callout",
-          "icon": "📌",
-          "text": "**Using Xconda Turn: build two things from a 360-degree virtual set**\nTurn builds a virtual set you can look around in 360 degrees from one photo or a text description. You build the space once and pick angles by moving the camera inside it, so doors, windows and props keep their positions across cuts.\n\n**Method A. Make a background sheet**\n1. Put one face of the background sheet (the front image) into Turn.\n2. Build the left, right and back from that face.\n3. Use the four faces together as the background reference. The result goes into 05 video generation as a background reference.\n\n**Method B. Make storyboard cut images**\n1. Build a 360-degree virtual set.\n2. Place the cast and props inside the set.\n3. Rotate to the angles you want and pull the cut images. The result goes straight into the 04 storyboard as cut images."
+          "icon": "🎥",
+          "text": "**Using Xconda Turn: two things you can make with a 360-degree virtual set**\nTurn is a tool that creates a virtual set you can rotate 360 degrees from a single photo or a text description. Because you build one space first and choose angles by turning the camera inside it, the positions of doors, windows and props stay the same when the cut changes.\n\n**Method A. Make background sheets**\n1. Put one side of the background sheet (the front image) into Turn.\n2. Create the left, right and back sides based on that side.\n3. Bundle the four sides as a background reference. This goes into 05 video generation as the background reference.\n\n**Method B. Make storyboard cut images**\n1. Create a 360-degree virtual set.\n2. Place characters and props in the set.\n3. Rotate to the angle you want and pull a cut image. This goes straight into 04 storyboard as a cut image."
         },
         {
           "type": "p",
-          "text": "Why do it this way? Generate the background separately for each cut and the windows, furniture and props end up in different places in every cut. On a real set you build the set first and move only the camera inside it; the same idea: fix the space, then change the angle. Method B is especially useful when a composition is too complex for text alone and you want to place it yourself."
+          "text": "Why do it this way? If you generate the background separately for each cut, the arrangement of windows, furniture and props changes every cut. It's like a real shoot: build the set first and only move the camera inside it, locking the space and changing only the angle. Method B is especially useful for pulling complex compositions you place by hand, which are hard to get with text alone."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/f88d606ca6a60f3cb20024de.png",
+          "caption": "Xconda Turn Preview screen"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/c7e0e5210b5ca179642faddf.png",
+          "caption": "Choose the angle you want in the 360-degree set and save it as a cut image (Turn)"
         },
         {
           "type": "callout",
-          "icon": "📌",
-          "text": "**Common mistake** Putting several face images of the same character in at once blends and smears the faces. One face image per character is the rule."
+          "icon": "⚠️",
+          "text": "**Common mistake** Adding several face images of the same character at once blends and smears the face. The rule is one face image per character."
         },
         {
           "type": "h3",
@@ -2650,15 +2937,20 @@
         {
           "type": "ul",
           "items": [
-            "**Tools**: Claude, the Xconda Flexboard skill",
-            "**Input**: the scenario and the reference images from 02",
-            "**Output**: a written storyboard (length, camera, action, dialogue, sound effects per cut) and a Flexboard prompt",
-            "**Check**: does every cut state a start action and an end action?"
+            "Tools: Claude, Xconda Flexboard skill",
+            "Input: Scenario, reference images from 02",
+            "Output: Written storyboard (length, camera, action, dialogue and sound effects per cut), Flexboard prompt",
+            "Check before moving on: Does each cut list a starting action and an ending action?"
           ]
         },
         {
           "type": "p",
-          "text": "A written storyboard is the storyboard written out in text first. At this stage you also check that the cut lengths add up, that no cut crams in too much action, that cuts do not jump awkwardly, and that the number of characters is right. Where to download and install the skill is at the bottom of ‣."
+          "text": "A written storyboard is a storyboard written out in text first. At this stage you also check whether the cut lengths add up, whether too much action is crammed into one cut, whether cuts jump awkwardly, and whether the number of characters is right. Skill downloads and installation instructions are at the bottom of \"The 9-Cut Curse and How to Reduce It with Xconda: 5 Steps to Keep Cuts from Jumping.\""
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/314d6a50574f7a4dea40aba8.png",
+          "caption": "The screen where the text storyboard for each cut appears before images are made (FLEXBOARD Text Preview)"
         },
         {
           "type": "h3",
@@ -2667,33 +2959,53 @@
         {
           "type": "ul",
           "items": [
-            "**Tools**: Xconda FLEXBOARD, Xconda Blocking Board",
-            "**Input**: the Flexboard prompt from 03, the cut images made in Turn at 02 (for the hard cuts)",
-            "**Output**: a key image per cut (storyboard images), a blocking puppet video",
-            "**Check**: is the key frame of each cut the framing you intended, and does the puppet video match the paths you meant?"
+            "Tools: Xconda FLEXBOARD, Xconda Blocking Board",
+            "Input: Flexboard prompt from 03, cut images made in Turn in 02 (for hard-to-achieve cuts)",
+            "Output: Key images per cut (storyboard images), blocking puppet video",
+            "Check before moving on: Is each key frame composed as intended? Does the blocking in the puppet video match your intent?"
           ]
         },
         {
           "type": "p",
-          "text": "FLEXBOARD is a storyboard tool that splits a scenario into cuts, makes an image for each, and lays them out on one screen. Up to 36 cuts fit on a screen, and you can leave the good cuts alone and fix only the ones with problems. The screen-by-screen walkthrough is at ‣."
+          "text": "FLEXBOARD is a storyboard tool that splits a scenario into cuts, creates an image for each, and lays them out on one screen. You can build up to 36 cuts on one screen, and leave good cuts as they are while fixing only the problem ones. A screen-by-screen walkthrough is in \"**7 Steps to Cut-by-Cut Storyboards with FLEXBOARD** (AI Video Production Course EP.03).\""
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/27df8cfb8a4e627d09adf806.png",
+          "caption": "Sheet view gathers cut images on one page so you can see at a glance whether the cuts flow naturally"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/677f060e0fc85716c82306ae.png",
+          "caption": "Before: POV · Low Angle · Handheld"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/614aa6aeb3ed8b5d13238557.png",
+          "caption": "After: Extreme Wide Shot · Dutch Angle · Track Out"
         },
         {
           "type": "callout",
-          "icon": "📌",
-          "text": "**Xconda Blocking Board: show the paths as video**\nA movement like \"enters from the left door, walks round the table and stands at the window\" written only in text can send the model walking in the wrong direction. Scenes with several characters moving at once go wrong especially easily. The Blocking Board makes a video of grey mannequins (puppets) moving inside the space, and when you feed that video into generation, Seedance reads the paths as video rather than text.\n\nThat is the division of labour: faces and costume come from reference images, path and timing from the puppet video."
+          "icon": "🎬",
+          "text": "**Xconda Blocking Board: show character movement as video**\nMovement like \"enters from the left door, walks around the table and stands by the window\" can make the model walk in the wrong direction when written only as text. Scenes where several characters move at once go wrong especially easily. Blocking Board creates a video of gray mannequins (puppets) moving through the space, and when you add this video at generation time, Seedance reads the blocking from video rather than text.\n\nReference images handle faces and costumes; the puppet video handles movement paths and timing."
         },
         {
           "type": "p",
-          "text": "The Blocking Board is currently in free beta (up to the pre-generation stage). Paste a scene prompt and press Create to build the 3D space and the characters, add cameras with Add camera, then send to Seedance from the Output tab. See the notice at ‣ for the full introduction."
+          "text": "Blocking Board is currently available as a free beta (up to the step before video generation). Paste in a scene prompt and click Create to build the 3D space and characters, add a camera with Add camera, and send it to Seedance from the Output tab. For details, see the announcement \"Blocking Board Beta Opens for Free: 3D Blocking from a Prompt, Straight to Seedance.\""
         },
         {
           "type": "p",
-          "text": "The puppet does not need to look human. Position, direction and speed are enough. Just remember to attach the puppet video when you generate at 05."
+          "text": "The puppets don't need to look like people. Only position, direction and speed need to be right. Just remember to attach the puppet video when generating in 05."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/1a33c352a40b0096b5307118.png",
+          "caption": "image-4252eb"
         },
         {
           "type": "callout",
-          "icon": "📌",
-          "text": "**Fixing here is the cheapest.** Generate video with the wrong framing and you will regenerate several times at the video stage. Fix it in the storyboard first."
+          "icon": "💰",
+          "text": "**Fixing it here is cheapest.** If you generate video with the wrong composition, you'll have to regenerate several times at the video stage. Correct it in the storyboard first."
         },
         {
           "type": "h3",
@@ -2702,74 +3014,99 @@
         {
           "type": "ul",
           "items": [
-            "**Tools**: Claude, the Seedance prompt skill, the prompt editor, Xconda",
-            "**Input**: the Flexboard prompt and written storyboard, reference images, storyboard, the blocking puppet video from 04, and an audio reference if needed",
-            "**Output**: a two-column prompt editor with Korean and English side by side, and the video generated in Xconda",
-            "**How to revise**: ask for the changes in conversation after seeing the result, let the editor revise, and generate again. Repeat until you are happy."
+            "Tools: Claude, Seedance prompt skill, prompt editor, Xconda",
+            "Input: Flexboard prompt and written storyboard, reference images, storyboard, blocking puppet video from 04, and audio references if needed",
+            "Output: A two-column prompt editor with Korean and English side by side, and the video generated on Xconda",
+            "How to revise: Look at the result and ask for changes in conversation; the editor revises and you regenerate. Repeat this loop until you're happy."
           ]
         },
         {
           "type": "p",
-          "text": "The Seedance prompt skill builds a Seedance 2.5 prompt from the key images. It organises it with a four-director system and a ten-block structure and lets you edit Korean and English side by side. Change the Korean and the English is rewritten to match, so you never edit English separately. This skill is being prepared for download from the Xconda Hub."
+          "text": "The Seedance prompt skill writes Seedance 2.5 prompts based on your key images. It's organized around a four-director system and a 10-block structure, and you can edit with Korean and English side by side. When you edit in Korean, the English is rewritten to match, so there's no need to edit the English separately. We're preparing this skill for download on the Xconda Hub."
         },
         {
           "type": "callout",
-          "icon": "📌",
-          "text": "**What goes into the Xconda video generation screen: all four are required**\n\n① **Reference images** (character sheets, background sheets, Turn sheets, props): they pin faces, costume and space.\n② **Storyboard** (the cut images made at 04): it pins framing, paths and cut order.\n③ **The Seedance prompt** (finished in the editor): it directs movement, timing and camera.\n④ **The blocking puppet video** (made in the 04 Blocking Board): it pins the paths and routes of the characters."
+          "icon": "✅",
+          "text": "**What goes into the Xconda video generation screen: all four are required**\n\n① **Reference images** (character sheets, background sheets, Turn sheets, props): lock faces, costumes and space.\n② **Storyboard** (cut images made in 04): locks composition, blocking and cut order.\n③ **Seedance prompt** (finished in the editor): directs movement, timing and camera.\n④ **Blocking puppet video** (made in Blocking Board in 04): locks character blocking and movement paths."
         },
         {
           "type": "p",
-          "text": "If any one of the four is missing, the AI fills that part in as it likes. Leave out the reference images and even a prompt saying \"@image1's woman\" has no idea who that is, so faces differ from cut to cut. Leave out the storyboard and the framing changes every time even with the same prompt. Leave out the puppet video and characters walk in a different direction from the prompt, or several characters' paths cross each other."
+          "text": "If any one of the four is missing, the AI fills in that part however it likes. For example, without reference images, even if the prompt says \"the woman from @image1,\" the AI can't tell who that is, so a different face appears in every cut. Without the storyboard, the composition changes every time even with the same prompt; without the puppet video, characters walk in directions that differ from the prompt, or several characters' paths clash."
         },
         {
           "type": "p",
-          "text": "In the generation screen you choose reference mode (Ref-to-video) and type @ in the prompt to say which reference is what. Aspect ratio, resolution, duration and High Quality are chosen in the Options tab, and Seedance 2.5 can make up to 30 seconds at a time."
+          "text": "In the **video generation screen**, choose the reference mode (Ref-to-video) and type @ in the prompt to specify which reference is what. Choose aspect ratio, resolution, length and High Quality in the Options tab; Seedance 2.5 can make up to 30 seconds at a time."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/dd18b4dcbfc7cd428004caa1.png",
+          "caption": "Xconda video generation screen: Seedance 2.5 reference mode"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/4d020cccf17647457d21be33.png",
+          "caption": "Choose aspect ratio, resolution, length and High Quality in the Options tab"
         },
         {
           "type": "p",
-          "text": "In the stage where you revise and regenerate, the recently added Draft feature helps. Check the result as a 480p draft first and turn only the drafts you like into a 1080p final. The final is generated fresh from the same assets, so some fine detail may differ, and drafts stay valid for seven days after generation. See ‣ for details."
+          "text": "When you're repeating revisions and regenerations, the recently added Draft feature helps. Check results with a 480p draft first, then turn only the drafts you like into a 1080p final. Note that the final is newly generated from the same assets as the draft, so some details may differ, and drafts are valid for only 7 days after creation. For details, see \"Seedance 2.5 Adds Draft Mode: Preview in 480p, Finish in 1080p.\""
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/20c37837a13111943418491c.png",
+          "caption": "image-4252eb"
         },
         {
           "type": "h3",
-          "text": "06. Sound"
+          "text": "06. **Add sound to your AI video with Suno**"
         },
         {
           "type": "ul",
           "items": [
-            "**Tool**: Suno",
-            "**Input**: the mood and length of the video finished at 05",
-            "**Output**: a sound file for the video",
-            "**Check**: does it match the length and mood of the video?"
+            "Tools: Suno",
+            "Input: The mood and length of the video finished in 05",
+            "Output: Sound file for the video",
+            "Check before moving on: Does it fit the video's length and mood?"
           ]
         },
         {
           "type": "p",
-          "text": "Sound is made after the video is finished, using the video's mood and length as the brief. The detail of this step follows in the series."
+          "text": "Sound is made after the video is finished, based on its mood and length. Detailed methods for this step continue in the series."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/6e3ec1fbe3575c7654d518eb.png",
+          "caption": "image-4252eb"
         },
         {
           "type": "h3",
-          "text": "07. Combine video and sound"
+          "text": "07. **Edit and finish your AI video in Premiere Pro**"
         },
         {
           "type": "ul",
           "items": [
-            "**Tool**: Premiere Pro",
-            "**Input**: the video clips generated at 05, the sound made at 06",
-            "**Output**: the finished video",
-            "**Check**: cut joins, levels, subtitles"
+            "Tools: Premiere Pro",
+            "Input: Video clips generated in 05, sound made in 06",
+            "Output: Finished video",
+            "Check before moving on: Cut transitions, volume, subtitles"
           ]
         },
         {
           "type": "p",
-          "text": "The last step. Before joining the cuts, keep the 02 references and the 03 written storyboard beside you and skim once more for costume, props and background that changed between cuts."
+          "text": "This is the last step. Before joining the cuts, we recommend keeping the references from 02 and the written storyboard from 03 at hand and scanning once more to make sure costumes, props and backgrounds haven't changed from cut to cut."
         },
         {
-          "type": "h3",
-          "text": "The seven steps on one page"
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/cf41983bd49fffc3577f4c42.png",
+          "caption": "image-4252eb"
+        },
+        {
+          "type": "h2",
+          "text": "One-page summary by step"
         },
         {
           "type": "p",
-          "text": "So you can check straight from the map, here are input, output and the pre-handover check in a single table."
+          "text": "To check against the map right away, here are inputs, outputs and checks before moving on in one table."
         },
         {
           "type": "table",
@@ -2782,69 +3119,129 @@
             ],
             [
               "01 Scenario",
-              "Idea, pitch",
-              "Final scenario",
+              "Idea, concept proposal",
+              "Locked scenario",
               "Are characters and locations decided?"
             ],
             [
               "02 References",
               "Scenario",
               "Character sheets, background sheets, Turn cut images",
-              "Does every character have a face image, is there a location image, were hard cuts made in Turn?"
+              "Does each character have a face image? Is there a location image? Were hard cuts made with Turn?"
             ],
             [
               "03 Written storyboard",
               "Scenario, reference images",
               "Written storyboard, Flexboard prompt",
-              "Does every cut state its start and end action?"
+              "Does each cut list start and end actions?"
             ],
             [
-              "04 Storyboard and blocking",
+              "04 Storyboard & blocking",
               "Flexboard prompt, Turn cut images",
-              "Key image per cut, blocking puppet video",
-              "Do key frame framing and puppet paths match the intent?"
+              "Key images per cut, blocking puppet video",
+              "Do key frame compositions and puppet blocking match your intent?"
             ],
             [
               "05 Video generation",
               "References, storyboard, prompt, puppet video",
               "Two-column prompt editor, generated video",
-              "Did you feed in all four?"
+              "Did you include all four?"
             ],
             [
               "06 Sound",
               "Mood and length of the finished video",
               "Sound file",
-              "Does it match the video length and mood?"
+              "Does it fit the video's length and mood?"
             ],
             [
               "07 Finish",
               "Video clips, sound",
               "Finished video",
-              "Cut joins, levels, subtitles"
+              "Cut transitions, volume, subtitles"
             ]
           ]
         },
         {
-          "type": "h3",
-          "text": "Five common mistakes"
+          "type": "h2",
+          "text": "**5 common mistakes in AI video production**"
         },
         {
           "type": "ul",
           "items": [
-            "**Running video first**: checking as images means regenerating only the one wrong cut. Video has to be re-run whole.",
-            "**Putting several face images of the same character in**: the faces blend. One per character is the rule.",
-            "**Feeding only some of the four into generation**: whatever is missing out of references, storyboard, prompt and puppet video, the AI fills in as it likes.",
-            "**Expecting faces and expressions from the puppet video**: the puppet carries only position, direction and speed. The face is the reference images' job.",
-            "**Regenerating cuts that already work**: fix only the cuts with problems."
+            "Running video first: If you check with images first, you only need to regenerate the one wrong cut. Video has to be rerun in full.",
+            "Adding several face images of the same character: Faces blend. One per character is the rule.",
+            "Adding only some of the four items to video generation: The AI fills in whatever's missing from references, storyboard, prompt and puppet video however it likes.",
+            "Expecting faces and expressions from the puppet video: Puppets handle only position, direction and speed. Faces are the job of reference images.",
+            "Regenerating cuts that came out fine: Pick and fix only the cuts with problems."
           ]
         },
         {
+          "type": "h2",
+          "text": "**Frequently asked questions**"
+        },
+        {
           "type": "h3",
+          "text": "**What are the steps of AI video production?**"
+        },
+        {
+          "type": "p",
+          "text": "**The workflow has 7 steps: scenario, reference images, written storyboard, storyboard and blocking, video generation, sound, and edit. The first four are preparation, step 05 is video generation, and the last two are finishing.**"
+        },
+        {
+          "type": "h3",
+          "text": "**Why prepare before generating AI video?**"
+        },
+        {
+          "type": "p",
+          "text": "**If you give video AI only text, you get different faces, clothes and framing every time. Preparing reference images and a storyboard first locks those details. Fixing them before generation is cheaper because every video run uses credits.**"
+        },
+        {
+          "type": "h3",
+          "text": "**What do I need to add on the Xconda video generation screen?**"
+        },
+        {
+          "type": "p",
+          "text": "**Four things: reference images, a storyboard (the cut images), a Seedance prompt, and a blocking puppet video. If one is missing, the AI fills in that part on its own.**"
+        },
+        {
+          "type": "h3",
+          "text": "**How do I keep the same character and background across cuts?**"
+        },
+        {
+          "type": "p",
+          "text": "**Use one face image per character, because several face images of the same character blend the face. For spaces, Xconda Turn can build a 360-degree virtual set from one photo or a text description, so the layout stays the same when the angle changes.**"
+        },
+        {
+          "type": "h3",
+          "text": "**What is Blocking Board?**"
+        },
+        {
+          "type": "p",
+          "text": "**Blocking Board makes a video of gray mannequins moving through a space. When you add it at generation time, Seedance reads character movement from the video instead of from text.**"
+        },
+        {
+          "type": "h3",
+          "text": "**What is Draft mode?**"
+        },
+        {
+          "type": "p",
+          "text": "**Draft mode makes a 480p preview first, and you turn only the drafts you like into a 1080p final. The final is generated fresh from the same assets, so some details may differ. Drafts stay valid for a limited time after creation.**"
+        },
+        {
+          "type": "h3",
+          "text": "**How do I add sound and finish an AI video?**"
+        },
+        {
+          "type": "p",
+          "text": "**Make the sound after the video is finished, based on its mood and length. This workflow uses Suno for sound and Premiere Pro for the final edit. Before joining the cuts, skim once more to check that costumes, props and backgrounds haven't changed.**"
+        },
+        {
+          "type": "h2",
           "text": "Series contents"
         },
         {
           "type": "p",
-          "text": "The AI video production workflow continues one step per episode. Published posts are linked, and the rest will be released in order."
+          "text": "The AI Video Production Course continues one step per installment. Published articles are linked; the rest will be released in order."
         },
         {
           "type": "table",
@@ -2857,89 +3254,93 @@
             ],
             [
               "EP.00",
-              "The whole map",
-              "How the seven steps connect",
+              "The big picture",
+              "How the 7 steps connect",
               "This article"
             ],
             [
               "EP.01",
-              "Starting from the scenario",
-              "Writing a scenario that suits AI video",
-              "In preparation"
+              "Start with the scenario",
+              "How to write a scenario for AI video",
+              "Coming soon"
             ],
             [
               "EP.02",
               "Making references",
               "Character sheets, Xconda Turn background sheets and cut images",
-              "In preparation"
+              "Coming soon"
             ],
             [
               "EP.03",
               "Written storyboard and Flexboard prompt",
-              "Using the skill and reading its output",
-              "In preparation"
+              "How to use the skill and read its output",
+              "Coming soon"
             ],
             [
               "EP.04",
               "Storyboard and Blocking Board",
-              "Landing the key frames, pinning paths with the puppet video",
-              "‣, ‣"
+              "Setting key frames, locking blocking with puppet video",
+              "\"7 Steps to Cut-by-Cut Storyboards with FLEXBOARD (EP.03)\", \"Blocking Board Beta Opens for Free\""
             ],
             [
               "EP.05",
               "Seedance prompt and video generation",
-              "Reading the editor, before and after",
-              "In preparation"
+              "How to read the editor, before-and-after comparisons",
+              "Coming soon"
             ],
             [
               "EP.06",
-              "Sound with Suno",
-              "Making sound that fits the video",
-              "In preparation"
+              "Making sound with Suno",
+              "Creating sound that fits the video",
+              "Coming soon"
             ],
             [
               "EP.07",
               "Finishing in Premiere Pro",
-              "Combining video and sound and exporting",
-              "In preparation"
+              "Combining video and sound for final output",
+              "Coming soon"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Further reading includes ‣, on why you pull a storyboard before video, and ‣, a production case that secured cut consistency with Turn and FLEXBOARD."
+          "text": "Related reading includes \"Raise Your Seedance Hit Rate: Pull a Storyboard Before You Render,\" which explains why to pull a storyboard before video, and \"Why Backgrounds Jump in AI Video: Fixing Cut Consistency (feat. ByteDance Workshop),\" a production case study on achieving cut consistency with Turn and FLEXBOARD."
         },
         {
-          "type": "h3",
-          "text": "If you want to start now"
-        },
-        {
-          "type": "p",
-          "text": "The Seedance 2.5 discount for the FLEXBOARD launch ran from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). In Korea it combined 30% off usage and 10% off price, up to 40% in total. In the US it offered up to 30% off usage in USD.\n\nDirect first, then generate. See Xconda News for current promotions."
+          "type": "h2",
+          "text": "If you're just getting started"
         },
         {
           "type": "p",
-          "text": "Go to Xconda"
+          "text": "Xconda gives new sign-ups 500 credits. Check Xconda News for current promotions."
         },
         {
           "type": "p",
-          "text": "For adoption or partnership enquiries, contact us below."
+          "text": "👉 **Start your first AI video on Xconda**"
+        },
+        {
+          "type": "p",
+          "text": "For adoption or collaboration inquiries, contact us below."
         },
         {
           "type": "ul",
           "items": [
-            "**Enquiries:** product@cubeberry.ai"
+            "Contact: cubeberry@cuberry.kr",
+            "Phone: +82-70-8095-2302 (weekdays 10:00 AM – 5:00 PM KST)"
           ]
         },
         {
           "type": "p",
-          "text": "Cubeberry AI video production guide - current as of 21 October 2026. Details may change as the tools are updated. Thank you for reading another long one today!"
+          "text": "Cubeberry AI Video Production Guide · Current as of October 21, 2026. Content may change as the tools are updated. Thanks for reading this long post!"
         }
-      ]
+      ],
+      "seoTitle": "AI Video Production Workflow: 7 Steps on Xconda",
+      "seoDescription": "The AI video production workflow in 7 steps: scenario, references, storyboard, Seedance video, Suno sound and a Premiere Pro finish.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "post/seedance-storyboard-before-render": {
-      "title": "Raise Your Seedance Hit Rate: Storyboard Before You Render",
-      "summary": "Every Seedance run spends credits. Check a 36-cut storyboard in FLEXBOARD before rendering, then build the prompt with two Claude skills - the Xconda production flow.",
+      "title": "Seedance Storyboard: How to Raise Your Hit Rate Before You Render",
+      "summary": "Every Seedance render costs credits. Check a storyboard of up to 36 cuts in FLEXBOARD first, then build your Seedance prompt with two Claude skills.",
       "blocks": [
         {
           "type": "p",
@@ -2948,99 +3349,109 @@
         {
           "type": "callout",
           "icon": "📌",
-          "text": "**In short** Seedance 2.5 spends credits every time you run a video. So before you run video, build a cut-by-cut storyboard (key images) in FLEXBOARD and check it first. This article covers what FLEXBOARD is, what the screens look like, and how a scenario becomes a Seedance video in Xconda, with real screens throughout."
+          "text": "**Key takeaway** Seedance 2.5 costs credits every time you run a video. That's why we recommend making and checking a cut-by-cut storyboard (key images) in FLEXBOARD before running video. This article explains what FLEXBOARD is, what its screens look like, and how Xconda's production flow runs from scenario to Seedance video, with real screenshots."
         },
         {
           "type": "p",
-          "text": "**Who it is for**: anyone who has burned credits while running Seedance, anyone starting with AI video, and anyone whose faces change from cut to cut."
+          "text": "**Who it's for**: Anyone who's wasted credits running video in Seedance, people starting out with AI video, and anyone struggling with faces changing from cut to cut"
         },
         {
           "type": "quote",
-          "text": "The advert at the top of this article was made this way: pull key images in FLEXBOARD, build the prompt with the Xconda skill, then generate once in Seedance 2.5."
+          "text": "The ad at the top of this article was made this way too: key images pulled in FLEXBOARD, a prompt built with the Xconda skill, then generated in one go with Seedance 2.5."
         },
         {
-          "type": "h3",
-          "text": "Why running video first feels expensive"
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/seedance-storyboard-before-render/be0117b556e167626cd2b787.png",
+          "caption": "image-4252eb"
+        },
+        {
+          "type": "h2",
+          "text": "**Why you should make a Seedance storyboard before running video**"
         },
         {
           "type": "p",
-          "text": "Seedance 2.5 gives good results, and it costs credits every run. If the first video misses the intent, you have to run it again from the start: a character changed, the background jumped, the cut order feels off."
+          "text": "Seedance 2.5 delivers great results, but every run costs credits. If the first video isn't what you intended, you have to run it again from scratch: a character changed, the background jumped, or the cut order feels off."
         },
         {
           "type": "p",
-          "text": "Checking as images costs far less than checking as video. Put the two side by side and the difference is clear."
+          "text": "Checking with images first is far less of a burden than checking with video. Side by side, the difference is clear."
         },
         {
           "type": "table",
           "rows": [
             [
-              "Item",
-              "Check as video first",
-              "Check as storyboard (images) first"
+              "",
+              "Check with video first",
+              "Check with a storyboard (images) first"
             ],
             [
-              "When a cut is wrong",
+              "When a cut comes out wrong",
               "Regenerate the whole video",
-              "Regenerate that one image"
+              "Regenerate only that one cut"
             ],
             [
               "Time to check",
-              "Watch the video to the end to find it",
-              "Lay the cuts out on one screen and see in seconds"
+              "Watch the whole video to find it",
+              "Lay it out on one screen and check in seconds"
             ],
             [
-              "How to fix",
-              "Change the prompt and regenerate repeatedly",
-              "Edit one cut"
+              "How to fix it",
+              "Change the prompt and regenerate many times",
+              "Fix one cut with Edit"
             ],
             [
               "Credits",
-              "Grow a lot with every repeat",
-              "Minimal, one image at a time"
+              "Grow quickly with each repeat",
+              "Kept to a minimum, one image at a time"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "So before running video you need a stage where you look at \"are these the right cuts?\" as images. It is the same reason a drama set lines up the storyboard before the camera rolls."
+          "text": "That's why you need a step that checks \"are these cuts right?\" with images before running video. It's the same reason a drama set lines up the storyboard before rolling the camera."
         },
         {
-          "type": "h3",
-          "text": "FLEXBOARD is a storyboard engine"
-        },
-        {
-          "type": "p",
-          "text": "FLEXBOARD is a storyboard engine that turns a scenario into cut-by-cut images. Because it shows text and image together for every cut, you can check framing and characters before making video and fix only the cuts you do not like. It is designed to work with Seedance 2.5."
+          "type": "h2",
+          "text": "**What is FLEXBOARD? An AI storyboard tool for Seedance 2.5**"
         },
         {
           "type": "p",
-          "text": "Open **Storyboard** in the left sidebar of Xconda and the **Flex Board** card appears - the one labelled \"a storyboard tool tuned for Seedance 2.5\". Click it and choose **New Project**."
+          "text": "FLEXBOARD is a storyboard tool that turns a scenario into images, cut by cut. It shows text and an image together for each cut, so before making video you can check each cut's composition and characters, then pick and fix only the cuts you don't like. It's designed to work with Seedance 2.5."
         },
         {
           "type": "p",
-          "text": "It was built around the places where video production usually stalls, and it has three core features."
+          "text": "Open **Storyboard** in Xconda's left sidebar and you'll see the **Flex Board** card, labeled \"Storyboard tool optimized for Seedance 2.5.\" Click the card and choose **New Project** to begin."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/seedance-storyboard-before-render/e8ea0b34b9482684d1c27373.png",
+          "caption": "The Flex Board card in Xconda's Storyboard menu"
+        },
+        {
+          "type": "p",
+          "text": "It's built to solve common sticking points in video production, with three core features."
         },
         {
           "type": "ul",
           "items": [
-            "**The same actor stays.** Face Lock keeps the same person across cuts. Cast and backgrounds are registered as cards, and each card automatically gets a label such as @image1 or @image2.",
-            "**Regenerate only the cut you want to change.** No rebuilding everything: just that cut.",
-            "**Choose the image model.** Pick from GPT Image 2, Seedream 5.0 Pro, GPT Image 2.5 Flare or GPT Image 2.5 Sunburst. If you are new, start with the default, GPT Image 2."
+            "Keeps the same character. Face Lock keeps the same character across cuts. Register characters and backgrounds as cards, and each card automatically gets a name tag like @image1, @image2.",
+            "Regenerates only the cuts you want to fix. No need to remake everything; just regenerate that cut.",
+            "Lets you choose the image model. Choose from GPT Image 2, Seedream 5.0 Pro, GPT Image 2.5 Flare and GPT Image 2.5 Sunburst. If it's your first time, we recommend starting with the default, GPT Image 2."
           ]
         },
         {
           "type": "p",
-          "text": "In numbers:"
+          "text": "By the numbers:"
         },
         {
           "type": "table",
           "rows": [
             [
               "Item",
-              "Detail"
+              "Details"
             ],
             [
-              "Cuts on one screen",
+              "Cuts per screen",
               "Up to 36"
             ],
             [
@@ -3048,92 +3459,145 @@
               "4 to 30 seconds"
             ],
             [
-              "Example sum",
-              "9 cuts x 15 seconds = about 2 minutes 15 seconds in simple total"
+              "Example",
+              "9 cuts × 15 seconds = about 2 min 15 sec in total"
             ],
             [
-              "Working method",
-              "Auto Refine (refines your idea and splits it into cuts), Instant Apply (applies a prepared scenario as is)"
+              "Working modes",
+              "Auto Refine (polishes an idea and splits it into cuts), Instant Apply (applies an organized scenario as is)"
             ]
           ]
         },
         {
-          "type": "h3",
-          "text": "FLEXBOARD on screen"
+          "type": "h2",
+          "text": "**FLEXBOARD on screen: how to make a Seedance storyboard in 5 steps**"
         },
         {
           "type": "p",
-          "text": "Here are the key screens in the order you meet them. Step-by-step instructions are in FLEXBOARD storyboards in 7 steps."
-        },
-        {
-          "type": "p",
-          "text": "**1) Enter the project and the scenario**"
-        },
-        {
-          "type": "p",
-          "text": "Set the working method, the model and the project name, then write the scenario. Do not name the emotion (\"sad\"); write a visible action such as \"hides the shard behind her back\", which is much easier to split into cuts."
-        },
-        {
-          "type": "p",
-          "text": "**2) Register cast and background cards**"
-        },
-        {
-          "type": "p",
-          "text": "This is the step that keeps the same person and the same place across cuts. On a set it corresponds to casting and locking the set. Register one card per person."
-        },
-        {
-          "type": "p",
-          "text": "**3) Set cut count and length, then read the written storyboard first**"
-        },
-        {
-          "type": "p",
-          "text": "Set the count in Number of Panels and the length in Shot Length. Then press **Text Preview Generate** and a written storyboard for each cut appears before any image is made. If the order or the cast feels wrong, fixing at this stage is fastest."
-        },
-        {
-          "type": "p",
-          "text": "**4) Read the whole flow in Sheet view**"
-        },
-        {
-          "type": "p",
-          "text": "Generating images gives you a grid of cuts. **Sheet** view gathers the cut images large, without the text. Looking at the pictures alone makes it easy to judge whether the cuts flow like real video and whether costume and props changed."
-        },
-        {
-          "type": "p",
-          "text": "**5) Fix only the cuts with problems**"
-        },
-        {
-          "type": "p",
-          "text": "This is the heart of FLEXBOARD. With Edit on a cut card you can make a quick fix of an expression or prop, or a detailed fix of the camera (Shot Size, Camera Angle, Camera Movement). Write both what changes and what stays: for example, \"change only the glasses, keep the pose and the background\"."
-        },
-        {
-          "type": "p",
-          "text": "Here is the same cut with a new composition: a tense POV frame rebuilt as a wide, tilted frame with the camera pulling back."
+          "text": "Here are just the key screens, in the order you'll see them. Step-by-step details are in \"The Last Check Before You Render: 7 Steps to Cut-by-Cut Storyboards with FLEXBOARD.\""
         },
         {
           "type": "h3",
+          "text": "**Step 1: Enter the project and scenario**"
+        },
+        {
+          "type": "p",
+          "text": "Set the working mode, model and project name, then write the scenario. Instead of just naming an emotion like \"sad,\" write it as a visible action like \"hides the shard behind her back,\" which makes it easier to split into cuts."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/seedance-storyboard-before-render/cd69f796cc82f67fb02e1425.png",
+          "caption": "Project Selection screen: working mode, model, project name"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/seedance-storyboard-before-render/d6a81bd91177ffbee9e2fe27.png",
+          "caption": "Entering the scenario, genre (Suspense) and mood (Tense)"
+        },
+        {
+          "type": "h3",
+          "text": "**Step 2: Register character and background cards**"
+        },
+        {
+          "type": "p",
+          "text": "This step keeps the same characters and the same location even when cuts change. On a real set, it's casting and locking the set. Register each person with only one card."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/seedance-storyboard-before-render/f04a1c52eebdfa6d573ddc19.png",
+          "caption": "Cards registered in Cast & Face Lock and Scene Background"
+        },
+        {
+          "type": "h3",
+          "text": "**Step 3: Set the number and length of cuts, and look at the text storyboard first**"
+        },
+        {
+          "type": "p",
+          "text": "Set the number of cuts in Number of Panels and the cut length in Shot Length. Then click **Text Preview Generate** and a text storyboard for each cut appears before any images are made. If the order or characters feel off, fixing it at this stage is fastest."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/seedance-storyboard-before-render/f04a1c52eebdfa6d573ddc19.png",
+          "caption": "Setting Number of Panels and Shot Length"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/seedance-storyboard-before-render/314d6a50574f7a4dea40aba8.png",
+          "caption": "The text storyboard grid before images are generated"
+        },
+        {
+          "type": "h3",
+          "text": "**Step 4: See the whole flow at a glance in Sheet view**"
+        },
+        {
+          "type": "p",
+          "text": "Generate images and you get a cut grid. **Sheet** view shows just the cut images, large, with no descriptions. Looking at the images in sequence without text makes it easier to judge whether the cuts flow like a real video and whether costumes and props have stayed the same."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/seedance-storyboard-before-render/27df8cfb8a4e627d09adf806.png",
+          "caption": "Sheet view, gathering cut images on one page"
+        },
+        {
+          "type": "h3",
+          "text": "**Step 5: Pick and fix only the cuts with problems**"
+        },
+        {
+          "type": "p",
+          "text": "This step is the heart of FLEXBOARD. Use Edit on a cut card for a quick edit such as changing an expression or prop, or a detailed edit that changes the camera composition (Shot Size, Camera Angle, Camera Movement). Write both what to change and what to keep in your instruction. Example: \"Change only the glasses; keep the pose and background as is.\""
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/seedance-storyboard-before-render/3d7893b82c13d519d3704871.png",
+          "caption": "Quick Edit window: Reference images, Edit prompt, Apply edit"
+        },
+        {
+          "type": "p",
+          "text": "Here's an example of changing the composition of the same cut. A tense POV composition was remade as a wide, tilted frame with the camera pulling back."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/seedance-storyboard-before-render/677f060e0fc85716c82306ae.png",
+          "caption": "Before: POV · Low Angle · Handheld"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/seedance-storyboard-before-render/614aa6aeb3ed8b5d13238557.png",
+          "caption": "After: Extreme Wide Shot · Dutch Angle · Track Out"
+        },
+        {
+          "type": "h2",
           "text": "Two Claude skills work together"
         },
         {
           "type": "p",
-          "text": "Xconda has two skills for Claude."
-        },
-        {
-          "type": "p",
-          "text": "**1. FLEXBOARD skill**\nIt cuts a scenario into shots. As it cuts, it checks that the shot lengths add up, that no shot crams in too much action, that cuts do not jump awkwardly, and that the number of characters is right. It returns a prompt to paste into FLEXBOARD together with a written storyboard listing length, camera, action, dialogue and sound effects for every cut."
-        },
-        {
-          "type": "p",
-          "text": "**2. Xconda prompt skill**\nIt builds a Seedance 2.5 prompt from the key images you pulled in FLEXBOARD. It organises the prompt with a four-director system and a ten-block structure, and lets you edit Korean and English side by side. Fix the Korean and the English is rewritten to match, so you never have to edit English separately."
+          "text": "Xconda has two skills you use in Claude."
         },
         {
           "type": "h3",
-          "text": "The production flow runs like this"
+          "text": "**1. FLEXBOARD skill**"
+        },
+        {
+          "type": "p",
+          "text": "It cuts the scenario into cuts. While cutting, it checks whether the cut lengths add up, whether there's too much action in one cut, whether cuts connect smoothly, and whether the number of characters is right. As a result, it creates both the prompt to paste into FLEXBOARD and a written storyboard listing length, camera, action, dialogue and sound effects for each cut."
+        },
+        {
+          "type": "h3",
+          "text": "**2. Xconda prompt skill**"
+        },
+        {
+          "type": "p",
+          "text": "It creates a Seedance 2.5 prompt based on the key images pulled in FLEXBOARD. It organizes the prompt around a four-director system and a 10-block structure, and lets you edit with Korean and English side by side. When you edit the Korean, the English is rewritten to match, so you don't need to edit the English separately."
+        },
+        {
+          "type": "h2",
+          "text": "**The Seedance production flow: from scenario to video**"
         },
         {
           "type": "table",
           "rows": [
             [
-              "Step",
+              "Order",
               "What you do",
               "Tool",
               "Output"
@@ -3142,25 +3606,25 @@
               "1",
               "Prepare the scenario",
               "Scenario, script",
-              "A final scenario"
+              "Locked scenario"
             ],
             [
               "2",
-              "Split the cuts",
+              "Split into cuts",
               "FLEXBOARD skill",
               "Written storyboard, FLEXBOARD prompt"
             ],
             [
               "3",
-              "Pull key images and check them; fix the cuts you dislike here",
+              "Pull and check key images; fix any cuts you don't like at this stage",
               "FLEXBOARD",
-              "Key image per cut"
+              "Key images per cut"
             ],
             [
               "4",
-              "Build the Seedance prompt",
+              "Create the Seedance prompt",
               "Xconda prompt skill",
-              "Two-column Korean and English prompt"
+              "Two-column Korean/English prompt"
             ],
             [
               "5",
@@ -3172,136 +3636,173 @@
         },
         {
           "type": "p",
-          "text": "Put more of the effort before you generate. If you finish the fixing at the image stage rather than the video stage, you run video fewer times. For scenes where several characters cross paths, it is steadier to set the paths first in the Blocking Board. For the whole picture from scenario to sound and editing, see one scenario to a finished video: the Xconda production map in 7 steps, which lays it out as a single map."
+          "text": "Step 3 is the key. If you finish your fixes at the image stage rather than the video stage, you can reduce how many times you run video. For scenes where several characters cross paths, setting blocking first with Blocking Board makes things more stable. The full picture, from scenario to sound and edit, is shown as a single map in \"**From One Scenario to a Finished Video**: The Xconda Production Map in 7 Steps.\""
+        },
+        {
+          "type": "h2",
+          "text": "**How we made the FLEXBOARD launch ad and the Cold Sight trailer**"
         },
         {
           "type": "h3",
-          "text": "How we made these"
+          "text": "**The FLEXBOARD launch ad**"
         },
         {
           "type": "p",
-          "text": "**The FLEXBOARD launch advert**"
+          "text": "The ad at the top of this article was made by adding 15 key images as references, generating a 30-second, 15-cut video with Seedance 2.5 in one go, and trimming it to 26 seconds. In the Seedance **video generation screen**, choose the reference mode (Ref-to-video) and type @ in the prompt to specify which image is whom and what."
         },
         {
-          "type": "p",
-          "text": "The advert at the top of this article put 15 key images in as references, generated 15 cuts of 30 seconds in Seedance 2.5 in one run, then trimmed it to 26 seconds. In the Seedance generation screen you choose reference mode (Ref-to-video) and type @ in the prompt to say which image is who and what."
-        },
-        {
-          "type": "p",
-          "text": "**The Cold Site spin-off trailer**"
-        },
-        {
-          "type": "p",
-          "text": "The trailer with every cut made by AI was produced in the same order. You can watch the process of designing it cut by cut in FLEXBOARD."
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/seedance-storyboard-before-render/dd18b4dcbfc7cd428004caa1.png",
+          "caption": "Xconda video generation screen: add the locked key images as Seedance 2.5 references"
         },
         {
           "type": "h3",
-          "text": "The storyboard is what stops cuts from jumping"
+          "text": "**Cold Sight spin-off trailer**"
         },
         {
           "type": "p",
-          "text": "Video AI does not remember the previous cut. So when the cut changes, a bandage moves to the other arm, blood stains disappear and window frames change. Finding that after the video is finished is expensive; finding it at the storyboard stage costs one image."
+          "text": "A trailer made entirely with AI was produced in the same order. You can watch how its direction was designed cut by cut in FLEXBOARD."
+        },
+        {
+          "type": "h2",
+          "text": "**A storyboard stops jumpy cuts before they happen**"
         },
         {
           "type": "p",
-          "text": "Space in Turn, faces and framing in FLEXBOARD, and everything that must stay consistent pinned with references and prompts - that is written up as five steps in Nine cuts without the curse: how to cut it down with Xconda today."
+          "text": "Video AI doesn't remember previous cuts. So when the cut changes, a bandage moves to the other arm, bloodstains vanish, and window frames change. Finding these mismatches after running all the video is expensive; finding them at the storyboard stage means fixing just one image."
         },
         {
-          "type": "h3",
-          "text": "The same principle as an on-set storyboard"
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/seedance-storyboard-before-render/896cf8289445755cbfcc9c79.png",
+          "caption": "Cut consistency example: a wounded-soldier reenactment"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/seedance-storyboard-before-render/ae657eec7cdd149330927d25.png",
+          "caption": "From the next cut on, the bandage position and bloodstains have changed"
         },
         {
           "type": "p",
-          "text": "On drama sets it is common to shoot without a full read-through or a site visit, and to be handed last-minute pages. What sorts out the day's cuts quickly on location is the on-set storyboard. A storyboard cuts wasted trips, because fixing on paper before the camera rolls costs almost nothing, while fixing after the shoot means shooting again."
+          "text": "The method of locking space with TURN, faces and composition with FLEXBOARD, and continuing states with references and prompts is laid out in 5 steps in \"The 9-Cut Curse and How to Reduce It with Xconda.\""
+        },
+        {
+          "type": "h2",
+          "text": "**It's the same principle as an on-set storyboard in drama**"
         },
         {
           "type": "p",
-          "text": "AI video is the same. Running video without a storyboard spends credits on wasted trips. FLEXBOARD is the on-set storyboard of AI video production."
+          "text": "On drama sets, it's common to get script pages at the last minute and start shooting with no location scouting. In those cases, the on-set storyboard is how you quickly organize the cuts to shoot that day. With a storyboard, there are fewer wasted trips. Fixing things on paper before rolling the camera costs almost nothing, but fixing them after shooting means reshooting."
         },
         {
-          "type": "h3",
-          "text": "Checklist before you hand over to Seedance"
+          "type": "p",
+          "text": "AI video is the same. Run it without a storyboard and you waste credits on runs you didn't need. FLEXBOARD plays the role of the on-set storyboard for AI video production."
         },
         {
-          "type": "todo",
-          "items": [
-            "Did you check in Sheet view that the cuts connect naturally?",
-            "Do the image and the scene description match on every cut?",
-            "Are the cast tokens (@imageN) correct on every cut?",
-            "Is any cut missing?",
-            "Do shot length, frame size, camera angle and camera movement match the intent of the cut?"
-          ]
+          "type": "h2",
+          "text": "**Checklist before handing off to Seedance**"
         },
         {
-          "type": "h3",
-          "text": "Common mistakes"
+          "type": "h2",
+          "text": "**Common mistakes when making a Seedance storyboard**"
         },
         {
           "type": "ul",
           "items": [
-            "**Skipping the written storyboard and generating images.** If the cut order is wrong, the images have to be made again.",
-            "**Registering the same person on several cards.** Tokens get confusing and faces get mixed.",
-            "**Regenerating cuts that already work.** Pick only the problem cuts and fix them with Edit.",
-            "**Reviewing only in Panel view.** Reading text makes it easy to miss whether the pictures connect. Read the pictures alone in Sheet view.",
-            "**Switching image models halfway.** The look shifts from cut to cut, so stay with the model you chose."
+            "Skipping the text storyboard and going straight to images. If you make images with the cut order wrong, you have to remake them.",
+            "Registering the same character with multiple cards. Tokens get confusing and faces may blend.",
+            "Regenerating cuts that came out fine. Pick only the problem cuts and fix them with Edit.",
+            "Reviewing only in Panel view. While reading text, it's easy to miss whether the images actually flow. Look at just the images in sequence in Sheet view.",
+            "Switching image models midway. The look may differ from cut to cut, so stick with your first choice to the end."
           ]
         },
         {
-          "type": "h3",
-          "text": "Frequently asked questions"
-        },
-        {
-          "type": "p",
-          "text": "**Q. How many cuts, and how long, can FLEXBOARD make?**\nUp to 36 cuts on one screen, and each cut can be set between 4 and 30 seconds."
-        },
-        {
-          "type": "p",
-          "text": "**Q. How long a video can Seedance 2.5 make?**\nPer the developer ByteDance Seed, up to 30 seconds of video with sound in one run. Aspect ratio, resolution and duration are chosen in the settings bar of the Xconda video generation screen, and prompts can be up to 30,000 characters."
-        },
-        {
-          "type": "p",
-          "text": "**Q. Where do I get the skills?**\nThe FLEXBOARD skill can be downloaded as a zip from the bottom of Nine cuts without the curse: how to cut it down with Xconda today, and installed in Claude under Customize > Skills. The Xconda prompt skill is being prepared for download from the Xconda Hub, which is opening soon; we will announce it separately when it opens."
+          "type": "h2",
+          "text": "FAQ"
         },
         {
           "type": "h3",
-          "text": "Further reading"
+          "text": "**What is FLEXBOARD?**"
+        },
+        {
+          "type": "p",
+          "text": "FLEXBOARD is an Xconda storyboard tool that turns a scenario into images, cut by cut. It shows text and an image together for each cut, so you can check composition and characters before you run Seedance 2.5 and fix only the cuts you don't like."
+        },
+        {
+          "type": "h3",
+          "text": "**What does checking a storyboard first save compared with checking with video?**"
+        },
+        {
+          "type": "p",
+          "text": "When a cut comes out wrong, you regenerate only that one cut instead of the whole video. You can lay the cuts out on one screen and check them in seconds instead of watching the whole video. You fix one cut with Edit instead of changing the prompt and regenerating many times, and credit use stays to a minimum, one image at a time."
+        },
+        {
+          "type": "h3",
+          "text": "**How many cuts, and how many seconds, can FLEXBOARD make?**"
+        },
+        {
+          "type": "p",
+          "text": "You can build up to 36 cuts on one screen, and each cut's length can be set between 4 and 30 seconds."
+        },
+        {
+          "type": "h3",
+          "text": "**How long a video can Seedance 2.5 make?**"
+        },
+        {
+          "type": "p",
+          "text": "According to developer ByteDance Seed, it can generate to 30 seconds of video with sound in one go. Choose aspect ratio, resolution and length in the settings bar of Xconda's video generation screen; prompts can be up to 30,000 characters."
+        },
+        {
+          "type": "h3",
+          "text": "**Where do I get the skills?**"
+        },
+        {
+          "type": "p",
+          "text": "The FLEXBOARD skill can be downloaded as a zip file and installed in Claude. The Xconda Hub also lists a Free Xconda Skill Set with the FLEXBOARD Skill, Prompt Editor and Writing Rules."
+        },
+        {
+          "type": "h2",
+          "text": "Related reading"
         },
         {
           "type": "ul",
           "items": [
-            "The whole map: from one scenario to a finished video - the Xconda production map in 7 steps",
-            "Screen-by-screen guide: the last check before you run video - FLEXBOARD storyboards in 7 steps",
-            "Fixing jumping cuts: nine cuts without the curse - how to cut it down with Xconda today",
-            "Series EP.03: cut-by-cut storyboards in FLEXBOARD (AI video production workflow EP.03)"
+            "The big picture: \"From One Scenario to a Finished Video: The Xconda Production Map in 7 Steps\"",
+            "Screen-by-screen guide: \"The Last Check Before You Render: 7 Steps to Cut-by-Cut Storyboards with FLEXBOARD\"",
+            "Fixing jumpy cuts: \"The 9-Cut Curse and How to Reduce It with Xconda\"",
+            "Series EP.03: \"7 Steps to Cut-by-Cut Storyboards with FLEXBOARD (AI Video Production Course EP.03)\""
           ]
         },
         {
-          "type": "h3",
-          "text": "If you want to start now"
+          "type": "h2",
+          "text": "If you're just getting started"
         },
         {
           "type": "p",
-          "text": "The Seedance 2.5 discount for the FLEXBOARD launch ran from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). In Korea it combined 30% off usage and 10% off price, up to 40% in total. In the US it offered up to 30% off usage in USD.\n\nDirect first, then generate. See Xconda News for current promotions."
+          "text": "Xconda gives new sign-ups 500 credits. Check Xconda News for current promotions."
         },
         {
           "type": "p",
-          "text": "Go to Xconda: https://www.xconda.ai/"
+          "text": "👉 Go to Xconda: https://www.Xconda.ai/"
         },
         {
           "type": "p",
-          "text": "For adoption or partnership enquiries, contact us below."
+          "text": "For adoption or collaboration inquiries, contact us below."
         },
         {
           "type": "ul",
           "items": [
-            "Email: product@cubeberry.ai"
+            "Email: cubeberry@cuberry.kr",
+            "Phone: +82-70-8095-2302 (weekdays 10:00 AM – 5:00 PM KST)"
           ]
         },
         {
           "type": "p",
-          "text": "Thank you for reading another long one today!"
+          "text": "Thanks for reading this long post!"
         }
-      ]
+      ],
+      "seoTitle": "Seedance Storyboard: Check Cuts Before You Render",
+      "seoDescription": "Every Seedance render costs credits. Check a storyboard of up to 36 cuts in FLEXBOARD first, then build your Seedance prompt with two Claude skills.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "post/skillry-ai-video-prompt-reference": {
       "title": "'The Pinterest of AI video': Skillry publishes the real prompt next to the result",
@@ -5095,8 +5596,52 @@
       ]
     },
     "notice/welcome-credit-resume": {
-      "title": "Welcome credits for new sign-ups are back — 500 credits after Verify",
-      "summary": "Xconda has resumed the 500 Welcome Credits for new sign-ups that were temporarily paused. New members who complete Verify (by email or mobile phone) after signing up receive 500 Welcome Credits automatically. Existing members are not eligible."
+      "title": "Welcome Credit Is Back: 500 Credits for New Members After Verify",
+      "summary": "XCONDA Welcome Credit is back. New members who complete Verify by email or mobile phone automatically receive 500 credits. Existing members are excluded.",
+      "blocks": [
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/welcome-credit-resume/fd045888c38116a058dffb2e.png",
+          "caption": "image-43a2eb"
+        },
+        {
+          "type": "p",
+          "text": "XCONDA Welcome Credit is back. 🎁"
+        },
+        {
+          "type": "p",
+          "text": "New members who complete Verify (by email or mobile phone) after signing up will automatically receive 500 Welcome Credits."
+        },
+        {
+          "type": "callout",
+          "icon": "📌",
+          "text": "**Only new members are eligible. Existing members are excluded.**\n**Credits are granted automatically once Verify is completed.**"
+        },
+        {
+          "type": "h2",
+          "text": "Details"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Eligibility: New members only (existing members excluded)",
+            "Credit: 500 Welcome Credits",
+            "Verification: Email or mobile phone Verify",
+            "How it works: Automatically granted after Verify is completed"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Inquiries: Please contact Customer Support."
+        },
+        {
+          "type": "p",
+          "text": "👉 Go to xconda.ai"
+        }
+      ],
+      "seoTitle": "XCONDA Welcome Credit 500 Is Back | New Members",
+      "seoDescription": "XCONDA Welcome Credit is back. New members who complete Verify by email or mobile phone automatically receive 500 credits. Existing members are excluded.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "post/ai-video-beginner-guide": {
       "title": "AI Video Beginner Guide: How to Make AI Video with Xconda, From Script to Video",
@@ -9170,8 +9715,8 @@
       "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "post/ai-web-drama-first-episode-guide": {
-      "title": "How to Make Your First AI Web Drama: 7 Steps from Scenario to Finished Episode",
-      "summary": "How to make one AI web drama episode as a single flow, from scenario to edit: 7 steps connecting FLEXBOARD, Blocking Board and Video Generator on XCONDA.",
+      "title": "How to Make an AI Web Drama: 7 Steps from Scenario to Finished Episode",
+      "summary": "How to make an AI web drama episode in 7 steps, from scenario to edit, with FLEXBOARD, Turn, Blocking Board and Video Generator on Xconda.",
       "blocks": [
         {
           "type": "callout",
@@ -9192,12 +9737,12 @@
           "caption": "image-4252eb"
         },
         {
-          "type": "h3",
-          "text": "At a glance"
+          "type": "h2",
+          "text": "**How to make an AI web drama: the 7 steps at a glance**"
         },
         {
           "type": "p",
-          "text": "Cubeberry's AI video production breaks down into 7 steps: start from the scenario, make video on XCONDA, add sound, and finish in the edit."
+          "text": "Cubeberry's **AI video production** breaks down into 7 steps: start from the scenario, make video on XCONDA, add sound, and finish in the edit."
         },
         {
           "type": "table",
@@ -9246,11 +9791,11 @@
         },
         {
           "type": "p",
-          "text": "This workflow has already been proven in production. Cubeberry used XCONDA's Turn, FlexBoard and Blocking Board to manage space, characters and blocking while making four AI web dramas for the KOCCA Content Lab (2026, four teams of working directors). The number of cuts and length of each episode depend on its plan."
+          "text": "This workflow has already been proven in production. Cubeberry used XCONDA's Turn, FLEXBOARD and Blocking Board to manage space, characters and blocking while making four AI web dramas for the Korea Creative Content Agency (KOCCA) Content Lab (2026, four teams of working directors). The number of cuts and length of each episode depend on its plan."
         },
         {
-          "type": "h3",
-          "text": "Step 1. Set the episode's skeleton with planning and the scenario"
+          "type": "h2",
+          "text": "**Step 1: Set the episode’s skeleton with planning and the scenario**"
         },
         {
           "type": "p",
@@ -9273,7 +9818,7 @@
           "text": "**Tip**: Always include character names in the scenario. Names are how the AI links characters to their face and costume references. Without names, the AI can't tell characters apart."
         },
         {
-          "type": "h3",
+          "type": "h2",
           "text": "Step 2. Lock characters and locations as images with references"
         },
         {
@@ -9283,7 +9828,7 @@
         {
           "type": "ul",
           "items": [
-            "Character sheets: Create face images for each character. Secure face references with GPT Image and the FlexBoard skill, and set costumes, expressions and injuries as well. (For detailed rules such as a neutral gray background and avoiding short-legged full-body shots, see the detailed prompt writing guide.)",
+            "Character sheets: Create face images for each character. Secure face references with GPT Image and the FlexBoard skill, and set costumes, expressions and injuries as well. (For detailed rules such as a neutral gray background and avoiding full-body shots where the legs look too short, see the detailed prompt writing guide.)",
             "Background sheets: Create background images for each location. Four-sided background sheets made with Turn (front, left, right, back) belong here too.",
             "Using Turn: Build a 360° virtual set with Turn to pull background sheets, or create cut images directly inside the set."
           ]
@@ -9294,8 +9839,8 @@
           "text": "**Rule** If you skip securing references and generate right away, characters and locations change from cut to cut. Save your reference images to the Asset Library and reuse them throughout the episode and in the next one."
         },
         {
-          "type": "h3",
-          "text": "Step 3. Lock the cuts at the text stage with a text storyboard"
+          "type": "h2",
+          "text": "**Step 3: Lock the cuts at the text stage with a text storyboard**"
         },
         {
           "type": "p",
@@ -9315,11 +9860,11 @@
           "text": "**Directing tip**: Fixing a paper storyboard costs nothing. In the same way, fixing text before image generation costs no credits. Refine thoroughly at the text stage before moving on to images."
         },
         {
-          "type": "h3",
-          "text": "Step 4. Check cuts and blocking with storyboard images and Blocking Board"
+          "type": "h2",
+          "text": "**Step 4: Check cuts and blocking with storyboard images and Blocking Board**"
         },
         {
-          "type": "p",
+          "type": "h3",
           "text": "**Storyboard images**"
         },
         {
@@ -9341,7 +9886,7 @@
           "text": "**Two engines handle consistency** **Turn (AI VirtualSet)** handles background consistency. Because you pick angles by rotating the camera inside a 360° set built from a single photo, door, window and furniture positions stay the same from cut to cut. **Art Director Pro** handles character consistency. Four AI agents verify, fix and propagate in sequence to carry costumes, expressions and injuries across cuts, and when you change one frame, the rest follow automatically."
         },
         {
-          "type": "p",
+          "type": "h3",
           "text": "**Blocking Board rehearsal**"
         },
         {
@@ -9382,8 +9927,8 @@
           "text": "**Directing tip**: It's like a rehearsal on set where you run actors and blocking before rolling the camera. The more characters cross paths in a scene, the more you should set positions and paths here in advance. Blocking Board is available as a free beta on the website, with no card required."
         },
         {
-          "type": "h3",
-          "text": "Step 5. Create cut videos with the prompt skill"
+          "type": "h2",
+          "text": "**Step 5: Create cut videos with the prompt skill**"
         },
         {
           "type": "p",
@@ -9407,16 +9952,16 @@
           "text": "**5 steps to cut consistency** ① Lock the space with Turn ② Lock characters and composition with FlexBoard ③ Pass along states that must carry over via references and prompts ④ Copy the continuity log straight into the prompt ⑤ Review once more before you send"
         },
         {
-          "type": "h3",
-          "text": "Step 6. Add sound"
+          "type": "h2",
+          "text": "**Step 6: Add music and sound effects**"
         },
         {
           "type": "p",
           "text": "Once the cut videos are done, add music and sound effects to each cut. Match them to the sound effects you set in the Step 3 text storyboard."
         },
         {
-          "type": "h3",
-          "text": "Step 7. Edit into a finished episode"
+          "type": "h2",
+          "text": "**Step 7: Edit into a finished episode**"
         },
         {
           "type": "p",
@@ -9456,7 +10001,7 @@
           "text": "After refining, run the character consistency check again. If revision requests come up during editing, repeat the fix-and-regenerate cycle until you're satisfied."
         },
         {
-          "type": "h3",
+          "type": "h2",
           "text": "Checklist before finishing the episode"
         },
         {
@@ -9464,8 +10009,8 @@
           "text": "These are the review items Cubeberry actually uses in production. If even one is off, fix that cut first."
         },
         {
-          "type": "h3",
-          "text": "Common mistakes"
+          "type": "h2",
+          "text": "**Common mistakes when making an AI web drama**"
         },
         {
           "type": "ul",
@@ -9479,7 +10024,59 @@
           ]
         },
         {
+          "type": "h2",
+          "text": "**Frequently asked questions**"
+        },
+        {
           "type": "h3",
+          "text": "**What is an AI web drama?**"
+        },
+        {
+          "type": "p",
+          "text": "An AI web drama is a serialized story made for online viewing, with video generated by AI. In this guide, one episode is made as one flow: scenario, references, text storyboard, storyboard and blocking, video generation, sound and edit."
+        },
+        {
+          "type": "h3",
+          "text": "**What do I need before I start an episode?**"
+        },
+        {
+          "type": "p",
+          "text": "You need an Xconda account and credits, a scenario or synopsis for one episode, and editing software such as Premiere Pro."
+        },
+        {
+          "type": "h3",
+          "text": "**Why should I include character names in the scenario?**"
+        },
+        {
+          "type": "p",
+          "text": "Names are how the AI links each character to their face and costume references. Without names, the AI can’t tell characters apart."
+        },
+        {
+          "type": "h3",
+          "text": "**How do I reuse my work in the next episode?**"
+        },
+        {
+          "type": "p",
+          "text": "Save your character sheets, background sheets, Turn sets, key images and storyboard projects to the library. Episode 2 can start by loading Episode 1’s assets, so you can focus on the scenario and cut structure."
+        },
+        {
+          "type": "h3",
+          "text": "**Which Xconda tools can I use to refine a finished episode?**"
+        },
+        {
+          "type": "p",
+          "text": "After the edit, you can refine clips with Xconda’s website tools: Face Swap for faces, ClothSwap for costumes, Expression Transformer for expressions, AI Upscaler for a quality boost, and CineGrade AI for color matching. Run the character consistency check again after refining."
+        },
+        {
+          "type": "h3",
+          "text": "**What should I check before I call an episode finished?**"
+        },
+        {
+          "type": "p",
+          "text": "Go through the 12-item checklist. It covers the number of characters, costume colors, props, background positions, expressions and injuries, cut order and camera moves, missing cuts, the continuity log in the prompt, matching key images and videos, sound, the flow of the edit, and saved assets. If even one item is off, fix that cut first."
+        },
+        {
+          "type": "h2",
           "text": "Summary: don't leave memory to the AI"
         },
         {
@@ -9499,7 +10096,7 @@
           "text": "Pricing, model specs and credit policies may change with site updates, so check the XCONDA screen again before paying or generating."
         },
         {
-          "type": "h3",
+          "type": "h2",
           "text": "Related reading"
         },
         {
@@ -9512,7 +10109,7 @@
         },
         {
           "type": "p",
-          "text": "👉 Go to XCONDA"
+          "text": "👉 **Start your first AI web drama on Xconda**"
         },
         {
           "type": "p",
@@ -9536,7 +10133,7 @@
         }
       ],
       "seoTitle": "How to Make an AI Web Drama: 7 Steps for Beginners",
-      "seoDescription": "How to make one AI web drama episode as a single flow, from scenario to edit: 7 steps connecting FLEXBOARD, Blocking Board and Video Generator on XCONDA.",
+      "seoDescription": "How to make an AI web drama episode in 7 steps, from scenario to edit, with FLEXBOARD, Turn, Blocking Board and Video Generator on Xconda.",
       "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "post/xconda-skill-set": {
