@@ -52,14 +52,36 @@ export const APPROVALS_URL_DEFAULT = "https://geo-run-request.wjwn93.workers.dev
 
 /**
  * 대시보드 글 ID → 노션 영어 글 DB 페이지 ID.
- * mhw-articles.json 스냅샷의 notionUrl에서 확인(2026-12-04, 라이브 대조 완료).
+ * `xconda-planning/marketing/mhw-articles.json` 의 notionUrl(하이픈 없는 32자리 16진수)을
+ * 표준 UUID 형식(8-4-4-4-12)으로 적은 값입니다.
  * 새 MHW 글이 추가되면 여기에 한 줄을 추가해야 합니다.
+ *
+ * ⚠️ 2026-12-19 수정: 이 표의 세 값은 하이픈이 잘못 찍혀(마지막 12자리를 `ec92-7aec37be`
+ *    처럼 4+8로 나눠) 유효한 UUID 가 아니었습니다. 그래서 노션 API 가 매 실행마다
+ *    `path.page_id should be a valid uuid`(HTTP 400)로 거절해, 대시보드 승인 → 노션 `승인`
+ *    체크가 2026-12-04 도입 이후 한 번도 켜지지 못했습니다. 값은 mhw-articles.json 의
+ *    notionUrl 과 대조해 바로잡았고, 아래 `canonicalPageId` 가 다시 어긋나지 않게 막습니다.
  */
 export const ARTICLE_PAGE_IDS = {
-  "mhw-article-1": "4252ebc0-17ad-819d-9997-ec92-7aec37be",
-  "mhw-article-2": "4252ebc0-17ad-8114-a09b-fb94-3b5f2681",
-  "mhw-article-3": "4252ebc0-17ad-8135-a5af-dae9-a9930352",
+  "mhw-article-1": "4252ebc0-17ad-819d-9997-ec927aec37be",
+  "mhw-article-2": "4252ebc0-17ad-8114-a09b-fb943b5f2681",
+  "mhw-article-3": "4252ebc0-17ad-8135-a5af-dae9a9930352",
 };
+
+/** 노션 페이지 ID 의 표준 형식(8-4-4-4-12 16진수). */
+const UUID_RE = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
+
+/**
+ * 노션 페이지 ID 를 표준 UUID(8-4-4-4-12)로 정리합니다.
+ * 하이픈 없는 32자리나 하이픈이 잘못 찍힌 32자리 16진수도 하이픈을 모두 떼고 올바른 자리에
+ * 다시 붙입니다. 32자리 16진수가 아니면 null.
+ */
+export function canonicalPageId(id) {
+  const raw = String(id ?? "").trim().replace(/-/g, "");
+  if (!/^[0-9a-f]{32}$/i.test(raw)) return null;
+  const uuid = `${raw.slice(0, 8)}-${raw.slice(8, 12)}-${raw.slice(12, 16)}-${raw.slice(16, 20)}-${raw.slice(20)}`;
+  return UUID_RE.test(uuid) ? uuid : null;
+}
 
 function env(name, fallback = "") {
   // GitHub Actions는 Variable이 없으면 빈 문자열을 넘깁니다.
@@ -116,7 +138,8 @@ export async function fetchApprovals(url, fetcher = fetch) {
 export function approvedTargets(approvals) {
   const out = [];
   for (const [articleId, rec] of Object.entries(approvals ?? {})) {
-    const pageId = ARTICLE_PAGE_IDS[articleId];
+    // 표의 값이 유효한 UUID 가 아니면 보내지 않고 건너뜁니다(노션 400으로 전체가 멈추지 않게).
+    const pageId = canonicalPageId(ARTICLE_PAGE_IDS[articleId]);
     if (!pageId) continue;
     if (rec?.approved_by !== APPROVER_EMAIL) continue;
     out.push({
