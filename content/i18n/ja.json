@@ -6,7 +6,7 @@
     "summary 는 그 글의 답변 전문입니다(Q&A 는 Summary 가 곧 답변)."
   ],
   "lang": "ja",
-  "updated": "2026-11-29",
+  "updated": "2026-12-19",
   "site": {
     "title": "Xconda ハブ — Q&A・ガイド・お知らせ",
     "description": "Xconda についての日本語での回答。料金と返金、プライバシーと決済、FLEXBOARD・Turn・Blocking Board の使い方まで。Cubeberry 提供。"
@@ -5086,6 +5086,10 @@
           "text": "Go to Xconda: https://www.xconda.ai/"
         }
       ]
+    },
+    "notice/welcome-credit-resume": {
+      "title": "新規登録のウェルカムクレジット 500 付与を再開 — Verify 認証後に自動付与",
+      "summary": "一時停止していた Xconda のウェルカムクレジット 500 の付与を再開します。新規登録後に Verify 認証（メールまたは携帯電話）を完了すると、500 クレジットが自動で付与されます。既存会員は対象外です。"
     }
   },
   "review": "2026-10-25 AI 1차 번역(초안) — 원어민 검수 전"
