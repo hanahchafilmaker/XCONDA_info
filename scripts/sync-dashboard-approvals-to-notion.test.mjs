@@ -37,9 +37,9 @@ function fakeFetch({ approvals, states, failPatchFor = new Set() }) {
   return { fetch, calls };
 }
 
-const PAGE_1 = "4252ebc0-17ad-819d-9997-ec92-7aec37be";
-const PAGE_2 = "4252ebc0-17ad-8114-a09b-fb94-3b5f2681";
-const PAGE_3 = "4252ebc0-17ad-8135-a5af-dae9-a9930352";
+const PAGE_1 = "4252ebc0-17ad-819d-9997-ec927aec37be";
+const PAGE_2 = "4252ebc0-17ad-8114-a09b-fb943b5f2681";
+const PAGE_3 = "4252ebc0-17ad-8135-a5af-dae9a9930352";
 
 const APPROVED_1 = {
   "mhw-article-1": {
@@ -182,4 +182,42 @@ test("2026-12-04 라이브 상태 그대로면 아무것도 안 켠다 (① 승�
     const decisions = mod.decideTicks(targets, { "mhw-article-1": true });
     assert.deepEqual(decisions, [{ articleId: "mhw-article-1", pageId: PAGE_1, action: "already" }]);
   });
+});
+
+test("ARTICLE_PAGE_IDS 세 값은 모두 유효한 표준 UUID 다 (2026-12-19 HTTP 400 원인 재발 방지)", async () => {
+  const mod = await import("../scripts/sync-dashboard-approvals-to-notion.mjs");
+  const uuid = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
+  // xconda-planning/marketing/mhw-articles.json 의 notionUrl(하이픈 없는 32자리)에서 나온 값
+  assert.deepEqual(mod.ARTICLE_PAGE_IDS, {
+    "mhw-article-1": "4252ebc0-17ad-819d-9997-ec927aec37be",
+    "mhw-article-2": "4252ebc0-17ad-8114-a09b-fb943b5f2681",
+    "mhw-article-3": "4252ebc0-17ad-8135-a5af-dae9a9930352",
+  });
+  for (const [articleId, pageId] of Object.entries(mod.ARTICLE_PAGE_IDS)) {
+    assert.match(pageId, uuid, `${articleId} 페이지 ID 가 UUID 형식이 아닙니다`);
+    assert.equal(mod.canonicalPageId(pageId.replace(/-/g, "")), pageId);
+  }
+});
+
+test("canonicalPageId: 하이픈 없는 32자리·하이픈이 어긋난 값을 바로잡고, UUID 가 될 수 없으면 null", async () => {
+  const { canonicalPageId } = await import("../scripts/sync-dashboard-approvals-to-notion.mjs");
+  assert.equal(canonicalPageId("4252ebc017ad819d9997ec927aec37be"), PAGE_1);
+  // 2026-12-19 이전 표에 들어 있던 값(하이픈이 4+8로 어긋남)도 표준 형식으로 고칩니다.
+  assert.equal(canonicalPageId("4252ebc0-17ad-819d-9997-ec92-7aec37be"), PAGE_1);
+  assert.equal(canonicalPageId("4252ebc0-17ad-8114-a09b-fb94-3b5f2681"), PAGE_2);
+  assert.equal(canonicalPageId("4252ebc0-17ad-8135-a5af-dae9-a9930352"), PAGE_3);
+  assert.equal(canonicalPageId("not-a-page-id"), null);
+  assert.equal(canonicalPageId(""), null);
+  assert.equal(canonicalPageId(undefined), null);
+});
+
+test("표의 페이지 ID 가 UUID 가 아니면 노션에 보내지 않고 건너뛴다", async () => {
+  const mod = await import("../scripts/sync-dashboard-approvals-to-notion.mjs");
+  const original = mod.ARTICLE_PAGE_IDS["mhw-article-1"];
+  mod.ARTICLE_PAGE_IDS["mhw-article-1"] = "4252ebc0-17ad-819d-9997-zzzz-7aec37be";
+  try {
+    assert.deepEqual(mod.approvedTargets(APPROVED_1), []);
+  } finally {
+    mod.ARTICLE_PAGE_IDS["mhw-article-1"] = original;
+  }
 });
