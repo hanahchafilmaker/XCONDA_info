@@ -1596,8 +1596,164 @@
       ]
     },
     "post/deepseek-official-harness": {
-      "title": "DeepSeek releases its official harness under MIT",
-      "summary": "DeepSeek's official harness is out under the MIT licence. Everything is a plugin: models, tools, skills, sessions, sandboxes and UI can all be swapped."
+      "title": "DeepSeek Harness: Releases Its Official Open-Source Agent Harness",
+      "summary": "DeepSeek's official harness is open source under the MIT license. Its design lets you combine and swap models, tools, skills, sessions and more as plugins.",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "**What is DeepSeek Harness?**"
+        },
+        {
+          "type": "p",
+          "text": "DeepSeek Harness is not a model. It is the runtime layer around a model: the part that manages tools, sessions, and the loop that lets an agent keep working until a task is done. It is an open-source project developed by DeepSeek AI and built on Cordis, using an “everything-is-a-plugin” architecture."
+        },
+        {
+          "type": "p",
+          "text": "The official repository is github.com/deepseek-ai/deepseek-harness."
+        },
+        {
+          "type": "p",
+          "text": "The project is currently in developer preview. The official README warns that compatibility-breaking changes will occur and asks users to review the **safety notice** before running it. At this stage, it is best understood as a public project for inspecting and experimenting with the architecture, rather than a finished commercial product."
+        },
+        {
+          "type": "h2",
+          "text": "Key points"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Everything is a plugin. The model, tools, skills, sessions, sandbox, storage, execution loop, scheduling, and UI can be composed and replaced as plugins.",
+            "It is released under the MIT license. You can inspect and modify the code, although third-party dependencies carry their own licenses and should be checked separately.",
+            "It can run with a web UI. After installing Node.js, the following command starts the web UI at http://127.0.0.1:3080 by default."
+          ]
+        },
+        {
+          "type": "code",
+          "text": "npx @deepseek-ai/dsh web",
+          "language": "bash"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "It is still a developer preview. Development is moving quickly, and later versions may break compatibility with existing configurations or plugins."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Why it matters"
+        },
+        {
+          "type": "p",
+          "text": "Agent tools have often allowed users to change the model or add a tool only within boundaries fixed by the product. DeepSeek Harness turns those boundaries themselves into plugins."
+        },
+        {
+          "type": "p",
+          "text": "That means a team can change not only the model, but also which tools are available, how sessions are stored, how execution proceeds, and how the interface is assembled. The agent becomes less like a single fixed app and more like a production pipeline that can be assembled for a specific job."
+        },
+        {
+          "type": "h2",
+          "text": "**What DeepSeek Harness means for AI video creators**"
+        },
+        {
+          "type": "p",
+          "text": "DeepSeek Harness is not a video generation model, so this release does not directly improve video quality."
+        },
+        {
+          "type": "p",
+          "text": "Its relevance is in how repetitive production work can be organized. Preparing **scripts and storyboards**, sorting reference images, drafting scene prompts, and checking generated results against a review list each require different tools and rules. A plugin architecture lets those steps remain separate, replaceable parts instead of forcing everything into one fixed chatbot."
+        },
+        {
+          "type": "p",
+          "text": "That matters because production teams differ in file structure, review standards, models, and tools. Replacing only the plugin that needs to change is easier to adapt to a real production environment than rebuilding the whole harness."
+        },
+        {
+          "type": "h2",
+          "text": "**How DeepSeek Harness connects to an Xconda workflow**"
+        },
+        {
+          "type": "p",
+          "text": "An **Xconda workflow** also separates character and location references, prompt writing, quote checks, generation, and result review. DeepSeek Harness is a useful reference for designing those stages as independent functions that can be replaced when needed."
+        },
+        {
+          "type": "p",
+          "text": "This does not mean DeepSeek Harness has been integrated into Xconda. For now, it should be read as a sign of where agent-based production tools are heading."
+        },
+        {
+          "type": "h2",
+          "text": "FAQ"
+        },
+        {
+          "type": "h3",
+          "text": "**Is DeepSeek Harness a new AI model?**"
+        },
+        {
+          "type": "p",
+          "text": "No. It is an agent harness that wraps a model and manages tool use, sessions, and execution order."
+        },
+        {
+          "type": "h3",
+          "text": "**Can I use it for free?**"
+        },
+        {
+          "type": "p",
+          "text": "The DeepSeek Harness code is released under the MIT license. The terms and costs of any model or external service you connect to it need to be checked separately."
+        },
+        {
+          "type": "h3",
+          "text": "**Should I put it into production now?**"
+        },
+        {
+          "type": "p",
+          "text": "Because it is a developer preview, it is better to test it in a separate environment and review the safety notice before putting it into an important production pipeline."
+        },
+        {
+          "type": "h3",
+          "text": "**What is an agent harness?**"
+        },
+        {
+          "type": "p",
+          "text": "An agent harness is the runtime layer around a model. It manages the tools, the sessions, and the loop that lets an agent keep working until a task is done."
+        },
+        {
+          "type": "h3",
+          "text": "**How do I run DeepSeek Harness?**"
+        },
+        {
+          "type": "p",
+          "text": "Install Node.js, then run npx @deepseek-ai/dsh web. By default the web UI starts at http://127.0.0.1:3080. You can also run it from source: clone the repository, then run pnpm install, pnpm run build and pnpm dsh web. Review the safety notice first."
+        },
+        {
+          "type": "h3",
+          "text": "**What does everything is a plugin mean?**"
+        },
+        {
+          "type": "p",
+          "text": "It means the parts of the agent, such as the model, tools, skills, sessions, sandbox, storage, execution loop, scheduling and UI, can be composed and replaced as plugins instead of being fixed by the product."
+        },
+        {
+          "type": "h3",
+          "text": "**Has DeepSeek Harness been integrated into Xconda?**"
+        },
+        {
+          "type": "p",
+          "text": "No. It is a useful reference for designing production stages as independent, replaceable functions, but it has not been integrated into Xconda."
+        },
+        {
+          "type": "h2",
+          "text": "Related links"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Official repository: https://github.com/deepseek-ai/deepseek-harness",
+            "Official documentation: https://deepseek-harness.github.io/deepseek-harness/",
+            "FLUX 3 Image article: https://hub.xconda.ai/post/flux-3-image-release/"
+          ]
+        }
+      ],
+      "seoTitle": "DeepSeek Harness: Everything Is a Plugin",
+      "seoDescription": "DeepSeek's official harness is open source under the MIT license. Its design lets you combine and swap models, tools, skills, sessions and more as plugins.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "post/flexboard-storyboard-7-steps": {
       "title": "FLEXBOARD: Cut-by-Cut Storyboards in 7 Steps",
