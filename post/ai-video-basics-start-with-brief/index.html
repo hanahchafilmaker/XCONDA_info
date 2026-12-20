@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+    <!-- 제목 · 설명 · canonical · OG · 트위터 카드는 빌드 시 scripts/build-seo.mjs 가 채웁니다.
+         (한국어 문구의 원본: src/content/seo.js › SITE_META.ko) -->
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20role%3D%22img%22%20aria-label%3D%22Xconda%22%3E%0A%20%20%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230B0B0B%22%2F%3E%0A%20%20%3Cg%20transform%3D%22translate(6.28%204.48)%20scale(.72)%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3Cmask%20id%3D%22xconda-fav-cut%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%2227%22%20height%3D%2232%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%2227%22%20height%3D%2232%22%20fill%3D%22%23fff%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0.25%200H8.75L26.75%2032H18.25Z%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%224.8%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%20%20%3C%2Fmask%3E%0A%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%3Cpath%20d%3D%22M18.75%200H26.25L7.75%2032H0.25Z%22%20fill%3D%22%23FFFFFF%22%20mask%3D%22url(%23xconda-fav-cut)%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M0.25%200H8.75L26.75%2032H18.25Z%22%20fill%3D%22%23FFD60A%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="https://hub.xconda.ai/assets/app.js?v=ea9cafa9"></script>
+    <link rel="stylesheet" href="https://hub.xconda.ai/assets/app.css?v=cb4fd381" />
+      <!-- SEO:START -->
+    <title>AI 영상 제작 입문 — &#39;그냥 뽑기&#39; 대신 주문서부터 쓰는 법 | Xconda | Xconda허브</title>
+    <meta name="description" content="AI 영상이 매번 다르게 나오는 이유부터 시트·스토리보드·프롬프트·검수까지. 비서(Claude)와 작업실(Xconda)로 15초 빵집 광고를 만드는 4단계 순서와 실전 주문서 예시를 정리했습니다." />
+    <link rel="canonical" href="https://hub.xconda.ai/post/ai-video-basics-start-with-brief/" />
+    <link rel="alternate" hreflang="ko" href="https://hub.xconda.ai/post/ai-video-basics-start-with-brief/" />
+    <link rel="alternate" hreflang="x-default" href="https://hub.xconda.ai/post/ai-video-basics-start-with-brief/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Xconda허브" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="AI 영상 제작 입문 — &#39;그냥 뽑기&#39; 대신 주문서부터 쓰는 법 | Xconda" />
+    <meta property="og:description" content="AI 영상이 매번 다르게 나오는 이유부터 시트·스토리보드·프롬프트·검수까지. 비서(Claude)와 작업실(Xconda)로 15초 빵집 광고를 만드는 4단계 순서와 실전 주문서 예시를 정리했습니다." />
+    <meta property="og:image" content="https://hub.xconda.ai/assets/img/og/posts/post-ai-video-basics-start-with-brief.png" />
+    <meta property="og:url" content="https://hub.xconda.ai/post/ai-video-basics-start-with-brief/" />
+    <meta property="article:published_time" content="2026-12-20" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI 영상 제작 입문 — &#39;그냥 뽑기&#39; 대신 주문서부터 쓰는 법 | Xconda" />
+    <meta name="twitter:description" content="AI 영상이 매번 다르게 나오는 이유부터 시트·스토리보드·프롬프트·검수까지. 비서(Claude)와 작업실(Xconda)로 15초 빵집 광고를 만드는 4단계 순서와 실전 주문서 예시를 정리했습니다." />
+    <meta name="twitter:image" content="https://hub.xconda.ai/assets/img/og/posts/post-ai-video-basics-start-with-brief.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.cuberry.kr/#organization","name":"Cubeberry","alternateName":"큐브베리","legalName":"주식회사 큐브베리","description":"Xconda is an AI video and image production platform developed by Cubeberry.","url":"https://www.cuberry.kr/","logo":"https://www.cuberry.kr/images/logo-512.png","foundingDate":"2023-08","email":"cubeberry@cuberry.kr","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"cubeberry@cuberry.kr","availableLanguage":["ko","en","ja","zh"]},"brand":{"@type":"Brand","name":"Xconda","alternateName":["엑스콘다"]},"sameAs":["https://www.xconda.ai","https://hub.xconda.ai","https://www.instagram.com/xconda_official/","https://www.threads.com/@xconda_official","https://www.youtube.com/@xconda_official","https://www.facebook.com/profile.php?id=61584980414012","https://www.instagram.com/xconda_korea/","https://www.threads.com/@xconda_korea","https://www.youtube.com/@xconda_korea","https://www.facebook.com/profile.php?id=61587791698809","https://x.com/Xconda_official/"]},{"@type":"Organization","@id":"https://www.cuberry.kr/#reseller-us","name":"Cubeberry Co., Ltd","description":"Authorized reseller of Xconda. Sells and bills Xconda purchases paid through Stripe under its own name; payments and contracts: info@cubeberry.ai. Xconda is developed and operated by Cubeberry Co., Ltd. (Korea).","email":"info@cubeberry.ai","address":{"@type":"PostalAddress","addressRegion":"DE","addressCountry":"US"}},{"@type":"WebSite","@id":"https://hub.xconda.ai/#website","url":"https://hub.xconda.ai/","name":"Xconda허브","publisher":{"@id":"https://www.cuberry.kr/#organization"},"inLanguage":"ko-KR"}]}</script>
+    <script type="application/ld+json" data-article-jsonld>{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://hub.xconda.ai/post/ai-video-basics-start-with-brief/#article","publisher":{"@id":"https://www.cuberry.kr/#organization"},"inLanguage":"ko-KR","headline":"AI 영상 제작 입문 — '그냥 뽑기' 대신 주문서부터 쓰는 법 | Xconda","description":"AI 영상이 매번 다르게 나오는 이유부터 시트·스토리보드·프롬프트·검수까지. 비서(Claude)와 작업실(Xconda)로 15초 빵집 광고를 만드는 4단계 순서와 실전 주문서 예시를 정리했습니다.","mainEntityOfPage":{"@type":"WebPage","@id":"https://hub.xconda.ai/post/ai-video-basics-start-with-brief/"},"isPartOf":{"@id":"https://hub.xconda.ai/#website"},"image":["https://hub.xconda.ai/assets/img/og/posts/post-ai-video-basics-start-with-brief.png"],"datePublished":"2026-12-20","author":{"@type":"Person","name":"이진서 대표"}}</script>
+    <!-- SEO:END -->
+  </head>
+  <body>
+    <style id="xconda-static-style">html{background:#fff;color:#000;scroll-behavior:smooth}body{margin:0;background:#fff;color:#000;font-family:"Inter Tight","Pretendard Variable",Pretendard,system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}*{box-sizing:border-box}a:focus-visible{outline:2px solid #000;outline-offset:4px}::selection{background:#000;color:#fff}.seo-article{box-sizing:border-box;min-height:100vh;max-width:960px;margin:0 auto;padding:48px 24px 80px;background:#fff;color:#171717;font:16px/1.8 "Inter Tight","Pretendard Variable",Pretendard,system-ui,sans-serif}.seo-article h1{font-size:clamp(28px,5vw,44px);font-weight:500;letter-spacing:-.035em;line-height:1.2;color:#000;margin:12px 0}.seo-article h2{font-size:26px;font-weight:500;color:#000;margin:28px 0 8px}.seo-article h3{font-size:17px;color:#000;margin:20px 0 6px}.seo-article img{max-width:100%;height:auto}.seo-article a{color:#171717;text-underline-offset:4px}.seo-article a:hover{opacity:.6}.seo-article nav{font-size:14px}.seo-article[data-lang] h2{border-top:1px solid #e5e5e5;padding-top:28px}.seo-langs{border-bottom:1px solid #e5e5e5;padding-bottom:20px}.seo-meta{color:#737373;font-size:14px}.seo-article .notion-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}.seo-article .notion-column{min-width:0}.seo-article .notion-table-wrap{max-width:100%;overflow-x:auto}.seo-article table{border-collapse:collapse;width:100%}.seo-article td{border:1px solid #d4d4d4;padding:8px 12px}.seo-article .notion-file{display:inline-flex;padding:10px 14px;border:1px solid #d4d4d4;border-radius:8px}.seo-article .notion-video{display:block;width:100%;max-height:70vh}.seo-article audio{max-width:100%}.seo-article ul,.seo-article ol{padding-left:22px}.seo-article li{margin:8px 0}.seo-article .seo-toc{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0}.seo-article section{margin-top:34px}.seo-langs{display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 0 18px;font-size:14px;color:#737373}.seo-langs strong{color:#000}.seo-cta{display:flex;flex-wrap:wrap;gap:8px 10px;margin:20px 0}.seo-article .seo-cta a{display:inline-block;padding:8px 16px;border:1px solid #171717;border-radius:999px;font-size:14px;line-height:1.4;text-decoration:none}.seo-article .seo-cta a:first-child{background:#000;color:#fff}.seo-ended{border:1px solid #d4d4d4;padding:10px 14px;font-size:14px;color:#525252}.seo-note{color:#737373;font-size:14px;border-top:1px solid #e5e5e5;margin-top:32px;padding-top:16px}.seo-article .seo-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin:18px 0 8px;padding:0;list-style:none}.seo-article .seo-card{display:flex;margin:0;min-width:0}.seo-article .seo-card>a{display:flex;align-items:flex-start;width:100%;padding:18px 20px;border:1px solid #e5e5e5;border-radius:14px;background:#fafafa;color:#171717;font-size:16px;line-height:1.5;text-decoration:none;transition:background .15s ease,border-color .15s ease,transform .15s ease}.seo-article .seo-card>a::after{content:">";margin-left:auto;padding-left:12px;color:#a3a3a3;font-size:15px;line-height:1.5}.seo-article .seo-card>a:hover{background:#fff;border-color:#171717;transform:translateY(-1px);opacity:1}.seo-article .seo-card-section{margin-top:44px}.seo-article .seo-card-heading{margin:0 0 4px}.seo-article .seo-card-heading>a{text-decoration:none}.seo-article .seo-card-heading>a:hover{opacity:.6}.seo-article .seo-card>a>img{width:88px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0}.seo-article .seo-card-text{display:flex;flex-direction:column;gap:4px;min-width:0}.seo-article .seo-card-title{font-size:16px;line-height:1.5}.seo-legal{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:32px;padding-top:16px;border-top:1px solid #e5e5e5;font-size:13px;color:#737373}.seo-legal a{color:#525252}.seo-article.seo-home{max-width:1180px}@media (prefers-reduced-motion:reduce){.seo-article .seo-card>a{transition:none}.seo-article .seo-card>a:hover{transform:none}}@media print{.seo-article .seo-cards{gap:6px}.seo-article .seo-card>a{border-color:#d4d4d4;background:#fff}}</style>
+    <div id="root"><main class="seo-article" data-prefix="post">
+<nav aria-label="breadcrumb"><a href="../../">Xconda허브</a> / 블로그</nav>
+<article>
+<h1>AI 영상 제작 입문 — &#39;그냥 뽑기&#39; 대신 주문서부터 쓰는 법</h1>
+<p class="seo-meta"><time datetime="2026-12-20">2026-12-20</time> · <span>수정 <time datetime="2026-12-20">2026-12-20</time></span> · 이진서 대표</p>
+<nav class="seo-cta" data-cta="top" aria-label="Xconda 바로가기"><a href="https://www.xconda.ai/ko?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_top" data-cta-kind="start" lang="en" translate="no">Direct first, then generate.</a><a href="https://www.xconda.ai/pricing?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_top" data-cta-kind="pricing">요금 보기</a></nav>
+<figure class="seo-cover"><img src="https://lh3.googleusercontent.com/d/1_VyOZTOxEDLabRqbP4-vDtqIhowxNizI" alt="AI 영상 제작 입문 — &#39;그냥 뽑기&#39; 대신 주문서부터 쓰는 법" loading="eager"></figure>
+<p>같은 프롬프트로 뽑아도 매번 다른 영상이 나오는 이유와, &#39;비서에게 말하고 작업실에 붙여넣기&#39; 4단계 공정, 시트·콘티·검수의 역할을 15초 빵집 광고와 선녀와 나무꾼 사례, 구체적인 프롬프트 예시로 풀어낸 AI 영상 제작 입문편.</p>
+<h2>&quot;같은 프롬프트로 다시 눌렀는데 왜 또 다른 게 나와요?&quot;</h2>
+<p class="notion-default">AI 영상을 처음 만들어 보면 누구나 이 질문을 합니다. 옆 사람과 똑같이 썼는데 결과가 다르고, 방금 마음에 들었던 컷을 다시 눌렀는데 얼굴이 바뀝니다. 고장이 아닙니다. AI는 우리가 넣은 글과 그림을 보고 <strong>매번 새로 그리기</strong> 때문입니다. 배우처럼 어제 찍은 얼굴을 기억하지 않습니다. 컷 1을 만들 때의 AI와 컷 2를 만들 때의 AI는 서로를 모릅니다.</p>
+<p class="notion-default">그래서 AI가 정해 주지 않은 곳은 그냥 비워 두지 않고 마음대로 채워 넣습니다. 옷 색을 안 적으면 아무 색이나, 문 위치를 안 정하면 최소 거리로, 시키지 않은 사람이 카메라 쪽으로 걸어 나옵니다. 강의에서 이걸 <strong>&#39;빈 구석&#39;</strong>이라고 부릅니다. 결과가 이상하면 모델 탓을 하게 되지만, 열에 아홉은 내가 안 써준 것입니다.</p>
+<p class="notion-default">AI 영상 제작은 결국 <strong>&#39;미리 정해 주는 일&#39;</strong>입니다. 누가, 어디서, 무엇을, 몇 초 동안 하는지를 그림과 글로 하나씩 정해 주는 것. 오늘은 그 첫걸음인 &#39;주문서부터 쓰는 법&#39;을 정리해 보겠습니다.</p>
+<figure><img src="https://lh3.googleusercontent.com/d/1_VyOZTOxEDLabRqbP4-vDtqIhowxNizI" alt="주문서에서 스토리보드로 — AI 영상 제작 입문" loading="lazy" decoding="async"></figure>
+<h2>만화로 보면 이해가 빠릅니다 — &quot;맛있는 거 주세요&quot; vs &quot;딸기 케이크, 2단, 분홍&quot;</h2>
+<p class="notion-default">강의에서 제일 먼저 보여 드리는 비교입니다.</p>
+<ul><li>&quot;맛있는 거 하나 주세요~&quot; → 매운 라면이 나옵니다.</li><li>&quot;딸기 케이크, 2단, 분홍 장식으로요.&quot; → 주문서대로 딱 나옵니다.</li></ul>
+<p class="notion-default">AI에게 넣는 주문 글을 <strong>프롬프트</strong>라고 부릅니다. 그런데 처음부터 완벽한 주문서를 직접 쓰기는 어렵습니다. 빈칸을 빠뜨리기 쉽죠. 그래서 우리는 <strong>AI 비서에게 말로 부탁해 주문서를 받아 옵니다.</strong></p>
+<blockquote><p>비서에게 말하기 → 나온 글 복사 → 작업실(Xconda)에 붙여넣기</p></blockquote>
+<p class="notion-default">이 순서가 강의 내내 반복됩니다. 슬로건도 그대로 <strong>&quot;비서에게 말하고, 작업실에 붙여넣기&quot;</strong>입니다.</p>
+<h2>두 개의 도구만 기억하세요 — 글 비서와 작업실</h2>
+<div class="notion-table-wrap"><table><tbody><tr><td></td><td>Claude · ChatGPT (글 비서)</td><td>Xconda (작업실)</td></tr><tr><td>하는 일</td><td>기획·프롬프트(주문서) 글쓰기</td><td>시트·스토리보드·영상 만들기</td></tr><tr><td>넣는 것</td><td>평소 말투로 하고 싶은 말</td><td>비서가 써 준 글 + 시트 그림</td></tr><tr><td>나오는 것</td><td>복사해 갈 글</td><td>그림·영상 파일</td></tr><tr><td>비용</td><td>무료 요금제로도 가능</td><td>크레딧(1크레딧 약 5원)</td></tr></tbody></table></div>
+<p class="notion-default">작업실에서 쓰는 말도 몇 개만 알면 됩니다.</p>
+<ul><li><strong>시트</strong> — 내가 원하는 생김새를 이미지로 정해 둔 기준 그림(캐릭터·배경·소품).</li><li><strong>Flex Board</strong> — 스토리보드(그림 콘티)를 그려 주는 곳.</li><li><strong>480p · 1080p</strong> — 작은 화질(미리 보기)과 큰 화질(완성).</li><li><strong>@서윤 같은 태그</strong> — 올린 그림을 글 속에서 부르는 이름.</li><li><strong>크레딧</strong> — 만들 때마다 쓰는 이용권. 1크레딧은 약 5원.</li></ul>
+<figure><img src="https://lh3.googleusercontent.com/d/1Zz-khDA_HDwhv4JXv8Zn4cV_gyHhWaKJ" alt="Prompt-First vs Design-First 워크플로우 (영문)" loading="lazy" decoding="async"></figure>
+<h2>AI로 영상을 만드는 4단계</h2>
+<ol><li><strong>기획하기</strong> — &quot;갓 구운 크루아상을 파는 빵집 15초 광고를 만들 거야.&quot;</li><li><strong>시트 만들기</strong> — &quot;앞치마를 두른 제빵사 서윤의 캐릭터 시트 만들어 줘.&quot;</li><li><strong>장면 만들기</strong> — &quot;오븐을 열자 김이 확 오르는 장면 만들어 줘.&quot; (Flex Board)</li><li><strong>영상 만들기</strong> — &quot;이 장면들을 이어서 15초 영상으로 만들어 줘.&quot; (Seedance)</li></ol>
+<p class="notion-default">웹드라마처럼 조금 더 길게 만들 때는 단계가 다섯 개로 나뉩니다. <strong>① 시트 만들기 → ② Flex Board로 5~6컷 콘티 → ③ 클로드 스킬로 컷별 프롬프트 → ④ 시댄스에 시트·프롬프트를 번호 맞춰 넣기 → ⑤ 확인하고 생성.</strong> 어느 쪽이든 순서의 뼈대는 &quot;싸고 빠른 그림에서 정하고, 비싸고 느린 영상으로 넘긴다&quot;입니다.</p>
+<h2>왜 꼭 그림부터 거칠까요? — 100원과 3,000원</h2>
+<p class="notion-default">강의에서 크레딧 이야기를 먼저 해 두는 이유가 있습니다.</p>
+<ul><li>스토리보드 9컷까지: <strong>20크레딧(약 100원)</strong></li><li>영상 15초 480p 한 번(Seedance 2.5): <strong>615크레딧(약 3,000원)</strong></li></ul>
+<p class="notion-default">구도가 틀린 걸 그림에서 잡으면 100원, 영상을 뽑고 나서 알면 30배입니다. 시트가 나중에 바뀌면 그 위에 올린 콘티·프롬프트·영상을 전부 다시 만들어야 하니, <strong>시트는 먼저 만들고 끝까지 확인해서 확정</strong>합니다.</p>
+<p class="notion-default">AI가 하는 일은 그리고, 움직이고, 빈 곳을 채우는 것입니다. 우리가 하는 일은 정하고, 건네고, 확인하고, 고르는 것입니다. 그림 실력은 필요 없습니다. 필요한 건 <strong>정하는 힘과 보는 눈</strong>입니다.</p>
+<h2>실습 — 15초 빵집 광고 주문서 받아 보기</h2>
+<p class="notion-default">Claude에게 이렇게 말해 보세요. (빵집 광고 강의에서 실제로 쓴 문장입니다.)</p>
+<pre><code class="language-plain text">① 동네 빵집 &#39;서윤빵집&#39;의 아침 크루아상 15초 광고 프롬프트 써 줘.
+② 실사로, 16:9
+③ 제빵사 서윤이 갓 구운 크루아상을 진열장에 놓으면 손님이 하나 집어 가
+④ 3초씩 다섯 컷
+⑤ 나레이션은 30대 여성 목소리로 네 문장
+⑥ 자막·글자는 빼 줘
+⑦ 시트는 서윤 · 크루아상 · 빵집 세 장이야.</code></pre>
+<p class="notion-default">왜 이 일곱 가지를 말해야 할까요?</p>
+<ul><li><strong>① 무슨 광고인지</strong> — 무엇을 파는 광고인지 알려야 제품이 화면 가운데에 옵니다.</li><li><strong>② 실사 · 16:9</strong> — 안 쓰면 그림체가 섞이고 화면 비율이 제멋대로입니다.</li><li><strong>③ 간략한 줄거리</strong> — 전체를 먼저 알려야 컷끼리 이어집니다.</li><li><strong>④ 컷 나누기</strong> — 컷이 바뀌는 때를 정해야 나레이션과 맞습니다.</li><li><strong>⑤ 나레이션 목소리</strong> — 누구 목소리인지 적어야 서윤 입이 따라 움직이지 않습니다.</li><li><strong>⑥ 빼야 할 것</strong> — 안 적으면 화면에 엉뚱한 글자가 생깁니다.</li><li><strong>⑦ 시트 이름</strong> — 무엇을 따를지 알려야 얼굴·빵·가게가 그대로 나옵니다.</li></ul>
+<p class="notion-default">비서가 써 준 주문서는 보통 세 덩어리로 나옵니다. <strong>① 언제 무엇이(0~3초 오븐 열기, 3~6초 꺼내기 …) ② 화면 느낌(밝고 화사하게, 크루아상 색을 가장 진하게, 음악 없이 효과음만) ③ 하지 말 것(글자·쌍둥이 얼굴·말하는 입, 어두운 화면, 배경음악, 워터마크).</strong> 이 구조만 이해하면 프롬프트가 훨씬 덜 낯설어집니다.</p>
+<h2>실강의에서 나온 질문 네 가지</h2>
+<p class="notion-default">2026-12-11 &#39;엑스콘다로 9:16 숏광고 제작 1회&#39; 영상과 12월 15일 라이브 세미나에서 수강생들이 실제로 물은 질문입니다.</p>
+<ul><li><strong>&quot;영상이 최대 몇 초까지 되나요?&quot;</strong> — Seedance 2.5가 최대 30초, 2.0이 4~15초입니다. 30초보다 긴 영상을 한 번에 만드는 파운데이션 모델은 아직 없습니다. 그래서 1분·5분 영상은 15~30초씩 나눠 뽑아 이어 붙입니다(11편 &#39;이어받기와 1초 여유&#39;에서 자세히).</li><li><strong>&quot;프롬프트를 길게 쓰면 더 잘 나오나요?&quot;</strong> — 아닙니다. 실무에서는 만 자, 2만 자, 3만 자까지도 써 보지만, 자연어로는 공간과 구도를 완벽하게 설명할 수 없습니다. 길게 쓰기보다 공간을 정해 주는 레퍼런스 이미지·영상을 함께 주는 편이 훨씬 정확합니다.</li><li><strong>&quot;16:9, 9:16, 21:9는 뭐가 다른가요?&quot;</strong> — 16:9는 모니터·TV·유튜브의 기본 가로 화면, 9:16은 쇼츠처럼 스마트폰 세로 화면, 21:9는 영화관의 시네마스코프 비율입니다. 강의에서 출품을 안내할 때는 16:9를 기준으로 했습니다.</li><li><strong>무료 요금제로도 되나요?</strong> — 글 비서(Claude·ChatGPT)는 무료로도 쓸 수 있지만 무료는 &#39;시식 코너&#39;처럼 한정적입니다. 작업실(Xconda)은 크레딧으로 쓰고, 1크레딧은 약 5원입니다.</li></ul>
+<h2>초보가 자주 하는 세 가지 실수</h2>
+<ol><li><strong>시트 없이 글로만 시작한다.</strong> &quot;선녀&quot;라고만 쓰면 컷마다 다른 선녀가 나옵니다. 시트가 &#39;누구인가&#39;를, 프롬프트가 &#39;무엇을 하는가&#39;를 맡습니다.</li><li><strong>글자·자막을 AI에게 맡긴다.</strong> 영상 AI가 그린 글자는 뭉개집니다. 자막은 편집에서 얹거나 Claude에게 따로 부탁합니다.</li><li><strong>한 번에 여러 개를 고친다.</strong> 무엇 때문에 좋아졌는지 알 수 없습니다. 고칠 때는 <strong>한 번에 한 가지만.</strong></li></ol>
+<h2>마무리 체크리스트</h2>
+<ul class="todo"><li><input type="checkbox" disabled> 내 이야기에 나오는 인물·장소·소품을 3장의 시트로 정리했다</li><li><input type="checkbox" disabled> 비서에게 말해 받은 주문서를 그대로 복사해 Xconda에 붙여넣었다</li><li><input type="checkbox" disabled> 480p 초안으로 먼저 확인한 뒤, 어긋난 부분만 말로 고쳤다</li><li><input type="checkbox" disabled> 마음에 드는 결과는 바로 저장했다</li></ul>
+<p class="notion-default">다음 편에서는 클로드에 스킬·지침을 넣고, Xconda와 FilmCraft MCP, Seedance 2.0/2.5 프롬프트 생성기를 연결하는 세팅 방법을 정리합니다. 세팅은 한 번만 해 두면, 그 뒤로는 말로 시키는 일만 남습니다.</p>
+<hr>
+<p class="notion-default"><strong>이진서 대표 소개</strong><br>이진서 대표는 ㈜큐브베리의 대표이사이자 대표프로듀서다. 지상파 드라마 PD로 28년간 현장을 지켜 왔고, 한국 AI 콘텐츠 크리에이티브 협회(AICCA) 부회장을 겸임하고 있다. AI 영상·드라마 제작 플랫폼 Xconda(엑스콘다)를 운영하며, 한국콘텐츠진흥원(KOCCA) 「2026 뉴미디어 신기술 콘텐츠 랩」 지원으로 AI 웹드라마 네 편(「이상한 나라의 이엘」, 「DIVISION 0」, 「콜드사이트」, 「목구령 포도청」)을 제작했다. ㈜큐브베리 관련 특허 3건의 발명자로 등록되어 있다.</p>
+<p class="notion-default">▶ Xconda 시작하기: <a href="https://xconda.ai" rel="noopener noreferrer">https://xconda.ai</a><br>▶ Xconda 허브(가이드·스킬 내려받기): <a href="https://hub.xconda.ai" rel="noopener noreferrer">https://hub.xconda.ai</a></p>
+<p class="notion-default"><em>이 글은 큐브베리·Xconda의 AI 영상 제작 실무교육 커리큘럼(한국드라마제작사협회, 케이미디어진흥원 등)을 바탕으로 정리한 강의 시리즈입니다.</em></p>
+<nav class="seo-cta" data-cta="bottom" aria-label="Xconda 바로가기"><a href="https://www.xconda.ai/ko?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_bottom" data-cta-kind="start" lang="en" translate="no">Direct first, then generate.</a><a href="https://www.xconda.ai/pricing?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_bottom" data-cta-kind="pricing">요금 보기</a></nav>
+</article>
+<nav class="seo-related" aria-label="관련 글"><h2>관련 글</h2><ul><li><a href="../../post/ai-assistant-xconda-mcp-skill-setup/">AI 비서(클로드)와 작업실(Xconda) 연결 세팅 — 스킬·MCP·프롬프트 생성기 한 번에 정리</a></li><li><a href="../../post/ai-short-ad-1-15s-plan-5cuts/">AI 숏폼 광고 만들기 ① 15초 빵집 광고 기획과 5컷 콘티 설계</a></li><li><a href="../../post/ai-short-ad-2-sheets-voiceover-render/">AI 숏폼 광고 만들기 ② 광고용 시트 3장과 나레이션·컷 연결 실전</a></li><li><a href="../../post/ai-short-ad-3-polish-and-vertical-shortdrama/">AI 숏폼 광고 만들기 ③ 초안 다듬기와 세로 9:16 숏드라마로 확장하기</a></li></ul></nav>
+<nav class="seo-legal" aria-label="Legal"><a href="https://www.xconda.ai/legal/terms" rel="noopener noreferrer">이용약관</a><a href="https://www.xconda.ai/legal/privacy" rel="noopener noreferrer">개인정보처리방침</a><a href="https://www.xconda.ai/legal/refund" rel="noopener noreferrer">환불 정책</a></nav>
+<p><a href="../../">Xconda허브 메인으로</a></p>
+</main></div>
+    <!-- 언어 결정 · googtrans 쿠키 · Google 번역 위젯 로드(EN/JA/ZH만)는 앱 번들이 첫 렌더 전에 처리합니다.
+         → src/i18n/index.tsx (bootstrapLanguage) · src/i18n/google.ts (loadTranslateWidget)
+         여기에 언어 관련 인라인 스크립트를 다시 두지 마세요 — 결정 로직이 두 벌이 되면 서로 어긋납니다. -->
+  </body>
+</html>

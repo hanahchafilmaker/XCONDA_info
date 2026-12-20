@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="ko" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+    <!-- 제목 · 설명 · canonical · OG · 트위터 카드는 빌드 시 scripts/build-seo.mjs 가 채웁니다.
+         (한국어 문구의 원본: src/content/seo.js › SITE_META.ko) -->
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20role%3D%22img%22%20aria-label%3D%22Xconda%22%3E%0A%20%20%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230B0B0B%22%2F%3E%0A%20%20%3Cg%20transform%3D%22translate(6.28%204.48)%20scale(.72)%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3Cmask%20id%3D%22xconda-fav-cut%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%2227%22%20height%3D%2232%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%2227%22%20height%3D%2232%22%20fill%3D%22%23fff%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0.25%200H8.75L26.75%2032H18.25Z%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%224.8%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%20%20%3C%2Fmask%3E%0A%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%3Cpath%20d%3D%22M18.75%200H26.25L7.75%2032H0.25Z%22%20fill%3D%22%23FFFFFF%22%20mask%3D%22url(%23xconda-fav-cut)%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M0.25%200H8.75L26.75%2032H18.25Z%22%20fill%3D%22%23FFD60A%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="https://hub.xconda.ai/assets/app.js?v=ea9cafa9"></script>
+    <link rel="stylesheet" href="https://hub.xconda.ai/assets/app.css?v=cb4fd381" />
+      <!-- SEO:START -->
+    <title>AI 숏폼 광고 만들기 ① 15초 빵집 광고 기획과 5컷 콘티 설계 | Xconda | Xconda허브</title>
+    <meta name="description" content="15초 빵집 광고를 예시로 3초씩 5컷 콘티(기승전결+여운)를 설계하는 법. 준비물 4가지, 용어 6개, 약 700크레딧 비용, Claude에게 말하는 7가지 주문 문장을 정리했습니다." />
+    <link rel="canonical" href="https://hub.xconda.ai/post/ai-short-ad-1-15s-plan-5cuts/" />
+    <link rel="alternate" hreflang="ko" href="https://hub.xconda.ai/post/ai-short-ad-1-15s-plan-5cuts/" />
+    <link rel="alternate" hreflang="x-default" href="https://hub.xconda.ai/post/ai-short-ad-1-15s-plan-5cuts/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Xconda허브" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="AI 숏폼 광고 만들기 ① 15초 빵집 광고 기획과 5컷 콘티 설계 | Xconda" />
+    <meta property="og:description" content="15초 빵집 광고를 예시로 3초씩 5컷 콘티(기승전결+여운)를 설계하는 법. 준비물 4가지, 용어 6개, 약 700크레딧 비용, Claude에게 말하는 7가지 주문 문장을 정리했습니다." />
+    <meta property="og:image" content="https://hub.xconda.ai/assets/img/og/posts/post-ai-short-ad-1-15s-plan-5cuts.png" />
+    <meta property="og:url" content="https://hub.xconda.ai/post/ai-short-ad-1-15s-plan-5cuts/" />
+    <meta property="article:published_time" content="2026-12-20" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI 숏폼 광고 만들기 ① 15초 빵집 광고 기획과 5컷 콘티 설계 | Xconda" />
+    <meta name="twitter:description" content="15초 빵집 광고를 예시로 3초씩 5컷 콘티(기승전결+여운)를 설계하는 법. 준비물 4가지, 용어 6개, 약 700크레딧 비용, Claude에게 말하는 7가지 주문 문장을 정리했습니다." />
+    <meta name="twitter:image" content="https://hub.xconda.ai/assets/img/og/posts/post-ai-short-ad-1-15s-plan-5cuts.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.cuberry.kr/#organization","name":"Cubeberry","alternateName":"큐브베리","legalName":"주식회사 큐브베리","description":"Xconda is an AI video and image production platform developed by Cubeberry.","url":"https://www.cuberry.kr/","logo":"https://www.cuberry.kr/images/logo-512.png","foundingDate":"2023-08","email":"cubeberry@cuberry.kr","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"cubeberry@cuberry.kr","availableLanguage":["ko","en","ja","zh"]},"brand":{"@type":"Brand","name":"Xconda","alternateName":["엑스콘다"]},"sameAs":["https://www.xconda.ai","https://hub.xconda.ai","https://www.instagram.com/xconda_official/","https://www.threads.com/@xconda_official","https://www.youtube.com/@xconda_official","https://www.facebook.com/profile.php?id=61584980414012","https://www.instagram.com/xconda_korea/","https://www.threads.com/@xconda_korea","https://www.youtube.com/@xconda_korea","https://www.facebook.com/profile.php?id=61587791698809","https://x.com/Xconda_official/"]},{"@type":"Organization","@id":"https://www.cuberry.kr/#reseller-us","name":"Cubeberry Co., Ltd","description":"Authorized reseller of Xconda. Sells and bills Xconda purchases paid through Stripe under its own name; payments and contracts: info@cubeberry.ai. Xconda is developed and operated by Cubeberry Co., Ltd. (Korea).","email":"info@cubeberry.ai","address":{"@type":"PostalAddress","addressRegion":"DE","addressCountry":"US"}},{"@type":"WebSite","@id":"https://hub.xconda.ai/#website","url":"https://hub.xconda.ai/","name":"Xconda허브","publisher":{"@id":"https://www.cuberry.kr/#organization"},"inLanguage":"ko-KR"}]}</script>
+    <script type="application/ld+json" data-article-jsonld>{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://hub.xconda.ai/post/ai-short-ad-1-15s-plan-5cuts/#article","publisher":{"@id":"https://www.cuberry.kr/#organization"},"inLanguage":"ko-KR","headline":"AI 숏폼 광고 만들기 ① 15초 빵집 광고 기획과 5컷 콘티 설계 | Xconda","description":"15초 빵집 광고를 예시로 3초씩 5컷 콘티(기승전결+여운)를 설계하는 법. 준비물 4가지, 용어 6개, 약 700크레딧 비용, Claude에게 말하는 7가지 주문 문장을 정리했습니다.","mainEntityOfPage":{"@type":"WebPage","@id":"https://hub.xconda.ai/post/ai-short-ad-1-15s-plan-5cuts/"},"isPartOf":{"@id":"https://hub.xconda.ai/#website"},"image":["https://hub.xconda.ai/assets/img/og/posts/post-ai-short-ad-1-15s-plan-5cuts.png"],"datePublished":"2026-12-20","author":{"@type":"Person","name":"이진서 대표"}}</script>
+    <!-- SEO:END -->
+  </head>
+  <body>
+    <style id="xconda-static-style">html{background:#fff;color:#000;scroll-behavior:smooth}body{margin:0;background:#fff;color:#000;font-family:"Inter Tight","Pretendard Variable",Pretendard,system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}*{box-sizing:border-box}a:focus-visible{outline:2px solid #000;outline-offset:4px}::selection{background:#000;color:#fff}.seo-article{box-sizing:border-box;min-height:100vh;max-width:960px;margin:0 auto;padding:48px 24px 80px;background:#fff;color:#171717;font:16px/1.8 "Inter Tight","Pretendard Variable",Pretendard,system-ui,sans-serif}.seo-article h1{font-size:clamp(28px,5vw,44px);font-weight:500;letter-spacing:-.035em;line-height:1.2;color:#000;margin:12px 0}.seo-article h2{font-size:26px;font-weight:500;color:#000;margin:28px 0 8px}.seo-article h3{font-size:17px;color:#000;margin:20px 0 6px}.seo-article img{max-width:100%;height:auto}.seo-article a{color:#171717;text-underline-offset:4px}.seo-article a:hover{opacity:.6}.seo-article nav{font-size:14px}.seo-article[data-lang] h2{border-top:1px solid #e5e5e5;padding-top:28px}.seo-langs{border-bottom:1px solid #e5e5e5;padding-bottom:20px}.seo-meta{color:#737373;font-size:14px}.seo-article .notion-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}.seo-article .notion-column{min-width:0}.seo-article .notion-table-wrap{max-width:100%;overflow-x:auto}.seo-article table{border-collapse:collapse;width:100%}.seo-article td{border:1px solid #d4d4d4;padding:8px 12px}.seo-article .notion-file{display:inline-flex;padding:10px 14px;border:1px solid #d4d4d4;border-radius:8px}.seo-article .notion-video{display:block;width:100%;max-height:70vh}.seo-article audio{max-width:100%}.seo-article ul,.seo-article ol{padding-left:22px}.seo-article li{margin:8px 0}.seo-article .seo-toc{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0}.seo-article section{margin-top:34px}.seo-langs{display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 0 18px;font-size:14px;color:#737373}.seo-langs strong{color:#000}.seo-cta{display:flex;flex-wrap:wrap;gap:8px 10px;margin:20px 0}.seo-article .seo-cta a{display:inline-block;padding:8px 16px;border:1px solid #171717;border-radius:999px;font-size:14px;line-height:1.4;text-decoration:none}.seo-article .seo-cta a:first-child{background:#000;color:#fff}.seo-ended{border:1px solid #d4d4d4;padding:10px 14px;font-size:14px;color:#525252}.seo-note{color:#737373;font-size:14px;border-top:1px solid #e5e5e5;margin-top:32px;padding-top:16px}.seo-article .seo-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin:18px 0 8px;padding:0;list-style:none}.seo-article .seo-card{display:flex;margin:0;min-width:0}.seo-article .seo-card>a{display:flex;align-items:flex-start;width:100%;padding:18px 20px;border:1px solid #e5e5e5;border-radius:14px;background:#fafafa;color:#171717;font-size:16px;line-height:1.5;text-decoration:none;transition:background .15s ease,border-color .15s ease,transform .15s ease}.seo-article .seo-card>a::after{content:">";margin-left:auto;padding-left:12px;color:#a3a3a3;font-size:15px;line-height:1.5}.seo-article .seo-card>a:hover{background:#fff;border-color:#171717;transform:translateY(-1px);opacity:1}.seo-article .seo-card-section{margin-top:44px}.seo-article .seo-card-heading{margin:0 0 4px}.seo-article .seo-card-heading>a{text-decoration:none}.seo-article .seo-card-heading>a:hover{opacity:.6}.seo-article .seo-card>a>img{width:88px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0}.seo-article .seo-card-text{display:flex;flex-direction:column;gap:4px;min-width:0}.seo-article .seo-card-title{font-size:16px;line-height:1.5}.seo-legal{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:32px;padding-top:16px;border-top:1px solid #e5e5e5;font-size:13px;color:#737373}.seo-legal a{color:#525252}.seo-article.seo-home{max-width:1180px}@media (prefers-reduced-motion:reduce){.seo-article .seo-card>a{transition:none}.seo-article .seo-card>a:hover{transform:none}}@media print{.seo-article .seo-cards{gap:6px}.seo-article .seo-card>a{border-color:#d4d4d4;background:#fff}}</style>
+    <div id="root"><main class="seo-article" data-prefix="post">
+<nav aria-label="breadcrumb"><a href="../../">Xconda허브</a> / 블로그</nav>
+<article>
+<h1>AI 숏폼 광고 만들기 ① 15초 빵집 광고 기획과 5컷 콘티 설계</h1>
+<p class="seo-meta"><time datetime="2026-12-20">2026-12-20</time> · <span>수정 <time datetime="2026-12-20">2026-12-20</time></span> · 이진서 대표</p>
+<nav class="seo-cta" data-cta="top" aria-label="Xconda 바로가기"><a href="https://www.xconda.ai/ko?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_top" data-cta-kind="start" lang="en" translate="no">Direct first, then generate.</a><a href="https://www.xconda.ai/pricing?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_top" data-cta-kind="pricing">요금 보기</a></nav>
+<figure class="seo-cover"><img src="https://lh3.googleusercontent.com/d/1EGH_cub3HfkP1KRGI_f8sj36hDkvYeWM" alt="AI 숏폼 광고 만들기 ① 15초 빵집 광고 기획과 5컷 콘티 설계" loading="eager"></figure>
+<p>15초·16:9·5컷·나레이션 4문장. 「서윤빵집」 크루아상 광고를 예시로, 광고 감독의 4질문에서 5컷 콘티(기승전결+여운)를 설계하고, 준비물·용어·비용·7가지 주문 문장을 정리합니다.</p>
+<h2>먼저 결과부터 — 15초 빵집 광고</h2>
+<p class="notion-default">오늘 만들 영상은 <strong>동네 빵집 &#39;서윤빵집&#39;의 아침 크루아상 15초 광고</strong>입니다.</p>
+<ul><li><strong>15초 · 가로 16:9 · 다섯 컷 · 나레이션 네 문장</strong></li><li>화면 속 자막과 가게 이름은 맨 마지막 편집에서 얹습니다.</li></ul>
+<p class="notion-default">15초를 어떻게 다섯 컷으로 나눌까요? 3초씩입니다. <strong>기승전결에 한 컷을 더해 &#39;여운&#39;을 붙이는 구조</strong>입니다.</p>
+<div class="notion-table-wrap"><table><tbody><tr><td>컷</td><td>시간</td><td>장면</td><td>소리</td></tr><tr><td>1 · 기</td><td>0~3초</td><td>오븐이 열리고 김이 오른다</td><td>&quot;매일 아침 여섯 시, 오븐이 열립니다.&quot;</td></tr><tr><td>2 · 승</td><td>3~6초</td><td>갓 구운 크루아상 한 판</td><td>말 없이 소리만</td></tr><tr><td>3 · 전</td><td>6~9초</td><td>반으로 가르면 속 결과 김이 오른다</td><td>&quot;겉은 바삭하게, 속은 결대로.&quot;</td></tr><tr><td>4 · 결</td><td>9~12초</td><td>진열장에 한 줄로 놓는다</td><td>&quot;오늘 구운 빵만 팝니다.&quot;</td></tr><tr><td>5</td><td>12~15초</td><td>손님 손이 하나를 집는다</td><td>&quot;서윤빵집.&quot; + 15초 여운</td></tr></tbody></table></div>
+<p class="notion-default">마지막 컷이 멈추는 자리에 가게 이름(&quot;갓 구운 6시. 서윤빵집&quot;)을 얹습니다.</p>
+<figure><img src="https://lh3.googleusercontent.com/d/1EGH_cub3HfkP1KRGI_f8sj36hDkvYeWM" alt="15초 빵집 광고 5컷 콘티 — 오븐, 크루아상, 반으로 가른 단면, 진열대, 손님의 선택" loading="lazy" decoding="async"></figure>
+<h2>광고 감독이라면 이렇게 묻습니다</h2>
+<p class="notion-default">영상부터 만들지 말고, 먼저 네 가지를 생각해 봅니다.</p>
+<ol><li><strong>어떻게 광고해야 할까?</strong> — 기획하기</li><li><strong>어떤 인물·배경이 등장해야 할까?</strong> — 시트 만들기</li><li><strong>어떤 그림으로 보여 줄까?</strong> — 장면 만들기 (Flex Board)</li><li><strong>만든 이미지를 어떻게 움직이게 할까?</strong> — 영상 만들기</li></ol>
+<p class="notion-default">이 네 단계를 AI에게 하나씩 맡기면 됩니다. 첫 단계의 말은 이렇게 시작합니다. &quot;갓 구운 크루아상을 파는 빵집 15초 광고를 만들 거야.&quot;</p>
+<h2>준비물 네 가지와 용어 여섯 개</h2>
+<p class="notion-default"><strong>준비물</strong></p>
+<ol><li>컴퓨터 + 웹 브라우저 — 휴대폰보다 컴퓨터가 편합니다.</li><li>Claude 또는 ChatGPT — 글을 써 주는 AI 비서. 둘 중 하나만 있으면 됩니다.</li><li>Xconda 계정 + 크레딧 — 그림과 영상을 만드는 작업실(<a href="http://xconda.ai" rel="noopener noreferrer">xconda.ai</a>).</li><li>화면 캡처 — 집에서 따라 할 화면을 찍어 둘 사진.</li></ol>
+<p class="notion-default"><strong>용어</strong></p>
+<div class="notion-table-wrap"><table><tbody><tr><td>이런 말이 나오면</td><td>이런 뜻이에요</td></tr><tr><td>프롬프트</td><td>AI에게 주는 주문서(글)</td></tr><tr><td>시트</td><td>생김새를 정해 둔 기준 그림</td></tr><tr><td>크레딧</td><td>만들 때마다 쓰는 이용권(1크레딧 약 5원)</td></tr><tr><td>Flex Board</td><td>스토리보드(그림 콘티)를 그려 주는 곳</td></tr><tr><td>480p · 1080p</td><td>작은 화질(미리 보기) · 큰 화질(완성)</td></tr><tr><td>@서윤 같은 태그</td><td>올린 그림을 글 속에서 부르는 이름</td></tr></tbody></table></div>
+<p class="notion-default"><strong>비용 예시</strong>: 시트 3장 + 스토리보드 20 + 영상 초안 615 = <strong>약 700크레딧</strong>. 1크레딧 약 5원이니 <strong>3,500원 안팎</strong>입니다. 1080p 최종은 15초에 약 3,390크레딧이니 신중히 누릅니다.</p>
+<figure><img src="https://lh3.googleusercontent.com/d/1KqGdR3eBASoBifHhE5_o9J-OOts9m-Ho" alt="갓 구운 크루아상 — 제품 시트로 기준을 잡을 단면과 결" loading="lazy" decoding="async"></figure>
+<h2>15초 광고에 필요한 것은 시트 세 장</h2>
+<p class="notion-default">&quot;내가 기획한 영상을 만들려면 뭐가 필요할까요?&quot; 정답은 <strong>인물·배경·소품 시트</strong>입니다.</p>
+<ul><li><strong>제빵사 서윤</strong> — 캐릭터 시트</li><li><strong>빵집 내부</strong> — 배경 시트</li><li><strong>크루아상</strong> — 제품 시트</li></ul>
+<p class="notion-default">여기서 시트(sheet)란, 내가 원하는 생김새를 이미지로 정해 둔 것입니다. 영상 AI는 컷마다 새로 그리기 때문에, 시트가 있어야 모습이 끝까지 그대로 유지됩니다.</p>
+<ul><li><strong>사람 시트</strong>는 한 장에 세 칸 — ① 머리 없는 앞모습 ② 뒷모습 ③ 얼굴 클로즈업. 얼굴을 한 칸에만 두는 이유는 다음 편에서 자세히 다룹니다.</li><li><strong>제품 시트</strong>는 제품 하나를 여러 칸으로 — 대표 컷 · 정면 · 옆 · 단면 · 겉면 확대.</li><li><strong>장소 시트</strong>는 <strong>칸을 나누지 않은 한 장</strong>입니다. (다음 편에서 주문서와 함께 다룹니다)</li></ul>
+<h2>기획을 주문서로 옮기는 법 — Claude에게 말하는 7가지</h2>
+<p class="notion-default">Claude에게는 이렇게 말합니다.</p>
+<pre><code class="language-plain text">① 동네 빵집 &#39;서윤빵집&#39;의 아침 크루아상 15초 광고 프롬프트 써 줘.
+② 실사로, 16:9
+③ 제빵사 서윤이 갓 구운 크루아상을 진열장에 놓으면 손님이 하나 집어 가
+④ 3초씩 다섯 컷
+⑤ 나레이션은 30대 여성 목소리로 네 문장
+⑥ 자막·글자는 빼 줘
+⑦ 시트는 서윤 · 크루아상 · 빵집 세 장이야.</code></pre>
+<p class="notion-default">왜 이 일곱 가지를 꼭 말해야 할까요? 하나씩 이유가 있습니다.</p>
+<ul><li><strong>① 무슨 광고인지</strong> — 무엇을 파는 광고인지 알려야 제품이 화면 가운데에 옵니다.</li><li><strong>② 실사 · 16:9</strong> — 안 쓰면 그림체가 섞이고 화면 비율이 제멋대로입니다.</li><li><strong>③ 간략한 줄거리</strong> — 전체를 먼저 알려야 컷끼리 이어집니다.</li><li><strong>④ 컷 나누기</strong> — 컷이 바뀌는 때를 정해야 나레이션과 맞습니다.</li><li><strong>⑤ 나레이션 목소리</strong> — 누구 목소리인지 적어야 서윤 입이 따라 움직이지 않습니다.</li><li><strong>⑥ 빼야 할 것</strong> — 안 적으면 화면에 엉뚱한 글자가 생깁니다.</li><li><strong>⑦ 시트 이름</strong> — 무엇을 따를지 알려야 얼굴·빵·가게가 그대로 나옵니다.</li></ul>
+<p class="notion-default">비서가 써 준 프롬프트는 세 덩어리입니다. <strong>① 언제 무엇이(타임라인) ② 화면 느낌 ③ 하지 말 것.</strong> 다음 편에서 이 구조를 그대로 영상에 넣는 실습을 합니다.</p>
+<h2>실강의에서 나온 팁 — 웃음을 동작으로 쓰는 법</h2>
+<p class="notion-default">&quot;여주인공이 웃는 영상을 만들어 줘&quot;라고 주문하면 AI는 어떤 웃음인지 알 수 없습니다. 강의에서 최종현 PD는 같은 &#39;웃음&#39;도 이렇게 몸동작과 호흡으로 나눠 쓰라고 했습니다.</p>
+<div class="notion-table-wrap"><table><tbody><tr><td>웃음</td><td>이렇게 씁니다</td></tr><tr><td>비웃음</td><td>상대방의 변명을 듣고 비웃는다. 한쪽 입꼬리만 살짝 올라가고 눈은 웃지 않는다. 고개를 약간 비스듬히 기울이고 코로 짧게 &#39;흥&#39; 하고 숨을 내쉰다. 2초 정도 짧게.</td></tr><tr><td>쓴 웃음</td><td>시험에 떨어졌다는 문자를 보고 쓴 웃음을 짓는다. 입은 웃지만 눈썹 안쪽이 살짝 올라가 있고 눈가가 촉촉하다. 시선을 아래로 떨구고 작게 한숨처럼 웃는다.</td></tr><tr><td>박장대소</td><td>친구의 농담에 박장대소한다. 입을 크게 벌리고 눈이 감길 정도로 웃는다. 상체를 뒤로 젖혔다가 앞으로 숙이며 손바닥으로 테이블을 두 번 친다. 웃음소리가 크게 터진다.</td></tr></tbody></table></div>
+<p class="notion-default">15초 빵집 광고의 다섯 컷도 이렇게 잡았습니다. ① 첫 3초, 오븐을 여는 장면으로 궁금증을 유발 ② 오븐을 열고 갓 구운 크루아상 클로즈업 ③ 빵을 찢어 식감을 보여 주는 클로즈업 ④ 한 줄 나레이션이 들어가는 미디엄 샷 ⑤ 손님이 빵을 집는 장면에 이름·로고를 얹어 마무리. 꼭 5컷일 필요는 없고 원 테이크부터 3~4컷까지 주제에 맞게 정하면 됩니다. 다만 &quot;15초 알아서 만들어 줘&quot;라고만 맡기면 AI가 제멋대로 채우기 때문에, 컷마다 무슨 일이 일어나는지는 정해 주어야 합니다.</p>
+<h2>15초를 설계하는 작은 습관</h2>
+<ul><li><strong>첫 3초에 눈길을 잡는다.</strong> 광고의 첫 컷은 &#39;오븐이 열리고 김이 오른다&#39;처럼 움직임과 온도가 느껴지는 장면이 좋습니다.</li><li><strong>컷마다 한 가지 일만.</strong> 3초 안에 동작을 여러 개 넣으면 배속처럼 빠르게 보입니다.</li><li><strong>나레이션과 컷을 맞춘다.</strong> 4문장을 5컷에 얹으면 한 컷은 소리 없이 &#39;보여 주기&#39;만 합니다(2번 컷 &quot;말 없이 소리만&quot;).</li><li><strong>마지막 컷은 브랜드가 멈추는 자리.</strong> &quot;서윤빵집.&quot; 하고 15초 여운을 둡니다.</li><li><strong>자막·음악은 편집에서.</strong> 영상 AI에게 글자를 그리게 하면 뭉개집니다.</li></ul>
+<h2>따라 해 보기 — 오늘의 숙제</h2>
+<ol><li>내가 홍보하고 싶은 제품 하나를 정한다.</li><li>15초를 3초씩 다섯 컷으로 나눠 표를 그린다(기승전결+여운).</li><li>위 7가지 문장을 내 제품으로 바꿔 Claude에게 보낸다.</li><li>Claude가 써 준 프롬프트가 세 덩어리(타임라인·화면 느낌·하지 말 것)로 나오는지 본다.</li></ol>
+<p class="notion-default">다음 편에서는 <strong>광고용 시트 3장을 만들고, 나레이션과 컷을 연결해 실제로 15초 영상을 생성</strong>합니다.</p>
+<hr>
+<p class="notion-default"><strong>이진서 대표 소개</strong><br>이진서 대표는 ㈜큐브베리의 대표이사이자 대표프로듀서다. 지상파 드라마 PD로 28년간 현장을 지켜 왔고, 한국 AI 콘텐츠 크리에이티브 협회(AICCA) 부회장을 겸임하고 있다. AI 영상·드라마 제작 플랫폼 Xconda(엑스콘다)를 운영하며, 한국콘텐츠진흥원(KOCCA) 「2026 뉴미디어 신기술 콘텐츠 랩」 지원으로 AI 웹드라마 네 편(「이상한 나라의 이엘」, 「DIVISION 0」, 「콜드사이트」, 「목구령 포도청」)을 제작했다. ㈜큐브베리 관련 특허 3건의 발명자로 등록되어 있다.</p>
+<p class="notion-default">▶ Xconda 시작하기: <a href="https://xconda.ai" rel="noopener noreferrer">https://xconda.ai</a><br>▶ Xconda 허브(가이드·스킬 내려받기): <a href="https://hub.xconda.ai" rel="noopener noreferrer">https://hub.xconda.ai</a></p>
+<p class="notion-default"><em>이 글은 큐브베리·Xconda의 AI 영상 제작 실무교육 커리큘럼(한국드라마제작사협회, 케이미디어진흥원 등)을 바탕으로 정리한 강의 시리즈입니다.</em></p>
+<nav class="seo-cta" data-cta="bottom" aria-label="Xconda 바로가기"><a href="https://www.xconda.ai/ko?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_bottom" data-cta-kind="start" lang="en" translate="no">Direct first, then generate.</a><a href="https://www.xconda.ai/pricing?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_bottom" data-cta-kind="pricing">요금 보기</a></nav>
+</article>
+<nav class="seo-related" aria-label="관련 글"><h2>관련 글</h2><ul><li><a href="../../post/ai-assistant-xconda-mcp-skill-setup/">AI 비서(클로드)와 작업실(Xconda) 연결 세팅 — 스킬·MCP·프롬프트 생성기 한 번에 정리</a></li><li><a href="../../post/ai-short-ad-2-sheets-voiceover-render/">AI 숏폼 광고 만들기 ② 광고용 시트 3장과 나레이션·컷 연결 실전</a></li><li><a href="../../post/ai-short-ad-3-polish-and-vertical-shortdrama/">AI 숏폼 광고 만들기 ③ 초안 다듬기와 세로 9:16 숏드라마로 확장하기</a></li><li><a href="../../post/ai-short-animation-1-4panel-to-15s/">AI 숏폼 애니메이션 만들기 ① 4컷 만화에서 15초 3D 애니메이션으로</a></li></ul></nav>
+<nav class="seo-legal" aria-label="Legal"><a href="https://www.xconda.ai/legal/terms" rel="noopener noreferrer">이용약관</a><a href="https://www.xconda.ai/legal/privacy" rel="noopener noreferrer">개인정보처리방침</a><a href="https://www.xconda.ai/legal/refund" rel="noopener noreferrer">환불 정책</a></nav>
+<p><a href="../../">Xconda허브 메인으로</a></p>
+</main></div>
+    <!-- 언어 결정 · googtrans 쿠키 · Google 번역 위젯 로드(EN/JA/ZH만)는 앱 번들이 첫 렌더 전에 처리합니다.
+         → src/i18n/index.tsx (bootstrapLanguage) · src/i18n/google.ts (loadTranslateWidget)
+         여기에 언어 관련 인라인 스크립트를 다시 두지 마세요 — 결정 로직이 두 벌이 되면 서로 어긋납니다. -->
+  </body>
+</html>

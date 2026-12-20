@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ko" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+    <!-- 제목 · 설명 · canonical · OG · 트위터 카드는 빌드 시 scripts/build-seo.mjs 가 채웁니다.
+         (한국어 문구의 원본: src/content/seo.js › SITE_META.ko) -->
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20role%3D%22img%22%20aria-label%3D%22Xconda%22%3E%0A%20%20%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230B0B0B%22%2F%3E%0A%20%20%3Cg%20transform%3D%22translate(6.28%204.48)%20scale(.72)%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3Cmask%20id%3D%22xconda-fav-cut%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%2227%22%20height%3D%2232%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%2227%22%20height%3D%2232%22%20fill%3D%22%23fff%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0.25%200H8.75L26.75%2032H18.25Z%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%224.8%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%20%20%3C%2Fmask%3E%0A%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%3Cpath%20d%3D%22M18.75%200H26.25L7.75%2032H0.25Z%22%20fill%3D%22%23FFFFFF%22%20mask%3D%22url(%23xconda-fav-cut)%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M0.25%200H8.75L26.75%2032H18.25Z%22%20fill%3D%22%23FFD60A%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="https://hub.xconda.ai/assets/app.js?v=ea9cafa9"></script>
+    <link rel="stylesheet" href="https://hub.xconda.ai/assets/app.css?v=cb4fd381" />
+      <!-- SEO:START -->
+    <title>AI 숏폼 애니메이션 ③ 복실이 실전 — 시트·배경·말로 고치기 | Xconda | Xconda허브</title>
+    <meta name="description" content="텃밭 지킴이 복실이 14초 4컷을 처음부터 끝까지. 기획부터 캐릭터 시트·레퍼런스로 그림체 맞추기, 배경에 동물 빼기, Flex Board, 엑스콘다 스킬, Seedance 2.5 Draft 480p까지." />
+    <link rel="canonical" href="https://hub.xconda.ai/post/ai-short-animation-3-bokshili-workflow/" />
+    <link rel="alternate" hreflang="ko" href="https://hub.xconda.ai/post/ai-short-animation-3-bokshili-workflow/" />
+    <link rel="alternate" hreflang="x-default" href="https://hub.xconda.ai/post/ai-short-animation-3-bokshili-workflow/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Xconda허브" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="AI 숏폼 애니메이션 ③ 복실이 실전 — 시트·배경·말로 고치기 | Xconda" />
+    <meta property="og:description" content="텃밭 지킴이 복실이 14초 4컷을 처음부터 끝까지. 기획부터 캐릭터 시트·레퍼런스로 그림체 맞추기, 배경에 동물 빼기, Flex Board, 엑스콘다 스킬, Seedance 2.5 Draft 480p까지." />
+    <meta property="og:image" content="https://hub.xconda.ai/assets/img/og/posts/post-ai-short-animation-3-bokshili-workflow.png" />
+    <meta property="og:url" content="https://hub.xconda.ai/post/ai-short-animation-3-bokshili-workflow/" />
+    <meta property="article:published_time" content="2026-12-20" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI 숏폼 애니메이션 ③ 복실이 실전 — 시트·배경·말로 고치기 | Xconda" />
+    <meta name="twitter:description" content="텃밭 지킴이 복실이 14초 4컷을 처음부터 끝까지. 기획부터 캐릭터 시트·레퍼런스로 그림체 맞추기, 배경에 동물 빼기, Flex Board, 엑스콘다 스킬, Seedance 2.5 Draft 480p까지." />
+    <meta name="twitter:image" content="https://hub.xconda.ai/assets/img/og/posts/post-ai-short-animation-3-bokshili-workflow.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.cuberry.kr/#organization","name":"Cubeberry","alternateName":"큐브베리","legalName":"주식회사 큐브베리","description":"Xconda is an AI video and image production platform developed by Cubeberry.","url":"https://www.cuberry.kr/","logo":"https://www.cuberry.kr/images/logo-512.png","foundingDate":"2023-08","email":"cubeberry@cuberry.kr","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"cubeberry@cuberry.kr","availableLanguage":["ko","en","ja","zh"]},"brand":{"@type":"Brand","name":"Xconda","alternateName":["엑스콘다"]},"sameAs":["https://www.xconda.ai","https://hub.xconda.ai","https://www.instagram.com/xconda_official/","https://www.threads.com/@xconda_official","https://www.youtube.com/@xconda_official","https://www.facebook.com/profile.php?id=61584980414012","https://www.instagram.com/xconda_korea/","https://www.threads.com/@xconda_korea","https://www.youtube.com/@xconda_korea","https://www.facebook.com/profile.php?id=61587791698809","https://x.com/Xconda_official/"]},{"@type":"Organization","@id":"https://www.cuberry.kr/#reseller-us","name":"Cubeberry Co., Ltd","description":"Authorized reseller of Xconda. Sells and bills Xconda purchases paid through Stripe under its own name; payments and contracts: info@cubeberry.ai. Xconda is developed and operated by Cubeberry Co., Ltd. (Korea).","email":"info@cubeberry.ai","address":{"@type":"PostalAddress","addressRegion":"DE","addressCountry":"US"}},{"@type":"WebSite","@id":"https://hub.xconda.ai/#website","url":"https://hub.xconda.ai/","name":"Xconda허브","publisher":{"@id":"https://www.cuberry.kr/#organization"},"inLanguage":"ko-KR"}]}</script>
+    <script type="application/ld+json" data-article-jsonld>{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://hub.xconda.ai/post/ai-short-animation-3-bokshili-workflow/#article","publisher":{"@id":"https://www.cuberry.kr/#organization"},"inLanguage":"ko-KR","headline":"AI 숏폼 애니메이션 ③ 복실이 실전 — 시트·배경·말로 고치기 | Xconda","description":"텃밭 지킴이 복실이 14초 4컷을 처음부터 끝까지. 기획부터 캐릭터 시트·레퍼런스로 그림체 맞추기, 배경에 동물 빼기, Flex Board, 엑스콘다 스킬, Seedance 2.5 Draft 480p까지.","mainEntityOfPage":{"@type":"WebPage","@id":"https://hub.xconda.ai/post/ai-short-animation-3-bokshili-workflow/"},"isPartOf":{"@id":"https://hub.xconda.ai/#website"},"image":["https://hub.xconda.ai/assets/img/og/posts/post-ai-short-animation-3-bokshili-workflow.png"],"datePublished":"2026-12-20","author":{"@type":"Person","name":"이진서 대표"}}</script>
+    <!-- SEO:END -->
+  </head>
+  <body>
+    <style id="xconda-static-style">html{background:#fff;color:#000;scroll-behavior:smooth}body{margin:0;background:#fff;color:#000;font-family:"Inter Tight","Pretendard Variable",Pretendard,system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}*{box-sizing:border-box}a:focus-visible{outline:2px solid #000;outline-offset:4px}::selection{background:#000;color:#fff}.seo-article{box-sizing:border-box;min-height:100vh;max-width:960px;margin:0 auto;padding:48px 24px 80px;background:#fff;color:#171717;font:16px/1.8 "Inter Tight","Pretendard Variable",Pretendard,system-ui,sans-serif}.seo-article h1{font-size:clamp(28px,5vw,44px);font-weight:500;letter-spacing:-.035em;line-height:1.2;color:#000;margin:12px 0}.seo-article h2{font-size:26px;font-weight:500;color:#000;margin:28px 0 8px}.seo-article h3{font-size:17px;color:#000;margin:20px 0 6px}.seo-article img{max-width:100%;height:auto}.seo-article a{color:#171717;text-underline-offset:4px}.seo-article a:hover{opacity:.6}.seo-article nav{font-size:14px}.seo-article[data-lang] h2{border-top:1px solid #e5e5e5;padding-top:28px}.seo-langs{border-bottom:1px solid #e5e5e5;padding-bottom:20px}.seo-meta{color:#737373;font-size:14px}.seo-article .notion-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}.seo-article .notion-column{min-width:0}.seo-article .notion-table-wrap{max-width:100%;overflow-x:auto}.seo-article table{border-collapse:collapse;width:100%}.seo-article td{border:1px solid #d4d4d4;padding:8px 12px}.seo-article .notion-file{display:inline-flex;padding:10px 14px;border:1px solid #d4d4d4;border-radius:8px}.seo-article .notion-video{display:block;width:100%;max-height:70vh}.seo-article audio{max-width:100%}.seo-article ul,.seo-article ol{padding-left:22px}.seo-article li{margin:8px 0}.seo-article .seo-toc{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0}.seo-article section{margin-top:34px}.seo-langs{display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 0 18px;font-size:14px;color:#737373}.seo-langs strong{color:#000}.seo-cta{display:flex;flex-wrap:wrap;gap:8px 10px;margin:20px 0}.seo-article .seo-cta a{display:inline-block;padding:8px 16px;border:1px solid #171717;border-radius:999px;font-size:14px;line-height:1.4;text-decoration:none}.seo-article .seo-cta a:first-child{background:#000;color:#fff}.seo-ended{border:1px solid #d4d4d4;padding:10px 14px;font-size:14px;color:#525252}.seo-note{color:#737373;font-size:14px;border-top:1px solid #e5e5e5;margin-top:32px;padding-top:16px}.seo-article .seo-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin:18px 0 8px;padding:0;list-style:none}.seo-article .seo-card{display:flex;margin:0;min-width:0}.seo-article .seo-card>a{display:flex;align-items:flex-start;width:100%;padding:18px 20px;border:1px solid #e5e5e5;border-radius:14px;background:#fafafa;color:#171717;font-size:16px;line-height:1.5;text-decoration:none;transition:background .15s ease,border-color .15s ease,transform .15s ease}.seo-article .seo-card>a::after{content:">";margin-left:auto;padding-left:12px;color:#a3a3a3;font-size:15px;line-height:1.5}.seo-article .seo-card>a:hover{background:#fff;border-color:#171717;transform:translateY(-1px);opacity:1}.seo-article .seo-card-section{margin-top:44px}.seo-article .seo-card-heading{margin:0 0 4px}.seo-article .seo-card-heading>a{text-decoration:none}.seo-article .seo-card-heading>a:hover{opacity:.6}.seo-article .seo-card>a>img{width:88px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0}.seo-article .seo-card-text{display:flex;flex-direction:column;gap:4px;min-width:0}.seo-article .seo-card-title{font-size:16px;line-height:1.5}.seo-legal{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:32px;padding-top:16px;border-top:1px solid #e5e5e5;font-size:13px;color:#737373}.seo-legal a{color:#525252}.seo-article.seo-home{max-width:1180px}@media (prefers-reduced-motion:reduce){.seo-article .seo-card>a{transition:none}.seo-article .seo-card>a:hover{transform:none}}@media print{.seo-article .seo-cards{gap:6px}.seo-article .seo-card>a{border-color:#d4d4d4;background:#fff}}</style>
+    <div id="root"><main class="seo-article" data-prefix="post">
+<nav aria-label="breadcrumb"><a href="../../">Xconda허브</a> / 블로그</nav>
+<article>
+<h1>AI 숏폼 애니메이션 만들기 ③ &#39;텃밭 지킴이 복실이&#39;로 배우는 시트·배경·말로 고치기</h1>
+<p class="seo-meta"><time datetime="2026-12-20">2026-12-20</time> · <span>수정 <time datetime="2026-12-20">2026-12-20</time></span> · 이진서 대표</p>
+<nav class="seo-cta" data-cta="top" aria-label="Xconda 바로가기"><a href="https://www.xconda.ai/ko?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_top" data-cta-kind="start" lang="en" translate="no">Direct first, then generate.</a><a href="https://www.xconda.ai/pricing?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_top" data-cta-kind="pricing">요금 보기</a></nav>
+<figure class="seo-cover"><img src="https://lh3.googleusercontent.com/d/1WrWt5MS3uvFhYjmU06m1Pgr6j4Xm12Y7" alt="AI 숏폼 애니메이션 만들기 ③ &#39;텃밭 지킴이 복실이&#39;로 배우는 시트·배경·말로 고치기" loading="eager"></figure>
+<p>14초 4컷 &#39;텃밭 지킴이 복실이&#39;를 처음부터 끝까지. 기획 기승전결, 잘 나온 캐릭터를 레퍼런스로 그림체 맞추기, 배경에 사람·동물 빼기, 말로 고치기, 엑스콘다 스킬·편집기·Seedance 2.5 Draft 480p, 다시 만들며 배운 이유까지.</p>
+<h2>고추밭을 지키는 복실이 — 14초 4컷</h2>
+<p class="notion-default">이번 편은 실전입니다. 「텃밭 지킴이 복실이」. 고추밭에 까치가 내려앉고, 평상 옆에서 낮잠 자던 복실이가 깨서 까치를 쫓아냅니다. 그리고 할머니·할아버지께 칭찬을 받죠. 14초, 4컷입니다.</p>
+<p class="notion-default">예전 같으면 이런 애니메이션 하나에 여러 사람이 며칠, 길게는 몇 주가 걸렸을 겁니다. 지금은 혼자 하루 만에 만들 수 있습니다. 그 과정을 4단계로 따라가 보겠습니다.</p>
+<figure><img src="https://lh3.googleusercontent.com/d/1WrWt5MS3uvFhYjmU06m1Pgr6j4Xm12Y7" alt="텃밭 지킴이 복실이 — 고추밭의 까치를 쫓아내는 14초 4컷" loading="lazy" decoding="async"></figure>
+<h2>1단계 — 기획: 클로드와 대화</h2>
+<p class="notion-default">&quot;까치로부터 농작물을 지켜 내는 복실이 이야기를 만들 거야&quot;라고 가볍게 말을 걸고, &quot;기승전결로 만들어 줘&quot; 한마디를 붙였습니다. 그러면 클로드가 이야기를 한 줄로 정리해 주고, 기·승·전·결 네 부분으로 나눠서 몇 초에 무슨 일이 일어나는지까지 적어 줍니다. 처음에는 16초로 잡았다가, 나중에 14초(3·4·3·4초)로 줄였습니다.</p>
+<blockquote><p>영상은 결국 시간 위에 놓이는 것입니다. &#39;몇 초에 무슨 일이 일어나는지&#39;를 먼저 정해 두면 뒤에서 훨씬 덜 헤맵니다.</p></blockquote>
+<h2>2단계 — 캐릭터·배경: Xconda 이미지 생성기</h2>
+<p class="notion-default">Xconda 이미지 탭에는 이미지를 만들어 주는 AI가 여러 종류(모델) 있습니다. 강의에서는 GPT Image 2.5를 썼고, 고퀄리티를 원하면 Seedream 5.5나 GPT Image를 추천합니다.</p>
+<h3>캐릭터 한 명씩, 말로 주문하기</h3>
+<p class="notion-default">할머니 캐릭터를 만들 때 클로드에게 한 말은 이게 전부였습니다.</p>
+<pre><code class="language-plain text">디즈니 애니메이션 느낌으로, 시골 할머니를 푸근한 느낌으로 만들 거야.
+캐릭터 시트로 만들게 프롬프트 줘.</code></pre>
+<p class="notion-default">여기서 <strong>캐릭터 시트</strong>는 한 캐릭터의 앞모습·옆모습·뒷모습과 여러 표정을 한 장에 모아 둔 그림입니다. 이렇게 만들어 두면 나중에 어느 장면에서든 같은 얼굴과 같은 옷차림으로 나옵니다.</p>
+<p class="notion-default">재미있는 건, &#39;디즈니&#39;라고 말해도 클로드가 작품 이름 대신 &#39;3D 애니메이션, 둥글고 단순한 모양&#39; 같은 특징으로 바꿔서 써 준다는 점입니다. 평소 말투대로 편하게 말해도 됩니다.</p>
+<h3>팁 — 잘 나온 캐릭터를 레퍼런스로 넣기</h3>
+<p class="notion-default">할아버지를 만들 때, 할머니를 레퍼런스로 넣지 않고 만든 것과 넣고 만든 것은 그림체가 크게 다릅니다. 마치 다른 만화에 나오는 캐릭터 같죠. <strong>잘 나왔다고 생각한 캐릭터를 참고 그림(레퍼런스)으로 첨부</strong>해서 다음 캐릭터와 배경을 만들면 한 작품처럼 잘 어울립니다.</p>
+<h3>한 번에 안 나오면, 말로 고쳐요</h3>
+<ul><li>할아버지가 너무 아기 얼굴처럼 나왔습니다. 레퍼런스로 넣은 할머니 얼굴이 강하게 작용한 것 같았습니다. → <strong>&quot;지금 뽑아 보니까 너무 아기 얼굴처럼 나오네. 이마 주름, 흰 눈썹, 콧수염으로 나이 들어 보이게 해 줘.&quot;</strong></li><li>처음 만든 까치가 너무 착해 보였습니다. → <strong>&quot;눈을 반쯤 감기고 능청스럽게 해 줘.&quot;</strong></li></ul>
+<p class="notion-default">운이 좋으면 한 번에 되지만 보통은 이렇게 몇 번씩 고치게 됩니다. 그래서 AI를 쓰더라도 창작 감각은 여전히 필요합니다. &#39;어떤 느낌으로 할지&#39;가 머릿속에 있어야 무엇을 고쳐 달라고 말할 수 있기 때문입니다.</p>
+<h3>배경 — 사람과 동물을 빼고 그린다</h3>
+<pre><code class="language-plain text">평상 있는 시골집 마당이랑 고추밭 배경 프롬프트 줘.</code></pre>
+<p class="notion-default">왼쪽에는 집과 평상, 가운데는 빈 마당, 오른쪽에는 고추밭. 여기서 요령이 하나 있습니다. <strong>배경에는 사람이나 동물을 빼고 그립니다.</strong> 그래야 나중에 캐릭터를 넣을 때 엉뚱한 사람이 섞이지 않습니다. 더 큰 이유도 있습니다. 배경 그림에 캐릭터가 서 있으면 그 캐릭터 뒤에 가려진 부분은 그림에 담기지 않죠. 캐릭터가 움직여서 자리를 비키거나 앵글이 돌아갈 때, 가려져 있던 부분을 AI가 상상해서 채워 넣는데, 이 부분이 이상하게 나오거나 의도와 다르게 나올 때가 많았습니다.</p>
+<figure><img src="https://lh3.googleusercontent.com/d/1N1MFDiRVnNqJwn5B-BpBC84vFg-Razb3" alt="사람과 동물을 뺀 배경 — 할머니댁 마당과 고추밭" loading="lazy" decoding="async"></figure>
+<h2>3단계 — 장면: Flex Board</h2>
+<h3>컷별 시나리오 → Flex Board</h3>
+<p class="notion-default">&quot;이걸 컷별로 나누고 정리해서 시나리오로 써 줘.&quot; 클로드가 장소 설명을 먼저 쓰고, 컷 1은 4초 동안 까치가 내려앉고, 컷 2는 5초 동안 복실이가 깨서 달려 나가고… 이런 식으로 정리해 줍니다. 그 시나리오를 Flex Board에 그대로 붙여넣고 [프로젝트 저장].</p>
+<h3>캐릭터·배경 등록은 세 가지</h3>
+<ol><li>그림을 넣고(등록)</li><li>컷 수를 정하고</li><li>[텍스트 프리뷰 생성]을 누르고 → [이미지 생성]</li></ol>
+<p class="notion-default">이렇게 그림을 미리 등록해 두면 어떤 컷이든 같은 할머니, 같은 복실이, 같은 마당이 나옵니다. 컷 그림 모델은 GPT Image 2.5 Sunburst나 Seedream 5.0 Pro를 추천합니다.</p>
+<h3>컷 그림도 말로 고치기</h3>
+<p class="notion-default">복실이가 달려가는 방향을 바꾸고 싶어서 <strong>&quot;강아지가 지금 자리에서, 오른쪽을 향해서 달려가게 좌우 반전시켜 줘&quot;</strong>라고 했습니다. 고쳤는데 예전 그림이 더 나았다면 생성 기록에서 예전 그림으로 돌아갈 수 있습니다. 다 마음에 들면 [전체 다운로드]를 눌러 컷 그림을 받아 둡니다 — 바로 다음 단계에서 쓰게 됩니다.</p>
+<h2>4단계 — 영상: 엑스콘다 스킬 + Seedance 2.5</h2>
+<h3>먼저, 클로드에 엑스콘다 스킬 넣기</h3>
+<p class="notion-default">클로드 대화창에 <strong>엑스콘다 스킬 파일(zip)</strong>을 올리고 &quot;엑스콘다&quot;라고 함께 보냅니다. 그러면 &quot;작동 중입니다&quot;라는 안내가 나옵니다. 스킬이 없어도 &quot;씨댄스 2.5에 들어갈 프롬프트 알려 줘&quot;라고만 해도 프롬프트는 만들어 줍니다. 스킬은 더 잘 뽑을 수 있도록 최적화된 세팅 포맷이라고 보면 됩니다.</p>
+<h3>그림을 올리고 이렇게 보냅니다</h3>
+<p class="notion-default">캐릭터와 배경을 먼저, 장면 그림을 그다음에 올립니다. (순서가 조금 달라도 괜찮습니다. 클로드가 그림을 직접 보고 어떤 그림이 할머니이고 어떤 그림이 배경인지 알아서 구분해 줍니다.)</p>
+<pre><code class="language-plain text">엑스콘다. 장면 그림이랑 영상 속 구도가 똑같이 나오게 해 주고,
+아까 너랑 대화했던 &#39;텃밭 지킴이 복실이&#39; 내용으로 영상 프롬프트 짜 줘.</code></pre>
+<h3>편집기에서는 딱 두 가지만 보면 됩니다</h3>
+<ol><li><strong>오른쪽 영어가 진짜 주문서입니다.</strong> 왼쪽 한국어는 읽고 고치는 곳. 고치고 싶은 데가 있으면 한국어만 고쳐서 클로드에 붙여넣으면 영어는 알아서 맞춰 줍니다.</li><li><strong>맨 아래 [영문 프롬프트 복사] 버튼.</strong> 이걸 누르면 프롬프트가 복사되고, 그대로 Xconda 영상 생성기에 Ctrl+V로 붙여넣습니다.</li></ol>
+<h3>영상 생성기 설정</h3>
+<ul><li>모델 <strong>Seedance 2.5</strong> · 방식 <strong>Ref-to-video</strong></li><li>그림을 1번부터 순서대로 올립니다. <strong>여기서 순서가 정말 중요합니다.</strong> 주문서 맨 위에 &#39;1번은 할아버지, 2번은 할머니&#39;처럼 번호가 적혀 있는데, 그 번호와 올리는 순서가 다르면 할머니와 할아버지 얼굴이 뒤바뀝니다.</li><li>영어 주문서를 붙여넣습니다. (한국어도 잘 나오지만, 씨댄스가 외국에서 만든 거라 공용어인 영어가 조금 더 잘 나오는 경향이 있습니다.)</li><li>설정: <strong>Draft · 16:9 · 480p · 14초</strong> → [Generate].</li></ul>
+<h3>Draft 모드의 장점과 단점</h3>
+<ul><li><strong>장점</strong>: 먼저 480p 저화질로 빠르고 싸게 초안을 뽑아 보고, 마음에 드는 초안만 1080p로 올립니다. 1080p로 올릴 때 장면 구성과 움직임이 그대로 유지됩니다.</li><li><strong>단점</strong>: 480p로만 뽑을 수 있고 720p는 선택할 수 없습니다. 그리고 1080p로 올릴 수 있는 기간이 제한됩니다. (강의 대본은 일주일, 온보딩 자료·1강은 14일로 안내하니 생성 화면의 안내를 확인하세요.) 마음에 드는 초안이 나왔다면 서둘러 올려 두세요.</li><li>16:9는 모니터·TV·유튜브 비율(1920×1080). 쇼츠처럼 세로 영상은 9:16을 고릅니다. 14초는 주문서에 적힌 컷 시간을 모두 더한 길이와 맞춥니다.</li></ul>
+<h2>해 보니 이랬어요 — 처음 나온 영상과 다시 만든 영상</h2>
+<p class="notion-default">처음 나온 영상을 보면 나쁘지는 않은데 원했던 것과 조금 다릅니다. 원했던 건 복실이가 자고 있다가 까치를 눈치채고 달려 나가는 장면이었는데, <strong>달려가는 것부터 시작</strong>했죠.</p>
+<p class="notion-default">왜일까요? Seedance는 <strong>넣어 준 그림의 영향을 아주 강하게 받습니다.</strong> 프롬프트로 명령하더라도, 넣은 장면 그림이 &#39;달리는 복실이&#39;였으니 달리는 것부터 나온 겁니다. 그래서 <strong>자는 복실이 그림을 한 장 더 추가</strong>로 만들어 넣었더니 자다가 깨는 장면이 나왔습니다.</p>
+<p class="notion-default">여기에 더해, 뽑은 영상에서 몇몇 장면이 묘하게 늘어진다는 느낌을 받아 컷 시간도 줄였습니다. <strong>3초·4초·3초·4초, 총 14초</strong>로 다시 영상을 만들었죠. 이렇게 그림 한 장을 넣고 컷 시간을 줄여서 다시 만든 것이, 처음에 보여 드린 그 영상입니다.</p>
+<h2>한 번에 마음에 드는 영상은 드물어요</h2>
+<p class="notion-default">저도 제대로 만들려면 거의 <strong>다섯 번</strong>은 다시 만듭니다. 최근에 한 프로젝트에서는 고쳐야 할 부분이 잘 안 바뀌어서 <strong>20번 가까이</strong> 다시 뽑아 본 적이 있습니다. 영상을 생성하고, 이상한 곳을 찾아서 수정하는 것을 반복하는 건 인내심을 요구합니다.</p>
+<p class="notion-default">그러니까 처음에 이상하게 나오더라도 실망하지 마시고, 원하는 결과가 나올 때까지 문제를 찾고 수정해 보세요. 들인 시간과 노력만큼 영상의 퀄리티는 좋아질 확률이 늘어납니다.</p>
+<h2>실전에서 막히는 순간 — 라이브 세미나 Q&amp;A</h2>
+<p class="notion-default">선녀와 나무꾼 실습을 따라가며 나온 질문들로, 복실이를 만들 때도 그대로 마주치는 문제들입니다.</p>
+<ul><li><strong>왼쪽 칸에 얼굴이 나왔어요.</strong> 작은 얼굴을 참조하면 해상도가 낮아 영상이 흐려집니다. &quot;첨부한 캐릭터 시트를 편집한다. 왼쪽 칸만 수정하고 가운데·오른쪽 칸 픽셀은 하나도 바꾸지 않는다&quot;처럼 수정 주문을 받아 얼굴을 지웁니다.</li><li><strong>세 칸의 키가 달라요.</strong> 왼쪽·가운데·오른쪽 시트의 얼굴 높이·어깨 높이·허리 높이가 같아야 합니다. 다르면 &quot;비율이 같게 나오도록 수정 프롬프트를 써 줘&quot;라고 요청합니다.</li><li><strong>같은 인물의 옷만 바꾸고 싶어요.</strong> 먼저 만든 캐릭터 이미지를 인물로 태그(@이미지1)해 참조시키고 의상만 바꿉니다. 클로드가 태그를 빠뜨리면 직접 이미지를 눌러 &quot;이 인물을 참조해&quot;라고 적습니다.</li><li><strong>동작이 너무 많은 컷이 있어요.</strong> &quot;한 컷이 2초에 비해 동작이 너무 많습니다&quot;라는 경고가 나오면 &quot;동작을 덜어 줘&quot;라고 요청해 컷을 단순하게 만듭니다.</li><li><strong>안전 정책에 걸렸어요.</strong> 물놀이 장면처럼 문제가 될 수 있는 장면은 옷을 입은 상태로 바꾸는 등 세부 묘사를 조정합니다.</li><li><strong>이미지 교체 버튼이 안 눌려요.</strong> 드래그 앤 드롭이 안 되면 [이미지 교체]를 눌러 파일 선택 창에서 올립니다. 그래도 멈추면 F5로 새로고침합니다.</li><li><strong>&#39;제어권 가져오기/반환&#39;이 떠요.</strong> ChatGPT 안에서 크롬을 제어하다 나오는 메시지입니다. 엑스콘다 문제가 아니니 로그인하거나 계정을 가져오면 됩니다.</li><li><strong>장면을 고칠 때</strong> — 컷을 눌러 세부 입력에 &quot;선녀를 추가해 줘&quot;처럼 적고, 이미지 태그가 들어갔는지 확인한 뒤 재생성합니다. 샷 사이즈·카메라 앵글도 이 창에서 바꿉니다.</li><li><strong>패널 전체 다운로드</strong> — 압축(zip) 파일을 풀면 패널 한 장씩 이미지로 나옵니다. 캐릭터 시트도 따로 다운로드합니다.</li><li><strong>후반 작업 큐시트가 안 나와요.</strong> 스킬이 출력하지 않았으면 &quot;후반 작업 큐시트를 만들어 줘&quot;라고 직접 요청합니다.</li></ul>
+<h2>정리 — 네 단계를 두 도구로</h2>
+<p class="notion-default">기획하기, 캐릭터·배경 디자인, 장면 만들기, 영상 만들기. 이 네 단계를 <strong>Claude와 Xconda, 딱 두 가지</strong>로 모두 해냈습니다. Claude는 글을, Xconda는 그림을 맡았죠. 기술보다 창의력이 중요한 시대, 이 두 개면 누구나 영상을 만들 수 있습니다.</p>
+<h2>시리즈 전체를 마치며</h2>
+<p class="notion-default">이 시리즈 12편을 통해 다음을 따라왔습니다.</p>
+<ul><li><strong>기초</strong> — 주문서부터 쓰는 법, 클로드·엑스콘다·MCP 세팅</li><li><strong>웹드라마</strong> — 시트 고정 → FlexBoard·프롬프트 → Blocking Board → 배경 일관성·컷 연결</li><li><strong>숏폼 광고·숏드라마</strong> — 15초 5컷 광고, 시트·나레이션·생성, 9:16 숏드라마 확장</li><li><strong>숏폼 애니메이션</strong> — 4컷 만화→15초 3D, 이어받기·1초 여유, 복실이 실전</li></ul>
+<p class="notion-default">어디서 막히든 다시 돌아오는 한 줄은 같습니다. <strong>&quot;돌려보고 고치는 게 아니라, 정해놓고 돌린다.&quot;</strong> 그 기준을 세우는 일이, AI 시대에 감독이 할 일입니다.</p>
+<hr>
+<p class="notion-default"><strong>이진서 대표 소개</strong><br>이진서 대표는 ㈜큐브베리의 대표이사이자 대표프로듀서다. 지상파 드라마 PD로 28년간 현장을 지켜 왔고, 한국 AI 콘텐츠 크리에이티브 협회(AICCA) 부회장을 겸임하고 있다. AI 영상·드라마 제작 플랫폼 Xconda(엑스콘다)를 운영하며, 한국콘텐츠진흥원(KOCCA) 「2026 뉴미디어 신기술 콘텐츠 랩」 지원으로 AI 웹드라마 네 편(「이상한 나라의 이엘」, 「DIVISION 0」, 「콜드사이트」, 「목구령 포도청」)을 제작했다. ㈜큐브베리 관련 특허 3건의 발명자로 등록되어 있다.</p>
+<p class="notion-default">▶ Xconda 시작하기: <a href="https://xconda.ai" rel="noopener noreferrer">https://xconda.ai</a><br>▶ Xconda 허브(가이드·스킬 내려받기): <a href="https://hub.xconda.ai" rel="noopener noreferrer">https://hub.xconda.ai</a></p>
+<p class="notion-default"><em>이 글은 큐브베리·Xconda의 AI 영상 제작 실무교육 커리큘럼(한국드라마제작사협회, 케이미디어진흥원 등)을 바탕으로 정리한 강의 시리즈입니다.</em></p>
+<nav class="seo-cta" data-cta="bottom" aria-label="Xconda 바로가기"><a href="https://www.xconda.ai/ko?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_bottom" data-cta-kind="start" lang="en" translate="no">Direct first, then generate.</a><a href="https://www.xconda.ai/pricing?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_bottom" data-cta-kind="pricing">요금 보기</a></nav>
+</article>
+<nav class="seo-related" aria-label="관련 글"><h2>관련 글</h2><ul><li><a href="../../post/ai-assistant-xconda-mcp-skill-setup/">AI 비서(클로드)와 작업실(Xconda) 연결 세팅 — 스킬·MCP·프롬프트 생성기 한 번에 정리</a></li><li><a href="../../post/ai-short-ad-1-15s-plan-5cuts/">AI 숏폼 광고 만들기 ① 15초 빵집 광고 기획과 5컷 콘티 설계</a></li><li><a href="../../post/ai-short-ad-2-sheets-voiceover-render/">AI 숏폼 광고 만들기 ② 광고용 시트 3장과 나레이션·컷 연결 실전</a></li><li><a href="../../post/ai-short-ad-3-polish-and-vertical-shortdrama/">AI 숏폼 광고 만들기 ③ 초안 다듬기와 세로 9:16 숏드라마로 확장하기</a></li></ul></nav>
+<nav class="seo-legal" aria-label="Legal"><a href="https://www.xconda.ai/legal/terms" rel="noopener noreferrer">이용약관</a><a href="https://www.xconda.ai/legal/privacy" rel="noopener noreferrer">개인정보처리방침</a><a href="https://www.xconda.ai/legal/refund" rel="noopener noreferrer">환불 정책</a></nav>
+<p><a href="../../">Xconda허브 메인으로</a></p>
+</main></div>
+    <!-- 언어 결정 · googtrans 쿠키 · Google 번역 위젯 로드(EN/JA/ZH만)는 앱 번들이 첫 렌더 전에 처리합니다.
+         → src/i18n/index.tsx (bootstrapLanguage) · src/i18n/google.ts (loadTranslateWidget)
+         여기에 언어 관련 인라인 스크립트를 다시 두지 마세요 — 결정 로직이 두 벌이 되면 서로 어긋납니다. -->
+  </body>
+</html>

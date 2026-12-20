@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ko" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+    <!-- 제목 · 설명 · canonical · OG · 트위터 카드는 빌드 시 scripts/build-seo.mjs 가 채웁니다.
+         (한국어 문구의 원본: src/content/seo.js › SITE_META.ko) -->
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20role%3D%22img%22%20aria-label%3D%22Xconda%22%3E%0A%20%20%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230B0B0B%22%2F%3E%0A%20%20%3Cg%20transform%3D%22translate(6.28%204.48)%20scale(.72)%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3Cmask%20id%3D%22xconda-fav-cut%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%2227%22%20height%3D%2232%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%2227%22%20height%3D%2232%22%20fill%3D%22%23fff%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0.25%200H8.75L26.75%2032H18.25Z%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%224.8%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%20%20%3C%2Fmask%3E%0A%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%3Cpath%20d%3D%22M18.75%200H26.25L7.75%2032H0.25Z%22%20fill%3D%22%23FFFFFF%22%20mask%3D%22url(%23xconda-fav-cut)%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M0.25%200H8.75L26.75%2032H18.25Z%22%20fill%3D%22%23FFD60A%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="https://hub.xconda.ai/assets/app.js?v=ea9cafa9"></script>
+    <link rel="stylesheet" href="https://hub.xconda.ai/assets/app.css?v=cb4fd381" />
+      <!-- SEO:START -->
+    <title>AI 웹드라마 제작 ④ 배경 일관성·레퍼런스 활용과 컷 연결 마무리 | Xconda | Xconda허브</title>
+    <meta name="description" content="TURN으로 360° 배경을 고정하고, 좋은 레퍼런스 5조건과 프롬프트 고도화 4원칙을 적용한 뒤, &#39;이어받기&#39;와 &#39;1초 여유&#39;로 컷을 잇고 업스케일·품평회까지 마무리하는 법." />
+    <link rel="canonical" href="https://hub.xconda.ai/post/ai-webdrama-4-consistency-and-final-cut/" />
+    <link rel="alternate" hreflang="ko" href="https://hub.xconda.ai/post/ai-webdrama-4-consistency-and-final-cut/" />
+    <link rel="alternate" hreflang="x-default" href="https://hub.xconda.ai/post/ai-webdrama-4-consistency-and-final-cut/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Xconda허브" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="AI 웹드라마 제작 ④ 배경 일관성·레퍼런스 활용과 컷 연결 마무리 | Xconda" />
+    <meta property="og:description" content="TURN으로 360° 배경을 고정하고, 좋은 레퍼런스 5조건과 프롬프트 고도화 4원칙을 적용한 뒤, &#39;이어받기&#39;와 &#39;1초 여유&#39;로 컷을 잇고 업스케일·품평회까지 마무리하는 법." />
+    <meta property="og:image" content="https://hub.xconda.ai/assets/img/og/posts/post-ai-webdrama-4-consistency-and-final-cut.png" />
+    <meta property="og:url" content="https://hub.xconda.ai/post/ai-webdrama-4-consistency-and-final-cut/" />
+    <meta property="article:published_time" content="2026-12-20" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI 웹드라마 제작 ④ 배경 일관성·레퍼런스 활용과 컷 연결 마무리 | Xconda" />
+    <meta name="twitter:description" content="TURN으로 360° 배경을 고정하고, 좋은 레퍼런스 5조건과 프롬프트 고도화 4원칙을 적용한 뒤, &#39;이어받기&#39;와 &#39;1초 여유&#39;로 컷을 잇고 업스케일·품평회까지 마무리하는 법." />
+    <meta name="twitter:image" content="https://hub.xconda.ai/assets/img/og/posts/post-ai-webdrama-4-consistency-and-final-cut.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.cuberry.kr/#organization","name":"Cubeberry","alternateName":"큐브베리","legalName":"주식회사 큐브베리","description":"Xconda is an AI video and image production platform developed by Cubeberry.","url":"https://www.cuberry.kr/","logo":"https://www.cuberry.kr/images/logo-512.png","foundingDate":"2023-08","email":"cubeberry@cuberry.kr","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"cubeberry@cuberry.kr","availableLanguage":["ko","en","ja","zh"]},"brand":{"@type":"Brand","name":"Xconda","alternateName":["엑스콘다"]},"sameAs":["https://www.xconda.ai","https://hub.xconda.ai","https://www.instagram.com/xconda_official/","https://www.threads.com/@xconda_official","https://www.youtube.com/@xconda_official","https://www.facebook.com/profile.php?id=61584980414012","https://www.instagram.com/xconda_korea/","https://www.threads.com/@xconda_korea","https://www.youtube.com/@xconda_korea","https://www.facebook.com/profile.php?id=61587791698809","https://x.com/Xconda_official/"]},{"@type":"Organization","@id":"https://www.cuberry.kr/#reseller-us","name":"Cubeberry Co., Ltd","description":"Authorized reseller of Xconda. Sells and bills Xconda purchases paid through Stripe under its own name; payments and contracts: info@cubeberry.ai. Xconda is developed and operated by Cubeberry Co., Ltd. (Korea).","email":"info@cubeberry.ai","address":{"@type":"PostalAddress","addressRegion":"DE","addressCountry":"US"}},{"@type":"WebSite","@id":"https://hub.xconda.ai/#website","url":"https://hub.xconda.ai/","name":"Xconda허브","publisher":{"@id":"https://www.cuberry.kr/#organization"},"inLanguage":"ko-KR"}]}</script>
+    <script type="application/ld+json" data-article-jsonld>{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://hub.xconda.ai/post/ai-webdrama-4-consistency-and-final-cut/#article","publisher":{"@id":"https://www.cuberry.kr/#organization"},"inLanguage":"ko-KR","headline":"AI 웹드라마 제작 ④ 배경 일관성·레퍼런스 활용과 컷 연결 마무리 | Xconda","description":"TURN으로 360° 배경을 고정하고, 좋은 레퍼런스 5조건과 프롬프트 고도화 4원칙을 적용한 뒤, '이어받기'와 '1초 여유'로 컷을 잇고 업스케일·품평회까지 마무리하는 법.","mainEntityOfPage":{"@type":"WebPage","@id":"https://hub.xconda.ai/post/ai-webdrama-4-consistency-and-final-cut/"},"isPartOf":{"@id":"https://hub.xconda.ai/#website"},"image":["https://hub.xconda.ai/assets/img/og/posts/post-ai-webdrama-4-consistency-and-final-cut.png"],"datePublished":"2026-12-20","author":{"@type":"Person","name":"이진서 대표"}}</script>
+    <!-- SEO:END -->
+  </head>
+  <body>
+    <style id="xconda-static-style">html{background:#fff;color:#000;scroll-behavior:smooth}body{margin:0;background:#fff;color:#000;font-family:"Inter Tight","Pretendard Variable",Pretendard,system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}*{box-sizing:border-box}a:focus-visible{outline:2px solid #000;outline-offset:4px}::selection{background:#000;color:#fff}.seo-article{box-sizing:border-box;min-height:100vh;max-width:960px;margin:0 auto;padding:48px 24px 80px;background:#fff;color:#171717;font:16px/1.8 "Inter Tight","Pretendard Variable",Pretendard,system-ui,sans-serif}.seo-article h1{font-size:clamp(28px,5vw,44px);font-weight:500;letter-spacing:-.035em;line-height:1.2;color:#000;margin:12px 0}.seo-article h2{font-size:26px;font-weight:500;color:#000;margin:28px 0 8px}.seo-article h3{font-size:17px;color:#000;margin:20px 0 6px}.seo-article img{max-width:100%;height:auto}.seo-article a{color:#171717;text-underline-offset:4px}.seo-article a:hover{opacity:.6}.seo-article nav{font-size:14px}.seo-article[data-lang] h2{border-top:1px solid #e5e5e5;padding-top:28px}.seo-langs{border-bottom:1px solid #e5e5e5;padding-bottom:20px}.seo-meta{color:#737373;font-size:14px}.seo-article .notion-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}.seo-article .notion-column{min-width:0}.seo-article .notion-table-wrap{max-width:100%;overflow-x:auto}.seo-article table{border-collapse:collapse;width:100%}.seo-article td{border:1px solid #d4d4d4;padding:8px 12px}.seo-article .notion-file{display:inline-flex;padding:10px 14px;border:1px solid #d4d4d4;border-radius:8px}.seo-article .notion-video{display:block;width:100%;max-height:70vh}.seo-article audio{max-width:100%}.seo-article ul,.seo-article ol{padding-left:22px}.seo-article li{margin:8px 0}.seo-article .seo-toc{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0}.seo-article section{margin-top:34px}.seo-langs{display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 0 18px;font-size:14px;color:#737373}.seo-langs strong{color:#000}.seo-cta{display:flex;flex-wrap:wrap;gap:8px 10px;margin:20px 0}.seo-article .seo-cta a{display:inline-block;padding:8px 16px;border:1px solid #171717;border-radius:999px;font-size:14px;line-height:1.4;text-decoration:none}.seo-article .seo-cta a:first-child{background:#000;color:#fff}.seo-ended{border:1px solid #d4d4d4;padding:10px 14px;font-size:14px;color:#525252}.seo-note{color:#737373;font-size:14px;border-top:1px solid #e5e5e5;margin-top:32px;padding-top:16px}.seo-article .seo-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin:18px 0 8px;padding:0;list-style:none}.seo-article .seo-card{display:flex;margin:0;min-width:0}.seo-article .seo-card>a{display:flex;align-items:flex-start;width:100%;padding:18px 20px;border:1px solid #e5e5e5;border-radius:14px;background:#fafafa;color:#171717;font-size:16px;line-height:1.5;text-decoration:none;transition:background .15s ease,border-color .15s ease,transform .15s ease}.seo-article .seo-card>a::after{content:">";margin-left:auto;padding-left:12px;color:#a3a3a3;font-size:15px;line-height:1.5}.seo-article .seo-card>a:hover{background:#fff;border-color:#171717;transform:translateY(-1px);opacity:1}.seo-article .seo-card-section{margin-top:44px}.seo-article .seo-card-heading{margin:0 0 4px}.seo-article .seo-card-heading>a{text-decoration:none}.seo-article .seo-card-heading>a:hover{opacity:.6}.seo-article .seo-card>a>img{width:88px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0}.seo-article .seo-card-text{display:flex;flex-direction:column;gap:4px;min-width:0}.seo-article .seo-card-title{font-size:16px;line-height:1.5}.seo-legal{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:32px;padding-top:16px;border-top:1px solid #e5e5e5;font-size:13px;color:#737373}.seo-legal a{color:#525252}.seo-article.seo-home{max-width:1180px}@media (prefers-reduced-motion:reduce){.seo-article .seo-card>a{transition:none}.seo-article .seo-card>a:hover{transform:none}}@media print{.seo-article .seo-cards{gap:6px}.seo-article .seo-card>a{border-color:#d4d4d4;background:#fff}}</style>
+    <div id="root"><main class="seo-article" data-prefix="post">
+<nav aria-label="breadcrumb"><a href="../../">Xconda허브</a> / 블로그</nav>
+<article>
+<h1>AI 웹드라마 제작 ④ 배경 일관성·레퍼런스 활용과 컷 연결 마무리</h1>
+<p class="seo-meta"><time datetime="2026-12-20">2026-12-20</time> · <span>수정 <time datetime="2026-12-20">2026-12-20</time></span> · 이진서 대표</p>
+<nav class="seo-cta" data-cta="top" aria-label="Xconda 바로가기"><a href="https://www.xconda.ai/studio/turn?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_top" data-cta-kind="tool">Turn 써 보기</a><a href="https://www.xconda.ai/ko?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_top" data-cta-kind="start" lang="en" translate="no">Direct first, then generate.</a><a href="https://www.xconda.ai/pricing?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_top" data-cta-kind="pricing">요금 보기</a></nav>
+<figure class="seo-cover"><img src="https://lh3.googleusercontent.com/d/1NjRYgwW9GzrjlG0bfTRqBG4B7QpJ2yN4" alt="AI 웹드라마 제작 ④ 배경 일관성·레퍼런스 활용과 컷 연결 마무리" loading="eager"></figure>
+<p>컷마다 배경이 바뀌지 않게 하는 TURN 사용법, 좋은 레퍼런스 5조건과 실사화, 프롬프트 고도화 4원칙, 그리고 나눠 뽑은 컷을 자연스럽게 잇는 &#39;이어받기&#39;와 &#39;1초 여유&#39;, 업스케일·품평회 마무리까지.</p>
+<h2>&quot;컷이 바뀌어도 방이 바뀌지 않게&quot;</h2>
+<p class="notion-default">스토리보드가 흔들리는 첫 번째 이유는 얼굴이 아니라 <strong>배경</strong>입니다. 컷마다 방이 조금씩 달라지고, 카메라를 반대로 돌리면 아예 다른 방이 나옵니다. AI가 매번 새로 그리기 때문이죠. 이 문제를 잡는 것이 이번 편의 주제입니다. <strong>공간 고정(TURN) → 레퍼런스·프롬프트 고도화 → 컷 연결 마무리.</strong></p>
+<figure><img src="https://lh3.googleusercontent.com/d/1NjRYgwW9GzrjlG0bfTRqBG4B7QpJ2yN4" alt="배경 일관성 — 같은 복도를 여러 각도에서 이어 보는 360° 가상 세트" loading="lazy" decoding="async"></figure>
+<h2>TURN 다루기 — 방은 한 번만 설계한다</h2>
+<p class="notion-default">TURN은 사진 한 장으로 360° 가상 세트를 만드는 기능입니다.</p>
+<ol><li>사진 1장 업로드</li><li>벽·바닥 면 맞추기</li><li>공간 분석</li><li>좌·우·뒤 확인</li></ol>
+<p class="notion-default">한 면을 넣고 생성하면 나머지 5개 면이 나옵니다. 앙각·부감·좌우·뒷면까지. 카메라를 반대로 돌려도 같은 방이 나오고, 앙각·부감·좌우 동선까지 이어집니다. &quot;미리보기가 아니라 그대로 촬영에 쓰는 세트&quot;입니다. 원하는 프레임에 캐릭터를 넣어 키프레임을 만들 수도 있습니다.</p>
+<h3>실무 팁 두 가지</h3>
+<ul><li><strong>방 크기 조절</strong> — 너비·깊이·천장 높이, 카메라 눈높이까지 바꿀 수 있습니다.</li><li><strong>오브젝트 넣고·바꾸고·지우기</strong> — 바꿀 영역을 <strong>전체로 칠하고</strong>, 글 + 참조 이미지(최대 2장)로 지시합니다. 망치면 되돌리기. 여기서 <strong>반만 칠하면 칠한 데와 안 칠한 데가 따로 놉니다.</strong> 바꿀 데는 전체를 칠하세요.</li></ul>
+<figure><img src="https://hub.xconda.ai/assets/guides/current/screens/7965704ff7f9c73f85f690791d34b2d36aa7a5bfd83af172dad9840515150e7b.webp" alt="TURN — 같은 공간의 조명·시간대 변형 (영문)" loading="lazy" decoding="async"></figure>
+<h2>좋은 레퍼런스의 조건 5가지</h2>
+<p class="notion-default">TURN으로 공간을 잡았다 해도, 그 재료가 되는 레퍼런스가 흐리면 영상 전체가 흐려집니다.</p>
+<ol><li><strong>선명하고 해상도가 충분</strong> — 흐리거나 작은 이미지는 디테일이 번집니다.</li><li><strong>고른 조명, 단순한 배경</strong> — 시간대와 조명을 한 가지로 통일합니다.</li><li><strong>가리는 것 없이</strong> — 안경테·머리카락·손이 얼굴을 가리지 않게.</li><li><strong>여러 각도 준비</strong> — 인물은 정면·측면·후면, 배경은 와이드·반대 앵글.</li><li><strong>목적에 맞게 비우기</strong> — 배경 시트는 사람 없이, 의상 시트는 머리 없이.</li></ol>
+<h3>레퍼런스 사진 한 장 vs 시트</h3>
+<div class="notion-table-wrap"><table><tbody><tr><td>레퍼런스 사진 한 장을 그대로 쓰면</td><td>시트로 만들면</td></tr><tr><td>한 방향만 보여요. 옆·뒷모습을 AI가 지어냅니다</td><td>앞·뒤·얼굴을 한 장에 담습니다</td></tr><tr><td>배경·물건이 같이 찍혀 영상에 묻어 납니다</td><td>배경 없이 인물만 남깁니다</td></tr><tr><td>표정·자세가 정해져 모든 컷이 그걸 따라갑니다</td><td>무표정, 바로 선 자세로 정리합니다</td></tr><tr><td>사진마다 조명·그림체가 달라 따로 놉니다</td><td>모든 시트를 같은 그림체로 맞춥니다</td></tr><tr><td>얼굴이 작거나 가려져 흐릿하게 나옵니다</td><td>얼굴 칸에서 크게 보여 줍니다</td></tr></tbody></table></div>
+<p class="notion-default">레퍼런스는 재료, 시트는 AI가 쓰기 좋게 정리한 기준입니다.</p>
+<h2>프롬프트 고도화 4원칙</h2>
+<p class="notion-default">네 편을 만들며 배운 것들을 네 줄로 정리하면 이렇습니다.</p>
+<ol><li><strong>길게 쓴다고 좋아지지 않는다.</strong> 문장이 길수록 빠뜨리는 것도 많아집니다. 빈 구석을 줄이는 게 핵심.</li><li><strong>센 말은 낮춘다.</strong> &#39;극도로 놀란&#39; 대신 &#39;놀란&#39; — 눈이 빛나는 오류가 줄어듭니다.</li><li><strong>목소리가 연기를 바꾼다.</strong> 화난 목소리로 녹음하면 영상 속 연기도 화가 납니다.</li><li><strong>칠할 땐 전체를.</strong> 반만 칠하면 경계가 따로 놉니다.</li></ol>
+<p class="notion-default">실패 → 원인 → 고친 프롬프트 순서로 고치는 습관을 들이면, 같은 실수를 두 번 하지 않게 됩니다. 그리고 잊지 마세요 — <strong>고칠 때 프롬프트를 짧게 줄이지 않습니다.</strong> 프롬프트의 문장 하나하나가 빈 곳을 막고 있습니다.</p>
+<h2>컷 연결 — &#39;이어받기&#39;와 &#39;1초 여유&#39;</h2>
+<p class="notion-default">Seedance는 한 번에 30초까지 만들 수 있습니다. 1분, 5분, 10분짜리 영상은 어쩔 수 없이 여러 조각으로 나눠 뽑고 이어 붙입니다. 여기서 두 가지 요령이 나옵니다.</p>
+<h3>요령 ① 마지막 1초를 첫 1초로 (이어받기)</h3>
+<p class="notion-default">같은 영상 안에서는 Seedance가 앞 장면을 분석해 얼추 구도와 캐릭터 위치를 맞춰 줍니다. 하지만 2개 이상으로 나눠 따로 뽑으면 구도·위치·분위기가 달라집니다.</p>
+<p class="notion-default">해결은 이어달리기 바통입니다. <strong>앞 영상의 마지막 1초를 다음 영상의 첫 1초에</strong> 넣으세요.</p>
+<pre><code class="language-plain text">앞 영상의 마지막 부분을 두 번째 영상의 첫 1초에 넣고,
+바로 다음 장면으로 넘어가게 해 줘.</code></pre>
+<p class="notion-default">단 1초지만, Seedance는 그 컷에서 위치·구도·색감·생김새를 참고해서 다음 영상을 이어갑니다.</p>
+<h3>요령 ② 끝에 1초 여유 두기</h3>
+<p class="notion-default">앞 영상이 대사나 효과음이 나오는 도중에 끝나 버리면, 그대로 이어 붙였을 때 소리가 칼로 자른 듯 끊깁니다. 그래서 프롬프트를 만들 때 미리 이렇게 말해 둡니다.</p>
+<pre><code class="language-plain text">영상 마지막에 1초 정도 여유를 둘 거야.
+화면이 완전히 멈추는 게 아니라, 장면은 자연스럽게 이어지는데
+대사와 효과음만 없는 1초야.
+기억해서 앞으로 내가 영상 생성할 때 항상 적용해 줘.</code></pre>
+<p class="notion-default">중요한 건 <strong>화면이 &#39;멈추는 게 아니다&#39;</strong>라는 점입니다. &quot;1초 멈춰 줘&quot;라고 하면 화면이 사진처럼 딱 굳어 버립니다. 우리가 원하는 건 캐릭터가 눈도 깜빡이고 숨도 쉬는데, 대사와 효과음만 없는 1초입니다. 편집할 때도 여유분이 있어 원하는 타이밍에 자를 수 있습니다. 옷을 만들 때 천을 조금 넉넉하게 남겨 두는 것과 같습니다.</p>
+<h3>컷 연결 점검은 세 가지</h3>
+<p class="notion-default">클립이 넘어갈 때 <strong>① 얼굴·옷이 바뀌는가 ② 방이 바뀌는가 ③ 빛이 바뀌는가.</strong> 끊기는 곳을 찾으면 그 컷만 한 가지 고쳐 다시 뽑습니다. 짝과 서로의 영상을 보며 &quot;제일 좋은 클립 하나, 끊기는 곳 하나&quot;를 말해 주는 것도 좋은 방법입니다.</p>
+<figure><img src="https://hub.xconda.ai/assets/guides/current/screens/d161cc2826e284c7e6b7e83a047fd06c7703222d115b56916177904d0cedcdfd.webp" alt="TURN — Freeze Frame과 Final Still 비교 화면 (영문)" loading="lazy" decoding="async"></figure>
+<h2>마음에 드는 컷은 480p → 업스케일로 1080p</h2>
+<p class="notion-default">수업과 실습에서는 480p로 먼저 뽑고, 마음에 드는 결과만 <strong>Video Upscaler Professional</strong>로 1080p로 올립니다(15초 약 408크레딧, 1,624크레딧/분 — Standard는 밝기 바뀌는 장면에서 가운데가 뭉개짐). 드래프트 1080p 최종(15초 3,390크레딧)은 진짜 작품을 낼 때 한 번 써 보는 정도로 남겨 둡니다. 업스케일 가능 기간은 자료에 따라 14일 또는 7일로 설명되니, 생성 화면의 안내를 확인하세요.</p>
+<p class="notion-default">컷은 <strong>번호를 붙여 저장</strong>합니다. 편집 프로그램에 컷 번호 순서대로 놓고 잇기 때문입니다. 마음에 드는 결과가 나오면 다시 누르기 전에 바로 저장하세요. 같은 프롬프트로 다시 눌러도 똑같이 나오지 않습니다.</p>
+<h2>마지막은 품평회 — &quot;예쁜가&quot;보다 &quot;의도대로 만들고 고쳤는가&quot;</h2>
+<p class="notion-default">협회 과정의 마지막 6강은 2시간 안에 30초~1분 영상을 완성하는 종합 챌린지와 품평회였습니다. 2인 1팀으로 각 강의에서 만든 에셋·스토리보드·블로킹보드를 그대로 이어 씁니다. 평가 기준은 세 가지였습니다.</p>
+<ul><li>내 의도대로 공간·구도·동선을 정했는가</li><li>안 되는 컷을 찾아 고쳤는가</li><li>팀 작품의 강점과 보완점을 말할 수 있는가</li></ul>
+<p class="notion-default">수료 기준은 6강 중 5강 이상 출석과 챌린지 영상 완성. 품평회는 서로의 작품을 보고 &quot;어떻게 만들었는지&quot;를 나누는 자리입니다.</p>
+<h2>웹드라마 시리즈 정리</h2>
+<p class="notion-default">이 시리즈에서 다룬 순서를 다시 한 번 정리하면 이렇습니다.</p>
+<ol><li><strong>시트 고정</strong> — 시나리오 5요소, 캐릭터 3컷형·배경 시트, TURN</li><li><strong>스토리보드·프롬프트</strong> — FlexBoard, 감정→동작 3박자, 선화 레퍼런스, 편집기 6블록·검수</li><li><strong>블로킹</strong> — 빈 구석 잡기, 동선·카메라·180도 축선, 인형 미리보기 @Video1</li><li><strong>일관성과 연결</strong> — TURN 다루기, 레퍼런스 조건, 이어받기·1초 여유, 업스케일</li></ol>
+<p class="notion-default">이 네 편을 지나며 가장 자주 나온 말은 하나입니다. <strong>&quot;돌려보고 고치는 게 아니라, 정해놓고 돌린다.&quot;</strong> 도구가 좋아질수록 연출자의 판단은 더 중요해집니다. 다음 시리즈에서는 15초 세로 광고와 숏애니메이션으로 넘어가, 같은 원리를 더 짧고 빠르게 적용해 봅니다.</p>
+<hr>
+<p class="notion-default"><strong>이진서 대표 소개</strong><br>이진서 대표는 ㈜큐브베리의 대표이사이자 대표프로듀서다. 지상파 드라마 PD로 28년간 현장을 지켜 왔고, 한국 AI 콘텐츠 크리에이티브 협회(AICCA) 부회장을 겸임하고 있다. AI 영상·드라마 제작 플랫폼 Xconda(엑스콘다)를 운영하며, 한국콘텐츠진흥원(KOCCA) 「2026 뉴미디어 신기술 콘텐츠 랩」 지원으로 AI 웹드라마 네 편(「이상한 나라의 이엘」, 「DIVISION 0」, 「콜드사이트」, 「목구령 포도청」)을 제작했다. ㈜큐브베리 관련 특허 3건의 발명자로 등록되어 있다.</p>
+<p class="notion-default">▶ Xconda 시작하기: <a href="https://xconda.ai" rel="noopener noreferrer">https://xconda.ai</a><br>▶ Xconda 허브(가이드·스킬 내려받기): <a href="https://hub.xconda.ai" rel="noopener noreferrer">https://hub.xconda.ai</a></p>
+<p class="notion-default"><em>이 글은 큐브베리·Xconda의 AI 영상 제작 실무교육 커리큘럼(한국드라마제작사협회, 케이미디어진흥원 등)을 바탕으로 정리한 강의 시리즈입니다.</em></p>
+<nav class="seo-cta" data-cta="bottom" aria-label="Xconda 바로가기"><a href="https://www.xconda.ai/studio/turn?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_bottom" data-cta-kind="tool">Turn 써 보기</a><a href="https://www.xconda.ai/ko?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_bottom" data-cta-kind="start" lang="en" translate="no">Direct first, then generate.</a><a href="https://www.xconda.ai/pricing?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_bottom" data-cta-kind="pricing">요금 보기</a></nav>
+</article>
+<nav class="seo-related" aria-label="관련 글"><h2>관련 글</h2><ul><li><a href="../../post/ai-assistant-xconda-mcp-skill-setup/">AI 비서(클로드)와 작업실(Xconda) 연결 세팅 — 스킬·MCP·프롬프트 생성기 한 번에 정리</a></li><li><a href="../../post/ai-short-ad-1-15s-plan-5cuts/">AI 숏폼 광고 만들기 ① 15초 빵집 광고 기획과 5컷 콘티 설계</a></li><li><a href="../../post/ai-short-ad-2-sheets-voiceover-render/">AI 숏폼 광고 만들기 ② 광고용 시트 3장과 나레이션·컷 연결 실전</a></li><li><a href="../../post/ai-short-ad-3-polish-and-vertical-shortdrama/">AI 숏폼 광고 만들기 ③ 초안 다듬기와 세로 9:16 숏드라마로 확장하기</a></li></ul></nav>
+<nav class="seo-legal" aria-label="Legal"><a href="https://www.xconda.ai/legal/terms" rel="noopener noreferrer">이용약관</a><a href="https://www.xconda.ai/legal/privacy" rel="noopener noreferrer">개인정보처리방침</a><a href="https://www.xconda.ai/legal/refund" rel="noopener noreferrer">환불 정책</a></nav>
+<p><a href="../../">Xconda허브 메인으로</a></p>
+</main></div>
+    <!-- 언어 결정 · googtrans 쿠키 · Google 번역 위젯 로드(EN/JA/ZH만)는 앱 번들이 첫 렌더 전에 처리합니다.
+         → src/i18n/index.tsx (bootstrapLanguage) · src/i18n/google.ts (loadTranslateWidget)
+         여기에 언어 관련 인라인 스크립트를 다시 두지 마세요 — 결정 로직이 두 벌이 되면 서로 어긋납니다. -->
+  </body>
+</html>

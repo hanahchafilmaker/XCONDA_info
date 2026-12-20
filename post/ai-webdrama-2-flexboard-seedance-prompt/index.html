@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="ko" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+    <!-- 제목 · 설명 · canonical · OG · 트위터 카드는 빌드 시 scripts/build-seo.mjs 가 채웁니다.
+         (한국어 문구의 원본: src/content/seo.js › SITE_META.ko) -->
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20role%3D%22img%22%20aria-label%3D%22Xconda%22%3E%0A%20%20%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230B0B0B%22%2F%3E%0A%20%20%3Cg%20transform%3D%22translate(6.28%204.48)%20scale(.72)%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3Cmask%20id%3D%22xconda-fav-cut%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%2227%22%20height%3D%2232%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%2227%22%20height%3D%2232%22%20fill%3D%22%23fff%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0.25%200H8.75L26.75%2032H18.25Z%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%224.8%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%20%20%3C%2Fmask%3E%0A%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%3Cpath%20d%3D%22M18.75%200H26.25L7.75%2032H0.25Z%22%20fill%3D%22%23FFFFFF%22%20mask%3D%22url(%23xconda-fav-cut)%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M0.25%200H8.75L26.75%2032H18.25Z%22%20fill%3D%22%23FFD60A%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="https://hub.xconda.ai/assets/app.js?v=ea9cafa9"></script>
+    <link rel="stylesheet" href="https://hub.xconda.ai/assets/app.css?v=cb4fd381" />
+      <!-- SEO:START -->
+    <title>AI 웹드라마 제작 ② FlexBoard 스토리보드와 Seedance 프롬프트 공식 | Xconda | Xconda허브</title>
+    <meta name="description" content="FlexBoard로 스토리보드를 뽑고 컷만 고치는 법, 감정을 동작 3박자로 쓰는 프롬프트 공식, Seedance 2.0/2.5 레퍼런스 차이와 선화 변환, 편집기 6블록·검수·업스케일을 정리했습니다." />
+    <link rel="canonical" href="https://hub.xconda.ai/post/ai-webdrama-2-flexboard-seedance-prompt/" />
+    <link rel="alternate" hreflang="ko" href="https://hub.xconda.ai/post/ai-webdrama-2-flexboard-seedance-prompt/" />
+    <link rel="alternate" hreflang="x-default" href="https://hub.xconda.ai/post/ai-webdrama-2-flexboard-seedance-prompt/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Xconda허브" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="AI 웹드라마 제작 ② FlexBoard 스토리보드와 Seedance 프롬프트 공식 | Xconda" />
+    <meta property="og:description" content="FlexBoard로 스토리보드를 뽑고 컷만 고치는 법, 감정을 동작 3박자로 쓰는 프롬프트 공식, Seedance 2.0/2.5 레퍼런스 차이와 선화 변환, 편집기 6블록·검수·업스케일을 정리했습니다." />
+    <meta property="og:image" content="https://hub.xconda.ai/assets/img/og/posts/post-ai-webdrama-2-flexboard-seedance-prompt.png" />
+    <meta property="og:url" content="https://hub.xconda.ai/post/ai-webdrama-2-flexboard-seedance-prompt/" />
+    <meta property="article:published_time" content="2026-12-20" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI 웹드라마 제작 ② FlexBoard 스토리보드와 Seedance 프롬프트 공식 | Xconda" />
+    <meta name="twitter:description" content="FlexBoard로 스토리보드를 뽑고 컷만 고치는 법, 감정을 동작 3박자로 쓰는 프롬프트 공식, Seedance 2.0/2.5 레퍼런스 차이와 선화 변환, 편집기 6블록·검수·업스케일을 정리했습니다." />
+    <meta name="twitter:image" content="https://hub.xconda.ai/assets/img/og/posts/post-ai-webdrama-2-flexboard-seedance-prompt.png" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.cuberry.kr/#organization","name":"Cubeberry","alternateName":"큐브베리","legalName":"주식회사 큐브베리","description":"Xconda is an AI video and image production platform developed by Cubeberry.","url":"https://www.cuberry.kr/","logo":"https://www.cuberry.kr/images/logo-512.png","foundingDate":"2023-08","email":"cubeberry@cuberry.kr","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"cubeberry@cuberry.kr","availableLanguage":["ko","en","ja","zh"]},"brand":{"@type":"Brand","name":"Xconda","alternateName":["엑스콘다"]},"sameAs":["https://www.xconda.ai","https://hub.xconda.ai","https://www.instagram.com/xconda_official/","https://www.threads.com/@xconda_official","https://www.youtube.com/@xconda_official","https://www.facebook.com/profile.php?id=61584980414012","https://www.instagram.com/xconda_korea/","https://www.threads.com/@xconda_korea","https://www.youtube.com/@xconda_korea","https://www.facebook.com/profile.php?id=61587791698809","https://x.com/Xconda_official/"]},{"@type":"Organization","@id":"https://www.cuberry.kr/#reseller-us","name":"Cubeberry Co., Ltd","description":"Authorized reseller of Xconda. Sells and bills Xconda purchases paid through Stripe under its own name; payments and contracts: info@cubeberry.ai. Xconda is developed and operated by Cubeberry Co., Ltd. (Korea).","email":"info@cubeberry.ai","address":{"@type":"PostalAddress","addressRegion":"DE","addressCountry":"US"}},{"@type":"WebSite","@id":"https://hub.xconda.ai/#website","url":"https://hub.xconda.ai/","name":"Xconda허브","publisher":{"@id":"https://www.cuberry.kr/#organization"},"inLanguage":"ko-KR"}]}</script>
+    <script type="application/ld+json" data-article-jsonld>{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://hub.xconda.ai/post/ai-webdrama-2-flexboard-seedance-prompt/#article","publisher":{"@id":"https://www.cuberry.kr/#organization"},"inLanguage":"ko-KR","headline":"AI 웹드라마 제작 ② FlexBoard 스토리보드와 Seedance 프롬프트 공식 | Xconda","description":"FlexBoard로 스토리보드를 뽑고 컷만 고치는 법, 감정을 동작 3박자로 쓰는 프롬프트 공식, Seedance 2.0/2.5 레퍼런스 차이와 선화 변환, 편집기 6블록·검수·업스케일을 정리했습니다.","mainEntityOfPage":{"@type":"WebPage","@id":"https://hub.xconda.ai/post/ai-webdrama-2-flexboard-seedance-prompt/"},"isPartOf":{"@id":"https://hub.xconda.ai/#website"},"image":["https://hub.xconda.ai/assets/img/og/posts/post-ai-webdrama-2-flexboard-seedance-prompt.png"],"datePublished":"2026-12-20","author":{"@type":"Person","name":"이진서 대표"}}</script>
+    <!-- SEO:END -->
+  </head>
+  <body>
+    <style id="xconda-static-style">html{background:#fff;color:#000;scroll-behavior:smooth}body{margin:0;background:#fff;color:#000;font-family:"Inter Tight","Pretendard Variable",Pretendard,system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}*{box-sizing:border-box}a:focus-visible{outline:2px solid #000;outline-offset:4px}::selection{background:#000;color:#fff}.seo-article{box-sizing:border-box;min-height:100vh;max-width:960px;margin:0 auto;padding:48px 24px 80px;background:#fff;color:#171717;font:16px/1.8 "Inter Tight","Pretendard Variable",Pretendard,system-ui,sans-serif}.seo-article h1{font-size:clamp(28px,5vw,44px);font-weight:500;letter-spacing:-.035em;line-height:1.2;color:#000;margin:12px 0}.seo-article h2{font-size:26px;font-weight:500;color:#000;margin:28px 0 8px}.seo-article h3{font-size:17px;color:#000;margin:20px 0 6px}.seo-article img{max-width:100%;height:auto}.seo-article a{color:#171717;text-underline-offset:4px}.seo-article a:hover{opacity:.6}.seo-article nav{font-size:14px}.seo-article[data-lang] h2{border-top:1px solid #e5e5e5;padding-top:28px}.seo-langs{border-bottom:1px solid #e5e5e5;padding-bottom:20px}.seo-meta{color:#737373;font-size:14px}.seo-article .notion-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}.seo-article .notion-column{min-width:0}.seo-article .notion-table-wrap{max-width:100%;overflow-x:auto}.seo-article table{border-collapse:collapse;width:100%}.seo-article td{border:1px solid #d4d4d4;padding:8px 12px}.seo-article .notion-file{display:inline-flex;padding:10px 14px;border:1px solid #d4d4d4;border-radius:8px}.seo-article .notion-video{display:block;width:100%;max-height:70vh}.seo-article audio{max-width:100%}.seo-article ul,.seo-article ol{padding-left:22px}.seo-article li{margin:8px 0}.seo-article .seo-toc{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0}.seo-article section{margin-top:34px}.seo-langs{display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 0 18px;font-size:14px;color:#737373}.seo-langs strong{color:#000}.seo-cta{display:flex;flex-wrap:wrap;gap:8px 10px;margin:20px 0}.seo-article .seo-cta a{display:inline-block;padding:8px 16px;border:1px solid #171717;border-radius:999px;font-size:14px;line-height:1.4;text-decoration:none}.seo-article .seo-cta a:first-child{background:#000;color:#fff}.seo-ended{border:1px solid #d4d4d4;padding:10px 14px;font-size:14px;color:#525252}.seo-note{color:#737373;font-size:14px;border-top:1px solid #e5e5e5;margin-top:32px;padding-top:16px}.seo-article .seo-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin:18px 0 8px;padding:0;list-style:none}.seo-article .seo-card{display:flex;margin:0;min-width:0}.seo-article .seo-card>a{display:flex;align-items:flex-start;width:100%;padding:18px 20px;border:1px solid #e5e5e5;border-radius:14px;background:#fafafa;color:#171717;font-size:16px;line-height:1.5;text-decoration:none;transition:background .15s ease,border-color .15s ease,transform .15s ease}.seo-article .seo-card>a::after{content:">";margin-left:auto;padding-left:12px;color:#a3a3a3;font-size:15px;line-height:1.5}.seo-article .seo-card>a:hover{background:#fff;border-color:#171717;transform:translateY(-1px);opacity:1}.seo-article .seo-card-section{margin-top:44px}.seo-article .seo-card-heading{margin:0 0 4px}.seo-article .seo-card-heading>a{text-decoration:none}.seo-article .seo-card-heading>a:hover{opacity:.6}.seo-article .seo-card>a>img{width:88px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0}.seo-article .seo-card-text{display:flex;flex-direction:column;gap:4px;min-width:0}.seo-article .seo-card-title{font-size:16px;line-height:1.5}.seo-legal{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:32px;padding-top:16px;border-top:1px solid #e5e5e5;font-size:13px;color:#737373}.seo-legal a{color:#525252}.seo-article.seo-home{max-width:1180px}@media (prefers-reduced-motion:reduce){.seo-article .seo-card>a{transition:none}.seo-article .seo-card>a:hover{transform:none}}@media print{.seo-article .seo-cards{gap:6px}.seo-article .seo-card>a{border-color:#d4d4d4;background:#fff}}</style>
+    <div id="root"><main class="seo-article" data-prefix="post">
+<nav aria-label="breadcrumb"><a href="../../">Xconda허브</a> / 블로그</nav>
+<article>
+<h1>AI 웹드라마 제작 ② FlexBoard 스토리보드와 Seedance 2.0/2.5 프롬프트 공식</h1>
+<p class="seo-meta"><time datetime="2026-12-20">2026-12-20</time> · <span>수정 <time datetime="2026-12-20">2026-12-20</time></span> · 이진서 대표</p>
+<nav class="seo-cta" data-cta="top" aria-label="Xconda 바로가기"><a href="https://www.xconda.ai/studio/flexboard-v2?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_top" data-cta-kind="tool">FLEXBOARD 써 보기</a><a href="https://www.xconda.ai/ko?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_top" data-cta-kind="start" lang="en" translate="no">Direct first, then generate.</a><a href="https://www.xconda.ai/pricing?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_top" data-cta-kind="pricing">요금 보기</a></nav>
+<figure class="seo-cover"><img src="https://lh3.googleusercontent.com/d/1Act6Cnp5TIhRygSsw0ni0Ouh2d5OzL8J" alt="AI 웹드라마 제작 ② FlexBoard 스토리보드와 Seedance 2.0/2.5 프롬프트 공식" loading="eager"></figure>
+<p>100원짜리 스토리보드로 3,000원짜리 영상의 실수를 먼저 잡는 법. FlexBoard 사용 순서와 크레딧, 감정을 동작 3박자로 쓰는 공식, Seedance 2.0/2.5 레퍼런스 차이와 선화 변환, 편집기 6블록·검수·업스케일까지.</p>
+<h2>&quot;구도가 틀린 걸 영상에서 알면 30배&quot;</h2>
+<p class="notion-default">3강의 출발점은 크레딧 이야기입니다.</p>
+<ul><li>스토리보드 9컷까지 — <strong>20크레딧, 약 100원</strong></li><li>영상 15초 480p 한 번(Seedance 2.5) — <strong>615크레딧, 약 3,000원</strong></li><li>영상 15초 1080p 최종 — <strong>3,390크레딧</strong> (신중히)</li></ul>
+<p class="notion-default">그래서 순서는 항상 그림 먼저, 영상은 그다음입니다. 이 편에서는 FlexBoard로 스토리보드를 만들고, 그 보드를 Seedance 프롬프트로 옮기는 공식을 정리합니다.</p>
+<figure><img src="https://lh3.googleusercontent.com/d/1Act6Cnp5TIhRygSsw0ni0Ouh2d5OzL8J" alt="FlexBoard — 컷별 스토리보드와 카메라·프롬프트 편집 화면" loading="lazy" decoding="async"></figure>
+<h2>FlexBoard 한눈에 — 세 단계면 스토리보드가 나온다</h2>
+<ol><li><strong>프로젝트 설정</strong> — 시나리오·장르·톤을 넣습니다. 내가 쓴 문장을 그대로 쓰고 싶으면 &#39;프롬프트 즉시 적용(Instant Apply)&#39;을 고릅니다.</li><li><strong>Scene 설정</strong> — 참조 카드에 인물·배경 시트를 걸고, 패널 수와 샷 길이를 정한 뒤 <strong>텍스트 프리뷰</strong>(무료)로 컷 문장을 먼저 확인합니다. 글에서 고치는 게 제일 빠릅니다.</li><li><strong>패널 편집</strong> — 컷별 문장을 확인·수정하고 이미지 생성을 누릅니다. 마음에 안 드는 컷은 그 컷 그림을 클릭해 빠른 수정.</li></ol>
+<p class="notion-default">크레딧은 컷 수가 아니라 <strong>장 수</strong>로 나갑니다. 한 장에 9컷까지.</p>
+<div class="notion-table-wrap"><table><tbody><tr><td>1~9컷(1장)</td><td>10~18컷(2장)</td><td>19~27컷(3장)</td><td>28~36컷(4장)</td><td>한 컷만 다시 그리기</td></tr><tr><td>20크레딧 · 약 100원</td><td>40 · 약 200원</td><td>60 · 약 300원</td><td>80 · 약 400원</td><td>컷당 20 · 약 100원</td></tr></tbody></table></div>
+<p class="notion-default">최대 36컷입니다. 컷 수에 정답은 없고, 한 컷에 동작을 너무 많이 넣으면 배속처럼 빠르게 보이니 나누거나 덜어 냅니다.</p>
+<h2>생성 전 점검은 세 가지만</h2>
+<ol><li><strong>카메라</strong> — 카메라 위치와 샷 크기가 내가 쓴 대로인가? (예: 어깨 너머 미디엄 샷이 맞나)</li><li><strong>인물</strong> — 인물 수·위치·동작이 맞고, 얼굴·머리·옷이 시트와 같은가? (예: 화면 안 인물은 2명뿐인가)</li><li><strong>배경·소품</strong> — 배경과 소품이 제자리에 있는가? (예: 물탱크는 왼쪽, 실외기는 오른쪽)</li></ol>
+<p class="notion-default">하나라도 틀리면 <strong>그 컷만</strong> 고칩니다. 기준은 정답이 아니라 <strong>내 의도</strong>입니다. 다른 사람이 보면 아무 문제 없는 컷이라도, 내 머릿속 장면과 다르면 고치는 겁니다.</p>
+<h3>카메라는 길게 쓰지 말고 메뉴로 고릅니다</h3>
+<p class="notion-default">컷 그림을 클릭하면 상세 편집이 열립니다. &#39;장면&#39; 탭에서 카메라를 메뉴로 고릅니다.</p>
+<ul><li><strong>샷 사이즈</strong> 7단계 — 익스트림 와이드 ~ 익스트림 클로즈업</li><li><strong>카메라 앵글</strong> — 아이 레벨 · 하이 · 로우 · 더치 · 부감 등</li><li><strong>카메라 무브먼트</strong> — 고정 · 핸드헬드 · 달리 인 · 푸시 인 등</li></ul>
+<p class="notion-default">&quot;카메라는 어깨 높이에서&quot; 같은 문장을 길게 쓰지 않아도 됩니다. 문장은 인물과 동작에 쓰세요.</p>
+<p class="notion-default">빠른 수정은 한 줄 지시로 합니다. 예: 참조 이미지에 &quot;한 층 낮은 옆 건물 사진&quot;을 붙이고 <strong>&quot;오른쪽 건물을 한 층 낮게, 인물은 그대로&quot;</strong> → [수정하기] (컷당 20크레딧, 약 30초). 나머지 컷은 하나도 건드리지 않습니다.</p>
+<h3>프로젝트 복제로 A/B안 만들기</h3>
+<p class="notion-default">공들여 정한 인물·배경 세팅을 복제해 다른 이야기와 컷을 바로 만들 수 있습니다. 같은 배우로 2편·3편, 광고 A안·B안을 만들 때 인물·배경을 처음부터 다시 세팅하지 않는 것이 핵심입니다.</p>
+<h2>프롬프트 공식 — 감정은 동작으로 3박자</h2>
+<p class="notion-default">영상 모델은 &#39;화가 났다&#39;를 보여 줄 방법을 몰라서 찡그린 얼굴 하나로 때웁니다. 그래서 공식이 있습니다.</p>
+<blockquote><p><strong>몸 부위 + 움직임(동사) + 닿는 물건 × 3박자(시작 → 가운데 → 끝)</strong></p></blockquote>
+<p class="notion-default">&#39;화가 났다&#39; 한 단어를 카메라가 찍을 수 있는 움직임 세 개로 쪼갭니다.</p>
+<ul><li><strong>0–1초(시작) · 턱</strong> — 턱에 힘이 들어가고 입술이 일자로 꽉 닫힌다.</li><li><strong>1–3초(가운데) · 손+컵</strong> — 들고 있던 컵을 책상에 &#39;탁&#39; 소리 나게 내려놓는다.</li><li><strong>3–5초(끝) · 어깨+숨</strong> — 코로 숨을 크게 내쉬며 어깨가 한 번 크게 들썩인다.</li></ul>
+<p class="notion-default">쓰지 말 것: &quot;화난 표정, 분노에 찬, 매우&quot;. 5초 영상이 그대로 연기가 됩니다. 강의의 다른 표현으로는 <strong>형용사를 동작으로 바꾸기</strong>(&#39;화가 났다&#39; → &#39;어깨가 들썩인다&#39;), 길이는 <strong>신체 비유</strong>로(칼 길이 대신 &quot;팔 길이만큼&quot;) 쓰라고 합니다.</p>
+<h2>Seedance 2.0과 2.5 — 레퍼런스를 어떻게 넘기나</h2>
+<div class="notion-table-wrap"><table><tbody><tr><td></td><td>Seedance 2.0</td><td>Seedance 2.5</td></tr><tr><td>길이</td><td>4~15초</td><td>4~30초</td></tr><tr><td>스토리보드 그림</td><td>그대로 레퍼런스로 넣는다(구도·동작 기준)</td><td>그림체까지 따라 하므로 <strong>선화</strong>로 바꿔 구도만 넘긴다</td></tr><tr><td>타임라인</td><td>큰 흐름</td><td>초 단위 타임스탬프, 연장·첫/마지막 프레임</td></tr></tbody></table></div>
+<p class="notion-default">2.5는 레퍼런스를 너무 잘 따라서, 실사 영상을 원하는데 일러스트 느낌이 나오곤 합니다. 그래서 얼굴 이목구비·명암·질감 없이 사람과 물체의 바깥 윤곽만 남긴 <strong>레이아웃 선화</strong>로 바꿔 넣습니다. (간단한 선화가 어려우면 Flow 같은 도구로 변환)</p>
+<p class="notion-default">선화를 넣어도 10번 중 1~2번은 선화 그림체가 따라 나옵니다. 그럴 땐 이렇게 대처합니다.</p>
+<ol><li>같은 설정으로 한 번 더 뽑기 — 대부분 다음 번에 실사로 나옵니다.</li><li>프롬프트에 한 줄 더하기 — &quot;선화는 구도만 참고, 그림체·흑백은 따르지 않음&quot;.</li><li>그래도 안 되면 2.0으로 — 2.0은 원래 보드 그림을 그대로 넣어도 됩니다.</li></ol>
+<h3>참조 정의 문장 — 실제로 쓴 문장</h3>
+<pre><code class="language-plain text">@Image1 = 컷1 구도 그림. 카메라 위치·화각·인물 배치를 따른다. 화면은 실사로 새로 찍는다.
+@Image5 = 한서윤 캐릭터 시트. 얼굴, 검은 턱선 단발, 무광 검은 가죽 재킷 …을 15초 내내 그대로 유지한다. 배경과 조명은 각 컷 장면의 것을 쓴다. 시작 프레임: 아니오.
+@Image7 = 원래 옥상 사진. 왼쪽 계단실과 철문, 실외기 4대, 가운데 오른쪽 흰 물탱크 … 건물·소품 모양과 배치는 이 사진을 따른다. 시작 프레임: 아니오.</code></pre>
+<p class="notion-default">포인트는 <strong>&#39;구도 그림&#39;</strong>, <strong>&#39;화면은 실사로 새로 찍는다&#39;</strong>, <strong>&#39;시작 프레임: 아니오&#39;</strong>입니다. 이렇게 써야 그림체와 색은 따라오지 않고 카메라 자리만 가져옵니다.</p>
+<h3>컷 프롬프트 틀 — 카메라 → 화면 배치 → 초 단위 동작 → 인원 수</h3>
+<pre><code class="language-plain text">컷2 · 2.5~4.5초 · @Image2 구도 · @Image7 공간
+카메라: 미디엄숏(허리 위), 아이레벨, 한서윤의 왼쪽 옆 45도 앞에서.
+화면 배치: 한서윤은 가운데에서 약간 오른쪽, 오른쪽 아래로 난간, 그 너머 도시 불빛과 남산타워.
+2.5~3.3초: 두 손으로 난간을 짚고 멈춰 거칠게 숨을 몰아쉬며 아래를 내려다본다.
+3.3~4.5초: 고개를 왼쪽으로 돌려 달려온 쪽을 날카롭게 돌아본다. 마지막 프레임은 왼쪽을 노려보는 옆얼굴.
+화면 안 인물: 한서윤 1명.</code></pre>
+<p class="notion-default">여섯 컷 모두 이 틀로 씁니다. 여기서 기억할 규칙 네 가지:</p>
+<ul><li><strong>인물·옷·장소 설명 문장은 컷마다 똑같이</strong> 복사해 씁니다. 한 글자만 달라도 다른 옷·다른 방으로 나옵니다.</li><li><strong>&quot;앞 컷처럼&quot; 금지</strong> — Seedance는 앞 컷을 모릅니다. 색·질감·빛을 직접 적습니다.</li><li>시간은 10초·12초처럼 <strong>딱 떨어지는 초</strong>.</li><li>첨부는 <strong>올리는 순서 = @Image 번호</strong>. 프롬프트에 적은 번호와 순서를 꼭 맞춥니다.</li></ul>
+<figure><img src="https://lh3.googleusercontent.com/d/1bYL4hAfjrj0trNnUebd8RvzqgK6GXb78" alt="Xconda Flex Board 화면 (영문 UI)" loading="lazy" decoding="async"></figure>
+<h2>엑스콘다 편집기 — 왼쪽 한국어로 고치고, 오른쪽 영문을 복사한다</h2>
+<p class="notion-default">스토리보드가 확정되면 Claude에 보드 그림을 올리고 &quot;엑스콘다&quot;라고 칩니다. (보드 그림 첨부 + 엑스콘다 = 스토리보드 모드) 편집기가 나오면 블록이 여섯 개입니다.</p>
+<div class="notion-table-wrap"><table><tbody><tr><td>블록</td><td>내용</td></tr><tr><td>01 에셋 매핑</td><td><code>@Image</code> 이름표 — 몇 번 사진이 누구인지</td></tr><tr><td>02 주체 설정</td><td>인물·의상·소품 설명</td></tr><tr><td>03 환경·조명</td><td>장소와 빛(광원은 여기서만)</td></tr><tr><td>04 카메라·스타일</td><td>화각·렌즈 성격</td></tr><tr><td>05 엄격히 제외</td><td>나오면 안 되는 것</td></tr><tr><td>06 컷 리스트</td><td>컷 N (0~3초): …</td></tr></tbody></table></div>
+<ul><li><strong>왼쪽 한국어는 읽고 고치는 칸, 오른쪽 영문이 Seedance에 넣는 칸</strong>입니다. 한국어만 고치고 [고치기 — 영문 맞추기]를 누르면 고친 칸이 복사되고, 대화창에 붙이면 영문을 맞춰 줍니다.</li><li><strong>실시간 검사</strong>가 틀린 곳을 주황색으로 알려 줍니다. 검수 결과가 &quot;29건 전부 통과&quot;면 그대로, &quot;N건 확인 필요&quot;면 주황색 항목만 <strong>한 번에 하나씩</strong> 고칩니다. 여러 개를 한꺼번에 바꾸면 무엇이 효과였는지 모릅니다.</li><li>한 가지 내용은 한 칸에만. 빛 이야기를 03번과 06번에 같이 쓰면 컷마다 색이 달라집니다.</li><li><strong>창을 닫으면 저장이 안 됩니다.</strong> 다 끝나면 바로 <strong>[영문 프롬프트 복사]</strong>를 눌러 두세요.</li><li>검사기는 뜻이 틀린 건 못 찾습니다. 한국어에는 &quot;고려&quot;인데 영어에는 &quot;Joseon&quot;이어도 통과합니다. 마지막에 눈으로 한 번 비교합니다.</li></ul>
+<p class="notion-default">주황색 경고가 뜨면 이렇게 고칩니다.</p>
+<div class="notion-table-wrap"><table><tbody><tr><td>경고</td><td>이렇게 고쳐요</td></tr><tr><td>숫자(cm, kg)를 썼어요</td><td>70cm → &quot;사람 팔 길이쯤&quot;처럼 비교해서</td></tr><tr><td>사진 이름표를 안 불렀어요</td><td>처음 나오는 컷에 <code>@Image3의 반란군 장수</code></td></tr><tr><td>카메라가 두 번 움직여요</td><td>컷 하나에 카메라 움직임은 하나만</td></tr><tr><td>컷 안에 빛 설명이 있어요</td><td>그 문장을 03번 칸으로 옮겨요</td></tr><tr><td>대사에 &quot;한국어로&quot;가 없어요</td><td><code>대사(병욱): 한국어로 {…}</code></td></tr><tr><td>너무 센 말을 썼어요</td><td>&quot;미친 듯이 소리친다&quot; → &quot;목이 갈라지도록 외친다&quot;</td></tr></tbody></table></div>
+<h2>영상 생성 — 480p로 먼저, 1080p는 업스케일러로</h2>
+<ol><li>[영문 프롬프트 복사] → Xconda Video Generator 프롬프트 칸에 붙여넣기.</li><li>사진을 <strong>@image 순서대로</strong> 올리기. <code>@image 1</code>처럼 <strong>image와 숫자 사이를 띄어 씁니다.</strong> <code>@image1</code>은 인식되지 않습니다.</li><li>모델과 길이·비율을 보드와 같게(15초·16:9), 해상도는 <strong>480p 드래프트 먼저</strong> (2.0 420cr / 2.5 615cr, 1~3분).</li><li>결과 점검: 컷 순서, 얼굴·옷이 시트와 같은가, 공간이 제자리인가. 안 맞으면 그 컷 문장만 고쳐 다시, 한 번에 하나씩.</li></ol>
+<h3>1080p로 받는 두 가지 방법</h3>
+<ul><li><strong>드래프트 → 1080p 최종 생성</strong>: 15초에 3,390크레딧이 더 나갑니다. 화질은 가장 좋지만 한 번에 오늘 예산을 거의 다 씁니다.</li><li><strong>추천 — 480p → 비디오 업스케일러 Professional</strong>: 15초 약 408크레딧(1,624크레딧/분, 5분). 수업과 과제는 이 방법으로. <strong>Standard는 밝기가 바뀌는 장면에서 가운데가 뭉개지니 Professional을 고릅니다.</strong></li></ul>
+<p class="notion-default">15초를 10번 뽑아 모두 1080p로 올린다면 — 드래프트 최종 약 33,900크레딧, 업스케일러 약 4,100크레딧. 차이가 큽니다.</p>
+<h2>결과를 볼 때 어디를 고치나</h2>
+<div class="notion-table-wrap"><table><tbody><tr><td>볼 것</td><td>이상하면</td><td>여기를 고친다</td></tr><tr><td>얼굴·옷</td><td>시트와 다르다</td><td>올린 순서·@image 번호·띄어쓰기</td></tr><tr><td>동작</td><td>프롬프트와 다르다</td><td>타임라인에서 그 구간의 동작 문장</td></tr><tr><td>카메라</td><td>각도·거리가 다르다</td><td>카메라 문장</td></tr><tr><td>속도</td><td>배속처럼 빠르다</td><td>그 구간의 동작을 줄이거나 시간을 늘린다</td></tr><tr><td>연기</td><td>과장됐다</td><td>&quot;자연스럽게, 과장 없이&quot;를 적는다</td></tr><tr><td>시간대</td><td>밤인데 밝다</td><td>시간대를 프롬프트 맨 앞에 못 박는다</td></tr></tbody></table></div>
+<p class="notion-default">그리고 고칠 때의 두 원칙. <strong>한 번에 한 가지만.</strong> <strong>프롬프트를 짧게 줄이지 않는다</strong> — 문장 하나하나가 빈 곳을 막고 있어서, 줄이면 잘 나오던 얼굴·옷·빛이 갑자기 바뀝니다. 잘 나온 부분은 그대로 두고 그 부분만 고칩니다.</p>
+<h2>실강의 현장 팁 — 프롬프트 에디터에서 꼭 확인할 것들</h2>
+<p class="notion-default">12월 15일 라이브 세미나에서 실습하며 나온 팁입니다.</p>
+<ul><li><strong>에셋 매핑 순서</strong> — 영상 스킬이 알려 준 업로드 순서(@Image1 나무꾼, @Image2 막내 선녀 …)와 실제 올리는 순서가 다르면 &quot;나무꾼이 선녀 옷을 입고 날아가는&quot; 일이 생깁니다. 편집기의 <strong>에셋 매핑</strong>을 눈으로 확인하고 그 순서대로 올립니다.</li><li><strong>4인 감독 브리핑과 검수</strong> — 영상 주문서는 총괄 감독 → 촬영 감독 → 조명 감독 → 미술 감독의 브리핑과 검수 결과로 나옵니다. &quot;여러분이 피디입니다&quot; — 프롬프트를 그대로 쓰기 전에 브리핑을 확인합니다.</li><li><strong>동작 밀도 경고</strong> — &quot;한 컷이 2초에 비해 동작이 너무 많습니다&quot;라는 경고가 나오면 동작을 덜어 달라고 요청합니다. 2초 동안 이루어질 수 없는 동작을 적어 두면 영상이 배속처럼 빠르게 나옵니다.</li><li><strong>AI 콘티도 실수한다</strong> — 클로드가 쓴 콘티는 한 번 더 확인합니다. AI가 빠뜨린 장면(사슴·마을·로케이션 등)이 없는지 체크리스트를 받아 채우고, &quot;2초 동안 이루어질 상황이 아닌 것 같아&quot;라고 느낌을 말해 고쳐 달라고 합니다.</li><li><strong>하드컷과 소프트컷</strong> — 하드컷은 장면이 뚝뚝 끊겨 바로 바뀌는 컷, 소프트컷은 페이드 인·아웃이나 디졸브처럼 부드럽게 넘어가는 컷입니다. 숏드라마 컷 전환은 하드컷을 초 단위로 못 박습니다.</li><li><strong>프롬프트 전체 복사 버튼이 없을 때</strong> — 클로드에게 &quot;프롬프트 전체 복사 버튼을 달라&quot;고 하거나, 보이는 부분을 직접 드래그해 복사합니다.</li></ul>
+<h2>마무리 체크리스트</h2>
+<ul class="todo"><li><input type="checkbox" disabled> 9컷 이하라면 20크레딧으로 스토리보드를 먼저 뽑았다</li><li><input type="checkbox" disabled> 카메라·인물·배경 3요소를 보고, 틀린 컷만 고쳤다</li><li><input type="checkbox" disabled> 감정을 동작 3박자로 바꿔 썼다</li><li><input type="checkbox" disabled> 2.5라면 스토리보드를 선화로 바꿔 넣었다</li><li><input type="checkbox" disabled> @image 번호와 올린 순서가 일치하고, 띄어쓰기를 지켰다</li><li><input type="checkbox" disabled> 편집기 창을 닫기 전에 영문 프롬프트를 복사했다</li></ul>
+<p class="notion-default">다음 편에서는 아무도 시키지 않은 사람이 카메라 쪽으로 걸어 나오는 문제 — 이른바 &#39;빈 구석&#39;을 잡는 <strong>Blocking Board</strong>를 다룹니다.</p>
+<hr>
+<p class="notion-default"><strong>이진서 대표 소개</strong><br>이진서 대표는 ㈜큐브베리의 대표이사이자 대표프로듀서다. 지상파 드라마 PD로 28년간 현장을 지켜 왔고, 한국 AI 콘텐츠 크리에이티브 협회(AICCA) 부회장을 겸임하고 있다. AI 영상·드라마 제작 플랫폼 Xconda(엑스콘다)를 운영하며, 한국콘텐츠진흥원(KOCCA) 「2026 뉴미디어 신기술 콘텐츠 랩」 지원으로 AI 웹드라마 네 편(「이상한 나라의 이엘」, 「DIVISION 0」, 「콜드사이트」, 「목구령 포도청」)을 제작했다. ㈜큐브베리 관련 특허 3건의 발명자로 등록되어 있다.</p>
+<p class="notion-default">▶ Xconda 시작하기: <a href="https://xconda.ai" rel="noopener noreferrer">https://xconda.ai</a><br>▶ Xconda 허브(가이드·스킬 내려받기): <a href="https://hub.xconda.ai" rel="noopener noreferrer">https://hub.xconda.ai</a></p>
+<p class="notion-default"><em>이 글은 큐브베리·Xconda의 AI 영상 제작 실무교육 커리큘럼(한국드라마제작사협회, 케이미디어진흥원 등)을 바탕으로 정리한 강의 시리즈입니다.</em></p>
+<nav class="seo-cta" data-cta="bottom" aria-label="Xconda 바로가기"><a href="https://www.xconda.ai/studio/flexboard-v2?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_bottom" data-cta-kind="tool">FLEXBOARD 써 보기</a><a href="https://www.xconda.ai/ko?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_bottom" data-cta-kind="start" lang="en" translate="no">Direct first, then generate.</a><a href="https://www.xconda.ai/pricing?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_bottom" data-cta-kind="pricing">요금 보기</a></nav>
+</article>
+<nav class="seo-related" aria-label="관련 글"><h2>관련 글</h2><ul><li><a href="../../post/xconda-script-to-cut-workflow/">대본을 AI에게 바로 주면 안 되는 이유 — 28년 차 PD의 &#39;씬·컷 분해&#39; 실전 워크플로우</a></li><li><a href="../../post/ai-prompt-editor/">AI 영상 제작 온보딩 — 시나리오에서 Seedance 프롬프트까지</a></li><li><a href="../../post/xconda-skill-set/">Xconda 스킬 3종 세트 무료 제공: FLEXBOARD 스킬·프롬프트 편집기·작성 규칙 문서</a></li><li><a href="../../post/ai-video-9-cut-curse-fix/">9컷의 저주, 지금 Xconda로 줄이는 법: 컷이 튀지 않게 만드는 5단계</a></li></ul></nav>
+<nav class="seo-legal" aria-label="Legal"><a href="https://www.xconda.ai/legal/terms" rel="noopener noreferrer">이용약관</a><a href="https://www.xconda.ai/legal/privacy" rel="noopener noreferrer">개인정보처리방침</a><a href="https://www.xconda.ai/legal/refund" rel="noopener noreferrer">환불 정책</a></nav>
+<p><a href="../../">Xconda허브 메인으로</a></p>
+</main></div>
+    <!-- 언어 결정 · googtrans 쿠키 · Google 번역 위젯 로드(EN/JA/ZH만)는 앱 번들이 첫 렌더 전에 처리합니다.
+         → src/i18n/index.tsx (bootstrapLanguage) · src/i18n/google.ts (loadTranslateWidget)
+         여기에 언어 관련 인라인 스크립트를 다시 두지 마세요 — 결정 로직이 두 벌이 되면 서로 어긋납니다. -->
+  </body>
+</html>
