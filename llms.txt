@@ -97,6 +97,12 @@
 - [오픈AI, 이미지 생성 모델 Images 2.6 공개… 생성 속도 50% 향상](https://hub.xconda.ai/post/openai-images-2-6-release/)
 - [챗GPT GIF 생성 기능, 이미지 2.6으로 움짤 만들기](https://hub.xconda.ai/post/chatgpt-gif-images-2-6/)
 - [알리바바 Wan 3.0, AI 영상 순위 1위](https://hub.xconda.ai/post/alibaba-wan-3-0-tops-ai-video-leaderboard/): 알리바바 Wan 3.0이 Artificial Analysis 텍스트→영상 순위에서 1175 Elo로 1위에 올랐습니다. 이미지→영상 부문은 시댄스 2.5(1161 Elo)가 1위입니다.
+- [Seedance 2.6·Flash 공개, Runway 앱·API 탑재](https://hub.xconda.ai/post/bytedance-seedance-2-6-flash-runway-launch/): 바이트댄스가 12월 16일 Seedance 2.6을 공개하고, 18일 Runway가 앱·API·MCP에 Seedance 2.6과 2.6 Flash를 탑재했습니다. 격투·추격·빠른 카메라 이동의 일관성과 얼굴 고정이 강화됐습니다.
+- [Kling 4.5 Preview 공개, 45초 원테이크·480p Draft](https://hub.xconda.ai/post/kling-4-5-preview-45s-draft-mode/): 클링 AI가 12월 14일 구독자 대상 Kling 4.5 Preview를 열었습니다. 단일 패스 최대 45초, 16,000토큰 프롬프트, 480p Draft 모드로 먼저 테스트하고 1080p로 본 생성하는 구조를 지원합니다.
+- [알리바바 HappyWan, 45초·레퍼런스 70개 모델 공개](https://hub.xconda.ai/post/alibaba-happywan-45s-70-references/): 알리바바가 영상 모델 'HappyWan'을 공개했습니다. 한 번의 생성으로 최대 45초, 레퍼런스 최대 70개를 받고, 스케치·동선 다이어그램으로 카메라와 블로킹을 잡을 수 있습니다.
+- [바이트댄스 Dreamina 'Drama Studio' 글로벌 출시](https://hub.xconda.ai/post/bytedance-dreamina-drama-studio-global-launch/): 바이트댄스가 드리미나 안에 숏드라마 시리즈 제작 도구 'Drama Studio'를 글로벌 출시했습니다. 대본 분해부터 캐릭터 시트, 스토리보드, Seedance 2.5 에피소드 일괄 렌더링까지 한 작업공간에 묶었습니다.
+- [Kling 4.0, 네이티브 4K·10비트 HDR 출력 시작](https://hub.xconda.ai/post/kling-4-0-native-4k-10bit-hdr-dolby-vision/): Kling 4.0이 12월 1일 네이티브 4K와 1080p·4K 10비트 HDR 출력을 지원하기 시작했습니다. 별도 업스케일링 없이 납품 해상도로 바로 출력할 수 있습니다.
+- [Sand.ai MAGI-2, 영상·음향 동시 생성 30초 모델 발표](https://hub.xconda.ai/post/sand-ai-magi-2-30s-audiovisual-model/): Sand.ai가 11월 24일 공개한 차세대 영상 모델 MAGI-2는 영상과 소리를 한 번에 생성합니다. 1080p·25fps로 최대 30초, 레퍼런스로 이미지 10장·영상 5개·오디오 5개를 받습니다.
 
 ## 블로그
 
