@@ -2136,8 +2136,150 @@
       ]
     },
     "post/flux-3-image-release": {
-      "title": "Black Forest Labs releases FLUX 3 Image",
-      "summary": "Black Forest Labs has released FLUX 3 Image, with precise editing that changes only the part you want, bounding-box placement and combination of up to 10 reference images."
+      "title": "FLUX 3 Image Released: Precise Edits That Change Only What You Choose",
+      "summary": "Black Forest Labs released FLUX 3 Image with precise edits that change only one part, bounding-box placement and up to 10 reference images.",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "**What is FLUX 3 Image?**"
+        },
+        {
+          "type": "p",
+          "text": "Black Forest Labs has released FLUX 3 Image. FLUX 3 Image generates images from text and edits existing images in one model. For an edit, you can describe the element to change in an instruction, and add bounding boxes when its position matters. A bounding box is a rectangle that marks where an element should go or which part of the image to change"
+        },
+        {
+          "type": "p",
+          "text": "In earlier image editing workflows, changing one detail often meant regenerating the whole image, which could also alter the face, outfit, or background that was supposed to stay the same. FLUX 3 Image is designed to target the area that should change and preserve the rest, giving creators narrower control over each revision."
+        },
+        {
+          "type": "h2",
+          "text": "Key points"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Precise local edits: Recolor, replace, move, resize, or remove elements while keeping the rest of the image. Several elements can be changed in one request.",
+            "Bounding-box layouts: Add a JSON list of bounding boxes at the end of the prompt to place elements such as a headline, a person, a product, or each panel of a grid.",
+            "Up to ten reference images: Refer to each image by its position and assign it a role, such as the person, product, setting, or material. For example, the product from image 2 can be placed in the room from image 1.",
+            "Generation and editing in one flow: Text-to-image generation, instruction-based editing, multi-reference composition, and layout control can be handled in the same way."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Pixels outside the boxes are not guaranteed to remain completely identical in every case. The official documentation notes that areas outside the boxes usually stay the same, while shadows, reflections, or nearby lighting may still change. Review should therefore include the light and shadows around the edited area, not only the element that was changed."
+        },
+        {
+          "type": "h2",
+          "text": "Why it matters"
+        },
+        {
+          "type": "p",
+          "text": "The hard part of AI image production is often not making the first image. It is fixing one detail without ruining an image that already works: keeping the face while changing the outfit, keeping the room while moving a product, or replacing only the headline on a poster."
+        },
+        {
+          "type": "p",
+          "text": "Bounding boxes and multi-reference composition let creators specify those changes by position and role, not by prose alone. The creator sets the composition first, and the model fills in the image within that structure."
+        },
+        {
+          "type": "h2",
+          "text": "**What FLUX 3 Image means for AI video creators**"
+        },
+        {
+          "type": "p",
+          "text": "In video generation, the quality of the first frame and reference images strongly affects consistency. Precise local editing is useful when a **character sheet** needs only an outfit change, a location sheet needs one prop moved, or a storyboard panel needs a different person in the same composition."
+        },
+        {
+          "type": "p",
+          "text": "Combining up to ten references by role also matters. A person, outfit, product, and setting can come from separate reference images instead of being forced into a single source image. Cleaning up those reference images before video generation makes it easier to keep the same character and place across scenes."
+        },
+        {
+          "type": "h2",
+          "text": "**How FLUX 3 Image connects to an Xconda workflow**"
+        },
+        {
+          "type": "p",
+          "text": "In an Xconda workflow, character and location sheets hold the consistency of faces, outfits, and places; the storyboard sets shot order and composition; and the prompt directs movement and camera work. Precise editing fits the stage before video generation, where those reference images are prepared."
+        },
+        {
+          "type": "p",
+          "text": "For example, a creator could keep the face on a character sheet, change only the outfit, or keep the structure of a location sheet and replace one prop, then pass the cleaned-up image into video generation as a reference. This article does not mean FLUX 3 Image is currently available in Xconda. If availability is confirmed, the actual place to use it and its credit cost should be stated together."
+        },
+        {
+          "type": "h2",
+          "text": "FAQ"
+        },
+        {
+          "type": "h3",
+          "text": "**Do I have to use bounding boxes?**"
+        },
+        {
+          "type": "p",
+          "text": "No. Start with a written instruction, then add bounding boxes when several similar elements could match the description or when position and size need to be exact."
+        },
+        {
+          "type": "h3",
+          "text": "**How many reference images can I use?**"
+        },
+        {
+          "type": "p",
+          "text": "Up to ten. Refer to each image by its position in the prompt and state its role clearly, such as person, product, or setting."
+        },
+        {
+          "type": "h3",
+          "text": "**Will unchanged areas stay exactly the same?**"
+        },
+        {
+          "type": "p",
+          "text": "They are designed to be preserved, but shadows, reflections, and nearby lighting may change. Check the area around each edit in the final result."
+        },
+        {
+          "type": "h3",
+          "text": "**What can FLUX 3 Image do?**"
+        },
+        {
+          "type": "p",
+          "text": "It generates images from text and edits existing images in one model. You can edit with a written instruction, place elements with bounding boxes, and combine up to ten reference images by role."
+        },
+        {
+          "type": "h3",
+          "text": "**How do I move or resize an element with bounding boxes?**"
+        },
+        {
+          "type": "p",
+          "text": "Use a different source box and target box for the element. Use matching boxes to keep it in place. State any additions and removals in the written instruction as well as in the box list."
+        },
+        {
+          "type": "h3",
+          "text": "**What aspect ratio does the edited image have?**"
+        },
+        {
+          "type": "p",
+          "text": "With the aspect ratio left on auto, an edit keeps the aspect ratio of the image you send. When you use several references, the output follows the first image, so put the image with the shape you want first."
+        },
+        {
+          "type": "h3",
+          "text": "**Is FLUX 3 Image available in Xconda?**"
+        },
+        {
+          "type": "p",
+          "text": "This article does not mean FLUX 3 Image is currently available in Xconda. The Image Generator input guide lists the image models Xconda supports today."
+        },
+        {
+          "type": "h2",
+          "text": "Related links"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Black Forest Labs FLUX 3 Image editing documentation: https://docs.bfl.ai/flux_3/flux3_image_layout",
+            "DeepSeek Harness article: https://hub.xconda.ai/post/deepseek-official-harness/",
+            "Xconda Hub: https://hub.xconda.ai/"
+          ]
+        }
+      ],
+      "seoTitle": "FLUX 3 Image: Precise Edits That Change Only One Part",
+      "seoDescription": "Black Forest Labs released FLUX 3 Image with precise edits that change only one part, bounding-box placement and up to 10 reference images.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "post/kbs-documentary-seongmul-xconda": {
       "title": "KBS documentary 'Seongmul — The Invitation', made with Xconda",
