@@ -13604,6 +13604,302 @@
           "text": "Xconda covers planning with FLEXBOARD, directing with Blocking Board and Turn, and generation with Seedance, Kling and Veo."
         }
       ]
+    },
+    "post/ai-storyboard-tool-comparison-flexboard-vs-manual": {
+      "title": "Flex Board vs Manual Storyboard: 36-Shot Comparison",
+      "summary": "We compared a 36-shot storyboard built by hand and with Flex Board: time, credit cost and rework count, using numbers from four AI web dramas.",
+      "review": "AI 1차 번역(초안)",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "**Do you need a storyboard to make an AI video? Does a tool like Flex Board really beat drawing one by hand? For a 36-shot sequence, how many hours and how many credits are we talking about?**"
+        },
+        {
+          "type": "p",
+          "text": "Short answer: the time sink in AI video is not drawing the storyboard. It is re-generating footage you shot without one. In our own productions we measured an average of **15-20 minutes of correction per shot**, **3-4 context collapses per nine shots**, and about **one hour of manual fixing per sequence**. Multiplied across 36 shots, that is **9-12 hours** that disappear."
+        },
+        {
+          "type": "callout",
+          "icon": "📌",
+          "text": "Every number below comes from production logs we published on this hub between October and December 2026 (the 9-Cut Curse series, the short-ad series and the AI web-drama series). Measured values and values calculated from measured values are labelled separately. Reference date: **2026-12-21**."
+        },
+        {
+          "type": "h2",
+          "text": "Do you need a storyboard, or can you just generate?"
+        },
+        {
+          "type": "p",
+          "text": "You need one, for a single reason: **video models do not remember the previous shot.**"
+        },
+        {
+          "type": "p",
+          "text": "We call this the 9-Cut Curse. On a 500-shot KBS documentary sequence, shots 1-4 were correct, and from shot 5 the bandage moved to the other arm. On a 700-shot short film the same thing happened. Even if the prompt says \"the same character\", the model re-imagines a picture that fits that name, shot after shot. Without someone who records and cross-checks, shots drift."
+        },
+        {
+          "type": "p",
+          "text": "So the order matters: **lock the shots as images first, then send only the approved images into video generation.** A storyboard is what makes that order possible; Flex Board automates the bookkeeping."
+        },
+        {
+          "type": "h2",
+          "text": "What is different between Flex Board and a manual storyboard?"
+        },
+        {
+          "type": "p",
+          "text": "The difference is **where you fix things.**"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "",
+              "Manual storyboard (paper, slides, notes)",
+              "Image tool alone",
+              "Flex Board"
+            ],
+            [
+              "36-shot first pass",
+              "A person draws every shot",
+              "One prompt per shot, written by hand",
+              "One scenario input, then shot split and key images"
+            ],
+            [
+              "Seeing the whole sequence",
+              "Paste sketches side by side",
+              "Browse loose files",
+              "Sheet view, up to 36 shots at once"
+            ],
+            [
+              "Fixing a bad shot",
+              "Redraw that shot",
+              "Edit prompt, regenerate",
+              "Regenerate that key image only"
+            ],
+            [
+              "Keeping the same face",
+              "Draw consistently by hand",
+              "Rely on reference prompts",
+              "Face Lock plus character cards"
+            ],
+            [
+              "Keeping the same space",
+              "Note the layout in text",
+              "Describe it in the prompt",
+              "TURN 360 degree virtual set as background reference"
+            ],
+            [
+              "Shot count and length",
+              "Managed in a separate table",
+              "Separate table needed",
+              "Set count and length up front (36 shots max, 4-30s each)"
+            ],
+            [
+              "Handing off to video",
+              "Rewrite prompts from the board",
+              "Rewrite prompts",
+              "Key images become @image references directly"
+            ],
+            [
+              "Cost of a mistake",
+              "Redrawing time (human)",
+              "Video re-generation credits",
+              "One key-image regeneration"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The \"manual\" column describes **loss structure, not quality.** Cases where drawing by hand wins are listed further down."
+        },
+        {
+          "type": "h2",
+          "text": "How long does 36 shots take?"
+        },
+        {
+          "type": "p",
+          "text": "Separate two clocks: **(a) making the storyboard** and **(b) correcting footage made without one**."
+        },
+        {
+          "type": "p",
+          "text": "(b) is measured:"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Item",
+              "Value",
+              "Type"
+            ],
+            [
+              "Correction time per shot",
+              "15-20 min average",
+              "Measured"
+            ],
+            [
+              "Context collapses per nine shots",
+              "3-4",
+              "Measured"
+            ],
+            [
+              "Manual fixing per 9-shot sequence",
+              "About 1 hour",
+              "Measured"
+            ],
+            [
+              "36-shot equivalent",
+              "**9-12 hours**",
+              "Calculated (15-20 min x 36)"
+            ],
+            [
+              "One video re-generation (10s, 480p)",
+              "480 credits, roughly KRW 2,400",
+              "Measured rate (fixed 2026-12-03)"
+            ],
+            [
+              "One final render (15s, 1080p)",
+              "3,390 credits, roughly KRW 16,950",
+              "Measured rate"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "(a) we do **not** publish a measured value for. Hand-drawing time varies too much per person, so we mark it as not verified instead of inventing a figure. Structurally: manual work has large (a) and small (b); generating without a board has near-zero (a) and a 9-12 hour (b); Flex Board automates (a) and cuts (b) at the image stage."
+        },
+        {
+          "type": "h2",
+          "text": "How many credits does a 15-second video cost?"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Step",
+              "Credits",
+              "KRW at about 5 won per credit"
+            ],
+            [
+              "Ad sheets (3)",
+              "3 sheets",
+              "-"
+            ],
+            [
+              "Storyboard (15 shots)",
+              "20",
+              "-"
+            ],
+            [
+              "Video draft generation",
+              "615",
+              "-"
+            ],
+            [
+              "**15s ad, draft total**",
+              "**about 700**",
+              "**about 3,500**"
+            ],
+            [
+              "Final 1080p, 15s",
+              "3,390",
+              "about 16,950"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "So roughly **KRW 3,500 to reach a draft** and **about KRW 20,000 for the final**. Rates are from our December 2026 price sheet and can change with models and promotions; the [pricing page](https://www.xconda.ai/pricing) is authoritative."
+        },
+        {
+          "type": "p",
+          "text": "This is the whole argument for Flex Board: a video re-generation costs 480-3,390 credits, while re-generating one key image costs far less. **Pay for mistakes at the cheap stage, not the expensive one.**"
+        },
+        {
+          "type": "h2",
+          "text": "Is there a real production case?"
+        },
+        {
+          "type": "p",
+          "text": "Yes. In 2026, with support from KOCCA's New Media Technology Content Lab, we completed four AI web dramas in parallel."
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Item",
+              "Detail"
+            ],
+            [
+              "Titles",
+              "El of Wonderland (fantasy romance), Division Zero (action SF), Coldsite (mystery), Mokguryeong Police Office (period)"
+            ],
+            [
+              "Directors and writers",
+              "Jung-hwan Kwak (Chuno), Jung-sub Lee (Baker King, Kim Tak-goo), Tae-gon Lee (The Legendary Ghost Story), director Eun-kyung Choi, writer Gyu-won Cho (Iris)"
+            ],
+            [
+              "Budget",
+              "All four produced for less than one episode of a terrestrial drama"
+            ],
+            [
+              "Outcome",
+              "Screened to audience response at the Seoul Cinema Center showcase"
+            ],
+            [
+              "Pipeline",
+              "Character sheets and TURN virtual sets, then Blocking Board, then Flex Board (36 shots), then Seedance 2.5"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The FLEXBOARD launch ad is a second case: **15 key images as references, a 15-shot 30-second video generated in one pass with Seedance 2.5, then trimmed to 26 seconds.** It was designed to 26 seconds at the board stage, not fixed afterwards."
+        },
+        {
+          "type": "h2",
+          "text": "When is the manual route better?"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Ten shots or fewer, used once.** Learning the tool costs more than it saves; one take to three shots is fine with prompts alone.",
+            "**Scenes where directorial judgment decides the result.** A veteran director's judgment still beats generated coverage. That judgment should be recorded in a character sheet or blocking board, though, not on paper.",
+            "**Clients who require hand-drawn boards** for approval or contract reasons."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Rule of thumb: **the more shots and the more reuse, the more the tool wins; the more one-off the scene, the more the hand wins.**"
+        },
+        {
+          "type": "h2",
+          "text": "How do you start a 36-shot sequence?"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Split the script into scene, then emotional beat, then shot. Feeding the script straight to AI is why output drifts.",
+            "Register character cards and TURN sets first. One face image per person: several images blend into an average face.",
+            "Set shot count and length in Flex Board (36 shots max, 4-30 seconds each).",
+            "Scan all 36 shots in Sheet view and regenerate only the ones that drifted.",
+            "For scenes with two or more people crossing, set blocking and the 180 degree axis in Blocking Board first.",
+            "Send approved key images as video references (@image). Seedance 2.5 generates up to 30 seconds in one pass."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Reference date and sources"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Reference date: 2026-12-21",
+            "Measured figures come from hub posts: The 9-Cut Curse, Cutting the 9-Cut Curse with Xconda, AI Short Ad 1, AI Web Drama 3, Completing four dramas in parallel.",
+            "Credit rates: Xconda pricing (https://www.xconda.ai/pricing). KRW figures assume about 5 won per credit.",
+            "**Not verified:** pure hand-drawing time for 36 shots (measurement planned); competitor pricing (each vendor's pricing page governs; out of scope here).",
+            "Written by Cubeberry, the company behind Xconda. We listed where the manual route wins instead of only the rows that favour our tool."
+          ]
+        }
+      ]
     }
   },
   "review": "2026-10-25 AI 1차 번역(초안) — 원어민 검수 전"
