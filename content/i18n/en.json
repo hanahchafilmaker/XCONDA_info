@@ -2734,169 +2734,191 @@
       ]
     },
     "post/physics-inversion-patent-verify-before-render": {
-      "title": "The physics-inversion patent that fixes AI video instead of throwing it away",
-      "summary": "You generate ten AI videos and keep one or two. We summarise patent 10-3002930, which checks setting violations and physics errors twice before rendering and tells the AI where and how badly it went wrong.",
+      "title": "AI Video Physics Errors: A Patent That Checks Twice Before You Render",
+      "summary": "AI video physics errors, like hands through tables: Cubeberry’s patent (KR 10-3002930) checks twice before rendering. A development plan for Xconda.",
       "blocks": [
         {
           "type": "p",
-          "text": "Hello, this is Xconda."
+          "text": "Hello, this is XCONDA."
         },
         {
           "type": "callout",
           "icon": "📌",
-          "text": "**Key summary** Generate ten AI videos and one or two are usable; the rest get thrown away and re-run. Cubeberry registered a patent (No. 10-3002930) for checking twice before rendering and telling the AI where, and by how much, something was wrong. This post covers the principle and the plan to bring it into Xconda."
+          "text": "**Key takeaway** With AI video, it's common to generate ten clips, find only one or two usable, and throw away the rest and run it again. Cubeberry holds a registered Korean patent (KR 10-3002930) on a method that checks twice before the video is made and, when a problem is caught, tells the AI exactly where and how much it went wrong. This article explains how the patent works and our development plan for applying it to XCONDA."
         },
         {
           "type": "callout",
           "icon": "🛠️",
-          "text": "**Before we start** The verification and correction features described here are a development plan. They are not live in Xconda yet and no release date is fixed."
+          "text": "**Please note first** The verification and correction features described here are a development plan. They are not currently available in XCONDA, and no release date has been set."
         },
         {
           "type": "p",
-          "text": "**Who this is for**: people who resent burning credits picking one usable take out of many, people worn down by hands passing through tables or objects floating in mid-air, and anyone curious about what Cubeberry has patented."
+          "text": "**Who it's for**: Anyone who's felt the pain of spending credits running AI video over and over to find a usable take, anyone tired of hands passing through tables or objects floating in midair, and anyone curious about Cubeberry's patents"
         },
         {
-          "type": "h3",
-          "text": "Generate ten, keep one or two"
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/physics-inversion-patent-verify-before-render/9c7339cf8cec68e468e58851.jpg",
+          "caption": "Korean Patent Certificate No. 10-3002930"
+        },
+        {
+          "type": "h2",
+          "text": "**AI video physics errors: generate ten, keep one or two**"
         },
         {
           "type": "p",
-          "text": "Anyone who has made AI video knows. Generate ten and one or two are usable; the rest look like this."
+          "text": "If you've made a video with AI, you know. Out of ten generations, one or two are usable, and the rest look like this:"
         },
         {
           "type": "ul",
           "items": [
-            "A hand passes through a table.",
-            "A cup floats in mid-air.",
-            "Someone running suddenly freezes."
+            "A hand passes right through a table.",
+            "A cup floats in midair.",
+            "Someone who was running suddenly freezes."
           ]
         },
         {
           "type": "p",
-          "text": "So what do you do? Throw it away and run it again. Until it works."
+          "text": "So what do you do? Throw it out and run it again. Until it works."
         },
         {
           "type": "p",
-          "text": "This kept bothering CEO Jinseo Lee, because the cost of making the video is already spent by the time you throw it away. Work like that on a drama set and the producer yells at you."
+          "text": "This kept bothering CEO Jin-seo Lee, because you're throwing it away after you've already paid the full cost of making the video. On a drama set and the producer would have something to say about that."
         },
         {
-          "type": "h3",
+          "type": "h2",
           "text": "On a drama set, checking comes first"
         },
         {
           "type": "p",
-          "text": "Shooting a drama follows a fixed order. Check the storyboard, walk the blocking, and only then roll the camera. Checking first, shooting later. Over 20 years directing dramas as a PD, Jinseo Lee learned how much money that order saves."
+          "text": "Shooting a drama follows a set order. You check the storyboard, rehearse the blocking, and only then roll the camera. Checking first, shooting second. Over 20 years directing as a drama PD, Jin-seo Lee learned how much money this order saves."
         },
         {
           "type": "p",
-          "text": "This patent moves that order into AI."
+          "text": "This patent brings that same order to AI."
+        },
+        {
+          "type": "h2",
+          "text": "Check twice before generating the video"
+        },
+        {
+          "type": "p",
+          "text": "The following is a plain-language explanation of the patent's concept, not a legal interpretation of its claims."
         },
         {
           "type": "h3",
-          "text": "Two checks before you render"
+          "text": "**First check: does it break the rules set in advance?**"
         },
         {
           "type": "p",
-          "text": "Below is a plain-language explanation of the patent's concept. It is not a legal reading of the claims."
+          "text": "It checks whether the scene matches the rules set in advance. An introverted character suddenly turning violent, or a car appearing in a medieval setting, gets caught here."
+        },
+        {
+          "type": "h3",
+          "text": "**Second check: does the motion make physical sense?**"
         },
         {
           "type": "p",
-          "text": "**First check: does it break the settings already decided?**\nWe see whether the scene fits the settings established in advance. An introverted character suddenly turning violent, or a car appearing in a medieval setting, is caught here."
+          "text": "If the first check passes, people and objects are set up as simple shapes and given a quick run-through. It's like a rehearsal before shooting. This catches objects passing through each other, defying gravity, or motion that cuts off unnaturally. Because it happens before the real video is made,  it costs far less than a full render."
+        },
+        {
+          "type": "h3",
+          "text": "**When a problem is caught: report it instead of discarding**"
         },
         {
           "type": "p",
-          "text": "**Second check: does the movement make physical sense?**\nIf it passes the first, we stand the people and objects up as simple shapes and turn them gently — a rehearsal before the shoot. Here we catch objects passing through each other, defying gravity, or movement that stops unnaturally. Because this happens before the real video, it costs almost nothing."
-        },
-        {
-          "type": "p",
-          "text": "**When a problem is caught: tell, do not throw away**\nWhen a problem is found, we do not just discard it. We extract where and how badly it went wrong and turn that into a form the AI can understand, then feed it back. The goal is for the same mistake not to happen in the same place next time."
+          "text": "When a problem is found, it isn't simply thrown out. The location and severity of what went wrong are extracted, converted into a form the AI can understand, and fed back in. The goal is to keep the same mistake from repeating in the same spot next time."
         },
         {
           "type": "table",
           "rows": [
             [
               "Step",
-              "What we look at",
-              "Example that gets caught"
+              "What it checks",
+              "Examples it catches"
             ],
             [
-              "1. Setting check",
-              "Whether it breaks the settings already decided",
-              "An introverted character suddenly turning violent, a car in a medieval setting"
+              "1. Rule check",
+              "Whether it breaks the established rules",
+              "An introverted character suddenly acting violent, a car in a medieval setting"
             ],
             [
               "2. Physics rehearsal",
-              "Turn it gently as simple shapes and see whether the movement makes sense",
-              "Objects passing through each other, defying gravity, movement stopping unnaturally"
+              "Runs a quick pass with simple shapes to see if the motion makes sense",
+              "Objects passing through each other, defying gravity, motion cutting off unnaturally"
             ],
             [
               "3. Auto-correction",
-              "Feed the wrong position and magnitude back in a form the AI understands",
-              "So the same mistake does not repeat in the same place"
+              "Feeds the location and severity of errors back to the AI in a form it understands",
+              "Prevents the same mistake from repeating in the same spot"
             ]
           ]
         },
         {
-          "type": "h3",
-          "text": "What it looks like in cost"
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/physics-inversion-patent-verify-before-render/11e3a8149487714c612e5453.jpg",
+          "caption": "Check before you render — development plan"
+        },
+        {
+          "type": "h2",
+          "text": "**Cost: discarding after generating versus checking before**"
         },
         {
           "type": "table",
           "rows": [
             [
-              "Item",
-              "Throw away after making it",
-              "Check before making it"
+              "",
+              "Discard after generating",
+              "Check before generating"
             ],
             [
               "When problems are found",
-              "After the video is finished",
+              "After the video is fully made",
               "Before the video is made"
             ],
             [
               "Cost when wrong",
-              "Credits for one full video",
-              "Almost nothing"
+              "One video's worth of credits",
+              "Almost none"
             ],
             [
               "Next attempt",
-              "Run it again from zero",
-              "Tell it where and how much was wrong, then try again"
+              "Run it again from scratch",
+              "Report where and how much it went wrong, then retry"
             ]
           ]
         },
         {
-          "type": "h3",
-          "text": "Unpacking the patent's name"
+          "type": "h2",
+          "text": "**What the patent’s name means**"
         },
         {
           "type": "p",
-          "text": "The name looks long and intimidating, but everything we described above is in it."
+          "text": "The name is long and may sound complicated, but it contains exactly what we've described above."
         },
         {
           "type": "table",
           "rows": [
             [
-              "Words in the name",
+              "Term in the name",
               "Plain meaning"
             ],
             [
               "Inversion of physics simulation data",
-              "Working backwards from the physical result to find what went wrong"
+              "Working backward from physical results to find what went wrong"
             ],
             [
-              "Multiple verification",
-              "Checking more than once, not once"
+              "Multi-stage verification",
+              "Checking twice or more, not just once"
             ],
             [
               "Automatic correction",
-              "Finding the problem and feeding it back to the AI to fix"
+              "Finding problems and feeding them back to the AI to fix"
             ]
           ]
         },
         {
-          "type": "h3",
-          "text": "The patent at a glance"
+          "type": "h2",
+          "text": "Patent details"
         },
         {
           "type": "table",
@@ -2907,11 +2929,11 @@
             ],
             [
               "Patent number",
-              "No. 10-3002930"
+              "KR 10-3002930"
             ],
             [
-              "Title",
-              "A system for multiple verification and automatic correction of generative AI content using inversion of physics simulation data"
+              "Title of invention",
+              "Multi-Stage Verification and Automatic Correction System for Generative AI Content Using Inversion of Physics Simulation Data"
             ],
             [
               "Filed",
@@ -2919,115 +2941,173 @@
             ],
             [
               "Registered",
-              "6 August 2026 (about six months after filing)"
+              "August 6, 2026 (about 6 months after filing)"
             ],
             [
               "Patent holder",
-              "Cubeberry Inc."
+              "Cubeberry Co., Ltd."
             ],
             [
               "Inventor",
-              "Jinseo Lee"
+              "Jin-seo Lee"
             ]
           ]
         },
         {
           "type": "h3",
-          "text": "The plan for Xconda"
+          "text": "Plans for XCONDA"
         },
         {
           "type": "p",
-          "text": "Cubeberry aims to develop this technology into something usable in Xconda. The first step planned is extending Blocking Board, because Blocking Board is the tool that sets the movement of several characters crossing paths first, which pairs naturally with a patent about checking whether movement makes physical sense."
+          "text": "Cubeberry aims to develop this technology and commercialize it for use in XCONDA. As a first step, we're planning development that extends Blocking Board. Blocking Board is a tool for laying out the movement of scenes where multiple characters cross paths, so it's a natural fit for a patent that checks whether motion makes physical sense."
         },
         {
           "type": "table",
           "rows": [
             [
-              "Item",
-              "Details",
+              "Area",
+              "What it does",
               "Status"
             ],
             [
-              "Setting check before rendering",
-              "Filter out scenes that break the settings already decided",
-              "Planned"
+              "Rule check before generating",
+              "Filters out scenes that break the established rules",
+              "Development plan"
             ],
             [
               "Physics rehearsal",
-              "Run the movement in advance as simple shapes",
-              "Planned"
+              "Pre-runs motion with simple shapes",
+              "Development plan"
             ],
             [
-              "Automatic correction",
-              "Pass the wrong position and magnitude back to the AI",
-              "Planned"
+              "Auto-correction",
+              "Feeds error location and severity back to the AI",
+              "Development plan"
             ]
           ]
         },
         {
-          "type": "h3",
+          "type": "h2",
           "text": "Two patents registered this year"
         },
         {
           "type": "p",
-          "text": "Both patents filed this year have been registered. The one in this post looks at movement inside a single scene. The second, which keeps consistency between scenes, was covered in ‣. Both say the same thing in the end: do not render and throw away — check, then render."
+          "text": "Both patents we filed in 2026 have been registered. The patent in this article looks at motion within a single scene. The second patent, which protects continuity between scenes, is introduced in \"What Do a Patent and a Child's Shoe on a Rice-Field Path Have in Common? The Ontology Patent That Protects Cut Continuity.\" In the end, both patents say the same thing: don't generate and discard; check, then generate."
+        },
+        {
+          "type": "h2",
+          "text": "**How to reduce AI video physics errors today**"
+        },
+        {
+          "type": "p",
+          "text": "The patent’s checks are a development plan, but you can catch most physics errors before you pay for a full render with the tools Xconda has today:"
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Check key images first. Lay the cuts out as images in FLEXBOARD and fix only the wrong cut. A wrong image costs far less than a wrong video.",
+            "Rehearse movement. For scenes where several characters cross paths, set positions and movement paths in Blocking Board before you generate. That is where collisions and objects passing through each other show up.",
+            "Write down what must not change. Put the continuity log (props, costume, positions) into the prompt.",
+            "Preview before the final. Check a 480p draft first, then turn only the drafts you like into a 1080p final.",
+            "Regenerate only the problem cut. Fix that scene’s key image and feed it back in, instead of rerunning everything."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "FAQ"
         },
         {
           "type": "h3",
-          "text": "Frequently asked"
+          "text": "**Can I use this feature now?**"
         },
         {
           "type": "p",
-          "text": "**Q. Can I use this feature now?**\nNot yet. It is at the planning stage and no release date is set."
-        },
-        {
-          "type": "p",
-          "text": "**Q. How do I waste fewer videos today?**\nBefore rendering, confirm the cuts as images in FLEXBOARD. A wrong cut costs one image to remake, which uses far fewer credits than re-running the whole video. The detailed method is in the post below."
-        },
-        {
-          "type": "p",
-          "text": "**Q. How is this different from the problem of cuts jumping?**\nThe continuity problem is about props or costumes changing between cuts; this patent looks at whether movement within a single scene makes physical sense. They are different problems, which is why there are two patents."
+          "text": "Not yet. It’s at the development-plan stage, and no release date has been set."
         },
         {
           "type": "h3",
-          "text": "Worth reading together"
+          "text": "**How can I throw away fewer videos right now?**"
+        },
+        {
+          "type": "p",
+          "text": "Before running video, check your cuts as images in FLEXBOARD first. Since you only need to regenerate one image for a wrong cut, it costs far fewer credits than rerunning the whole video. Details are in the articles below."
+        },
+        {
+          "type": "h3",
+          "text": "**How is this different from continuity jumps?**"
+        },
+        {
+          "type": "p",
+          "text": "Continuity problems are when the state of props or costumes changes between cuts; this patent looks at whether motion makes physical sense within a single scene. They’re different problems, which is why there are two separate patents."
+        },
+        {
+          "type": "h3",
+          "text": "**What is an AI video physics error?**"
+        },
+        {
+          "type": "p",
+          "text": "It is motion or an object in an AI video that breaks the rules of the physical world, such as a hand passing through a table, a cup floating in midair, or someone who was running suddenly freezing."
+        },
+        {
+          "type": "h3",
+          "text": "**What does the patent check before a video is made?**"
+        },
+        {
+          "type": "p",
+          "text": "Two things. First, whether the scene follows rules set in advance, such as a character’s personality or the era. Second, whether the motion makes physical sense, using a quick run with simple shapes. When a problem is found, the location and severity are fed back to the AI so the same mistake is less likely to repeat in the same spot."
+        },
+        {
+          "type": "h3",
+          "text": "**Who holds the patent, and when was it registered?**"
+        },
+        {
+          "type": "p",
+          "text": "Cubeberry Co., Ltd. holds Korean patent KR 10-3002930. It was filed in January 2026 and registered on August 6, 2026. The inventor is Jin-seo Lee."
+        },
+        {
+          "type": "h2",
+          "text": "Related reading"
         },
         {
           "type": "ul",
           "items": [
-            "Consistency between scenes: ‣",
-            "Storyboard before video: ‣",
-            "Fixing cuts that jump: ‣",
-            "The full map: ‣"
+            "Continuity between scenes: \"What Do a Patent and a Child's Shoe on a Rice-Field Path Have in Common? The Ontology Patent That Protects Cut Continuity\"",
+            "Storyboard before video: \"Raise Your Seedance Hit Rate: Pull a Storyboard Before You Render\"",
+            "Fixing jumpy cuts: \"The 9-Cut Curse and How to Reduce It with XCONDA: 5 Steps to Keep Cuts from Jumping\"",
+            "The big picture: \"From One Scenario to a Finished Video: The XCONDA Production Map in 7 Steps\""
           ]
         },
         {
           "type": "h3",
-          "text": "If you are starting now"
+          "text": "If you're just getting started"
         },
         {
           "type": "p",
-          "text": "The Seedance 2.5 discount for the FLEXBOARD launch ran from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). In Korea it combined 30% off usage and 10% off price, up to 40% in total. In the US it offered up to 30% off usage in USD.\n\nDirect first, then generate. See Xconda News for current promotions."
+          "text": "XCONDA gives new sign-ups 500 credits. Check XCONDA News for current promotions."
         },
         {
           "type": "p",
-          "text": "👉 Go to Xconda: https://www.xconda.ai/"
+          "text": "👉 Go to XCONDA: https://www.xconda.ai/"
         },
         {
           "type": "p",
-          "text": "For adoption or partnership enquiries, contact us below."
+          "text": "For adoption or collaboration inquiries, contact us below."
         },
         {
           "type": "ul",
           "items": [
-            "Email: product@cubeberry.ai"
+            "Email: cubeberry@cuberry.kr",
+            "Phone: +82-70-8095-2302 (weekdays 10:00 AM – 5:00 PM KST)"
           ]
         },
         {
           "type": "p",
-          "text": "Thank you for reading a long post today!"
+          "text": "Thanks for reading this long post!"
         }
-      ]
+      ],
+      "seoTitle": "AI Video Physics Errors: Check Before You Render",
+      "seoDescription": "AI video physics errors, like hands through tables: Cubeberry’s patent (KR 10-3002930) checks twice before rendering. A development plan for Xconda.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "post/scenario-to-final-video": {
       "title": "AI Video Production Workflow: From Scenario to Finished Video in 7 Steps",
