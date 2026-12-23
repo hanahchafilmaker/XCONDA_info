@@ -1,9 +1,7 @@
-import { ArrowRight, ArrowUpRight, BookOpen, FileText, Megaphone, MessageCircle, Newspaper, Search } from "lucide-react";
+import { useRef, useState } from "react";
+import { ArrowUp } from "lucide-react";
 import { useLang } from "../i18n";
-import { useContent } from "../content/ContentContext";
-import { SmartImage } from "./common";
-import { XcondaAiAvatar } from "./volt";
-import { hubBase } from "../seo";
+import { LogoMark } from "./volt";
 
 export interface HeroAiOpenOptions {
   entryPoint: "hero_button" | "hero_example";
@@ -11,146 +9,138 @@ export interface HeroAiOpenOptions {
   opener?: HTMLElement | null;
 }
 
-/** Neutral editorial homepage: real search and guide actions, no decorative backdrop. */
+/**
+ * 허브 개편 시안 (2026-12-23) 히어로 — 다크 배경 위에서 "무엇이 궁금하신가요?"
+ * + Xconda AI 질문 프롬프트. 시안의 더미 답변 카드는 실제 ChatBot 으로 연결합니다
+ * (질문 제출·예시 칩 → ChatBot 패널 열기, 나머지 칩은 입력칸 채우기).
+ */
 export default function Hero({
-  onSearch,
   onOpenAi,
 }: {
-  onSearch: (query?: string) => void;
   onOpenAi?: (opts: HeroAiOpenOptions) => void;
 }) {
   const { t } = useLang();
-  const { openTool } = useContent();
-  const sections = [
-    { id: "notices", label: t("nav.notices"), description: t("home.noticesHint"), Icon: Megaphone },
-    { id: "news", label: t("nav.news"), description: t("home.newsHint"), Icon: Newspaper },
-    { id: "guides", label: t("nav.tools"), description: t("home.guidesHint"), Icon: BookOpen },
-    { id: "blog", label: t("nav.blog"), description: t("home.blogHint"), Icon: FileText },
-    { id: "faq", label: t("nav.qna"), description: t("home.faqHint"), Icon: MessageCircle },
+  const [value, setValue] = useState("");
+  const inputRef = useRef<HTMLTextAreaElement>(null);
+  const glowRef = useRef<HTMLElement>(null);
+
+  const chips = [
+    { label: t("hub.chip1Label"), query: t("hub.chip1Query"), example: true },
+    { label: t("hub.chip2Label"), query: t("hub.chip2Query"), example: false },
+    { label: t("hub.chip3Label"), query: t("hub.chip3Query"), example: false },
+    { label: t("hub.chip4Label"), query: t("hub.chip4Query"), example: false },
   ];
 
+  const submit = (event: React.FormEvent) => {
+    event.preventDefault();
+    const q = value.trim();
+    onOpenAi?.({ entryPoint: "hero_button", prefill: q || undefined, opener: event.currentTarget as HTMLElement });
+  };
+
+  const setGlow = (on: boolean) => glowRef.current?.classList.toggle("is-glow", on);
+
   return (
-    <section id="top" data-home-design="neutral-editorial" className="bg-ink-950 pb-6 pt-28 sm:pb-8 sm:pt-32">
-      <div className="shell">
-        <div className="grid items-center gap-9 lg:grid-cols-2 lg:gap-14">
-          <div>
-            <p className="notranslate text-xs font-bold tracking-[0.12em] text-neutral-600">Xconda RESOURCE HUB</p>
-            <h1 className="mt-6 text-[36px] font-bold leading-[1.2] tracking-[-0.045em] text-neutral-950 sm:text-[50px] lg:text-[52px]">
-              {t("home.title")}<br />{t("home.titleTail")}
-            </h1>
-            <p className="mt-5 max-w-md text-[15px] leading-[1.8] text-neutral-700 sm:text-base">{t("home.description")}</p>
+    <section
+      id="top"
+      data-home-design="hub-final-20261223"
+      ref={glowRef}
+      className="hub-hero"
+      aria-label={t("hub.askAria")}
+    >
+      <div className="hub-hero-inner">
+        <span
+          aria-hidden
+          className="mx-auto mb-5 grid size-[68px] place-items-center rounded-2xl bg-[#0b0b0b] ring-1 ring-white/10"
+        >
+          <LogoMark variant="brand" className="h-9 w-auto" />
+        </span>
+        <h1 className="mx-auto mb-[22px] max-w-full overflow-wrap-anywhere text-center text-[clamp(22px,4.2vw,31px)] font-extrabold leading-tight tracking-[-0.03em] text-white">
+          {t("hub.heroFirst")} <span className="text-hub-accent">{t("hub.heroAccent")}</span>
+        </h1>
 
-            {/* AI + 허브 검색 통합 라이트 글래스 커맨드 덱 */}
-            <div className="mt-7 rounded-2xl border border-black/[0.08] bg-white/90 p-2 shadow-[0_14px_38px_-18px_rgba(20,20,18,0.18),0_1px_2px_rgba(20,20,18,0.04)] backdrop-blur-xl">
-              {/* 상단: Xconda AI 코파일럿 프롬프트 영역 */}
-              <div
-                data-testid="hero-ai-row"
-                className="rounded-xl border border-black/[0.07] bg-white p-2.5"
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <button
-                    type="button"
-                    data-testid="hero-ai-open"
-                    onClick={(event) => onOpenAi?.({ entryPoint: "hero_button", opener: event.currentTarget })}
-                    className="group inline-flex items-center gap-2 rounded-lg py-0.5 pr-2 text-left transition"
-                  >
-                    <XcondaAiAvatar size="xs" />
-                    <span className="text-[13.5px] font-semibold tracking-[-0.015em] text-neutral-950 transition-colors group-hover:text-neutral-700">
-                      {t("hero.aiOpen")}
-                    </span>
-                  </button>
-                  <span className="hidden text-[11px] font-medium text-neutral-600 sm:inline">
-                    {t("chat.launcherHint")}
-                  </span>
-                </div>
-
+        <div
+          className="mx-auto w-full max-w-[720px]"
+          onMouseEnter={() => setGlow(true)}
+          onMouseLeave={() => setGlow(document.activeElement === inputRef.current)}
+          onFocus={() => setGlow(true)}
+          onBlur={() => setGlow(false)}
+          onMouseMove={(event) => {
+            const el = event.currentTarget;
+            const r = el.getBoundingClientRect();
+            el.parentElement?.style.setProperty("--hub-pointer-x", `${event.clientX - r.left}px`);
+            el.parentElement?.style.setProperty("--hub-pointer-y", `${event.clientY - r.top}px`);
+          }}
+        >
+          <form className="hub-prompt-box" onSubmit={submit}>
+            <textarea
+              ref={inputRef}
+              value={value}
+              onChange={(event) => setValue(event.target.value)}
+              onKeyDown={(event) => {
+                if (event.key === "Enter" && !event.shiftKey) {
+                  event.preventDefault();
+                  submit(event);
+                }
+              }}
+              rows={1}
+              aria-label={t("hub.askAria")}
+              placeholder={t("hub.askPlaceholder")}
+              className="hub-prompt-input"
+            />
+            <div className="mt-3.5 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1">
                 <button
                   type="button"
-                  data-testid="hero-ai-example"
-                  onClick={(event) =>
-                    onOpenAi?.({
-                      entryPoint: "hero_example",
-                      prefill: t("chat.heroExample"),
-                      opener: event.currentTarget,
-                    })
-                  }
-                  className="group mt-2 flex w-full items-center justify-between gap-2.5 rounded-xl border border-black/[0.07] bg-white px-3 py-2 text-left text-[13px] font-medium leading-snug text-neutral-700 shadow-[0_1px_2px_rgba(0,0,0,0.03)] transition hover:border-[#D8AC00] hover:text-neutral-950 hover:shadow-[0_4px_12px_-6px_rgba(217,165,0,0.25)]"
+                  aria-label={t("hub.askSuggest")}
+                  title={t("hub.askSuggest")}
+                  onClick={() => {
+                    if (!value.trim()) setValue(chips[1].query);
+                    inputRef.current?.focus();
+                  }}
+                  className="grid size-8 place-items-center rounded-full text-[15px] text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-hub-text"
                 >
-                  <span className="min-w-0 flex-1 break-words">{t("chat.heroExample")}</span>
-                  <ArrowUpRight className="size-3.5 shrink-0 text-neutral-500 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-neutral-950" aria-hidden />
+                  ✦
                 </button>
               </div>
-
-              <div className="my-1.5 h-px bg-black/[0.05]" aria-hidden />
-
-              {/* 하단: 미니멀 허브 문서 검색 */}
-              <form
-                className="flex items-center gap-2 rounded-xl px-2.5 py-0.5 transition focus-within:bg-neutral-50/90 focus-within:ring-1 focus-within:ring-black/[0.12]"
-                role="search"
-                onSubmit={(event) => {
-                  event.preventDefault();
-                  onSearch(String(new FormData(event.currentTarget).get("query") ?? ""));
-                }}
-              >
-                <Search className="size-4 shrink-0 text-neutral-500" aria-hidden />
-                <input
-                  name="query"
-                  aria-label={t("v.search.placeholder")}
-                  placeholder={t("home.searchPlaceholder")}
-                  className="min-w-0 flex-1 bg-transparent py-2.5 text-sm text-neutral-950 outline-none placeholder:text-neutral-500 focus-visible:outline-none"
-                />
+              <div className="flex items-center gap-2">
+                <span className="rounded-full border border-neutral-200 px-3 py-1.5 text-[13px] font-semibold text-neutral-700">
+                  {t("hub.askModel")} ▾
+                </span>
                 <button
                   type="submit"
-                  aria-label={t("v.nav.search")}
-                  className="grid size-8 shrink-0 place-items-center rounded-lg bg-neutral-100 text-neutral-950 transition hover:bg-neutral-950 hover:text-white"
+                  data-testid="hero-ai-open"
+                  aria-label={t("hub.askSend")}
+                  className="grid size-[38px] shrink-0 place-items-center rounded-full bg-hub-text text-hub-accent shadow-[0_6px_16px_rgb(20_20_19/0.22)] transition-transform active:scale-95"
                 >
-                  <ArrowRight className="size-4" aria-hidden />
+                  <ArrowUp className="size-4" strokeWidth={2.6} aria-hidden />
                 </button>
-              </form>
+              </div>
             </div>
+          </form>
 
-            <p data-testid="hero-search-hint" className="mt-2.5 text-[11.5px] leading-relaxed text-neutral-600">
-              {t("home.searchHint")}
-            </p>
-
-            <div className="mt-2.5 flex flex-wrap items-center gap-x-2 gap-y-1.5 text-xs">
-              <span className="font-medium text-neutral-600">{t("home.quickSearch")}</span>
-              {["Flex Board", "Seedance 2.5", "Turn"].map((keyword) => (
-                <button
-                  type="button"
-                  key={keyword}
-                  onClick={() => onSearch(keyword)}
-                  className="rounded-full border border-black/[0.08] bg-white/80 px-2.5 py-1 font-medium text-neutral-700 shadow-[0_1px_2px_rgba(0,0,0,0.02)] transition hover:border-neutral-400 hover:bg-white hover:text-neutral-950"
-                >
-                  {keyword}
-                </button>
-              ))}
-            </div>
+          <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2" aria-label={t("hub.askSuggest")}>
+            {chips.map((chip) => (
+              <button
+                key={chip.label}
+                type="button"
+                data-testid={chip.example ? "hero-ai-example" : undefined}
+                onClick={(event) => {
+                  if (chip.example) {
+                    onOpenAi?.({ entryPoint: "hero_example", prefill: chip.query, opener: event.currentTarget });
+                  } else {
+                    setValue(chip.query);
+                    inputRef.current?.focus();
+                    const el = inputRef.current;
+                    if (el) el.setSelectionRange(el.value.length, el.value.length);
+                  }
+                }}
+                className="max-w-full rounded-full border border-white/15 bg-white/[0.07] px-3.5 py-[7px] text-[13px] font-medium text-[#e6e2d8] transition-colors hover:border-hub-accent/60 hover:text-white"
+              >
+                {chip.label}
+              </button>
+            ))}
           </div>
-
-          <button type="button" data-featured-guide onClick={() => openTool("flexboard")} aria-haspopup="dialog"
-            className="group overflow-hidden rounded-xl border border-neutral-200 bg-white p-2 text-left shadow-[0_8px_28px_-12px_rgba(28,28,26,0.25)] transition duration-300 hover:border-neutral-400 hover:shadow-[0_12px_32px_-12px_rgba(28,28,26,0.3)]">
-            <span className="relative block overflow-hidden rounded-lg bg-neutral-950">
-              <SmartImage src={`${hubBase()}assets/img/tools/tool-flexboard.jpg`} loading="eager" alt="" className="block aspect-[16/9] w-full object-contain" />
-              <span className="absolute left-3 top-3 rounded-full bg-volt-500 px-3 py-1 text-[11px] font-bold text-neutral-950">{t("home.startHere")}</span>
-            </span>
-            <span className="block px-3 pb-3 pt-4 sm:px-4 sm:pb-4">
-              <span className="notranslate block text-[11px] font-semibold tracking-wider text-neutral-600">FLEX BOARD GUIDE</span>
-              <span className="mt-2 flex items-center justify-between gap-4"><span className="text-xl font-bold tracking-tight text-neutral-950 sm:text-[22px]">{t("home.featuredTitle")}</span><ArrowRight className="size-6 shrink-0 text-neutral-800 transition group-hover:translate-x-1" aria-hidden /></span>
-              <span className="mt-2 block text-sm leading-relaxed text-neutral-600">{t("home.featuredDescription")}</span>
-            </span>
-          </button>
         </div>
-
-        <nav data-hub-hero-nav aria-label={t("home.explore")} className="hub-destinations mt-10 grid grid-cols-2 rounded-xl border border-neutral-200 bg-white p-2 shadow-[0_2px_3px_rgba(28,28,26,0.04)] sm:mt-12 sm:grid-cols-3 lg:grid-cols-5 lg:py-5">
-          {sections.map(({ id, label, description, Icon }) => (
-            <a key={id} href={`#${id}`} className="group flex min-w-0 flex-col items-center justify-center px-3 py-4 text-center transition-colors hover:bg-neutral-50 lg:py-1">
-              <Icon className="size-6 text-neutral-800" strokeWidth={1.6} aria-hidden />
-              <span className="mt-2.5 text-sm font-bold text-neutral-950">{label}</span>
-              <span className="mt-1 block text-xs leading-relaxed text-neutral-600">{description}</span>
-            </a>
-          ))}
-        </nav>
       </div>
     </section>
   );

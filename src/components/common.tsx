@@ -225,6 +225,50 @@ export function SmartImage({
   );
 }
 
+/* --------------------- 허브 개편 시안 섹션 헤드 --------------------- */
+
+/**
+ * 시안 .sec-head — 제목 + 개수 pill + 부제(왼쪽) · 전체 보기(오른쪽).
+ * 섹션마다 제목·부제·링크만 다르고 모양은 같습니다.
+ */
+export function HubSectionHead({
+  title,
+  count,
+  sub,
+  viewAllHref,
+  viewAllLabel,
+}: {
+  title: string;
+  count?: string;
+  sub?: string;
+  viewAllHref?: string;
+  viewAllLabel?: string;
+}) {
+  return (
+    <div className="mb-4 flex min-w-0 items-end justify-between gap-3">
+      <div className="min-w-0">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
+          <h2 className="text-[20px] font-extrabold leading-tight tracking-[-0.02em] text-hub-text">{title}</h2>
+          {count ? (
+            <span className="rounded-full border border-[#dfdcd4] bg-[#eceae4] px-2 py-0.5 text-xs font-semibold text-[#524f49]">
+              {count}
+            </span>
+          ) : null}
+        </div>
+        {sub ? <p className="mt-1.5 text-[13.5px] leading-snug text-[#6b6860]">{sub}</p> : null}
+      </div>
+      {viewAllHref && viewAllLabel ? (
+        <a
+          href={viewAllHref}
+          className="shrink-0 whitespace-nowrap text-[13px] font-semibold text-hub-muted transition-colors hover:text-hub-text"
+        >
+          {viewAllLabel}
+        </a>
+      ) : null}
+    </div>
+  );
+}
+
 /* --------------------------- Rich text --------------------------- */
 
 // Keep the approved English line intact in the translation widget, not the whole paragraph.

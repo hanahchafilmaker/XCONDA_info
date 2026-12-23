@@ -1,11 +1,13 @@
 import { useCallback, useEffect, useState } from "react";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
+import PillNav from "./components/PillNav";
 import Notices from "./components/Notices";
 import News from "./components/News";
 import Guides from "./components/Guides";
 import Blog from "./components/Blog";
 import Qna from "./components/Qna";
+import BottomNoticeBar from "./components/BottomNoticeBar";
 import Closing from "./components/Closing";
 import SearchOverlay from "./components/SearchOverlay";
 import ArticleModal from "./components/ArticleModal";
@@ -76,14 +78,17 @@ export default function App() {
 
         <Nav onSearch={() => openSearch()} />
 
+        <Hero onOpenAi={openAi} />
+        <PillNav />
+
         <main id="main">
-          <Hero onSearch={openSearch} onOpenAi={openAi} />
-          {/* 섹션 순서: 공지사항 → 뉴스(타 SNS 정보) → 툴 사용법 → 블로그 → Q&A */}
+          {/* 섹션 순서 (허브 개편 시안 2026-12-23): 공지 → 뉴스 → 블로그 → 툴사용법 → Q&A */}
           <Notices />
           <News />
-          <Guides />
           <Blog />
+          <Guides />
           <Qna />
+          <BottomNoticeBar />
         </main>
 
         <Closing />

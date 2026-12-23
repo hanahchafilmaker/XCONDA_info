@@ -56,10 +56,7 @@ test("search keyboard selection, IME, article handoff and focus restoration", as
   expect(errors).toEqual([]);
 });
 
-test("filters, clear, empty recovery, pagination and no stale hero keyword", async ({ page }) => {
-  await page.locator("#top").getByRole("button", { name: "Flex Board", exact: true }).click();
-  await expect(input(page)).toHaveValue("Flex Board");
-  await page.keyboard.press("Escape");
+test("filters, clear, empty recovery and pagination", async ({ page }) => {
   await trigger(page).click();
   await expect(input(page)).toHaveValue("");
   const count = await dialog(page).getByRole("option").count();
@@ -102,7 +99,7 @@ test("focus trap, dismissal, shortcuts and editable-field protection", async ({ 
   await page.mouse.click(4, 4);
   await expect(dialog(page)).toHaveCount(0);
   await expect(trigger(page)).toBeFocused();
-  await page.locator("#top input").focus();
+  await page.locator("#top textarea").focus();
   await page.keyboard.press("/");
   await expect(dialog(page)).toHaveCount(0);
   await page.evaluate(() => {
@@ -200,16 +197,20 @@ test("@a11y English search labels and article share feedback", async ({ page }) 
 });
 
 
-test("neutral editorial home: search form, five destinations and featured guide work", async ({ page }) => {
-  await expect(page.locator('#top[data-home-design="neutral-editorial"]')).toBeVisible();
-  await expect(page.locator("#top h1")).toContainText("더 잘 만들기 위한");
-  const destinations = await page.locator("[data-hub-hero-nav] a").evaluateAll((links) => links.map((link) => link.getAttribute("href")));
-  expect(destinations).toEqual(["#notices", "#news", "#guides", "#blog", "#faq"]);
-  await page.locator("#top input").fill("Turn");
-  await page.locator("#top form button").click();
-  await expect(input(page)).toHaveValue("Turn");
-  await page.keyboard.press("Escape");
-  const featured = page.locator("[data-featured-guide]");
+test("hub final home: ask prompt, five pill tabs and tool card work", async ({ page }) => {
+  await expect(page.locator('#top[data-home-design="hub-final-20261223"]')).toBeVisible();
+  await expect(page.locator("#top h1")).toContainText("궁금하신가요?");
+  const destinations = await page.locator("[data-pill-nav] [data-pill-tab]").evaluateAll((tabs) =>
+    tabs.map((tab) => tab.getAttribute("data-pill-tab")),
+  );
+  expect(destinations).toEqual(["notices", "news", "blog", "guides", "faq"]);
+  // 질문 프롬프트 제출 → ChatBot 패널이 입력값으로 열립니다.
+  await page.locator("#top textarea").fill("Turn");
+  await page.getByTestId("hero-ai-open").click();
+  await expect(page.getByTestId("chat-panel")).toBeVisible();
+  await expect(page.getByTestId("chat-input")).toHaveValue("Turn");
+  await page.getByTestId("chat-close").click();
+  const featured = page.locator('[data-tool-card="flexboard"]');
   await featured.click();
   // 현재판은 같은 출처 정적 자산이라 모달 안에서 바로 읽고 재생합니다.
   const dialog = page.locator('[role="dialog"][aria-modal="true"]');
@@ -227,12 +228,11 @@ test("neutral editorial home: search form, five destinations and featured guide 
   await expect(featured).toBeFocused();
 });
 
-test("compact notices expand and FAQ answers remain keyboard accessible", async ({ page }) => {
-  await expect(page.locator("#notices li button")).toHaveCount(5);
-  await page.locator("[data-notices-more]").click();
-  expect(await page.locator("#notices li button").count()).toBeGreaterThan(5);
-  await page.locator("[data-notices-more]").click();
-  await expect(page.locator("#notices li button")).toHaveCount(5);
+test("notice carousel and FAQ answers remain keyboard accessible", async ({ page }) => {
+  // 시안 공지 캐러셀: 첫 슬라이드가 보이고, 다음 버튼으로 활성 슬라이드가 넘어갑니다.
+  await expect(page.locator("[data-featured-notice]")).toBeVisible();
+  await page.getByRole("button", { name: "다음 공지" }).click();
+  await expect(page.locator('[aria-current="true"]')).toHaveCount(1);
   const question = page.locator("#faq button[aria-expanded]").first();
   const id = await question.getAttribute("aria-controls");
   const answer = page.locator(`[id="${id}"]`);
@@ -248,16 +248,16 @@ test("compact notices expand and FAQ answers remain keyboard accessible", async 
   await expect(page.locator("#article-title")).toBeVisible();
 });
 
-test("@a11y neutral editorial home stays inside mobile, tablet and desktop viewports", async ({ page }) => {
+test("@a11y hub final home stays inside mobile, tablet and desktop viewports", async ({ page }) => {
   for (const width of [320, 390, 768, 1024, 1280, 1440]) {
     await page.setViewportSize({ width, height: 900 });
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
-    for (const element of await page.locator("#top form, [data-featured-guide], [data-hub-hero-nav] a, header button:visible, header a:visible").all()) {
+    for (const element of await page.locator("#top textarea, [data-pill-nav] button, header button:visible, header a:visible").all()) {
       const box = await element.boundingBox();
       expect(box!.x).toBeGreaterThanOrEqual(0);
       expect(box!.x + box!.width).toBeLessThanOrEqual(width + 1);
     }
-    if (width === 390 || width === 1440) await test.info().attach(`neutral-home-${width}`, { body: await page.screenshot(), contentType: "image/png" });
+    if (width === 390 || width === 1440) await test.info().attach(`hub-home-${width}`, { body: await page.screenshot(), contentType: "image/png" });
   }
   await page.setViewportSize({ width: 390, height: 844 });
   await audit(page);

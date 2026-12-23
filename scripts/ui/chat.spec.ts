@@ -28,9 +28,9 @@ test("QA 01 & 02: hero entry points, direct link, and starter chips answer with 
   await page.reload();
   await expect(page.locator("#top h1")).toBeVisible();
 
-  // 기존 검색창 placeholder 및 검색 동작 유지
-  const heroInput = page.locator("#top input[name=query]");
-  await expect(heroInput).toHaveAttribute("placeholder", "공지·뉴스·가이드·블로그 검색");
+  // 히어로 질문 프롬프트 placeholder (허브 개편 시안)
+  const heroAsk = page.locator("#top textarea");
+  await expect(heroAsk).toHaveAttribute("placeholder", "엑스콘다 크레딧, 플렉스보드, 블로킹보드 뭐든 물어보세요");
   await expect(page.getByTestId("chat-open")).toContainText("질문하기");
 
   // 히어로 AI 버튼 클릭 → 빈 입력 상태로 패널 열림
@@ -385,15 +385,12 @@ test("QA 05 & 09: English UI copy, welcome credit pause, international support e
   await page.reload();
   await expect(page.locator("#top h1")).toBeVisible();
 
-  // 영문 §03 확정 문구 확인
-  await expect(page.locator("#top input[name=query]")).toHaveAttribute(
+  // 영문 히어로 문구 확인
+  await expect(page.locator("#top textarea")).toHaveAttribute(
     "placeholder",
-    "Search notices, news, guides and blog posts",
+    "Ask anything about Xconda credits, FlexBoard, or Blocking Board",
   );
-  await expect(page.getByTestId("hero-ai-open")).toContainText("Ask Xconda AI");
-  await expect(page.getByTestId("hero-ai-example")).toHaveText(
-    "Which tool should I start with for a 15-second dialogue scene?",
-  );
+  await expect(page.getByTestId("hero-ai-example")).toHaveText("How to get 500 welcome credits");
   await expect(page.getByTestId("chat-open")).toContainText("Ask a question");
 
   await page.getByTestId("chat-open").click();
