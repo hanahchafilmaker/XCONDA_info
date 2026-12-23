@@ -30,6 +30,21 @@
   --color-volt-500: #f3c928;
   --color-volt-600: #715300;
 
+  /* 허브 개편 시안 (2026-12-23, xconda-hub-final) — 정본 색상 토큰.
+     --token-* 원본값과 동일합니다. 시안의 하드코딩 색이 새 컴포넌트에
+     흩어지지 않도록 이 이름으로만 씁니다. */
+  --color-hub-bg: #f5f4f0;
+  --color-hub-card: #ffffff;
+  --color-hub-text: #141413;
+  --color-hub-muted: #66635e;
+  --color-hub-line: #e6e4de;
+  --color-hub-hero: #141413;
+  --color-hub-accent: #f7d117;
+  --color-hub-accent-soft: #fef9c3;
+  --color-hub-logo-yellow: #fdcb1d;
+  --color-hub-logo-paper: #f8f8fa;
+  --color-hub-logo-ink: #0c0c0c;
+
   --animate-marquee: marquee 42s linear infinite;
   --animate-marquee-slow: marquee 70s linear infinite;
   --animate-drift: drift 24s ease-in-out infinite;
@@ -126,7 +141,7 @@
     text-rendering: optimizeLegibility;
   }
   body {
-    background-color: var(--color-ink-950);
+    background-color: var(--color-hub-bg);
     color: #202124;
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv01";
@@ -324,16 +339,239 @@ html:lang(ja) body, html:lang(zh-CN) body { word-break: normal; }
   }
 }
 
-/* One connected navigation surface, with responsive internal dividers. */
-.hub-destinations > a:nth-child(even) { border-left: 1px solid #e5e3df; }
-.hub-destinations > a:nth-child(n+3) { border-top: 1px solid #e5e3df; }
-.hub-destinations > a:last-child { grid-column: 1 / -1; }
-@media (min-width: 40rem) {
-  .hub-destinations > a:nth-child(n) { border: 0; grid-column: auto; }
-  .hub-destinations > a:not(:nth-child(3n+1)) { border-left: 1px solid #e5e3df; }
-  .hub-destinations > a:nth-child(n+4) { border-top: 1px solid #e5e3df; }
+/* ════════════════════════════════════════════════════════════════════════
+   허브 개편 시안 (2026-12-23, xconda-hub-final-20261223.html / -EN)
+   시안의 단일 HTML CSS를 React 컴포넌트용으로 옮긴 부분. 색·간격·반경은
+   시안 --token-* 원본값과 같고, 레이아웃은 Tailwind 유틸리티로 처리해
+   여기에는 캐러셀·배너 그라데이션·가이드 표지 색처럼 유틸리티로
+   표현하기 어려운 규칙만 둡니다.
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* 시안 --token-max: 980px — 섹션 본문 폭 */
+@utility hub-shell {
+  width: 100%;
+  margin-inline: auto;
+  max-width: 62.5rem;
+  padding-inline: 1rem;
 }
-@media (min-width: 64rem) {
-  .hub-destinations > a:nth-child(n) { border: 0; }
-  .hub-destinations > a:not(:first-child) { border-left: 1px solid #e5e3df; }
+
+/* ── 상단바 (시안 .topbar) ── */
+.hub-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 14px 24px;
+  background: var(--color-hub-bg);
+  border-bottom: 1px solid #e5e2db;
+}
+
+/* ── 히어로 (시안 .hero) ── */
+.hub-hero {
+  position: relative;
+  overflow: hidden;
+  background: var(--color-hub-hero);
+  /* 상단 고정 바(64px) 아래에 히어로가 시작되도록 — 시안 68px + 고정 바 높이. */
+  padding: 132px 16px 95px;
+}
+.hub-hero::before {
+  /* 시안의 커서 글로우: 포커스·호버 시 프롬프트 뒤에 노란 빛이 번집니다. */
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    420px circle at var(--hub-pointer-x, 50%) var(--hub-pointer-y, 40%),
+    rgb(247 209 23 / 0.14),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+}
+.hub-hero.is-glow::before { opacity: 1; }
+.hub-hero-inner {
+  position: relative;
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+/* ── 질문 프롬프트 (시안 .prompt-box) ── */
+.hub-prompt-box {
+  position: relative;
+  z-index: 1;
+  background: var(--color-hub-card);
+  border: 1.5px solid rgb(247 209 23 / 0.42);
+  border-radius: 22px;
+  padding: 16px 16px 12px 18px;
+  box-shadow:
+    0 14px 38px rgb(0 0 0 / 0.24),
+    0 0 0 4px rgb(247 209 23 / 0.1);
+  text-align: left;
+}
+.hub-prompt-input {
+  width: 100%;
+  min-height: 28px;
+  resize: none;
+  border: none;
+  outline: none;
+  background: transparent;
+  font-size: 16px;
+  line-height: 1.5;
+  color: var(--color-hub-text);
+}
+.hub-prompt-input::placeholder { color: #6e6a62; }
+
+/* ── 스티키 5탭 (시안 .pill-nav-wrap) ── */
+.hub-pill-nav-wrap {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  justify-content: center;
+  padding: 34px 16px 18px;
+  margin-bottom: 18px;
+  background: var(--color-hub-bg);
+  border-bottom: 1px solid transparent;
+  transition: padding 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+.hub-pill-nav-wrap.is-stuck {
+  padding-top: 10px;
+  padding-bottom: 10px;
+  border-bottom-color: var(--color-hub-line);
+  box-shadow: 0 8px 24px rgb(20 20 19 / 0.06);
+}
+.hub-pill-nav {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+  padding: 5px;
+  border-radius: 999px;
+  background: #eae7e0;
+  border: 1px solid #dfdcd4;
+  box-shadow: inset 0 1px 2px rgb(20 20 19 / 0.05);
+}
+.hub-pill-tab {
+  padding: 10px 8px;
+  min-height: 42px;
+  border-radius: 999px;
+  font-size: 14.5px;
+  font-weight: 600;
+  color: #524f49;
+  white-space: nowrap;
+  transition: background 0.18s ease, color 0.18s ease;
+}
+.hub-pill-tab:hover:not(.is-active) { background: rgb(255 255 255 / 0.55); color: var(--color-hub-text); }
+.hub-pill-tab.is-active {
+  background: var(--color-hub-text);
+  color: var(--color-hub-accent);
+  font-weight: 800;
+  box-shadow:
+    0 4px 12px rgb(20 20 19 / 0.22),
+    0 0 0 2px rgb(247 209 23 / 0.28);
+}
+
+/* ── 공지 배너 캐러셀 (시안 .banner-slide) ── */
+.hub-carousel-track {
+  display: flex;
+  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.hub-banner-slide {
+  flex: 0 0 100%;
+  min-height: 290px;
+  padding: 40px 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-radius: 18px;
+  color: var(--color-hub-card);
+  overflow: hidden;
+  text-align: left;
+}
+.hub-banner-slide.s1 {
+  background-color: var(--color-hub-text);
+  background:
+    radial-gradient(circle at 82% 50%, rgb(247 209 23 / 0.28) 0%, transparent 48%),
+    linear-gradient(125deg, var(--color-hub-text) 0%, #262522 100%);
+}
+.hub-banner-slide.s2 {
+  background-color: #0f172a;
+  background:
+    radial-gradient(circle at 84% 48%, rgb(247 209 23 / 0.2) 0%, transparent 46%),
+    linear-gradient(125deg, #1e2430 0%, #0f172a 100%);
+}
+.hub-banner-slide.s3 {
+  background-color: var(--color-hub-text);
+  background:
+    radial-gradient(circle at 84% 52%, rgb(255 255 255 / 0.16) 0%, transparent 46%),
+    linear-gradient(125deg, #2d2920 0%, var(--color-hub-text) 100%);
+}
+.hub-banner-visual {
+  flex-shrink: 0;
+  width: 184px;
+  height: 184px;
+  border-radius: 32px;
+  background: rgb(255 255 255 / 0.06);
+  border: 1px solid rgb(255 255 255 / 0.14);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+.hub-banner-big {
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--color-hub-accent);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-align: center;
+}
+.hub-banner-big-label {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: rgb(255 255 255 / 0.85);
+  text-align: center;
+}
+
+/* ── 가이드 표지 색 (시안 .guide-vis-cover.c-*) ── */
+.hub-guide-cover {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 14px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+.hub-guide-cover.c-amber { background: linear-gradient(135deg, #f7d117, #f5a623); }
+.hub-guide-cover.c-dark { background: linear-gradient(135deg, #262522, #141413); }
+.hub-guide-cover.c-purple { background: linear-gradient(135deg, #8b7cf6, #5b4bd6); }
+.hub-guide-cover.c-green { background: linear-gradient(135deg, #34d399, #0d9488); }
+.hub-guide-cover.c-blue { background: linear-gradient(135deg, #60a5fa, #2563eb); }
+.hub-guide-cover.c-coral { background: linear-gradient(135deg, #fb923c, #e11d48); }
+.hub-guide-cover.c-teal { background: linear-gradient(135deg, #2dd4bf, #0f766e); }
+.hub-guide-cover.c-slate { background: linear-gradient(135deg, #94a3b8, #475569); }
+
+@media (max-width: 47.99rem) {
+  .hub-hero { padding: 108px 16px 64px; }
+  .hub-banner-slide { min-height: 230px; padding: 28px 24px; }
+  .hub-banner-visual { width: 112px; height: 112px; border-radius: 24px; }
+  .hub-banner-big { font-size: 28px; }
+  .hub-pill-nav-wrap { padding-top: 22px; }
+  .hub-pill-tab { padding: 9px 12px; font-size: 13.5px; }
+}
+@media (max-width: 39.99rem) {
+  .hub-banner-slide { flex-direction: column; align-items: flex-start; gap: 18px; }
+  .hub-banner-visual { display: none; }
 }

@@ -79,24 +79,22 @@ const qa = (s) => [...doc.querySelectorAll(s)];
 /* ---------- interaction phase ---------- */
 const click = (el) => el?.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
 
-// The minimal resource hero uses live counts and forwards keyword searches to the existing overlay.
-if (!/더 잘 만들기 위한|Make your next/.test(q('#top h1')?.textContent ?? '')) throw new Error('Minimal resource hero missing');
-if (!q('#top [data-featured-guide]')) throw new Error('Featured guide shortcut missing');
-if (q('#top input')?.placeholder.includes('v.search.')) throw new Error('Untranslated hero placeholder');
-// Check the always-visible section navigation, not every hero link: the hero also
-// contains a CTA and a desktop-only preview sidebar with their own anchors.
-const heroNav = q('#top nav[data-hub-hero-nav]');
-const expectedHeroLinks = ['#notices', '#news', '#guides', '#blog', '#faq'];
-const heroLinks = heroNav ? [...heroNav.querySelectorAll('a[href^="#"]')].map((a) => a.getAttribute('href')) : [];
-if (JSON.stringify(heroLinks) !== JSON.stringify(expectedHeroLinks) || heroLinks.some((href) => !doc.getElementById(href.slice(1)))) {
-  throw new Error(`Hero section navigation missing or invalid: ${heroLinks.join(', ')}`);
+// 허브 개편 시안(2026-12-23) 히어로: 다크 질문 프롬프트 + 스티키 5탭.
+if (!/무엇이 궁금하신가요|What would you like to know/.test(q('#top h1')?.textContent ?? '')) throw new Error('Hub final hero missing');
+if (!q('#top[data-home-design="hub-final-20261223"]')) throw new Error('Hub final design marker missing');
+if (q('#top textarea')?.placeholder.includes('hub.')) throw new Error('Untranslated hero placeholder');
+const pillTabs = qa('[data-pill-nav] [data-pill-tab]');
+const expectedTabs = ['notices', 'news', 'blog', 'guides', 'faq'];
+if (JSON.stringify(pillTabs.map((el) => el.getAttribute('data-pill-tab'))) !== JSON.stringify(expectedTabs) ||
+    pillTabs.some((el) => !doc.getElementById(el.getAttribute('data-pill-tab')))) {
+  throw new Error(`Pill nav missing or invalid: ${pillTabs.map((el) => el.getAttribute('data-pill-tab')).join(', ')}`);
 }
-click(qa('#top button').find((button) => button.textContent === 'Flex Board'));
+// 추천 질문 칩(플렉스보드)은 입력칸을 채우고, 통합검색은 헤더에서 엽니다.
+// 기본 언어(EN/KO)에 따라 칩 문구가 다르므로 제목 키워드로 찾습니다.
+click(qa('#top button').find((button) => /FlexBoard|플렉스보드/.test(button.textContent ?? '')));
 await new Promise((resolve) => setTimeout(resolve, 150));
-const seededInput = q('[data-search-dialog] input');
-if (seededInput?.value !== 'Flex Board') throw new Error('Hero keyword was not passed to search');
-window.document.dispatchEvent(new window.KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-await new Promise((resolve) => setTimeout(resolve, 150));
+const heroAsk = q('#top textarea');
+if (!/FlexBoard 7-step guide|플렉스보드 7단계 사용법 알려줘/.test(heroAsk?.value ?? '')) throw new Error('Hero quick chip did not fill the prompt');
 
 // 1) open the unified search overlay via the header trigger
 const searchBtn = qa("header button").find((b) => /검색|Search/.test(b.textContent ?? ""));
@@ -177,13 +175,13 @@ const interactions = {
   ytFrameSrc,
 };
 
-const EXPECTED_ORDER = ["top", "notices", "news", "guides", "blog", "faq"];
+const EXPECTED_ORDER = ["top", "notices", "news", "blog", "guides", "faq"];
 const sections = EXPECTED_ORDER.map((id) => ({
   id,
   present: !!doc.getElementById(id),
 }));
 
-// 실제 DOM 순서가 요청된 섹션 순서(공지사항 → 뉴스 → 툴사용법 → 블로그 → Q&A)와 일치하는지 확인
+// 실제 DOM 순서가 요청된 섹션 순서(공지 → 뉴스 → 블로그 → 툴사용법 → Q&A)와 일치하는지 확인
 const renderedOrder = qa("main section[id], footer section[id], section[id]")
   .map((el) => el.id)
   .filter((id) => EXPECTED_ORDER.includes(id));
@@ -210,7 +208,7 @@ const result = {
     modalProductLink,
     faqItems: qa("#faq button[aria-expanded]").length,
   },
-  voltPaletteActive: !!q("[class*='text-volt-400']"),
+  voltPaletteActive: !!q("[class*='text-hub-accent'], [class*='text-volt-400']"),
   legacyPaletteLeft: qa("[class*='text-fuchsia-'], [class*='bg-brand'], [class*='gradient-border']").length,
   footer: !!q("footer"),
   headerLogoProductLink: !!q('header a[href="https://www.xconda.ai"]'),

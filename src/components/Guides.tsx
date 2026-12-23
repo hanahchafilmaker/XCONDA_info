@@ -10,11 +10,17 @@ import {
 import { htmlGuideUrl } from "../content/htmlGuides";
 import { getToolVideo } from "../content/toolVideos";
 import { groupLabel, localizeTool, useLang } from "../i18n";
-import { IconClose, Reveal, SectionHeader, Tabs } from "./volt";
+import { useContent } from "../content/ContentContext";
+import { hubBase } from "../seo";
+import { HubSectionHead } from "./common";
+import { IconClose, Tabs } from "./volt";
 import { Button } from "./ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "./ui/dialog";
 
 type Group = (typeof TOOL_GROUPS)[number];
+
+/** 시안 가이드 표지 색 — 카드 순서대로 순환합니다. */
+const COVER_COLORS = ["c-amber", "c-dark", "c-purple", "c-green", "c-blue", "c-coral", "c-teal", "c-slate"] as const;
 
 export default function Guides() {
   const { t, lang, target } = useLang();
@@ -41,19 +47,53 @@ export default function Guides() {
     if (next.length && !next.some((tool) => tool.slug === activeSlug)) setActiveSlug(next[0].slug);
   };
 
+  const { openTool } = useContent();
   return (
     <section
       id="guides"
       data-current-guide-count={CURRENT_GUIDE_DOCUMENT_COUNT}
       data-current-video-count={CURRENT_GUIDE_VIDEO_COUNT}
-      className="scroll-mt-20 border-t border-black/[0.06] py-14 sm:py-20"
+      className="scroll-mt-20 py-8"
     >
-      <div className="shell">
-        <Reveal>
-          <SectionHeader eyebrow="03 / TOOLKIT" title={t("nav.tools")} sub={t("v.guides.sub")} />
-        </Reveal>
+      <div className="hub-shell">
+        <HubSectionHead
+          title={t("hub.tabGuides")}
+          count={t("hub.guideCount")}
+          sub={t("hub.guideSub")}
+          viewAllHref={`${hubBase()}guide/`}
+          viewAllLabel={t("hub.viewAll")}
+        />
 
-        <Reveal delay={60} className="mt-8">
+        {/* 시안의 툴사용법 카드 그리드 — 표지 색·해시 칩, 클릭하면 해당 툴의
+            일러스트 가이드(기존 openTool 동작)를 엽니다. */}
+        <div className="mb-10 grid grid-cols-1 gap-x-4 gap-y-6 min-[640px]:grid-cols-2 lg:grid-cols-4">
+          {tools.map((tool, i) => (
+            <button
+              key={tool.slug}
+              type="button"
+              data-tool-card={tool.slug}
+              onClick={() => openTool(tool.slug)}
+              className="group flex min-w-0 flex-col text-left"
+            >
+              <span className={`hub-guide-cover ${COVER_COLORS[i % COVER_COLORS.length]}`}>
+                <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-extrabold text-hub-text shadow-sm">
+                  #{groupLabel(tool.group, lang)}
+                </span>
+                <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-extrabold text-hub-text shadow-sm">
+                  #{t("hub.guideSteps").replace("{n}", String(tool.steps.length))}
+                </span>
+              </span>
+              <span className="mb-1.5 line-clamp-2 text-[14.5px] font-bold leading-snug text-hub-text group-hover:underline group-hover:underline-offset-2">
+                {tool.tagline}
+              </span>
+              <span className="flex items-center gap-1.5 text-xs text-[#5f5b54]">
+                <span className="notranslate font-medium">{tool.name}</span>
+              </span>
+            </button>
+          ))}
+        </div>
+
+        <div className="mt-8">
           <Tabs
             label={t("nav.tools")}
             value={group}
@@ -61,7 +101,7 @@ export default function Guides() {
             items={TOOL_GROUPS.map((g) => ({ id: g, label: groupLabel(g, lang) }))}
 
           />
-        </Reveal>
+        </div>
 
         <div className="mt-6 grid gap-6 lg:grid-cols-[210px_minmax(0,1fr)] lg:gap-6">
           {/* tool list (desktop) */}

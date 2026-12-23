@@ -85,8 +85,8 @@ export default function Closing() {
                 {[
                   { l: t("nav.notices"), h: "#notices" },
                   { l: t("nav.news"), h: "#news" },
-                  { l: t("nav.tools"), h: "#guides" },
                   { l: t("nav.blog"), h: "#blog" },
+                  { l: t("nav.tools"), h: "#guides" },
                   { l: t("nav.qna"), h: "#faq" },
                 ].map((x) => (
                   <li key={x.h}>

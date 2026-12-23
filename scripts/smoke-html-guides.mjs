@@ -154,7 +154,7 @@ for (const { target } of cases) {
   await eventually(() => !q("[data-guide-video-dialog]"), `${target}: video popup did not close`);
   expect(popups.length === 0, `${target}: video popup opened a new window`);
 
-  click(window, q("[data-modal-share]") || q("[data-featured-guide]"));
+  click(window, q("[data-tool-card='flexboard']"));
   await wait(70);
   const modal = q('[role="dialog"][aria-modal="true"]');
   expect(!!modal, `${target}: featured tool did not open the current guide dialog`);

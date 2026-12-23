@@ -43,19 +43,18 @@ for (const device of devices) {
   test.describe(`${device.name} 유저플로우`, () => {
     test.use({ viewport: device.viewport });
 
-    test("@a11y 홈 → 섹션 이동 → 돌아오기: 목적지 링크가 해당 섹션으로 연결", async ({ page }) => {
+    test("@a11y 홈 → 섹션 이동 → 돌아오기: 스티키 탭이 해당 섹션으로 이동", async ({ page }) => {
       await audit(page, "홈");
-      const nav = page.locator("[data-hub-hero-nav]");
+      const nav = page.locator("[data-pill-nav]");
       await expect(nav).toBeVisible();
 
-      const targets = await nav.locator("a[href^='#']").evaluateAll((els) =>
-        els.map((el) => (el as HTMLAnchorElement).getAttribute("href")!.slice(1)),
+      const targets = await nav.locator("[data-pill-tab]").evaluateAll((els) =>
+        els.map((el) => el.getAttribute("data-pill-tab")!),
       );
       expect(targets.length).toBeGreaterThan(0);
 
       for (const id of targets) {
-        await nav.locator(`a[href="#${id}"]`).click();
-        await expect(page).toHaveURL(new RegExp(`#${id}$`));
+        await nav.locator(`[data-pill-tab="${id}"]`).click();
         await expect(page.locator(`#${id}`)).toBeInViewport({ ratio: 0.1 });
       }
       await audit(page, "섹션 이동 후");
@@ -65,7 +64,7 @@ for (const device of devices) {
     });
 
     test("@a11y 추천 가이드 열기 → 내용 확인 → 닫기 → 홈에서 계속", async ({ page }) => {
-      const featured = page.locator("[data-featured-guide]");
+      const featured = page.locator('[data-tool-card="flexboard"]');
       await expect(featured).toBeVisible();
       await featured.click();
 

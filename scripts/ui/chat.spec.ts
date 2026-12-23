@@ -28,9 +28,9 @@ test("QA 01 & 02: hero entry points, direct link, and starter chips answer with 
   await page.reload();
   await expect(page.locator("#top h1")).toBeVisible();
 
-  // 기존 검색창 placeholder 및 검색 동작 유지
-  const heroInput = page.locator("#top input[name=query]");
-  await expect(heroInput).toHaveAttribute("placeholder", "공지·뉴스·가이드·블로그 검색");
+  // 히어로 질문 프롬프트 placeholder (허브 개편 시안)
+  const heroAsk = page.locator("#top textarea");
+  await expect(heroAsk).toHaveAttribute("placeholder", "엑스콘다 크레딧, 플렉스보드, 블로킹보드 뭐든 물어보세요");
   await expect(page.getByTestId("chat-open")).toContainText("질문하기");
 
   // 히어로 AI 버튼 클릭 → 빈 입력 상태로 패널 열림
@@ -56,7 +56,7 @@ test("QA 01 & 02: hero entry points, direct link, and starter chips answer with 
   await expect(panel).toBeHidden();
   await page.getByTestId("hero-ai-example").click();
   await expect(panel).toBeVisible();
-  await expect(page.getByTestId("chat-input")).toHaveValue("15초 대화 장면, 어떤 도구부터 쓰면 좋을까요?");
+  await expect(page.getByTestId("chat-input")).toHaveValue("웰컴 크레딧 500은 어떻게 받나요?");
   await expect(page.getByTestId("chat-user-msg")).toHaveCount(1);
   expect(askCalls).toBe(1);
 
@@ -374,7 +374,7 @@ test("QA 05 & 09: English UI copy, welcome credit pause, international support e
     return route.fulfill({
       status: 200,
       contentType: "application/json",
-      body: JSON.stringify({ answer: "Welcome credits are currently paused. Email product@cubeberry.ai for support." }),
+      body: JSON.stringify({ answer: "Welcome credits are back: new members get 500 after Verify. Email product@cubeberry.ai for support." }),
     });
   });
 
@@ -385,33 +385,31 @@ test("QA 05 & 09: English UI copy, welcome credit pause, international support e
   await page.reload();
   await expect(page.locator("#top h1")).toBeVisible();
 
-  // 영문 §03 확정 문구 확인
-  await expect(page.locator("#top input[name=query]")).toHaveAttribute(
+  // 영문 히어로 문구 확인
+  await expect(page.locator("#top textarea")).toHaveAttribute(
     "placeholder",
-    "Search notices, news, guides and blog posts",
+    "Ask anything about Xconda credits, FlexBoard, or Blocking Board",
   );
-  await expect(page.getByTestId("hero-ai-open")).toContainText("Ask Xconda AI");
-  await expect(page.getByTestId("hero-ai-example")).toHaveText(
-    "Which tool should I start with for a 15-second dialogue scene?",
-  );
+  await expect(page.getByTestId("hero-ai-example")).toHaveText("How to get 500 welcome credits");
   await expect(page.getByTestId("chat-open")).toContainText("Ask a question");
 
   await page.getByTestId("chat-open").click();
   await expect(page.getByTestId("chat-panel")).toHaveAttribute("data-chat-lang", "en", { timeout: 15_000 });
   await expect(page.getByTestId("chat-panel")).toContainText("Xconda AI Guide");
 
-  // 500크레딧 신규 가입 질문 → 최신 중단 공지(welcome-credit-pause)가 전달됨
+  // 500크레딧 신규 가입 질문 → 최신 웰컴 크레딧 공지(welcome-credit-resume)가 전달됨
   await page.getByTestId("chat-input").fill("If I sign up today, do I get 500 credits?");
   await page.getByTestId("chat-input").press("Enter");
-  await expect(page.getByTestId("chat-ai").first()).toContainText("Welcome credits are currently paused");
+  await expect(page.getByTestId("chat-ai").first()).toContainText("Welcome credits are back");
   await expect(page.getByTestId("chat-sources").first()).toContainText("Official guides and notices");
-  expect(JSON.stringify(sentPayloads[0].docs)).toContain("welcome-credit-pause");
+  expect(JSON.stringify(sentPayloads[0].docs)).toContain("welcome-credit-resume");
 
   // 영문 환불 질문 → 한국 전화번호·한국 이메일 누출 없음
   await page.getByTestId("chat-input").fill("How do I get a refund?");
   await page.getByTestId("chat-input").press("Enter");
   await expect(page.getByTestId("chat-ai")).toHaveCount(2);
-  const refundAnswer = page.getByTestId("chat-answer").last();
+  // chat-answer 는 출처 FAQ 카드라 데이터 순위에 따라 달라집니다 — AI 답변 본문 기준으로 봅니다.
+  const refundAnswer = page.getByTestId("chat-ai").last();
   await expect(refundAnswer).toContainText("product@cubeberry.ai");
   await expect(refundAnswer).not.toContainText("+82-70-8095-2302");
   await expect(refundAnswer).not.toContainText("cubeberry@cuberry.kr");
@@ -529,8 +527,9 @@ test("hybrid UX: search hint, vague-question clarify, 3-stage pending, structure
   await page.reload();
   await expect(page.locator("#top h1")).toBeVisible();
 
-  // 검색창 아래 용도 안내 문구 표시
-  await expect(page.getByTestId("hero-search-hint")).toContainText("허브 글");
+  // 히어로 질문 프롬프트 + 추천 질문 칩(첫 칩은 AI 예시) 표시 — 검색창 힌트의 새 디자인 대응
+  await expect(page.locator("#top textarea")).toBeVisible();
+  await expect(page.getByTestId("hero-ai-example")).toBeVisible();
 
   // 모호한 질문 → 단정하지 않고 1개 질문 + 선택지 칩 되묻기 (/ask 미호출)
   await page.getByTestId("hero-ai-open").click();
@@ -561,13 +560,10 @@ test("hybrid UX: search hint, vague-question clarify, 3-stage pending, structure
     const panelRes = await axe.run(document.querySelector("[data-testid=chat-panel]"), {
       runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
     });
-    const heroAiRes = await axe.run(document.querySelector("[data-testid=hero-ai-row]"), {
+    const heroRes = await axe.run(document.querySelector("#top"), {
       runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
     });
-    const heroRes = await axe.run(document.querySelector("[data-testid=hero-search-hint]"), {
-      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
-    });
-    return [...panelRes.violations, ...heroAiRes.violations, ...heroRes.violations].map((v: any) => ({
+    return [...panelRes.violations, ...heroRes.violations].map((v: any) => ({
       id: v.id,
       nodes: v.nodes.map((n: any) => n.target),
     }));
