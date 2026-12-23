@@ -53,7 +53,7 @@ export default function Notices() {
 
   if (!notices.length) {
     return (
-      <section id="notices" className="scroll-mt-20 py-8">
+      <section id="notices" className="scroll-mt-20 border-b border-hub-line py-8">
         <div className="hub-shell">
           <HubSectionHead title={t("hub.tabNotices")} />
           <p className="text-sm text-neutral-500">{t("hub.noticeEmpty")}</p>
@@ -63,7 +63,7 @@ export default function Notices() {
   }
 
   return (
-    <section id="notices" className="scroll-mt-20 py-8">
+    <section id="notices" className="scroll-mt-20 border-b border-hub-line py-8">
       <div className="hub-shell">
         <HubSectionHead
           title={t("hub.tabNotices")}

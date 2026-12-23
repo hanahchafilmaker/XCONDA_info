@@ -53,7 +53,7 @@ export default function Guides() {
       id="guides"
       data-current-guide-count={CURRENT_GUIDE_DOCUMENT_COUNT}
       data-current-video-count={CURRENT_GUIDE_VIDEO_COUNT}
-      className="scroll-mt-20 py-8"
+      className="scroll-mt-20 border-b border-hub-line py-8"
     >
       <div className="hub-shell">
         <HubSectionHead
