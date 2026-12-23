@@ -86,7 +86,7 @@ export default function Guides() {
               <span className="mb-1.5 line-clamp-2 text-[14.5px] font-bold leading-snug text-hub-text group-hover:underline group-hover:underline-offset-2">
                 {tool.tagline}
               </span>
-              <span className="flex items-center gap-1.5 text-xs text-[#7c7871]">
+              <span className="flex items-center gap-1.5 text-xs text-[#5f5b54]">
                 <span className="notranslate font-medium">{tool.name}</span>
               </span>
             </button>

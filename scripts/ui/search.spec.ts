@@ -232,7 +232,8 @@ test("notice carousel and FAQ answers remain keyboard accessible", async ({ page
   // 시안 공지 캐러셀: 첫 슬라이드가 보이고, 다음 버튼으로 활성 슬라이드가 넘어갑니다.
   await expect(page.locator("[data-featured-notice]")).toBeVisible();
   await page.getByRole("button", { name: "다음 공지" }).click();
-  await expect(page.locator('[aria-current="true"]')).toHaveCount(1);
+  // 활성 도트는 캐러셀 도트 컨테이너 안에서만 셉니다(스티키 탭·가이드 목록에도 aria-current 가 있습니다).
+  await expect(page.locator('[data-carousel-dots] [aria-current="true"]')).toHaveCount(1);
   const question = page.locator("#faq button[aria-expanded]").first();
   const id = await question.getAttribute("aria-controls");
   const answer = page.locator(`[id="${id}"]`);

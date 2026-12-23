@@ -125,6 +125,7 @@ export default function Nav({ onSearch }: { onSearch: () => void }) {
               setOpen(false);
               onSearch();
             }}
+            aria-label={t("hub.searchLabel")}
             aria-haspopup="dialog"
             className="flex h-9 items-center gap-2 rounded-full px-2.5 text-[13px] font-semibold text-hub-text transition-colors hover:bg-black/[0.05]"
           >

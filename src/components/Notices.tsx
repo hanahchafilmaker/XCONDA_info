@@ -142,6 +142,7 @@ export default function Notices() {
               ›
             </button>
             <div
+              data-carousel-dots
               className="absolute bottom-3.5 left-1/2 z-[6] inline-flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-hub-text/35 px-2.5 py-1.5 backdrop-blur"
               aria-label={t("hub.tabNotices")}
             >

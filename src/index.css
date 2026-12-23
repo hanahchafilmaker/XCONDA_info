@@ -420,7 +420,7 @@ html:lang(ja) body, html:lang(zh-CN) body { word-break: normal; }
   line-height: 1.5;
   color: var(--color-hub-text);
 }
-.hub-prompt-input::placeholder { color: #9a978f; }
+.hub-prompt-input::placeholder { color: #6e6a62; }
 
 /* ── 스티키 5탭 (시안 .pill-nav-wrap) ── */
 .hub-pill-nav-wrap {
@@ -491,16 +491,19 @@ html:lang(ja) body, html:lang(zh-CN) body { word-break: normal; }
   text-align: left;
 }
 .hub-banner-slide.s1 {
+  background-color: var(--color-hub-text);
   background:
     radial-gradient(circle at 82% 50%, rgb(247 209 23 / 0.28) 0%, transparent 48%),
     linear-gradient(125deg, var(--color-hub-text) 0%, #262522 100%);
 }
 .hub-banner-slide.s2 {
+  background-color: #0f172a;
   background:
     radial-gradient(circle at 84% 48%, rgb(247 209 23 / 0.2) 0%, transparent 46%),
     linear-gradient(125deg, #1e2430 0%, #0f172a 100%);
 }
 .hub-banner-slide.s3 {
+  background-color: var(--color-hub-text);
   background:
     radial-gradient(circle at 84% 52%, rgb(255 255 255 / 0.16) 0%, transparent 46%),
     linear-gradient(125deg, #2d2920 0%, var(--color-hub-text) 100%);
@@ -533,7 +536,7 @@ html:lang(ja) body, html:lang(zh-CN) body { word-break: normal; }
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.18em;
-  color: rgb(255 255 255 / 0.72);
+  color: rgb(255 255 255 / 0.85);
   text-align: center;
 }
 

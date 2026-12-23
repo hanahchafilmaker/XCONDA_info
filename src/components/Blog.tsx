@@ -38,7 +38,7 @@ function BlogCard({ item, onOpen }: { item: Entry; onOpen: () => void }) {
           {item.summary ? (
             <span className="mb-2.5 line-clamp-2 text-[13.5px] leading-relaxed text-[#6b6860]">{item.summary}</span>
           ) : null}
-          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#7c7871]">
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#5f5b54]">
             {item.category && <span className="font-bold text-[#3f3d38]">{categoryLabel(item.category, lang)}</span>}
             {isNew(item.date) && (
               <span className="rounded-full bg-hub-text px-1.5 py-px text-[10px] font-extrabold text-hub-accent">
@@ -48,7 +48,7 @@ function BlogCard({ item, onOpen }: { item: Entry; onOpen: () => void }) {
             <time dateTime={item.date}>{formatDate(item.date)}</time>
           </span>
           {item.author && (
-            <Byline author={item.author} className="mt-1.5 text-xs text-[#7c7871]" />
+            <Byline author={item.author} className="mt-1.5 text-xs text-[#5f5b54]" />
           )}
         </span>
       </button>

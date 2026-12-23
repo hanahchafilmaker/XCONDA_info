@@ -527,8 +527,9 @@ test("hybrid UX: search hint, vague-question clarify, 3-stage pending, structure
   await page.reload();
   await expect(page.locator("#top h1")).toBeVisible();
 
-  // 검색창 아래 용도 안내 문구 표시
-  await expect(page.getByTestId("hero-search-hint")).toContainText("허브 글");
+  // 히어로 질문 프롬프트 + 추천 질문 칩(첫 칩은 AI 예시) 표시 — 검색창 힌트의 새 디자인 대응
+  await expect(page.locator("#top textarea")).toBeVisible();
+  await expect(page.getByTestId("hero-ai-example")).toBeVisible();
 
   // 모호한 질문 → 단정하지 않고 1개 질문 + 선택지 칩 되묻기 (/ask 미호출)
   await page.getByTestId("hero-ai-open").click();
@@ -559,13 +560,10 @@ test("hybrid UX: search hint, vague-question clarify, 3-stage pending, structure
     const panelRes = await axe.run(document.querySelector("[data-testid=chat-panel]"), {
       runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
     });
-    const heroAiRes = await axe.run(document.querySelector("[data-testid=hero-ai-row]"), {
+    const heroRes = await axe.run(document.querySelector("#top"), {
       runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
     });
-    const heroRes = await axe.run(document.querySelector("[data-testid=hero-search-hint]"), {
-      runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"] },
-    });
-    return [...panelRes.violations, ...heroAiRes.violations, ...heroRes.violations].map((v: any) => ({
+    return [...panelRes.violations, ...heroRes.violations].map((v: any) => ({
       id: v.id,
       nodes: v.nodes.map((n: any) => n.target),
     }));
