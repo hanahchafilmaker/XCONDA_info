@@ -56,7 +56,7 @@ test("QA 01 & 02: hero entry points, direct link, and starter chips answer with 
   await expect(panel).toBeHidden();
   await page.getByTestId("hero-ai-example").click();
   await expect(panel).toBeVisible();
-  await expect(page.getByTestId("chat-input")).toHaveValue("15초 대화 장면, 어떤 도구부터 쓰면 좋을까요?");
+  await expect(page.getByTestId("chat-input")).toHaveValue("웰컴 크레딧 500은 어떻게 받나요?");
   await expect(page.getByTestId("chat-user-msg")).toHaveCount(1);
   expect(askCalls).toBe(1);
 
