@@ -374,7 +374,7 @@ test("QA 05 & 09: English UI copy, welcome credit pause, international support e
     return route.fulfill({
       status: 200,
       contentType: "application/json",
-      body: JSON.stringify({ answer: "Welcome credits are currently paused. Email product@cubeberry.ai for support." }),
+      body: JSON.stringify({ answer: "Welcome credits are back: new members get 500 after Verify. Email product@cubeberry.ai for support." }),
     });
   });
 
@@ -397,12 +397,12 @@ test("QA 05 & 09: English UI copy, welcome credit pause, international support e
   await expect(page.getByTestId("chat-panel")).toHaveAttribute("data-chat-lang", "en", { timeout: 15_000 });
   await expect(page.getByTestId("chat-panel")).toContainText("Xconda AI Guide");
 
-  // 500크레딧 신규 가입 질문 → 최신 중단 공지(welcome-credit-pause)가 전달됨
+  // 500크레딧 신규 가입 질문 → 최신 웰컴 크레딧 공지(welcome-credit-resume)가 전달됨
   await page.getByTestId("chat-input").fill("If I sign up today, do I get 500 credits?");
   await page.getByTestId("chat-input").press("Enter");
-  await expect(page.getByTestId("chat-ai").first()).toContainText("Welcome credits are currently paused");
+  await expect(page.getByTestId("chat-ai").first()).toContainText("Welcome credits are back");
   await expect(page.getByTestId("chat-sources").first()).toContainText("Official guides and notices");
-  expect(JSON.stringify(sentPayloads[0].docs)).toContain("welcome-credit-pause");
+  expect(JSON.stringify(sentPayloads[0].docs)).toContain("welcome-credit-resume");
 
   // 영문 환불 질문 → 한국 전화번호·한국 이메일 누출 없음
   await page.getByTestId("chat-input").fill("How do I get a refund?");

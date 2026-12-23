@@ -22,6 +22,7 @@ export default function Hero({
   const { t } = useLang();
   const [value, setValue] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
+  const sendRef = useRef<HTMLButtonElement>(null);
   const glowRef = useRef<HTMLElement>(null);
 
   const chips = [
@@ -34,7 +35,8 @@ export default function Hero({
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
     const q = value.trim();
-    onOpenAi?.({ entryPoint: "hero_button", prefill: q || undefined, opener: event.currentTarget as HTMLElement });
+    // 제출 이벤트의 currentTarget 은 form 이므로, 닫을 때 포커스를 돌려줄 버튼을 직접 넘깁니다.
+    onOpenAi?.({ entryPoint: "hero_button", prefill: q || undefined, opener: sendRef.current ?? undefined });
   };
 
   const setGlow = (on: boolean) => glowRef.current?.classList.toggle("is-glow", on);
@@ -107,6 +109,7 @@ export default function Hero({
                   {t("hub.askModel")} ▾
                 </span>
                 <button
+                  ref={sendRef}
                   type="submit"
                   data-testid="hero-ai-open"
                   aria-label={t("hub.askSend")}
