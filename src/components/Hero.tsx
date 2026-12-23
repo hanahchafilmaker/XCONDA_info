@@ -101,7 +101,7 @@ export default function Hero({
                   }}
                   className="grid size-8 place-items-center rounded-full text-[15px] text-neutral-600 transition-colors hover:bg-neutral-100 hover:text-hub-text"
                 >
-                  ✦
+                  <span aria-hidden>✦</span>
                 </button>
               </div>
               <div className="flex items-center gap-2">

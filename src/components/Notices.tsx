@@ -131,7 +131,7 @@ export default function Notices() {
               onClick={() => go(safeIndex - 1)}
               className="absolute left-3 top-1/2 z-[5] grid size-[38px] -translate-y-1/2 place-items-center rounded-full border border-hub-line bg-white/95 text-xl leading-none text-hub-text shadow-[0_4px_14px_rgb(20_20_19/0.14)] transition-transform hover:scale-105"
             >
-              ‹
+              <span aria-hidden>‹</span>
             </button>
             <button
               type="button"
@@ -139,7 +139,7 @@ export default function Notices() {
               onClick={() => go(safeIndex + 1)}
               className="absolute right-3 top-1/2 z-[5] grid size-[38px] -translate-y-1/2 place-items-center rounded-full border border-hub-line bg-white/95 text-xl leading-none text-hub-text shadow-[0_4px_14px_rgb(20_20_19/0.14)] transition-transform hover:scale-105"
             >
-              ›
+              <span aria-hidden>›</span>
             </button>
             <div
               data-carousel-dots

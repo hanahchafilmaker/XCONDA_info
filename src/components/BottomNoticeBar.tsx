@@ -17,7 +17,6 @@ export default function BottomNoticeBar() {
       <button
         type="button"
         onClick={() => openEntry(latest)}
-        aria-label={t("hub.bottomNoticeAria")}
         className="hub-shell flex w-full items-center gap-5 py-4 text-left"
       >
         <span className="shrink-0 text-sm font-extrabold text-hub-text">{t("hub.bottomNotice")}</span>
