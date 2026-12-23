@@ -55,7 +55,7 @@ export default function Hero({
       <div className="hub-hero-inner">
         <span
           aria-hidden
-          className="mx-auto mb-5 grid size-[68px] place-items-center rounded-2xl bg-[#0b0b0b] ring-1 ring-white/10"
+          className="mx-auto mb-5 grid size-[68px] place-items-center rounded-2xl border-2 border-white bg-[#0b0b0b] shadow-[0_10px_26px_rgb(20_20_25/0.16),0_0_0_3px_rgb(247_209_23/0.28)]"
         >
           <LogoMark variant="brand" className="h-9 w-auto" />
         </span>

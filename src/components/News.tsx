@@ -79,7 +79,7 @@ function NewsThumb({ item, onOpen }: { item: Entry; onOpen: () => void }) {
         <span className="sr-only">{t("v.news.play")}</span>
       </button>
       <button type="button" onClick={onOpen} className="group min-w-0 text-left">
-        <span className="block text-[14.5px] font-bold leading-snug text-hub-text underline-offset-2 group-hover:underline">
+        <span className="block text-[14.5px] font-bold leading-snug text-hub-text underline underline-offset-2">
           {item.title}
         </span>
       </button>
@@ -154,7 +154,7 @@ export default function News() {
   const list = news.slice(THUMBS, THUMBS + LIST);
 
   return (
-    <section id="news" className="scroll-mt-20 py-8">
+    <section id="news" className="scroll-mt-20 border-b border-hub-line py-8">
       <div className="hub-shell">
         <HubSectionHead
           title={t("hub.tabNews")}
