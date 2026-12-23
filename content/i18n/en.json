@@ -13826,6 +13826,146 @@
           "text": "Xconda covers planning with FLEXBOARD, directing with Blocking Board and Turn, and generation with Seedance, Kling and Veo."
         }
       ]
+    },
+    "post/video-models-45-60-second-race": {
+      "title": "Video Models Move to the 45–60 Second Race",
+      "summary": "PixVerse V7 60s beta, Seedance 2.6 flagship and Flash APIs, Kling 4.5 Preview and HappyWan 45s — length, pricing, and API status compared.",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Summary"
+        },
+        {
+          "type": "p",
+          "text": "Between December 14 and 16, Kling 4.5 Preview (45 seconds), PixVerse V7 (60-second beta), Seedance 2.6, and HappyWan (45 seconds) were released in quick succession. As single generations get longer, the basis of competition is shifting from “how many seconds can it make?” to “can it hold the same face, outfit, props, and dialogue timing to the end of a long scene?”"
+        },
+        {
+          "type": "h2",
+          "text": "What happened?"
+        },
+        {
+          "type": "p",
+          "text": "AI video generation has mostly meant making many short clips of 5–15 seconds and editing them together. The models released this week clearly point in a different direction: 30 to 60 seconds in a single generation."
+        },
+        {
+          "type": "p",
+          "text": "PixVerse V7 launched on December 15 with 3–60 second generation, with the 60-second mode labeled as beta. Seedance 2.6 was announced on December 16, its flagship API opened on BytePlus on the evening of December 18, and the cheaper Flash API was also open on BytePlus as of December 23. Kling 4.5 Preview and HappyWan each generate up to 45 seconds."
+        },
+        {
+          "type": "p",
+          "text": "“Released,” however, does not always mean “callable through an API today.” API availability and pricing differ by model, so both need to be checked before a model is wired into a production pipeline."
+        },
+        {
+          "type": "h2",
+          "text": "Key points"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "PixVerse V7 — a 60-second beta on the official API and fal.ai routes. It generates 3–60 seconds at up to 2K, with up to 40 shots in one pass, and accepts timestamps in the prompt at 0.1-second granularity to place cuts, actions, and dialogue. Official API pricing is about $0.071 per second at 720p, $0.142 at 1080p, and $0.267 at 2K, so a 60-second clip runs about $8.53 at 1080p and $16 at 2K. It does not support first/last-frame control or video extension, and the 60-second and 2K specifications apply to the official API and fal.ai routes. Maximum length and resolution can differ on other routes, so check the specifications of the route you will actually use first.",
+            "Seedance 2.6 — both flagship and Flash APIs open. The flagship generates 4–30 seconds at 720p, 1080p, or 4K, with no 480p tier, priced at $0.253 per second at 720p, $0.622 at 1080p, and $1.011 at 4K. A 30-second clip costs about $7.58 at 720p and $18.66 at 1080p. The cheaper Flash API is also open on BytePlus: 4–30 seconds at 24fps in 480p, 720p, or 1080p, accepting up to 10 reference images, 5 reference videos, and 5 audio clips. List pricing is $0.050 per second at 480p, $0.102 at 720p, and $0.204 at 1080p, with a limited-time 20% discount shown as of December 23, 2026 (no end date is shown on the official pricing page).",
+            "Kling 4.5 Preview — 45 seconds, with API caveats. It generates 3–45 seconds and is built around making a 480p draft first, then upgrading to 1080p. However, Kling's web subscription rates and its API pricing are different things, and API access is limited to selected enterprise customers and developers, so its web price should not be used for API cost comparisons.",
+            "HappyWan — 45 seconds with room for many references. It generates 2–45 seconds at 480p, 720p, or 1080p and accepts up to 50 reference images, 10 reference videos, and 10 audio clips. Its standard API rate is $0.20 per second at 1080p, so a 45-second 1080p clip costs about $9."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "In short: PixVerse V7 leads on length and price, Seedance 2.6 flagship on resolution and 4K, Seedance 2.6 Flash on cheaper drafts and repeated tests down to 480p, Kling 4.5 Preview on the draft-to-HD workflow, and HappyWan on reference capacity."
+        },
+        {
+          "type": "h2",
+          "text": "Why it matters"
+        },
+        {
+          "type": "p",
+          "text": "Longer generations change more than how many clips need stitching together. With short clips, the character can be re-established in every shot. In a single 45–60 second generation, the face, outfit, props, and setting defined at the start must not drift by the final shot, and dialogue timing and cut points have to be designed inside the prompt."
+        },
+        {
+          "type": "p",
+          "text": "That is why maximum length alone is no longer the right comparison. What matters is whether the person still looks like the same person at the end, whether props disappear, whether lines land at the specified moment — and what a failed take costs to redo, because longer takes make each failure more expensive."
+        },
+        {
+          "type": "h2",
+          "text": "What it means for AI video creators"
+        },
+        {
+          "type": "p",
+          "text": "Production widens from “collect short clips and edit” to “design the whole scene and generate it in one pass.” A 60-second scene — entering a cafe, sitting down, exchanging lines, walking out, and getting into a taxi — can be directed in timed beats rather than as separate clips."
+        },
+        {
+          "type": "p",
+          "text": "The prompt carries more weight as a result. Character and location references need to lock the face, outfit, and setting first, and each time range needs its own action, camera move, and line of dialogue. Rather than generating the full 60 seconds immediately, testing the same scene at 15 seconds first — checking identity, hands and props, lip-sync, and dialogue timing — is the cheaper way to validate a model before extending the length."
+        },
+        {
+          "type": "p",
+          "text": "Model choice also depends on the scene. PixVerse V7 fits long continuous scenes with precise timing, Seedance 2.6 flagship fits work that needs 4K, Seedance 2.6 Flash fits lower-cost repeated testing, HappyWan fits scenes that need many references to hold people and places steady, and Kling 4.5 Preview fits a cheap-draft-then-upgrade workflow — provided its API access terms work for you."
+        },
+        {
+          "type": "h2",
+          "text": "How it connects to an Xconda workflow"
+        },
+        {
+          "type": "p",
+          "text": "An Xconda workflow uses character and location sheets to hold the consistency of faces, outfits, and places, a storyboard to set shot order and composition, and the prompt to direct movement, timing, and camera work. As generations stretch to 45–60 seconds, that preparation matters more, not less: if the references drift, the whole long scene drifts with them."
+        },
+        {
+          "type": "p",
+          "text": "This article does not mean the models above are currently available in Xconda. If availability is confirmed, the actual place to use them and their credit costs will be announced together. Until then, check each model's official channels for its current specifications, pricing, and API status."
+        },
+        {
+          "type": "h2",
+          "text": "FAQ"
+        },
+        {
+          "type": "p",
+          "text": "**If a model can generate 60 seconds at once, is editing no longer needed?**"
+        },
+        {
+          "type": "p",
+          "text": "No. Long generations reduce stitching work, but identity, outfit, and prop consistency and dialogue timing still need review to the final frame. Some 60-second modes are still in beta, so a short test first is the safer path."
+        },
+        {
+          "type": "p",
+          "text": "**Can I use the Seedance 2.6 Flash API now?**"
+        },
+        {
+          "type": "p",
+          "text": "Yes. Its BytePlus API was open as of December 23, 2026. Flash supports 480p, 720p, and 1080p at list prices of $0.050, $0.102, and $0.204 per second, with a limited-time 20% discount shown. This does not mean Flash is currently available in Xconda."
+        },
+        {
+          "type": "p",
+          "text": "**Can I estimate production costs using Kling 4.5 Preview's web price?**"
+        },
+        {
+          "type": "p",
+          "text": "No. Its web subscription rate and API pricing differ, and API access is limited to selected enterprise customers and developers. Cost estimates should use the price of the route you will actually call."
+        },
+        {
+          "type": "p",
+          "text": "**Which model should I test first?**"
+        },
+        {
+          "type": "p",
+          "text": "Run the same scene, with the same dialogue and the same references, as a 15-second comparison first. Check identity, outfit, and prop consistency, hand movement, lip-sync, and dialogue timing, then extend to each model's maximum length to see the differences clearly."
+        },
+        {
+          "type": "h2",
+          "text": "Related links"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "PixVerse V7 (fal.ai): https://fal.ai/pixverse-v7",
+            "Seedance 2.6 (BytePlus model catalog): https://ai.byteplus.com/ark/region:ap-southeast-1/model",
+            "Seedance 2.6 official tutorial: https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seedance-2-5-and-2-6.md",
+            "BytePlus official pricing: https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing",
+            "Xconda Hub: https://hub.xconda.ai/"
+          ]
+        }
+      ],
+      "seoTitle": "Video Models: The 45–60 Second Race",
+      "seoDescription": "PixVerse V7 60s beta, Seedance 2.6 flagship and Flash APIs, Kling 4.5 Preview and HappyWan 45s — length, pricing, and API status compared.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     }
   },
   "review": "2026-10-25 AI 1차 번역(초안) — 원어민 검수 전"
