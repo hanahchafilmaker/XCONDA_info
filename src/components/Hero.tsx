@@ -6,6 +6,8 @@ import { LogoMark } from "./volt";
 export interface HeroAiOpenOptions {
   entryPoint: "hero_button" | "hero_example";
   prefill?: string;
+  /** true 면 패널을 열고 곧바로 prefill 을 질문으로 전송합니다(시안 흐름). */
+  autoSend?: boolean;
   opener?: HTMLElement | null;
 }
 
@@ -36,7 +38,8 @@ export default function Hero({
     event.preventDefault();
     const q = value.trim();
     // 제출 이벤트의 currentTarget 은 form 이므로, 닫을 때 포커스를 돌려줄 버튼을 직접 넘깁니다.
-    onOpenAi?.({ entryPoint: "hero_button", prefill: q || undefined, opener: sendRef.current ?? undefined });
+    // 입력이 있으면 패널을 열고 곧바로 전송합니다(입력칸에만 채우지 않음).
+    onOpenAi?.({ entryPoint: "hero_button", prefill: q || undefined, autoSend: Boolean(q), opener: sendRef.current ?? undefined });
   };
 
   const setGlow = (on: boolean) => glowRef.current?.classList.toggle("is-glow", on);
@@ -129,7 +132,7 @@ export default function Hero({
                 data-testid={chip.example ? "hero-ai-example" : undefined}
                 onClick={(event) => {
                   if (chip.example) {
-                    onOpenAi?.({ entryPoint: "hero_example", prefill: chip.query, opener: event.currentTarget });
+                    onOpenAi?.({ entryPoint: "hero_example", prefill: chip.query, autoSend: true, opener: event.currentTarget });
                   } else {
                     setValue(chip.query);
                     inputRef.current?.focus();

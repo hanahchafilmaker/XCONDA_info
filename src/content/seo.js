@@ -645,6 +645,26 @@ export function pathLanguage(pathname) {
 }
 
 /**
+ * 언어별 보기에서 글 주소를 어느 출처로 만들지 정합니다(공유 링크 · canonical · og:url).
+ * -------------------------------------------------------------------------------
+ * 언어별 보기(`/en/` · `/ja/` · `/zh/` · 제품 사이트 프록시 `/hub/*`)에서 번역이
+ * **없는** 글을 현재 출처 주소로 만들면 그 언어 폴더에 페이지가 없어 404 가 됩니다
+ * (프록시는 `/hub/*` → `hub.xconda.ai/en/*` 를 가져오므로, 영어 번역 없는 글은
+ * 프록시 아래에서도 404). 그런 글은 원본(한국어) 도메인 주소로 보냅니다.
+ *
+ * @param {string} pathname 현재 주소의 경로
+ * @param {string} path 글의 사이트 안 경로(`post/<slug>/` · 끝 `/` 포함)
+ * @param {Record<string, string[]> | null} i18nPaths `assets/i18n-paths.json` 내용(아직 못 받았으면 null)
+ * @returns {"current" | "origin"} 현재 출처 주소 / 원본 도메인(`https://hub.xconda.ai/`) 주소
+ */
+export function localeEntryUrlMode(pathname, path, i18nPaths) {
+  const lang = pathLanguage(pathname);
+  const code = lang ? (lang === "zh-CN" ? "zh" : lang) : isProxiedLocalePath(pathname) ? "en" : null;
+  if (!code || !i18nPaths) return "current";
+  return Array.isArray(i18nPaths[code]) && i18nPaths[code].includes(path) ? "current" : "origin";
+}
+
+/**
  * 허브가 놓인 기본 경로(항상 / 로 끝남). 글 주소에서 `post/abc/` 같은 부분을 떼어 냅니다.
  *   "/XCONDA_info/post/abc/" → "/XCONDA_info/"   "/XCONDA_info/dev.html" → "/XCONDA_info/"
  */

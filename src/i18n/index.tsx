@@ -7,7 +7,8 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { hubBaseFromPathname, i18nPathsUrl, localeBaseUrl, pathLanguage } from "../content/seo";
+import { hubBaseFromPathname, i18nPathsUrl, isProxiedLocalePath, localeBaseUrl, pathLanguage } from "../content/seo";
+import { prefetchI18nPaths } from "../seo";
 import { setCurrentLang, translate, type Lang } from "./dict";
 import { applyGoogtransCookie, isTarget, loadTranslateWidget, readGoogtransTarget, type Target } from "./google";
 
@@ -162,6 +163,10 @@ export function detectInitialTarget(): Target {
   if (fromPath) return fromPath;
   const saved = readSavedTarget();
   if (saved) return saved;
+  // 제품 사이트 프록시(`/hub/*`)는 영어 허브(en/)만 넘깁니다. 언어 조각이 없어도
+  // 영어 주소이므로, 직접 고른 언어가 없을 때만 영어를 씁니다(브라우저 언어로 떨어져
+  // 영어 주소에 한국어가 뜨던 문제).
+  if (typeof window !== "undefined" && isProxiedLocalePath(window.location.pathname)) return "en";
   if (saved === undefined) {
     const fromCookie = readGoogtransTarget();
     if (fromCookie) return fromCookie;
@@ -288,6 +293,7 @@ export function bootstrapLanguage(): Target {
     }
     applyDocumentLanguage(target);
     prefetchLocalizedPaths();
+    prefetchI18nPaths();
     try {
       loadTranslateWidget(target);
     } catch {

@@ -7,7 +7,7 @@
  * 규칙 자체(우선순위 · 주소 · 기본 이미지)는 src/content/seo.js 에 있습니다.
  * ========================================================================== */
 
-import { DEFAULT_OG_IMAGE_PATH, hubBaseFromPathname, i18nPathsUrl, localizedUrl, resolveArticleMeta, routePathFor, sectionPageFromPathname, siteMetaFor } from "./content/seo";
+import { DEFAULT_OG_IMAGE_PATH, HUB_MANUALS_BASE_URL, hubBaseFromPathname, i18nPathsUrl, localeEntryUrlMode, localizedUrl, resolveArticleMeta, routePathFor, sectionPageFromPathname, siteMetaFor } from "./content/seo";
 import type { Entry } from "./content/types";
 
 /** 자산 절대 주소 해석은 순수 로직이라 `content/seo.js` 에 두고 여기서 다시 내보냅니다(테스트용). */
@@ -25,10 +25,39 @@ export function hubAbsolute(relative: string): string {
 
 
 
+/** 번역 페이지 목록(`assets/i18n-paths.json`) 캐시 — 언어별 보기에서 번역 없는 글의
+ *  404 주소를 만들지 않게 하는 판정에 씁니다. 부트스트랩에서 미리 받아 둡니다. */
+let i18nPathsCache: Record<string, string[]> | null = null;
+let i18nPathsLoading = false;
+
+export function prefetchI18nPaths(): void {
+  if (i18nPathsCache || i18nPathsLoading || typeof fetch !== "function") return;
+  i18nPathsLoading = true;
+  try {
+    fetch(i18nPathsUrl(), { cache: "force-cache" })
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data && typeof data === "object") i18nPathsCache = data as Record<string, string[]>;
+      })
+      .catch(() => {})
+      .finally(() => {
+        i18nPathsLoading = false;
+      });
+  } catch {
+    /* noop — 목록이 없어도 현재 출처 주소로 동작합니다 */
+  }
+}
+
 /** 글의 정식 주소 (주소가 없는 글은 null) */
 export function entryUrl(entry: Pick<Entry, "type" | "slug">): string | null {
   const path = routePathFor(entry.type, entry.slug ?? "");
-  return path ? hubAbsolute(path) : null;
+  if (!path) return null;
+  // 언어별 보기(/en/ · 프록시 /hub/*)에서 번역이 없는 글은 그 언어 주소에
+  // 페이지가 없어 404 가 됩니다 — 원본(한국어) 주소로 보냅니다.
+  // 목록을 아직 못 받았으면(캐시 없음) 현재 출처 주소를 유지합니다.
+  return localeEntryUrlMode(window.location.pathname, path, i18nPathsCache) === "origin"
+    ? new URL(path, HUB_MANUALS_BASE_URL).href
+    : hubAbsolute(path);
 }
 
 /** 글 공유 주소 — 주소가 있으면 새 주소, 없으면 기존 #post=ID 형식 */
