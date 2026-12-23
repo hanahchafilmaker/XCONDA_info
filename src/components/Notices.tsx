@@ -95,6 +95,7 @@ export default function Notices() {
                     data-featured-notice={i === 0 ? "" : undefined}
                     aria-hidden={i !== safeIndex}
                     tabIndex={i === safeIndex ? 0 : -1}
+                    inert={i !== safeIndex}
                     onClick={() => openEntry(n)}
                     className={`hub-banner-slide s${(i % 3) + 1}`}
                   >

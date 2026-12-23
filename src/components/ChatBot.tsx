@@ -76,6 +76,8 @@ export interface ChatOpenRequest {
   seq: number;
   entryPoint: ChatEntryPoint;
   prefill?: string;
+  /** true 면 패널을 열고 곧바로 prefill 을 질문으로 전송합니다(히어로 제출 · 예시 칩). */
+  autoSend?: boolean;
   opener?: HTMLElement | null;
 }
 
@@ -611,6 +613,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
   const openerRef = useRef<HTMLElement | null>(null);
   const entryPointRef = useRef<ChatEntryPoint>("floating_button");
   const draftSourceRef = useRef<ChatInputSource>("typed");
+  const askRef = useRef<((raw: string, explicitSource?: ChatInputSource) => void) | null>(null);
   const composingRef = useRef(false);
   const busyRef = useRef(false);
   const wasOpenRef = useRef(false);
@@ -772,10 +775,12 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
     ({
       entryPoint,
       prefill,
+      autoSend,
       opener,
     }: {
       entryPoint: ChatEntryPoint;
       prefill?: string;
+      autoSend?: boolean;
       opener?: HTMLElement | null;
     }) => {
       if (opener) {
@@ -800,6 +805,13 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
         setOpen(true);
       } else {
         focusPanelAfterOpen(Boolean(prefill));
+      }
+
+      // 히어로 제출(Enter·전송 버튼)·예시 칩은 패널을 열고 곧바로 질문을 보냅니다.
+      // 이전 답 생성 중(busy)이면 입력칸에 채워 둔 채로 둡니다 — 사용자가 직접 보낼 수 있게.
+      if (autoSend && typeof prefill === "string" && prefill.trim() && !busyRef.current) {
+        setQ("");
+        askRef.current?.(prefill, entryPoint === "hero_example" ? "hero_example" : "example_chip");
       }
     },
     [open, target, focusPanelAfterOpen],
@@ -837,6 +849,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
     openPanel({
       entryPoint: openRequest.entryPoint,
       prefill: openRequest.prefill,
+      autoSend: openRequest.autoSend,
       opener: openRequest.opener,
     });
   }, [openRequest, openPanel]);
@@ -1130,10 +1143,13 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
     [collectHistory, index, lang, push, runAiForTurn, showGuideStep, t, target],
   );
 
+  // openPanel(위쪽 정의)이 최신 ask 에 닿을 수 있게 합니다.
+  askRef.current = ask;
+
   /**
    * 질문 칩(시작 질문 · 후속 질문) 클릭 → 입력칸에 채우지 않고 바로 질문으로 보냅니다.
-   * 시안의 흐름("질문 칩을 누르면 출처 붙은 답이 뜬다")과 같습니다. 예시는 고쳐 쓸 수 있게
-   * 입력칸에만 채우던 이전 동작은 홈 히어로의 '예시로 시작' 버튼(openPanel 의 prefill)에 남아 있습니다.
+   * 시안의 흐름("질문 칩을 누르면 출처 붙은 답이 뜬다")과 같습니다. 홈 히어로의
+   * 제출·예시 칩도 openPanel 의 autoSend 로 같은 흐름을 따릅니다.
    */
   const sendFromChip = useCallback(
     (text: string, source: ChatInputSource = "example_chip") => {

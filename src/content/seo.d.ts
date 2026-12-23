@@ -93,6 +93,7 @@ export function hubBaseFromPathname(pathname: string): string;
 export function langAliasTarget(pathname: string, hubOrigin?: string, basePath?: string): string | null;
 /** 주소가 가리키는 번역 언어(`/en/` · `/hub/zh/`) — 없으면 null */
 export function pathLanguage(pathname: string): "en" | "ja" | "zh-CN" | null;
+export function localeEntryUrlMode(pathname: string, path: string, i18nPaths: Record<string, string[]> | null): "current" | "origin";
 export function absoluteUrl(siteUrl: string, relativePath?: string): string;
 export function summarize(raw: unknown, max?: number): string;
 

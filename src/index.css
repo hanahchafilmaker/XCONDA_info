@@ -147,7 +147,8 @@
     font-feature-settings: "ss01", "cv01";
     word-break: keep-all;
     overflow-wrap: break-word;
-    overflow-x: hidden;
+    /* hidden 이면 body 가 스크롤 컨테이너가 되어 pill 네비의 sticky 가 깨집니다 — clip 사용 */
+    overflow-x: clip;
   }
   ::selection {
     background: var(--color-volt-400);

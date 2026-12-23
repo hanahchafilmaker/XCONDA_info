@@ -160,6 +160,23 @@
 
 ---
 
+## 7. 결함 수정 기록 (2026-12-23 QA, 6건)
+
+QA에서 나온 결함을 원인을 확인해 수정했습니다. 미확인 항목(레이아웃 뷰포트·공지 1건·YouTube 썸네일 폴백·reduced-motion)은 그대로 남습니다.
+
+| # | 심각도 | 결함 | 원인 | 수정 |
+|---|---|---|---|---|
+| 1 | 높음 | `www.xconda.ai/hub/post/…` 새 탭에서 404 | 공유·canonical 주소가 현재 출처 기준으로 만들어져, EN 프록시 아래에서 번역 없는 글은 `en/` 페이지가 없어 404 | `src/content/seo.js`에 `localeEntryUrlMode` 순수 판정 추가 — 언어별 보기에서 번역 없는 글은 원본(`hub.xconda.ai`) 주소로. `src/seo.ts`의 `entryUrl`(공유·canonical·og:url 공용)에 적용, 부트스트랩에서 `i18n-paths.json` 미리 로드. 단위 테스트 추가 |
+| 2 | 보통 | 히어로 첫 칩·Enter 시 패널만 열리고 질문 미전송 | `openPanel`이 `prefill`을 입력칸에만 채움 | `autoSend` 플래그 추가 — 히어로 제출(입력 있을 때)·예시 칩은 패널을 열고 곧바로 전송. 이전 답 생성 중이면 입력칸 유지. `chat.spec.ts`·`search.spec.ts`의 구 동작 단정 갱신 |
+| 3 | 보통 | 스크롤 시 pill 네비가 sticky로 안 붙음 | `body`와 루트 `div`의 `overflow-x: hidden`이 스크롤 컨테이너를 만들어 `position: sticky`를 무력화 | 둘 다 `overflow-x: clip`으로 변경(가로 넘침 가드는 유지, 스크롤 컨테이너는 안 됨) |
+| 4 | 보통 | `/hub/en/`, `hub.xconda.ai/en/` 직접 진입 시 한글 홈 | 프록시 루트 `/hub/`에는 언어 조각이 없어 앱이 저장값·브라우저 언어로 떨어짐 | `detectInitialTarget`에 프록시(`/hub/*`) → 영어 판정 추가(직접 고른 언어 저장값이 있으면 그쪽 우선) |
+| 5 | 낮음~보통 | 공지 캐러셀 비활성 슬라이드도 Tab 대상 | `tabIndex`·`aria-hidden`만으로는 키보드 포커스가 남아 있을 수 있음 | 비활성 슬라이드에 `inert` 추가 (Tab·클릭·스크린리더 모두 차단) |
+| 6 | 낮음~보통 | JA/ZH에서 Google 번역 위젯 안 보임 | 위젯 UI는 설계상 숨김(번역만 쿠키로 적용) + 로드 실패 시 콘솔 경고만 남음 | 로드 실패 시 한 번 재시도하고, 두 번 모두 실패하면 `documentElement.dataset.translateWidget = "failed"`로 표시. 로드 성공 시 `"loaded"` 표시 — QA는 번역된 텍스트와 이 표시로 확인 |
+
+**검증**: `tsc` · `npm run build` · `npm run test:unit` · `npm run test:smoke` 전부 통과. Playwright `ui` 검사는 PR에서 실행됩니다.
+
+**개발팀 전달 요약**: 공유 링크 404(1번)가 가장 급했고, 근본 원인은 "언어별 보기에서 번역 없는 글의 주소가 존재하지 않는 페이지로 만들어지는 것"이었습니다. 주소 판정을 순수 함수로 분리해 단위 테스트로 고정했으니, 앞으로 번역 없는 글을 언어 주소로 링크하는 경로를 새로 만들 때는 `localeEntryUrlMode`를 거치도록 유지해 주세요.
+
 ## 6. 정리 후보 (결함 아님)
 
 - `src/i18n/dict.ts`의 `hub.bottomNoticeAria` 키는 하단 공지 바의 `aria-label` 제거 후 미사용 상태입니다. 삭제해도 되지만, 한 건짜리 정리라 별도 커밋으로 남겨두는 것도 가능합니다.

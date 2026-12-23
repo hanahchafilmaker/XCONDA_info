@@ -204,11 +204,12 @@ test("hub final home: ask prompt, five pill tabs and tool card work", async ({ p
     tabs.map((tab) => tab.getAttribute("data-pill-tab")),
   );
   expect(destinations).toEqual(["notices", "news", "blog", "guides", "faq"]);
-  // 질문 프롬프트 제출 → ChatBot 패널이 입력값으로 열립니다.
+  // 질문 프롬프트 제출 → ChatBot 패널이 열리고 곧바로 질문이 전송됩니다.
   await page.locator("#top textarea").fill("Turn");
   await page.getByTestId("hero-ai-open").click();
   await expect(page.getByTestId("chat-panel")).toBeVisible();
-  await expect(page.getByTestId("chat-input")).toHaveValue("Turn");
+  await expect(page.getByTestId("chat-user-msg").last()).toContainText("Turn");
+  await expect(page.getByTestId("chat-input")).toHaveValue("");
   await page.getByTestId("chat-close").click();
   const featured = page.locator('[data-tool-card="flexboard"]');
   await featured.click();

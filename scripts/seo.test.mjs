@@ -35,6 +35,7 @@ import {
   hreflangAlternates,
   langFromPathname,
   pathLanguage,
+  localeEntryUrlMode,
   SITE_LANGS,
   PRIMARY_LANG,
   setPrimaryLang,
@@ -2268,6 +2269,27 @@ test("공개 주소 스위치 — 끄면 영어 주소는 다시 허브의 /en/ 
   assert.doesNotMatch(out.files.get("en/qna/refund-policy/index.html"), /data-hub-moved/);
   assert.match(out.files.get("en/index.html"), /data-hub-entry/);
 }));
+
+test("localeEntryUrlMode — 언어별 보기에서 번역 없는 글은 원본(한국어) 주소로 보낸다", () => {
+  const paths = { en: ["", "post/translated-post/", "qna/refund/"], ja: ["post/번역된-글/"], zh: [] };
+  // 한국어 보기에서는 항상 현재 출처.
+  assert.equal(localeEntryUrlMode("/", "post/only-ko/", paths), "current");
+  assert.equal(localeEntryUrlMode("/post/only-ko/", "post/only-ko/", paths), "current");
+  // /en/ 보기: 번역이 있는 글은 현재 출처, 없는 글은 원본.
+  assert.equal(localeEntryUrlMode("/en/", "post/translated-post/", paths), "current");
+  assert.equal(localeEntryUrlMode("/en/post/only-ko/", "post/only-ko/", paths), "origin");
+  // 제품 사이트 프록시 /hub/* 도 영어 보기 — 번역 없는 글은 원본.
+  assert.equal(localeEntryUrlMode("/hub/", "post/only-ko/", paths), "origin");
+  assert.equal(localeEntryUrlMode("/hub/post/only-ko/", "post/only-ko/", paths), "origin");
+  assert.equal(localeEntryUrlMode("/hub/post/translated-post/", "post/translated-post/", paths), "current");
+  // /ja/ · /zh/ 도 같은 규칙 (zh 는 zh-CN 표기를 zh 키로).
+  assert.equal(localeEntryUrlMode("/ja/", "post/번역된-글/", paths), "current");
+  assert.equal(localeEntryUrlMode("/ja/", "post/only-ko/", paths), "origin");
+  assert.equal(localeEntryUrlMode("/zh/", "post/only-ko/", paths), "origin");
+  // 번역 목록을 아직 못 받았으면(캐시 없음) 현재 출처를 유지합니다.
+  assert.equal(localeEntryUrlMode("/en/", "post/only-ko/", null), "current");
+  assert.equal(localeEntryUrlMode("/hub/", "post/only-ko/", null), "current");
+});
 
 test("pathLanguage — 번역 홈 주소에서만 앱이 그 언어로 시작한다", () => {
   assert.equal(pathLanguage("/en/"), "en");

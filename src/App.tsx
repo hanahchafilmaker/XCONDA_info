@@ -68,7 +68,7 @@ export default function App() {
 
   return (
     <ContentProvider>
-      <div inert={searchOpen} className="relative min-h-screen overflow-x-hidden bg-ink-950">
+      <div inert={searchOpen} className="relative min-h-screen overflow-x-clip bg-ink-950">
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-volt-400 focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-ink-950"

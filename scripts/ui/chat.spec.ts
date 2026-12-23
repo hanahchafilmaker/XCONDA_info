@@ -51,14 +51,15 @@ test("QA 01 & 02: hero entry points, direct link, and starter chips answer with 
   await expect(page.getByTestId("chat-input")).toHaveValue("");
   expect(askCalls).toBe(1);
 
-  // 닫았다가 히어로 예시 클릭 → 입력칸에 채워지고 편집 가능, 자동 전송 안 함 (대화는 이어짐)
+  // 닫았다가 히어로 예시 클릭 → 패널을 열고 곧바로 질문이 전송됨 (입력칸만 채우지 않음)
   await page.getByTestId("chat-close").click();
   await expect(panel).toBeHidden();
   await page.getByTestId("hero-ai-example").click();
   await expect(panel).toBeVisible();
-  await expect(page.getByTestId("chat-input")).toHaveValue("웰컴 크레딧 500은 어떻게 받나요?");
-  await expect(page.getByTestId("chat-user-msg")).toHaveCount(1);
-  expect(askCalls).toBe(1);
+  await expect(page.getByTestId("chat-user-msg")).toHaveCount(2);
+  await expect(page.getByTestId("chat-user-msg").last()).toContainText("웰컴 크레딧 500은 어떻게 받나요?");
+  await expect(page.getByTestId("chat-input")).toHaveValue("");
+  expect(askCalls).toBe(2);
 
   // 공유용 '바로 체험' 링크(?ai=1&q=...) → 열리면서 입력칸만 채움 (자동 전송 안 함)
   await page.goto("/dev.html?ai=1&q=" + encodeURIComponent("한 장의 사진으로 같은 공간의 여러 앵글을 만들고 싶어요."));

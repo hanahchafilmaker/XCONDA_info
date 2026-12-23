@@ -131,6 +131,11 @@ export function loadTranslateWidget(target: Target): void {
   w.googleTranslateElementInit = () => {
     const TranslateElement = w.google?.translate?.TranslateElement;
     if (!TranslateElement) return;
+    try {
+      document.documentElement.dataset.translateWidget = "loaded";
+    } catch {
+      /* noop */
+    }
     // EN 모드: 정제된 영문 크롬 + 한국어 노션 콘텐츠가 섞여 있으므로
     // pageLanguage 를 지정하지 않고 노드별 자동 감지를 씀 (영문은 그대로, 한문만 번역).
     // JA/ZH 모드: 페이지가 전부 한국어 원문이므로 소스 언어를 ko 로 고정.
@@ -139,20 +144,33 @@ export function loadTranslateWidget(target: Target): void {
     new TranslateElement(options, WIDGET_CONTAINER_ID);
   };
 
-  const script = document.createElement("script");
-  script.async = true;
-  script.src = WIDGET_SCRIPT_SRC;
-  script.onerror = () => {
-    // 미국 등에서 translate.google.com 이 차단/지연되는 경우 — 콘솔에 남기고, EN 모드는 정제 사전이
-    // 있어 부분 동작하지만 JA/ZH 는 전체 크롬이 기계번역에 의존하므로 실패를 인지할 수 있게 함
-    console.warn(`[i18n] Google Translate widget failed to load for target=${target} (src=${WIDGET_SCRIPT_SRC})`);
-    // 재시도 힌트: script 태그를 제거해 다음 언어 전환 시 다시 로드할 수 있게 함
-    try {
-      script.remove();
-      document.getElementById(WIDGET_CONTAINER_ID)?.remove();
-    } catch {
-      /* noop */
-    }
+  // 일시적인 CDN 지연은 한 번 더 시도하고, 두 번 모두 실패하면 진단 표시를 남깁니다.
+  // (위젯 UI 자체는 숨긴 채 번역만 적용하므로, 실패를 눈으로 알 수 없게 두지 않기 위함)
+  let attempts = 0;
+  const load = () => {
+    attempts += 1;
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = WIDGET_SCRIPT_SRC;
+    script.onerror = () => {
+      try {
+        script.remove();
+      } catch {
+        /* noop */
+      }
+      if (attempts < 2) {
+        window.setTimeout(load, 1500);
+        return;
+      }
+      console.warn(`[i18n] Google Translate widget failed to load for target=${target} (src=${WIDGET_SCRIPT_SRC})`);
+      try {
+        document.documentElement.dataset.translateWidget = "failed";
+        document.getElementById(WIDGET_CONTAINER_ID)?.remove();
+      } catch {
+        /* noop */
+      }
+    };
+    parent.appendChild(script);
   };
-  parent.appendChild(script);
+  load();
 }
