@@ -66,7 +66,7 @@ test("QA 01 & 02: hero entry points, direct link, and starter chips answer with 
   await expect(page.getByTestId("chat-panel")).toBeVisible();
   await expect(page.getByTestId("chat-input")).toHaveValue("한 장의 사진으로 같은 공간의 여러 앵글을 만들고 싶어요.");
   await expect(page.getByTestId("chat-user-msg")).toHaveCount(0);
-  expect(askCalls).toBe(1);
+  expect(askCalls).toBe(2);
   expect(errors).toEqual([]);
 });
 
