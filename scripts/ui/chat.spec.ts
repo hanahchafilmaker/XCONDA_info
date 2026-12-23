@@ -408,7 +408,8 @@ test("QA 05 & 09: English UI copy, welcome credit pause, international support e
   await page.getByTestId("chat-input").fill("How do I get a refund?");
   await page.getByTestId("chat-input").press("Enter");
   await expect(page.getByTestId("chat-ai")).toHaveCount(2);
-  const refundAnswer = page.getByTestId("chat-answer").last();
+  // chat-answer 는 출처 FAQ 카드라 데이터 순위에 따라 달라집니다 — AI 답변 본문 기준으로 봅니다.
+  const refundAnswer = page.getByTestId("chat-ai").last();
   await expect(refundAnswer).toContainText("product@cubeberry.ai");
   await expect(refundAnswer).not.toContainText("+82-70-8095-2302");
   await expect(refundAnswer).not.toContainText("cubeberry@cuberry.kr");
