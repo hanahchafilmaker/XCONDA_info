@@ -9,7 +9,7 @@ import {
 } from "react";
 import { hubBaseFromPathname, i18nPathsUrl, isProxiedLocalePath, localeBaseUrl, pathLanguage } from "../content/seo";
 import { prefetchI18nPaths } from "../seo";
-import { setCurrentLang, translate, type Lang } from "./dict";
+import { FIXED_LABELS, setCurrentLang, translate, type Lang } from "./dict";
 import { applyGoogtransCookie, isTarget, loadTranslateWidget, readGoogtransTarget, type Target } from "./google";
 
 export type { Lang } from "./dict";
@@ -79,11 +79,16 @@ function targetOfTag(tag: string): Target | null {
  * 지원 언어가 하나도 없으면 한국어 원문으로 둡니다.
  */
 function browserTarget(): Target {
+  return firstBrowserTarget() ?? "ko";
+}
+
+/** 브라우저 선호 목록에서 처음 만나는 지원 언어 (하나도 없으면 null) */
+function firstBrowserTarget(): Target | null {
   for (const tag of browserLanguages()) {
     const target = targetOfTag(tag);
     if (target) return target;
   }
-  return "ko";
+  return null;
 }
 
 /** 브라우저 선호 목록에 한국어가 들어 있는지 (한국어 원문을 읽을 수 있는 사용자인지) */
@@ -163,10 +168,12 @@ export function detectInitialTarget(): Target {
   if (fromPath) return fromPath;
   const saved = readSavedTarget();
   if (saved) return saved;
-  // 제품 사이트 프록시(`/hub/*`)는 영어 허브(en/)만 넘깁니다. 언어 조각이 없어도
-  // 영어 주소이므로, 직접 고른 언어가 없을 때만 영어를 씁니다(브라우저 언어로 떨어져
-  // 영어 주소에 한국어가 뜨던 문제).
-  if (typeof window !== "undefined" && isProxiedLocalePath(window.location.pathname)) return "en";
+  // 제품 사이트 프록시(`/hub/*`)는 글로벌 주소라 기본은 영어입니다. 단, 한국어를 가장 먼저
+  // 쓰는 브라우저로 처음 들어온 방문자에게는 한국어를 보여 줍니다(2026-12-24 D5).
+  // 직접 고른 언어(위 saved)가 있으면 항상 그쪽이 우선입니다.
+  if (typeof window !== "undefined" && isProxiedLocalePath(window.location.pathname)) {
+    return firstBrowserTarget() === "ko" ? "ko" : "en";
+  }
   if (saved === undefined) {
     const fromCookie = readGoogtransTarget();
     if (fromCookie) return fromCookie;
@@ -401,4 +408,19 @@ export function useLang() {
   const ctx = useContext(LangCtx);
   if (!ctx) throw new Error("useLang must be used within LanguageProvider");
   return ctx;
+}
+
+/**
+ * 메뉴·"전체 보기" 같은 고정 라벨. KO/EN 은 사전 글자 그대로이고, JA/ZH 는 직접 적은 번역을
+ * `notranslate` 로 감싸 Google 번역 위젯이 한국어로 오인해 다시 바꾸지 않게 합니다.
+ */
+export function UiLabel({ k }: { k: string }) {
+  const { t, target } = useLang();
+  const fixed = target === "ja" || target === "zh-CN" ? FIXED_LABELS[k]?.[target] : undefined;
+  if (!fixed) return <>{t(k)}</>;
+  return (
+    <span lang={target} translate="no" className="notranslate">
+      {fixed}
+    </span>
+  );
 }

@@ -281,6 +281,27 @@ export function XcondaAiAvatar({
   );
 }
 
+/** 홈 히어로의 움직이는 로고 — 시안(xconda-hub-final-20261223) 원본 GIF, 160×160 · 6.1초 루프. */
+const HERO_LOGO = "assets/img/logo/xconda-hero-logo.gif";
+
+/** 움직임 줄이기 설정이거나 GIF 를 못 불러오면 정적 마크를 씁니다. 테두리·그림자는 바깥 타일이 그립니다. */
+export function HeroLogo() {
+  const reduceMotion = usePrefersReducedMotion();
+  const [failed, setFailed] = useState(false);
+  if (reduceMotion || failed) return <LogoMark variant="brand" className="h-9 w-auto" />;
+  return (
+    <img
+      src={siteAssetUrl(HERO_LOGO)}
+      alt=""
+      width={68}
+      height={68}
+      data-hero-logo
+      onError={() => setFailed(true)}
+      className="block h-full w-full object-cover"
+    />
+  );
+}
+
 /**
  * 헤더·푸터 로고 — **대표가 준 워드마크 이미지를 그대로** 씁니다(글자 모양·자간·비율 유지).
  *

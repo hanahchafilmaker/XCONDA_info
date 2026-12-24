@@ -2152,6 +2152,16 @@ function renderSeoSiteWith({ rows, pages = {}, template: inputTemplate, siteUrl 
     const slim = chatTranslationsOf(dict);
     if (Object.keys(slim.entries).length) files.set(`assets/chat-i18n-${code}.json`, `${JSON.stringify(slim)}\n`);
   }
+  // 제품 사이트 프록시의 언어 주소 — `/hub/en/` · `/hub/ko/` · `/hub/ja/` · `/hub/zh/`.
+  // 프록시는 `/hub/*` → `en/*` 로 넘기므로 `en/ja/index.html` 이 있으면 404 대신 200 이동 페이지가
+  // 열립니다(noindex + 실제 주소 canonical). 스위치가 꺼져 있거나 영어 홈이 없으면 만들지 않습니다.
+  if (localeBaseUrl("en") && files.has("en/index.html")) {
+    for (const lang of SITE_LANGS) {
+      if (lang.prefix && !files.has(`${lang.prefix}index.html`)) continue; // 번역 홈이 없는 언어
+      files.set(`en/${lang.code}/index.html`, redirectHtml(localizedUrl(site, lang.code), lang.htmlLang));
+    }
+  }
+
   // 옮겨진 글의 옛 주소 → 새 주소 이동 페이지 (사이트맵에는 넣지 않습니다).
   // 새 주소의 글이 실제로 만들어졌을 때만 이동 페이지를 만듭니다(없는 글로 보내지 않도록).
   const builtLangs = new Set(Object.keys(localized.paths ?? {}));

@@ -562,6 +562,34 @@ export const DICT: Dict = {
   "hub.bottomNoticeAria": { ko: "공지사항 전체 보기", en: "View all notices" },
 };
 
+/**
+ * JA/ZH 고정 라벨 — 그 밖의 문구는 Google 번역 위젯이 한국어 원문을 번역하지만,
+ * `툴사용법`·`전체 보기 →` 처럼 짧은 메뉴 글자는 번역되지 않고 남는 일이 있어 직접 적습니다.
+ * 화면에는 `UiLabel`(src/i18n/index.tsx)로 넣어야 위젯이 다시 바꾸지 않습니다.
+ */
+const NAV_LABELS = {
+  notices: { ja: "お知らせ", "zh-CN": "公告" },
+  news: { ja: "ニュース", "zh-CN": "新闻" },
+  blog: { ja: "ブログ", "zh-CN": "博客" },
+  guides: { ja: "ツールの使い方", "zh-CN": "工具指南" },
+  qna: { ja: "Q&A", "zh-CN": "Q&A" },
+};
+export const FIXED_LABELS: Record<string, { ja: string; "zh-CN": string }> = {
+  "hub.tabNotices": NAV_LABELS.notices,
+  "hub.tabNews": NAV_LABELS.news,
+  "hub.tabBlog": NAV_LABELS.blog,
+  "hub.tabGuides": NAV_LABELS.guides,
+  "hub.tabQna": NAV_LABELS.qna,
+  "nav.notices": NAV_LABELS.notices,
+  "nav.news": NAV_LABELS.news,
+  "nav.blog": NAV_LABELS.blog,
+  "nav.tools": NAV_LABELS.guides,
+  "nav.qna": NAV_LABELS.qna,
+  "hub.viewAll": { ja: "すべて見る →", "zh-CN": "查看全部 →" },
+  "hub.bottomNotice": NAV_LABELS.notices,
+  "hub.bottomNoticeAll": { ja: "すべて見る ›", "zh-CN": "查看全部 ›" },
+};
+
 export function translate(key: string, lang: Lang): string {
   const e = DICT[key];
   if (!e) return key;
