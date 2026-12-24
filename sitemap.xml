@@ -2,15 +2,15 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://hub.xconda.ai/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/post/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/notice/</loc>
-    <lastmod>2026-12-18</lastmod>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/</loc>
@@ -239,6 +239,14 @@
   <url>
     <loc>https://hub.xconda.ai/notice/wan-30-xconda/</loc>
     <lastmod>2026-11-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/post/ai-video-character-sheet-guide/</loc>
+    <lastmod>2026-12-24</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/notice/seedance-26-4k-pixverse-v7/</loc>
+    <lastmod>2026-12-24</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/post/video-models-45-60-second-race/</loc>

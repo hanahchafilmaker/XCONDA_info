@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+    <!-- 제목 · 설명 · canonical · OG · 트위터 카드는 빌드 시 scripts/build-seo.mjs 가 채웁니다.
+         (한국어 문구의 원본: src/content/seo.js › SITE_META.ko) -->
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20role%3D%22img%22%20aria-label%3D%22Xconda%22%3E%0A%20%20%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230B0B0B%22%2F%3E%0A%20%20%3Cg%20transform%3D%22translate(6.28%204.48)%20scale(.72)%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3Cmask%20id%3D%22xconda-fav-cut%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%2227%22%20height%3D%2232%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%2227%22%20height%3D%2232%22%20fill%3D%22%23fff%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0.25%200H8.75L26.75%2032H18.25Z%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%224.8%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%20%20%3C%2Fmask%3E%0A%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%3Cpath%20d%3D%22M18.75%200H26.25L7.75%2032H0.25Z%22%20fill%3D%22%23FFFFFF%22%20mask%3D%22url(%23xconda-fav-cut)%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M0.25%200H8.75L26.75%2032H18.25Z%22%20fill%3D%22%23FFD60A%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+    <script type="module" crossorigin src="https://hub.xconda.ai/assets/app.js?v=85763406"></script>
+    <link rel="stylesheet" href="https://hub.xconda.ai/assets/app.css?v=7717a5ac" />
+      <!-- SEO:START -->
+    <title>AI 영상에서 컷마다 얼굴이 바뀔 때, 캐릭터 시트 만드는 법 | Xconda허브</title>
+    <meta name="description" content="AI 영상에서 컷마다 얼굴과 옷이 달라지는 이유와 캐릭터 시트 만드는 법을 정리했습니다. 시트 없이 뽑은 컷과 시트를 넣은 컷을 직접 비교하고, 실패한 사례 두 가지와 고친 방법도 담았습니다." />
+    <link rel="canonical" href="https://hub.xconda.ai/post/ai-video-character-sheet-guide/" />
+    <link rel="alternate" hreflang="ko" href="https://hub.xconda.ai/post/ai-video-character-sheet-guide/" />
+    <link rel="alternate" hreflang="x-default" href="https://hub.xconda.ai/post/ai-video-character-sheet-guide/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Xconda허브" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="AI 영상에서 컷마다 얼굴이 바뀔 때, 캐릭터 시트 만드는 법" />
+    <meta property="og:description" content="AI 영상에서 컷마다 얼굴과 옷이 달라지는 이유와 캐릭터 시트 만드는 법을 정리했습니다. 시트 없이 뽑은 컷과 시트를 넣은 컷을 직접 비교하고, 실패한 사례 두 가지와 고친 방법도 담았습니다." />
+    <meta property="og:image" content="https://hub.xconda.ai/assets/img/og/posts/post-ai-video-character-sheet-guide.jpg" />
+    <meta property="og:url" content="https://hub.xconda.ai/post/ai-video-character-sheet-guide/" />
+    <meta property="article:published_time" content="2026-12-24" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI 영상에서 컷마다 얼굴이 바뀔 때, 캐릭터 시트 만드는 법" />
+    <meta name="twitter:description" content="AI 영상에서 컷마다 얼굴과 옷이 달라지는 이유와 캐릭터 시트 만드는 법을 정리했습니다. 시트 없이 뽑은 컷과 시트를 넣은 컷을 직접 비교하고, 실패한 사례 두 가지와 고친 방법도 담았습니다." />
+    <meta name="twitter:image" content="https://hub.xconda.ai/assets/img/og/posts/post-ai-video-character-sheet-guide.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.cuberry.kr/#organization","name":"Cubeberry","alternateName":"큐브베리","legalName":"주식회사 큐브베리","description":"Xconda is an AI video and image production platform developed by Cubeberry.","url":"https://www.cuberry.kr/","logo":"https://www.cuberry.kr/images/logo-512.png","foundingDate":"2023-08","email":"cubeberry@cuberry.kr","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"cubeberry@cuberry.kr","availableLanguage":["ko","en","ja","zh"]},"brand":{"@type":"Brand","name":"Xconda","alternateName":["엑스콘다"]},"sameAs":["https://www.xconda.ai","https://hub.xconda.ai","https://www.instagram.com/xconda_official/","https://www.threads.com/@xconda_official","https://www.youtube.com/@xconda_official","https://www.facebook.com/profile.php?id=61584980414012","https://www.instagram.com/xconda_korea/","https://www.threads.com/@xconda_korea","https://www.youtube.com/@xconda_korea","https://www.facebook.com/profile.php?id=61587791698809","https://x.com/Xconda_official/"]},{"@type":"Organization","@id":"https://www.cuberry.kr/#reseller-us","name":"Cubeberry Co., Ltd","description":"Authorized reseller of Xconda. Sells and bills Xconda purchases paid through Stripe under its own name; payments and contracts: info@cubeberry.ai. Xconda is developed and operated by Cubeberry Co., Ltd. (Korea).","email":"info@cubeberry.ai","address":{"@type":"PostalAddress","addressRegion":"DE","addressCountry":"US"}},{"@type":"WebSite","@id":"https://hub.xconda.ai/#website","url":"https://hub.xconda.ai/","name":"Xconda허브","publisher":{"@id":"https://www.cuberry.kr/#organization"},"inLanguage":"ko-KR"}]}</script>
+    <script type="application/ld+json" data-article-jsonld>{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://hub.xconda.ai/post/ai-video-character-sheet-guide/#article","publisher":{"@id":"https://www.cuberry.kr/#organization"},"inLanguage":"ko-KR","headline":"AI 영상에서 컷마다 얼굴이 바뀔 때, 캐릭터 시트 만드는 법","description":"AI 영상에서 컷마다 얼굴과 옷이 달라지는 이유와 캐릭터 시트 만드는 법을 정리했습니다. 시트 없이 뽑은 컷과 시트를 넣은 컷을 직접 비교하고, 실패한 사례 두 가지와 고친 방법도 담았습니다.","mainEntityOfPage":{"@type":"WebPage","@id":"https://hub.xconda.ai/post/ai-video-character-sheet-guide/"},"isPartOf":{"@id":"https://hub.xconda.ai/#website"},"image":["https://hub.xconda.ai/assets/img/og/posts/post-ai-video-character-sheet-guide.jpg"],"datePublished":"2026-12-24","author":{"@type":"Person","name":"허재구 PD"}}</script>
+    <!-- SEO:END -->
+  </head>
+  <body>
+    <style id="xconda-static-style">html{background:#fff;color:#000;scroll-behavior:smooth}body{margin:0;background:#fff;color:#000;font-family:"Inter Tight","Pretendard Variable",Pretendard,system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}*{box-sizing:border-box}a:focus-visible{outline:2px solid #000;outline-offset:4px}::selection{background:#000;color:#fff}.seo-article{box-sizing:border-box;min-height:100vh;max-width:960px;margin:0 auto;padding:48px 24px 80px;background:#fff;color:#171717;font:16px/1.8 "Inter Tight","Pretendard Variable",Pretendard,system-ui,sans-serif}.seo-article h1{font-size:clamp(28px,5vw,44px);font-weight:500;letter-spacing:-.035em;line-height:1.2;color:#000;margin:12px 0}.seo-article h2{font-size:26px;font-weight:500;color:#000;margin:28px 0 8px}.seo-article h3{font-size:17px;color:#000;margin:20px 0 6px}.seo-article img{max-width:100%;height:auto}.seo-article a{color:#171717;text-underline-offset:4px}.seo-article a:hover{opacity:.6}.seo-article nav{font-size:14px}.seo-article[data-lang] h2{border-top:1px solid #e5e5e5;padding-top:28px}.seo-langs{border-bottom:1px solid #e5e5e5;padding-bottom:20px}.seo-meta{color:#737373;font-size:14px}.seo-article .notion-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}.seo-article .notion-column{min-width:0}.seo-article .notion-table-wrap{max-width:100%;overflow-x:auto}.seo-article table{border-collapse:collapse;width:100%}.seo-article td{border:1px solid #d4d4d4;padding:8px 12px}.seo-article .notion-file{display:inline-flex;padding:10px 14px;border:1px solid #d4d4d4;border-radius:8px}.seo-article .notion-video{display:block;width:100%;max-height:70vh}.seo-article audio{max-width:100%}.seo-article ul,.seo-article ol{padding-left:22px}.seo-article li{margin:8px 0}.seo-article .seo-toc{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0}.seo-article section{margin-top:34px}.seo-langs{display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 0 18px;font-size:14px;color:#737373}.seo-langs strong{color:#000}.seo-cta{display:flex;flex-wrap:wrap;gap:8px 10px;margin:20px 0}.seo-article .seo-cta a{display:inline-block;padding:8px 16px;border:1px solid #171717;border-radius:999px;font-size:14px;line-height:1.4;text-decoration:none}.seo-article .seo-cta a:first-child{background:#000;color:#fff}.seo-ended{border:1px solid #d4d4d4;padding:10px 14px;font-size:14px;color:#525252}.seo-note{color:#737373;font-size:14px;border-top:1px solid #e5e5e5;margin-top:32px;padding-top:16px}.seo-article .seo-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin:18px 0 8px;padding:0;list-style:none}.seo-article .seo-card{display:flex;margin:0;min-width:0}.seo-article .seo-card>a{display:flex;align-items:flex-start;width:100%;padding:18px 20px;border:1px solid #e5e5e5;border-radius:14px;background:#fafafa;color:#171717;font-size:16px;line-height:1.5;text-decoration:none;transition:background .15s ease,border-color .15s ease,transform .15s ease}.seo-article .seo-card>a::after{content:">";margin-left:auto;padding-left:12px;color:#a3a3a3;font-size:15px;line-height:1.5}.seo-article .seo-card>a:hover{background:#fff;border-color:#171717;transform:translateY(-1px);opacity:1}.seo-article .seo-card-section{margin-top:44px}.seo-article .seo-card-heading{margin:0 0 4px}.seo-article .seo-card-heading>a{text-decoration:none}.seo-article .seo-card-heading>a:hover{opacity:.6}.seo-article .seo-card>a>img{width:88px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0}.seo-article .seo-card-text{display:flex;flex-direction:column;gap:4px;min-width:0}.seo-article .seo-card-title{font-size:16px;line-height:1.5}.seo-legal{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:32px;padding-top:16px;border-top:1px solid #e5e5e5;font-size:13px;color:#737373}.seo-legal a{color:#525252}.seo-article.seo-home{max-width:1180px}@media (prefers-reduced-motion:reduce){.seo-article .seo-card>a{transition:none}.seo-article .seo-card>a:hover{transform:none}}@media print{.seo-article .seo-cards{gap:6px}.seo-article .seo-card>a{border-color:#d4d4d4;background:#fff}}</style>
+    <div id="root"><main class="seo-article" data-prefix="post">
+<nav aria-label="breadcrumb"><a href="../../">Xconda허브</a> / 블로그</nav>
+<article>
+<h1>AI 영상에서 컷마다 얼굴이 바뀔 때, 캐릭터 시트 만드는 법</h1>
+<p class="seo-meta"><time datetime="2026-12-24">2026-12-24</time> · <span>수정 <time datetime="2026-12-24">2026-12-24</time></span> · 허재구 PD</p>
+<nav class="seo-cta" data-cta="top" aria-label="Xconda 바로가기"><a href="https://www.xconda.ai/ko?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_top" data-cta-kind="start" lang="en" translate="no">Direct first, then generate.</a><a href="https://www.xconda.ai/pricing?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_top" data-cta-kind="pricing">요금 보기</a></nav>
+<figure class="seo-cover"><img src="https://hub.xconda.ai/assets/img/covers/7139b00d54c2a2c7a67f76b3a0eae4453b52db6aab6fe3b557e4c8e03b4f6434.jpg" alt="AI 영상에서 컷마다 얼굴이 바뀔 때, 캐릭터 시트 만드는 법" loading="eager"></figure>
+<p>AI 영상에서 컷마다 얼굴과 옷이 달라지는 이유와 캐릭터 시트 만드는 법을 정리했습니다. 시트 없이 뽑은 컷과 시트를 넣은 컷을 직접 비교하고, 실패한 사례 두 가지와 고친 방법도 담았습니다.</p>
+<p class="notion-default">AI로 영상을 만들다 보면 컷이 바뀔 때마다 주인공 얼굴이 조금씩 달라집니다.</p>
+<p class="notion-default">이걸 막으려면 캐릭터 시트를 한 장 만들고, 모든 컷에 그 시트를 넣어야 합니다.</p>
+<p class="notion-default">시트에는 전신 앞모습과 뒷모습, 얼굴이 잘 보이는 바스트샷을 넣습니다.</p>
+<p class="notion-default">이때 <strong>전신 앞모습은 머리를 아예 빼 두는 게 좋습니다.</strong></p>
+<figure><img src="https://www.notion.so/image/attachment%3A318d02d4-681c-4295-a833-e1e89e3c1df9%3Aimg01.jpg?table=block&amp;id=4402ebc0-17ad-815c-9620-d4d78ec876f6&amp;cache=v2" alt="회색 배경의 캐릭터 시트. 머리를 뺀 전신 앞모습, 전신 뒷모습, 얼굴이 또렷한 바스트샷" loading="lazy" decoding="async"></figure>
+<h2>시트를 넣어도 얼굴이 바뀌는 이유</h2>
+<p class="notion-default">AI는 앞 컷에서 어떤 얼굴이 나왔는지 모릅니다.</p>
+<p class="notion-default">&quot;단발머리 여자 형사&quot;라고만 적으면, 단발머리 여자 형사이긴 한데 매번 다른 사람이 나옵니다.</p>
+<p class="notion-default">그래서 기준이 될 그림을 같이 넣어 줍니다.</p>
+<p class="notion-default">그런데 시트를 넣어도 얼굴이 바뀔 때가 있습니다.</p>
+<p class="notion-default">특히 전신 그림은 얼굴이 작아서 눈코입이 뭉개지기 쉬운데, AI가 바스트샷 대신 이 뭉개진 얼굴을 따라 그리기도 합니다.</p>
+<p class="notion-default">전신 앞모습에서 머리를 빼 두면 크고 또렷한 얼굴만 남으니 헷갈릴 일이 줄어듭니다.</p>
+<p class="notion-default">아래는 같은 시트에 있는 두 얼굴을 같은 크기로 키운 겁니다. 왼쪽이 전신, 오른쪽이 바스트샷입니다.</p>
+<p class="notion-default">눈썹 위 흉터가 전신에서는 흐릿하고, 바스트샷에서는 또렷합니다.</p>
+<figure><img src="https://www.notion.so/image/attachment%3Abdc50000-84c5-4781-a82f-0946f239cdd1%3Aimg02.jpg?table=block&amp;id=4402ebc0-17ad-81ff-b9d6-dc607664bcbc&amp;cache=v2" alt="전신의 얼굴과 바스트샷의 얼굴을 같은 크기로 확대해 비교한 이미지" loading="lazy" decoding="async"></figure>
+<h2>캐릭터 시트 만들기</h2>
+<h3>1. 어떤 인물인지 먼저 적기</h3>
+<p class="notion-default">나이, 머리 모양, 옷, 신발 정도는 미리 적어 두고 시작하세요.</p>
+<p class="notion-default">흉터나 안경처럼 눈에 띄는 걸 하나 넣어 두면 나중에 얼굴이 바뀌었는지 확인하기도 쉽습니다.</p>
+<p class="notion-default">여기서는 20대 후반 여자 형사를 만들어 보겠습니다.</p>
+<p class="notion-default">짧은 검은 단발이고 왼쪽 눈썹 위에 작은 흉터가 있습니다.</p>
+<p class="notion-default">옷은 카키색 점퍼에 회색 티셔츠, 청바지, 검은 운동화입니다.</p>
+<h3>2. 시트 뽑기</h3>
+<p class="notion-default">저는 16:9로 만듭니다.</p>
+<p class="notion-default">가로로 넓어서 세 가지 모습을 나란히 넣기 좋습니다.</p>
+<p class="notion-default">배경은 아무것도 없는 회색으로 하세요.</p>
+<p class="notion-default">배경에 물건이나 색이 있으면 영상에 같이 묻어 나올 수 있습니다.</p>
+<p class="notion-default">씨드림에 넣을 프롬프트입니다.</p>
+<pre><code class="language-plain text">16:9 가로 화면의 캐릭터 시트. 무늬 없는 회색 배경, 고른 조명.
+왼쪽: 전신 앞모습. 머리부터 발끝까지 보이고 팔은 자연스럽게 내림.
+가운데: 같은 인물의 전신 뒷모습.
+오른쪽: 같은 인물의 바스트샷. 정면, 무표정, 머리카락까지 잘리지 않게.
+인물: 20대 후반 한국인 여자 형사. 짧은 검은 단발, 왼쪽 눈썹 위 작은 흉터.
+옷: 카키색 점퍼, 회색 티셔츠, 청바지, 검은 운동화.
+세 모습 모두 같은 사람, 같은 옷. 글자와 로고 없음. 실사 영화 스틸 느낌.</code></pre>
+<p class="notion-default">이렇게 나왔습니다. 아직은 전신 앞모습에도 얼굴이 있습니다.</p>
+<figure><img src="https://www.notion.so/image/attachment%3A750c6086-eaf6-4737-9661-1a3d4db5b584%3Aimg03.jpg?table=block&amp;id=4402ebc0-17ad-81df-8bf9-f130859a58c1&amp;cache=v2" alt="씨드림으로 뽑은 첫 캐릭터 시트" loading="lazy" decoding="async"></figure>
+<h3>3. 전신 앞모습에서 머리 빼기</h3>
+<p class="notion-default">뽑은 시트를 그림판이나 포토샵으로 열고, 전신 앞모습의 머리를 배경과 같은 회색으로 덮습니다.</p>
+<p class="notion-default"><strong>얼굴만 뭉개지 말고, 목 위로 머리가 아예 없게 만드세요.</strong></p>
+<p class="notion-default">직접 편집하기 번거로우면, 씨드림에 시트를 다시 넣고 이렇게 적어도 됩니다.</p>
+<pre><code class="language-plain text">이 시트에서 왼쪽 전신 앞모습의 머리만 지워 줘.
+얼굴, 머리카락, 귀를 모두 없애고 그 자리를 뒤의 회색 배경으로 채워 줘.
+목은 점퍼 깃 위로 조금만 남겨 줘.
+카키색 점퍼의 긴 소매, 회색 티셔츠, 청바지, 손, 자세는 원본과 똑같이 유지.
+가운데 뒷모습과 오른쪽 바스트샷도 그대로 유지.</code></pre>
+<p class="notion-default">이제 앞을 보는 얼굴은 바스트샷 하나만 남습니다.</p>
+<figure><img src="https://www.notion.so/image/attachment%3A4e320fec-386b-4615-aa8a-99601e083229%3Aimg04.jpg?table=block&amp;id=4402ebc0-17ad-8155-b9b8-f56eb9b476be&amp;cache=v2" alt="전신 앞모습에서 머리를 지우기 전과 지운 뒤" loading="lazy" decoding="async"></figure>
+<p class="notion-default">처음부터 이미지 모델에게 얼굴 없이 전신샷을 만들어달라고 지시하면 잘못 나올 확률이 높습니다.</p>
+<p class="notion-default">예) 얼굴을 없애기 위해 앞모습만 커져서 화면 위로 잘렸고, 뒷모습과 크기가 안 맞았습니다.</p>
+<figure><img src="https://www.notion.so/image/attachment%3Ab7269812-97c3-4383-9d25-e30590574920%3Aimg05.jpg?table=block&amp;id=4402ebc0-17ad-810f-8e5e-ec2a4502e6b6&amp;cache=v2" alt="전신 앞모습이 화면 위로 잘리고 뒷모습과 크기가 다른 시트" loading="lazy" decoding="async"></figure>
+<p class="notion-default">예2) 머리가 없어지긴 했지만, 마네킹처럼 목의 단면이 남고 앞면과 뒷면의 복장이 달라졌습니다.</p>
+<figure><img src="https://www.notion.so/image/attachment%3A64faae48-d989-43d8-aa9c-fc569e82fe9c%3Aimg06.jpg?table=block&amp;id=4402ebc0-17ad-8195-b795-f3ce98a6e30b&amp;cache=v2" alt="머리는 없지만 목 단면이 남고 앞뒤 옷이 달라진 시트" loading="lazy" decoding="async"></figure>
+<p class="notion-default">그래서 시트를 먼저 제대로 뽑고, 머리는 나중에 지우는 게 낫습니다.</p>
+<h3>4. 컷마다 같은 시트 넣기</h3>
+<p class="notion-default">이제 컷을 뽑을 때마다 이 시트를 같이 넣으면 됩니다.</p>
+<p class="notion-default">프롬프트에 생김새를 길게 또 설명할 필요는 없습니다.</p>
+<p class="notion-default">&quot;레퍼런스 이미지의 인물&quot;이라고만 쓰고, 그 컷에서 뭘 하는지와 카메라를 어떻게 할지만 적으세요.</p>
+<p class="notion-default">흉터나 점처럼 작은 특징만 한 줄 더 적어 주세요. 이유는 바로 아래 비교에서 보여 드리겠습니다.</p>
+<h2>시트 없이 뽑은 컷과 비교하기</h2>
+<p class="notion-default">같은 형사를 밤 골목과 사무실, 두 장면에 세워 봤습니다. 2026년 12월 24일에 엑스콘다에서 씨드림 5.5로 뽑은 결과입니다.</p>
+<h3>실패 1. 글로만 적었더니 옷이 바뀌었습니다</h3>
+<p class="notion-default">먼저 시트 없이, 두 장면에 똑같은 인물 설명을 적었습니다.</p>
+<figure><img src="https://www.notion.so/image/attachment%3A6ec9134a-6750-4001-acea-081cd5444a09%3Aimg07.jpg?table=block&amp;id=4402ebc0-17ad-81aa-ba7f-c0b2b6db35b3&amp;cache=v2" alt="시트 없이 글로만 뽑은 두 컷. 골목 컷은 점퍼에 가슴 주머니가 있고 사무실 컷은 주머니가 없음" loading="lazy" decoding="async"></figure>
+<p class="notion-default">언뜻 보면 비슷하지만 점퍼가 서로 다른 옷입니다.</p>
+<p class="notion-default">골목에서는 가슴에 주머니가 달려 있는데, 사무실에서는 없습니다.</p>
+<p class="notion-default">흉터도 사무실에서는 이마에 하나가 더 생겼습니다.</p>
+<h3>수정 1. 시트를 넣으니 같은 옷이 나왔습니다</h3>
+<p class="notion-default">이번에는 머리를 뺀 시트를 넣고, 생김새 설명은 지웠습니다.</p>
+<figure><img src="https://www.notion.so/image/attachment%3Abb306a05-a7a3-436d-b011-aa10799278bc%3Aimg08.jpg?table=block&amp;id=4402ebc0-17ad-8108-8bc1-c3c4d4b688ef&amp;cache=v2" alt="캐릭터 시트를 넣고 뽑은 두 컷. 골목과 사무실에서 같은 점퍼를 입고 있음" loading="lazy" decoding="async"></figure>
+<p class="notion-default">두 컷 모두 시트에 있는 점퍼를 그대로 입고 나왔습니다.</p>
+<h3>실패 2. 그런데 흉터가 사라졌습니다</h3>
+<p class="notion-default">사무실 컷을 자세히 보면 눈썹 위 흉터가 없습니다.</p>
+<p class="notion-default">흉터처럼 작은 특징은 시트를 넣어도 빠질 때가 있습니다.</p>
+<h3>수정 2. 흉터를 한 줄 적었더니 돌아왔습니다</h3>
+<p class="notion-default">시트는 그대로 두고 프롬프트에 이 문장만 더했습니다.</p>
+<pre><code class="language-plain text">왼쪽 눈썹 위에 레퍼런스와 같은 작은 흉터가 또렷하게 보인다.</code></pre>
+<figure><img src="https://www.notion.so/image/attachment%3A38d608b2-d26b-4a66-9bee-bc16c236764a%3Aimg09.jpg?table=block&amp;id=4402ebc0-17ad-817d-9719-cb9c4b021ec7&amp;cache=v2" alt="왼쪽은 흉터가 사라진 컷, 오른쪽은 흉터 문장을 더해 다시 뽑은 컷" loading="lazy" decoding="async"></figure>
+<p class="notion-default">왼쪽이 고치기 전, 오른쪽이 고친 뒤입니다.</p>
+<p class="notion-default">비교 컷 5장을 뽑는 데 모두 49크레딧이 들었습니다. 시트 없이 뽑으면 한 장에 8크레딧, 시트를 넣으면 11크레딧이었습니다.</p>
+<p class="notion-default">조건마다 한 장씩만 뽑아 본 결과라서 매번 똑같이 나온다는 뜻은 아닙니다. 중요한 컷은 시트와 나란히 놓고 옷과 작은 특징을 한 번씩 확인하세요.</p>
+<h2>그래도 이상하게 나온다면</h2>
+<p class="notion-default"><strong>멀리서 찍은 컷에서 얼굴이 바뀌면</strong> 전신 앞모습을 다시 확인해 보세요.</p>
+<p class="notion-default">머리가 남아 있으면 지운 다음 다시 뽑습니다.</p>
+<p class="notion-default"><strong>인물이 돌아섰을 때 옷이 달라지면</strong> 뒷모습을 보세요.</p>
+<p class="notion-default">뒷모습이 없거나 앞모습과 옷이 다르면 AI가 등 쪽을 알아서 그려 버립니다.</p>
+<p class="notion-default"><strong>웃거나 말할 때 치아가 이상하면</strong> 입을 벌린 바스트샷을 하나 더 넣어 보세요.</p>
+<p class="notion-default">입 다문 얼굴만 있으면 AI가 치아를 지어내야 해서 컷마다 달라질 수 있습니다.</p>
+<p class="notion-default">얼굴은 한 장만 넣는 게 원칙이지만, 웃는 표정이 꼭 필요할 때는 이렇게 하나 더 넣어도 됩니다.</p>
+<p class="notion-default">이때는 같은 얼굴에서 표정만 바꾼 이미지를 쓰세요.</p>
+<figure><img src="https://www.notion.so/image/attachment%3A13bf49bc-7253-4593-9fbf-bb27fbce5bef%3Aimg10.jpg?table=block&amp;id=4402ebc0-17ad-8137-adc0-fdc5f31543a5&amp;cache=v2" alt="같은 인물의 무표정 바스트샷과 치아가 보이게 웃는 바스트샷" loading="lazy" decoding="async"></figure>
+<h2>자주 묻는 질문</h2>
+<h3>옷을 갈아입는 장면이 있으면 어떻게 하나요?</h3>
+<p class="notion-default">완성한 시트를 넣고 옷만 바꿔 달라고 해서 한 장 더 만드세요.</p>
+<p class="notion-default">처음부터 다시 뽑으면 얼굴도 달라질 수 있습니다.</p>
+<h3>두 명이 나오면 시트 하나에 같이 넣어도 되나요?</h3>
+<p class="notion-default">한 사람에 한 장씩 따로 만드는 게 낫습니다.</p>
+<p class="notion-default">같이 넣으면 AI가 두 사람 얼굴을 헷갈릴 수 있습니다.</p>
+<h3>캐릭터 시트는 어떤 툴로 만드나요?</h3>
+<p class="notion-default">이미지를 레퍼런스로 넣을 수 있는 이미지 생성 툴이면 됩니다.</p>
+<p class="notion-default">이 글의 시트와 컷은 모두 엑스콘다(Xconda) 이미지 생성 화면에서 씨드림 5.5로 뽑았습니다.</p>
+<p class="notion-default">엑스콘다에서는 완성한 시트를 플렉스보드에 인물 카드로 등록해 두고 컷마다 꺼내 쓸 수도 있습니다.</p>
+<nav class="seo-cta" data-cta="bottom" aria-label="Xconda 바로가기"><a href="https://www.xconda.ai/ko?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_bottom" data-cta-kind="start" lang="en" translate="no">Direct first, then generate.</a><a href="https://www.xconda.ai/pricing?utm_source=hub&amp;utm_medium=referral&amp;utm_campaign=hub_cta_202611&amp;utm_content=cb_bottom" data-cta-kind="pricing">요금 보기</a></nav>
+</article>
+<nav class="seo-related" aria-label="관련 글"><h2>관련 글</h2><ul><li><a href="../../post/ai-storyboard-tool-comparison-flexboard-vs-manual/">AI 스토리보드 툴 비교 — Flex Board와 수작업, 36컷에 드는 시간과 크레딧</a></li><li><a href="../../post/ai-assistant-xconda-mcp-skill-setup/">AI 비서(클로드)와 작업실(Xconda) 연결 세팅 — 스킬·MCP·프롬프트 생성기 한 번에 정리</a></li><li><a href="../../post/ai-short-ad-1-15s-plan-5cuts/">AI 숏폼 광고 만들기 ① 15초 빵집 광고 기획과 5컷 콘티 설계</a></li><li><a href="../../post/ai-short-ad-2-sheets-voiceover-render/">AI 숏폼 광고 만들기 ② 광고용 시트 3장과 나레이션·컷 연결 실전</a></li></ul></nav>
+<nav class="seo-legal" aria-label="Legal"><a href="https://www.xconda.ai/legal/terms" rel="noopener noreferrer">이용약관</a><a href="https://www.xconda.ai/legal/privacy" rel="noopener noreferrer">개인정보처리방침</a><a href="https://www.xconda.ai/legal/refund" rel="noopener noreferrer">환불 정책</a></nav>
+<p><a href="../../">Xconda허브 메인으로</a></p>
+</main></div>
+    <!-- 언어 결정 · googtrans 쿠키 · Google 번역 위젯 로드(EN/JA/ZH만)는 앱 번들이 첫 렌더 전에 처리합니다.
+         → src/i18n/index.tsx (bootstrapLanguage) · src/i18n/google.ts (loadTranslateWidget)
+         여기에 언어 관련 인라인 스크립트를 다시 두지 마세요 — 결정 로직이 두 벌이 되면 서로 어긋납니다. -->
+  </body>
+</html>
