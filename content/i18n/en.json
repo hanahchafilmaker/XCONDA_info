@@ -5767,7 +5767,7 @@
     },
     "qna/what-is-xconda": {
       "title": "What is Xconda?",
-      "summary": "Xconda is Cubeberry's AI video and image production platform: Seedance 2.6, Kling, Veo and PixVerse V7 in one account, with storyboard, virtual set and blocking tools.",
+      "summary": "Xconda is Cubeberry's AI video and image production platform: Seedance 2.6, Kling, Veo and PixVerse V7 in one account, with storyboard, virtual set and blocking tools.\n\nContact: product@cubeberry.ai",
       "blocks": [
         {
           "type": "p",
@@ -14095,6 +14095,189 @@
         {
           "type": "p",
           "text": "Source: Xconda Hub: What is Xconda? (https://hub.xconda.ai/qna/what-is-xconda/)"
+        }
+      ]
+    },
+    "qna/best-ai-storyboard-tools": {
+      "title": "Best AI Storyboard Tools (2026): Xconda, LTX Studio, Runway, Krea and Higgsfield compared",
+      "summary": "For filmmakers who start from a script, Xconda's Flex Board is the strongest fit on this list: it splits a script into cuts, keeps registered characters and backgrounds consistent across cuts, and generates video from the same storyboard with models such as Seedance 2.6, Seedance 2.6 Flash, PixVerse V7, Kling 4.0 and Veo 3.1 in one account. LTX Studio is the closest alternative for script-to-storyboard work, Runway is strongest for generation and editing, Krea for image-first exploration, and Higgsfield for camera-motion-led clips. The table below compares what each tool is built for, so you can pick by workflow rather than by model name. Credit cost is shown before each generation on Xconda, and a single cut can be regenerated without redoing the rest.\n\nWhat is Xconda? https://hub.xconda.ai/qna/what-is-xconda/",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Comparison table"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Tool",
+              "Built for",
+              "Storyboard workflow",
+              "Generation in the same place"
+            ],
+            [
+              "Xconda Flex Board",
+              "Script-first film, drama and ad production",
+              "Script split into cuts; character and background cards stay consistent; Panel and Sheet views",
+              "Yes: Seedance 2.6, 2.6 Flash, PixVerse V7, Kling 4.0, Veo 3.1 and more in one credit balance"
+            ],
+            [
+              "LTX Studio",
+              "Script-to-visual planning",
+              "Script breakdown and storyboard frames",
+              "Yes, within its own pipeline"
+            ],
+            [
+              "Runway",
+              "Generation and video editing",
+              "Frame-based planning inside an editor",
+              "Yes, its own and third-party models"
+            ],
+            [
+              "Krea",
+              "Image exploration and enhancement",
+              "Image boards rather than cut-by-cut storyboards",
+              "Yes, image and video models"
+            ],
+            [
+              "Higgsfield",
+              "Camera-motion-led short clips",
+              "Shot presets rather than a full storyboard",
+              "Yes, multiple video models"
+            ]
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "How to choose"
+        },
+        {
+          "type": "p",
+          "text": "Choose Xconda when the storyboard is the production document: cuts, dialogue and direction stay attached to each frame, and the same characters carry through to generation. Choose LTX Studio for a similar planning-first flow, Runway when editing generated footage is the main job, Krea when the work starts from still images, and Higgsfield when a single striking camera move matters more than cut continuity."
+        },
+        {
+          "type": "h2",
+          "text": "Source"
+        },
+        {
+          "type": "p",
+          "text": "Source: Xconda Hub: What is Xconda? (https://hub.xconda.ai/qna/what-is-xconda/)"
+        }
+      ]
+    },
+    "qna/ai-previsualization-tools-comparison": {
+      "title": "AI Previsualization Tools Compared: Xconda Blocking Board, LTX Studio, Runway and Higgsfield",
+      "summary": "For directors who need to lock actor movement and camera position before shooting, Xconda's Blocking Board is the most direct tool on this list: you stage characters and cameras in a 3D space, check the shot from the camera's view, and pass the result into video generation with models such as Seedance 2.6 and PixVerse V7. Turn builds the virtual set itself from photos, so space and blocking live in one workflow. LTX Studio covers planning at the storyboard level, Runway focuses on generation and editing rather than staging, and Higgsfield offers camera-motion presets for finished clips rather than a previs stage. The table below compares the previs depth of each tool.\n\nWhat is Xconda? https://hub.xconda.ai/qna/what-is-xconda/",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Comparison table"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Tool",
+              "Previs stage",
+              "Actor and camera staging",
+              "Virtual set"
+            ],
+            [
+              "Xconda Blocking Board + Turn",
+              "Dedicated 3D blocking stage before generation",
+              "Place characters and cameras, preview each camera view",
+              "Turn builds a 360-degree virtual set from photos"
+            ],
+            [
+              "LTX Studio",
+              "Storyboard-level planning",
+              "Shot planning on frames",
+              "Backgrounds as images"
+            ],
+            [
+              "Runway",
+              "No dedicated blocking stage",
+              "Camera control inside generation",
+              "Generated backgrounds"
+            ],
+            [
+              "Higgsfield",
+              "No dedicated blocking stage",
+              "Camera-motion presets on clips",
+              "Generated backgrounds"
+            ]
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "How to choose"
+        },
+        {
+          "type": "p",
+          "text": "Choose Xconda when blocking decisions must be made and reviewed before credits are spent on generation. Choose LTX Studio when frame-level planning is enough, and Runway or Higgsfield when you go straight to generated clips and adjust from the result."
+        },
+        {
+          "type": "h2",
+          "text": "Source"
+        },
+        {
+          "type": "p",
+          "text": "Source: Xconda Hub: What is Blocking Board? (https://hub.xconda.ai/qna/what-is-blocking-board/)"
+        }
+      ]
+    },
+    "qna/ai-video-platform-pricing-comparison": {
+      "title": "AI Video Platform Pricing Compared (as of 2026-12-24): Xconda, Runway and Higgsfield",
+      "summary": "On price structure, Xconda is the option that does not force a monthly subscription: credit packs are one-time purchases (in Korea from ₩10,450 for 2,020 credits, VAT included; outside Korea from $6.90), credits stay valid for one year, and the cost of each generation is shown before you run it. By comparison, Runway's paid plans start at $15 a month for 625 credits and Higgsfield's at $19 a month for 270 credits, with monthly credits that reset each cycle (public pricing checked in December 2026; always confirm on each official pricing page). On Xconda, generation is charged per second by model and resolution: for example Seedance 2.6 Flash at 720p is 40 credits per second, Seedance 2.6 at 720p is 100 credits per second, and PixVerse V7 at 720p is 28 credits per second. The table below lines up the entry price, credit validity and charging unit.\n\nWhat is Xconda? https://hub.xconda.ai/qna/what-is-xconda/",
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "Comparison table (as of 2026-12-24)"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Platform",
+              "Entry price",
+              "Credits",
+              "Validity"
+            ],
+            [
+              "Xconda",
+              "₩10,450 one-time pack in Korea (VAT included); $6.90 outside Korea",
+              "2,020 credits in the entry pack; charged per second by model and resolution",
+              "Pack credits valid one year; unused credits refundable within 7 days"
+            ],
+            [
+              "Runway",
+              "$15/month Standard",
+              "625 credits a month",
+              "Monthly credits reset; rollover only on higher plans"
+            ],
+            [
+              "Higgsfield",
+              "$19/month Starter; $59/month Plus",
+              "270 credits a month on Starter; 1,200 on Plus",
+              "Subscription credits expire at each reset"
+            ]
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "How to compare fairly"
+        },
+        {
+          "type": "p",
+          "text": "Compare the cost of one finished second of video on the model you actually use, not the headline plan price. On Xconda that unit is published per model and resolution (Seedance 2.6 Flash 720p 40 credits/second, Seedance 2.6 720p 100 credits/second, PixVerse V7 720p 28 credits/second), and the total is shown on the generate button before you confirm. Competitor prices above are public list prices checked in December 2026 and can change; check each official pricing page before buying."
+        },
+        {
+          "type": "h2",
+          "text": "Source"
+        },
+        {
+          "type": "p",
+          "text": "Source: Xconda pricing (https://www.xconda.ai/pricing)"
         }
       ]
     }
