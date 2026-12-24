@@ -85,6 +85,10 @@ export function isProxiedLocalePath(pathname?: string): boolean;
 export function hubAssetUrl(src: string | undefined, base?: string, pathname?: string): string | undefined;
 /** `assets/i18n-paths.json` 을 지금 주소에서 읽히는 절대 경로로 풀어 줍니다. */
 export function i18nPathsUrl(pathname?: string): string;
+export function alternateBase(
+  pageUrl: string,
+  location: { origin: string; pathname: string },
+): { site: string; path: string } | null;
 export function hubBaseFromPathname(pathname: string): string;
 export function siteAssetBaseFromPathname(pathname: string): string;
 /**

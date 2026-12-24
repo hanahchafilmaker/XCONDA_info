@@ -665,6 +665,30 @@ export function localeEntryUrlMode(pathname, path, i18nPaths) {
 }
 
 /**
+ * 앱이 실행 중에 hreflang 을 다시 쓸 때의 기준 — 언어 조각을 뗀 사이트 주소와 경로.
+ * -------------------------------------------------------------------------------
+ * 제품 사이트 프록시(`/hub/`)나 번역 홈(`/en/`)의 현재 주소를 그대로 기준으로 삼으면
+ * `www.xconda.ai/hub/ja/` · `/hub/zh/` 처럼 **없는 주소**가 만들어집니다(2026-12-24 D6).
+ * 한국어·일본어·중국어 허브는 원본 도메인에만 있으므로 그쪽을 기준으로 돌려줍니다.
+ *
+ * @param {string} pageUrl 이 페이지의 정식 주소(절대 주소)
+ * @param {{ origin: string, pathname: string }} location 현재 주소
+ * @returns {{ site: string, path: string } | null} 사이트 밖 주소면 null
+ */
+export function alternateBase(pageUrl, { origin, pathname }) {
+  const proxied = isProxiedLocalePath(pathname);
+  const site = proxied ? HUB_MANUALS_BASE_URL : `${origin}${siteAssetBaseFromPathname(pathname)}`;
+  const roots = [
+    localeBaseUrl("en"),
+    proxied ? `${origin}/hub/` : "",
+    ...SITE_LANGS.filter((l) => l.prefix).map((l) => `${site}${l.prefix}`),
+    site,
+  ].filter(Boolean);
+  const root = roots.find((r) => pageUrl.startsWith(r));
+  return root ? { site, path: pageUrl.slice(root.length) } : null;
+}
+
+/**
  * 허브가 놓인 기본 경로(항상 / 로 끝남). 글 주소에서 `post/abc/` 같은 부분을 떼어 냅니다.
  *   "/XCONDA_info/post/abc/" → "/XCONDA_info/"   "/XCONDA_info/dev.html" → "/XCONDA_info/"
  */

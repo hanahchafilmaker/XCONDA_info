@@ -291,6 +291,8 @@ function mapRow(row: R, requirePublished: boolean, snapshot?: NotionSnapshot | n
     date: asText(pick(row, ["Date", "날짜", "게시일"])) || new Date().toISOString(),
     modified: modifiedDateOf(row) || undefined,
     tags: asList(pick(row, ["Tags", "태그"])),
+    bannerTitle: asText(pick(row, ["배너 제목", "Banner Title"])) || undefined,
+    bannerSubtitle: asText(pick(row, ["배너 부제", "Banner Subtitle"])) || undefined,
     cover,
     coverFallback,
     author: author || undefined,

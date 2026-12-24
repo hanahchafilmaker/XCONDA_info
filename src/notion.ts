@@ -485,4 +485,11 @@ export function timeAgo(ts: number | string): string {
   return formatDate(new Date(t).toISOString());
 }
 
-export const isNew = (iso: string, days = 7) => Date.now() - new Date(iso).getTime() < days * 86400000;
+/**
+ * NEW 표시 기준 — 올린 날부터 1주일(2026-12-24 확정). 날짜로만 셉니다: 12/18 글은 12/24 까지 NEW, 12/25 0시에 사라집니다.
+ * (예전에는 UTC 자정 기준이라 한국에서는 오전 9시에 사라졌습니다.)
+ */
+export const isNew = (iso: string, days = 7, now = new Date()) => {
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso ?? ""));
+  return Boolean(m && now < new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]) + days));
+};
