@@ -7,7 +7,7 @@
     "summary 는 그 글의 답변 전문입니다(Q&A 는 Summary 가 곧 답변). 블로그·가이드는 본문 번역(bodies)이 아직 없어 영어 주소를 만들지 않습니다."
   ],
   "lang": "en",
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "site": {
     "title": "Xconda Hub — Q&A, Guides and Notices",
     "description": "Xconda is an AI video and image production platform developed by Cubeberry. English answers about pricing and refunds, privacy and payments, and FLEXBOARD, Turn and Blocking Board."
@@ -4977,7 +4977,7 @@
     },
     "qna/cancel-subscription": {
       "title": "How do I cancel my subscription?",
-      "summary": "You can cancel yourself at any time in Account Settings — no need to contact support. For individual subscriptions, automatic billing stops from the next renewal date and the amount already paid is not refunded pro rata. However, within 7 days of payment you can get back the unused portion of the credits that payment granted (the full amount if you used none), and the remaining credits stay usable until the billing period ends. Individual subscription credits expire when the billing period ends. If an annual organization contract is ended early, it stays active until the end of that month and then ends, with no pro-rata refund for the remaining term. But if it is within 7 days of payment and you have not used any credit from that payment at all, we refund the full amount.",
+      "summary": "You can cancel yourself at any time in Account Settings — no need to contact support. For individual subscriptions, automatic billing stops from the next renewal date and the amount already paid is not refunded pro rata. However, within 7 days of payment you can get back the unused portion of the credits that payment granted (the full amount if you used none), and the remaining credits stay usable until the billing period ends. Individual subscription credits expire when the billing period ends. If you cancel an organization plan, it stays active until the end of that month and then ends, with no pro-rata refund for the remaining period. However, within 7 days of payment, the unused portion of the credits granted by that payment is refunded (the full amount if none were used).",
       "blocks": [
         {
           "type": "h2",
@@ -5595,7 +5595,7 @@
     },
     "qna/subscription-auto-renewal": {
       "title": "Does a subscription renew automatically?",
-      "summary": "Yes. Individual subscriptions are charged automatically on the same day each month (or each year for annual plans) until cancelled. Organization plans are annual contracts: the one-year fee is paid once on the contract start date. Before the first payment we show the price, billing cycle, renewal terms and cancellation method and collect your consent; after purchase we send a confirmation email with the renewal terms and how to cancel.",
+      "summary": "Yes. Individual subscriptions are charged automatically on the same day each month (or each year for annual plans) until cancelled. Organization plans open first with monthly billing in phase 1. Annual upfront payment, where the full annual fee is paid at once, will open later in phase 2 after PG review and review of bank transfer and tax invoice handling. Before the first payment we show the price, billing cycle, renewal terms and cancellation method and collect your consent; after purchase we send a confirmation email with the renewal terms and how to cancel.",
       "blocks": [
         {
           "type": "h2",
