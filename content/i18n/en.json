@@ -5767,7 +5767,7 @@
     },
     "qna/what-is-xconda": {
       "title": "What is Xconda?",
-      "summary": "Xconda is Cubeberry's AI video and image production platform: Seedance 2.6, Kling, Veo and PixVerse V7 in one account, with storyboard, virtual set and blocking tools.\n\nContact: product@cubeberry.ai",
+      "summary": "Xconda is Cubeberry's AI video and image production platform: Seedance 2.6, Kling, Veo and PixVerse V7 in one account, with storyboard, virtual set and blocking tools.",
       "blocks": [
         {
           "type": "p",
@@ -5889,7 +5889,7 @@
         },
         {
           "type": "p",
-          "text": "**Contact**\nProduct inquiries: product@cubeberry.ai"
+          "text": "**Contact**\nProduct: product@cubeberry.ai · Payments and contracts: info@cubeberry.ai"
         }
       ],
       "seoTitle": "What is Xconda? AI Video Production Platform",
