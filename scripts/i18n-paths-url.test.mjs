@@ -17,7 +17,7 @@ import path from "node:path";
 import fs from "node:fs";
 import { fileURLToPath } from "node:url";
 
-import { i18nPathsUrl, hubAssetUrl } from "../src/content/seo.js";
+import { i18nPathsUrl, hubAssetUrl, siteAssetBaseFromPathname } from "../src/content/seo.js";
 
 const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 
@@ -70,6 +70,31 @@ test("GitHub Pages 미리보기 경로는 저장소 접두사를 유지한다", 
   assert.equal(i18nPathsUrl("/XCONDA_info/en/"), "/XCONDA_info/assets/i18n-paths.json");
 });
 
+test("정적 사이트 자산은 번역 폴더가 아니라 사이트 루트에서 찾는다", () => {
+  for (const pathname of [
+    "/en/",
+    "/ja/",
+    "/zh/",
+    "/en/post/example/",
+    "/ja/qna/example/",
+    "/zh/notice/example/",
+  ]) {
+    assert.equal(siteAssetBaseFromPathname(pathname), "/", `${pathname} 에서는 /en/assets/... 404 를 피해야 합니다`);
+  }
+
+  for (const pathname of [
+    "/XCONDA_info/en/",
+    "/XCONDA_info/ja/post/example/",
+    "/XCONDA_info/zh/",
+  ]) {
+    assert.equal(siteAssetBaseFromPathname(pathname), "/XCONDA_info/", `${pathname} 의 저장소 접두사는 유지해야 합니다`);
+  }
+
+  assert.equal(siteAssetBaseFromPathname("/post/example/"), "/");
+  assert.equal(siteAssetBaseFromPathname("/XCONDA_info/"), "/XCONDA_info/");
+  assert.equal(siteAssetBaseFromPathname("/hub/en/"), "/hub/");
+});
+
 test("어떤 경우에도 상대 경로를 그대로 돌려주지 않는다", () => {
   // 회귀의 본질: 상대 경로가 그대로 나가면 브라우저가 현재 폴더 기준으로 풉니다.
   for (const p of ["/qna/x/", "/en/", "/ja/post/y/", "/", "/hub/qna/z/"]) {
@@ -83,12 +108,14 @@ test("어떤 경우에도 상대 경로를 그대로 돌려주지 않는다", ()
 
 /* --------------------------- 2) 호출부가 실제로 쓰는가 --------------------------- */
 
-test("seo.ts 와 i18n/index.tsx 가 공용 함수를 쓴다", () => {
+test("SEO·언어 전환과 가이드 자산 URL이 공용 경로 함수를 쓴다", () => {
   const seo = fs.readFileSync(path.join(ROOT, "src/seo.ts"), "utf8");
   const i18n = fs.readFileSync(path.join(ROOT, "src/i18n/index.tsx"), "utf8");
+  const siteAssets = fs.readFileSync(path.join(ROOT, "src/content/siteAssets.ts"), "utf8");
 
   assert.match(seo, /i18nPathsUrl\(\)/, "seo.ts 는 i18nPathsUrl() 을 써야 합니다");
   assert.match(i18n, /i18nPathsUrl\(\)/, "i18n/index.tsx 는 i18nPathsUrl() 을 써야 합니다");
+  assert.match(siteAssets, /siteAssetBaseFromPathname\(pathname\)/, "siteAssets.ts 는 언어 페이지의 자산 기준 경로를 보정해야 합니다");
 
   // 상대 경로 직접 fetch 가 되살아나면 잡습니다.
   assert.doesNotMatch(

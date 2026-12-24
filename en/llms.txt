@@ -5,6 +5,15 @@
 Reference date: 2026-12-23 · Source: https://www.xconda.ai/hub/sitemap.xml
 The list below is the build as of the reference date. A post not listed here may still be in the sitemap, and values that change — numbers, prices, credits — follow each article and the pricing page. Treat anything you cannot confirm as "not available", not 0.
 
+## Pricing, credits and refunds — key terms
+
+- Billing: Xconda offers monthly and annual subscriptions plus one-time credit packs. Individual subscriptions renew until cancelled; credit packs do not auto-renew.
+- Refunds: For subscription payments (including renewals and upgrades) and credit packs, refunds are available within 7 days of payment for the unused credits granted by that payment. If none were used, the full amount is refundable. After 7 days, refunds are not available; free credits are not refundable.
+- Credit validity is separate from refund eligibility: credit packs are valid for one year from payment; organization subscription credits for up to one year from grant. Individual subscription credits expire at the end of the billing period and do not roll over.
+- Request a refund through [Xconda support](https://www.xconda.ai/hub/qna/how-to-request-refund/) with your account email, order number, payment date and reason. See the [Refund Policy](https://www.xconda.ai/legal/refund) for full terms.
+- EEA and UK consumers may have a 14-day statutory right to withdraw if no credits from the purchase have been used. This does not limit statutory consumer rights; see [regional refund details](https://www.xconda.ai/hub/qna/eu-uk-withdrawal-refund/).
+- Current amounts and credit costs are on the [Xconda pricing page](https://www.xconda.ai/pricing); do not infer prices from older articles.
+
 ## Sections
 
 - [Xconda Hub home](https://www.xconda.ai/hub/): Xconda is an AI video and image production platform developed by Cubeberry. English answers about pricing and refunds, privacy and payments, and FLEXBOARD, Turn and Blocking Board.
