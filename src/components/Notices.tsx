@@ -4,31 +4,37 @@ import { useContent } from "../content/ContentContext";
 import { formatDate, isNew } from "../notion";
 import { categoryLabel, useLang } from "../i18n";
 import { HubSectionHead } from "./common";
-import { IconArrow, IconPin } from "./volt";
+import EntryListDialog from "./EntryListDialog";
 import { hubBase } from "../seo";
 
-/** 시안: 캐러셀은 상위 3건, 그 아래에 남은 공지를 목록으로 보여 줍니다. */
+/** 시안: 홈에는 상위 3건 캐러셀만 둡니다. 나머지 공지는 「전체 보기」 목록에서 봅니다. */
 const SLIDES = 3;
-const LIST_PAGE = 5;
 
-const isMaintenance = (category: string) => /점검|maintenance/i.test(category);
-
-/** 배너 오른쪽 큰 글자 — 버전·태그·분류 중 있는 것. (시안의 500 · 4K · TEAM 자리) */
-function bannerBig(entry: Entry, lang: ReturnType<typeof useLang>["lang"]): string {
-  const raw = entry.version || entry.tags?.[0] || entry.category || "";
-  return (raw ? categoryLabel(raw, lang) || raw : "Xconda").toUpperCase();
+/**
+ * 배너 오른쪽 큰 글자 (시안의 500 · 4K · TEAM 자리).
+ * 제목에서 해상도 → 크레딧 수 → 버전 → 짧은 영문 이름 순으로 고릅니다. 긴 태그는 184px 칸에서
+ * 줄이 갈라지므로 쓰지 않습니다.
+ */
+function bannerBig(entry: Entry): string {
+  const title = entry.title;
+  const hit =
+    /\b\d+K\b/i.exec(title)?.[0] ??
+    /(?:크레딧|credits?)\s*(\d{2,5})\b/i.exec(title)?.[1] ??
+    /\b(\d{2,5})\s*(?:크레딧|(?:welcome\s+)?credits?)/i.exec(title)?.[1] ??
+    /\bV?\d+\.\d+\b/i.exec(title)?.[0] ??
+    /\b(?!AI\b)[A-Z]{2,6}\b/.exec(title)?.[0];
+  return (hit ?? "X").toUpperCase();
 }
 
 export default function Notices() {
   const { t, lang } = useLang();
   const { notices, openEntry } = useContent();
   const [index, setIndex] = useState(0);
-  const [showAll, setShowAll] = useState(false);
+  const [listOpen, setListOpen] = useState(false);
   const timerRef = useRef<number | null>(null);
   const pausedRef = useRef(false);
 
   const slides = notices.slice(0, SLIDES);
-  const list = notices.slice(SLIDES);
   const safeIndex = slides.length ? index % slides.length : 0;
 
   const go = useCallback(
@@ -53,8 +59,8 @@ export default function Notices() {
 
   if (!notices.length) {
     return (
-      <section id="notices" className="scroll-mt-20 border-b border-hub-line py-8">
-        <div className="hub-shell">
+      <section id="notices" className="hub-shell">
+        <div className="border-b border-hub-line pb-[38px] pt-[30px]">
           <HubSectionHead title={t("hub.tabNotices")} />
           <p className="text-sm text-neutral-500">{t("hub.noticeEmpty")}</p>
         </div>
@@ -63,14 +69,14 @@ export default function Notices() {
   }
 
   return (
-    <section id="notices" className="scroll-mt-20 border-b border-hub-line py-8">
-      <div className="hub-shell">
+    <section id="notices" className="hub-shell">
+      <div className="border-b border-hub-line pb-[38px] pt-[30px]">
         <HubSectionHead
           title={t("hub.tabNotices")}
           count={t("hub.noticeCount").replace("{n}", String(notices.length))}
-          sub={t("hub.noticeSub")}
           viewAllHref={`${hubBase()}notice/`}
           viewAllLabel={t("hub.viewAll")}
+          onViewAll={() => setListOpen(true)}
         />
 
         {slides.length > 0 && (
@@ -81,7 +87,7 @@ export default function Notices() {
             onFocus={() => (pausedRef.current = true)}
             onBlur={() => (pausedRef.current = false)}
           >
-            <div className="overflow-hidden rounded-[18px]">
+            <div className="overflow-hidden rounded-[22px] shadow-[0_12px_32px_rgb(20_20_19/0.12)]">
               <div
                 className="hub-carousel-track"
                 style={{ transform: `translateX(-${safeIndex * 100}%)` }}
@@ -115,7 +121,7 @@ export default function Notices() {
                       </span>
                     </span>
                     <span className="hub-banner-visual" aria-hidden>
-                      <span className="hub-banner-big">{bannerBig(n, lang)}</span>
+                      <span className="hub-banner-big" data-long={bannerBig(n).length > 4 || undefined}>{bannerBig(n)}</span>
                       <span className="hub-banner-big-label">
                         {(categoryLabel(n.category, lang) || t("hub.tabNotices")).toUpperCase()}
                       </span>
@@ -130,7 +136,7 @@ export default function Notices() {
               type="button"
               aria-label={t("hub.noticePrev")}
               onClick={() => go(safeIndex - 1)}
-              className="absolute left-3 top-1/2 z-[5] grid size-[38px] -translate-y-1/2 place-items-center rounded-full border border-hub-line bg-white/95 text-xl leading-none text-hub-text shadow-[0_4px_14px_rgb(20_20_19/0.14)] transition-transform hover:scale-105"
+              className="hub-carousel-arrow left-3 min-[561px]:-left-3.5"
             >
               <span aria-hidden>‹</span>
             </button>
@@ -138,7 +144,7 @@ export default function Notices() {
               type="button"
               aria-label={t("hub.noticeNext")}
               onClick={() => go(safeIndex + 1)}
-              className="absolute right-3 top-1/2 z-[5] grid size-[38px] -translate-y-1/2 place-items-center rounded-full border border-hub-line bg-white/95 text-xl leading-none text-hub-text shadow-[0_4px_14px_rgb(20_20_19/0.14)] transition-transform hover:scale-105"
+              className="hub-carousel-arrow right-3 min-[561px]:-right-3.5"
             >
               <span aria-hidden>›</span>
             </button>
@@ -163,55 +169,7 @@ export default function Notices() {
           </div>
         )}
 
-        {list.length > 0 && (
-          <ul className="mt-5 divide-y divide-hub-line border-t border-hub-line">
-            {(showAll ? list : list.slice(0, LIST_PAGE)).map((n) => (
-              <li key={n.id}>
-                <button
-                  onClick={() => openEntry(n)}
-                  className="group flex w-full items-center gap-4 py-4 text-left transition-colors hover:bg-black/[0.02]"
-                >
-                  <span className="min-w-0 flex-1">
-                    <span className="mb-1.5 flex flex-wrap items-center gap-2 text-xs text-neutral-500">
-                      <span
-                        className={
-                          isMaintenance(n.category)
-                            ? "rounded-md bg-rose-50 px-2 py-0.5 text-rose-700"
-                            : "rounded-md bg-neutral-100 px-2 py-0.5 text-neutral-600"
-                        }
-                      >
-                        {categoryLabel(n.category, lang)}
-                      </span>
-                      <span>{formatDate(n.date)}</span>
-                    </span>
-                    <span className="flex items-center gap-2">
-                      {n.pinned && <IconPin className="h-3.5 w-3.5 shrink-0 text-hub-accent" aria-hidden />}
-                      <span className="line-clamp-2 text-[15px] font-bold leading-relaxed text-hub-text">
-                        {n.title}
-                      </span>
-                      {isNew(n.date) && (
-                        <span className="shrink-0 rounded-full bg-hub-text px-1.5 py-px text-[10px] font-extrabold text-hub-accent">
-                          NEW
-                        </span>
-                      )}
-                    </span>
-                  </span>
-                  <IconArrow className="h-4 w-4 shrink-0 -rotate-45 text-neutral-500 transition-transform group-hover:translate-x-0.5" />
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
-        {list.length > LIST_PAGE && (
-          <button
-            type="button"
-            data-notices-more
-            onClick={() => setShowAll((v) => !v)}
-            className="mt-3 flex w-full items-center justify-center gap-2 rounded-lg border border-hub-line py-3 text-xs font-medium text-neutral-600 transition hover:bg-black/[0.02]"
-          >
-            {showAll ? t("hub.noticeLess") : `${t("hub.noticeMore")} (${list.length - LIST_PAGE})`}
-          </button>
-        )}
+        <EntryListDialog title={t("hub.bottomNotice")} entries={notices} open={listOpen} onClose={() => setListOpen(false)} />
       </div>
     </section>
   );

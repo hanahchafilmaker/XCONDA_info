@@ -109,7 +109,7 @@ async function runScenario({ name, snapshotAgeMin, proxy, health }) {
   await wait(1200);
 
   const doc = window.document;
-  const badge = () => doc.querySelector('#news [aria-live="polite"]')?.textContent?.trim() ?? "";
+  const badge = () => doc.querySelector('footer [aria-live="polite"]')?.textContent?.trim() ?? "";
   // 공지 섹션은 첫 글을 큰 카드로, 나머지를 목록으로 그리므로 제목이 몇 개 보이는지로 센다.
   const noticeRows = () => {
     const text = doc.querySelector("#notices")?.textContent ?? "";

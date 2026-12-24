@@ -64,7 +64,7 @@ async function openApp(url, snapshot, fetchDelay = 0) {
 
 const click = (window, element) => {
   expect(!!element, "missing click target");
-  element.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+  element.dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true }));
 };
 const guideUrl = (base, target, slug) => `${base}assets/guides/current/${guideLang[target]}/${slug}.html?embedded=1`;
 const videoUrl = (base, target, slug) => `${base}assets/guides/current/video/${videoNoBySlug.get(slug)}_${mediaLang[target]}.mp4`;
@@ -92,6 +92,10 @@ for (const { target } of cases) {
   const base = "https://example.test/XCONDA_info/";
   const { window, doc, errors, copies, popups } = await openApp(`${base}?notion=off&lang=${target}`);
   const q = (selector) => doc.querySelector(selector);
+  // 툴 탐색기는 홈에서 접혀 있습니다 — 「전체 보기」로 펼칩니다.
+  expect(!q("#guides-all"), `${target}: tool explorer must start collapsed on the home page`);
+  click(window, q("#guides [data-view-all]"));
+  await wait(50);
   const buttons = [...doc.querySelectorAll("#guides nav ul li button")];
   expect(buttons.length === slugs.length, `${target}: tool list mismatch (${buttons.length})`);
   expect(q("#guides")?.getAttribute("data-current-guide-count") === "96", `${target}: expected 96 current docs`);

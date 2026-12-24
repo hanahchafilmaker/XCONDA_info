@@ -81,7 +81,7 @@ export default function App() {
         <Hero onOpenAi={openAi} />
         <PillNav />
 
-        <main id="main">
+        <main id="main" className="pt-[26px]">
           {/* 섹션 순서 (허브 개편 시안 2026-12-23): 공지 → 뉴스 → 블로그 → 툴사용법 → Q&A */}
           <Notices />
           <News />

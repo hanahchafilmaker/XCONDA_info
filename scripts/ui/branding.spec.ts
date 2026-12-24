@@ -77,9 +77,12 @@ test("header and footer show the supplied wordmark artwork", async ({ page }) =>
 
   const logos = page.locator("[data-brand-logo]");
   await expect(logos).toHaveCount(2); // 헤더 + 푸터
-  for (const logo of await logos.all()) {
+  // 헤더는 시안처럼 잉크색 칩 위의 원본(흰 글자), 푸터는 밝은 바탕용 잉크 사본입니다.
+  const files = [/assets\/img\/logo\/xconda-wordmark-official\.png$/, /assets\/img\/logo\/xconda-wordmark-ink\.png$/];
+  await expect(logos.first()).toHaveCSS("background-color", "rgb(12, 12, 12)");
+  for (const [i, logo] of (await logos.all()).entries()) {
     const img = logo.locator("img[data-brand-wordmark]");
-    await expect(img).toHaveAttribute("src", /assets\/img\/logo\/xconda-wordmark-ink\.png$/);
+    await expect(img).toHaveAttribute("src", files[i]);
     await expect(img).toHaveAttribute("alt", "Xconda");
     // 파일 자체가 1486×314 이고, img 의 width/height 속성도 같은 비율이어야 글자가 안 찌그러집니다.
     await expect.poll(() => img.evaluate((el: HTMLImageElement) => [el.naturalWidth, el.naturalHeight]))

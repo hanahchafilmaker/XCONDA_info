@@ -31,7 +31,7 @@ test("QA 01 & 02: hero entry points, direct link, and starter chips answer with 
   // 히어로 질문 프롬프트 placeholder (허브 개편 시안)
   const heroAsk = page.locator("#top textarea");
   await expect(heroAsk).toHaveAttribute("placeholder", "엑스콘다 크레딧, 플렉스보드, 블로킹보드 뭐든 물어보세요");
-  await expect(page.getByTestId("chat-open")).toContainText("질문하기");
+  await expect(page.getByTestId("chat-open")).toContainText("AI 질문");
 
   // 히어로 AI 버튼 클릭 → 빈 입력 상태로 패널 열림
   await page.getByTestId("hero-ai-open").click();
@@ -392,7 +392,7 @@ test("QA 05 & 09: English UI copy, welcome credit pause, international support e
     "Ask anything about Xconda credits, FlexBoard, or Blocking Board",
   );
   await expect(page.getByTestId("hero-ai-example")).toHaveText("How to get 500 welcome credits");
-  await expect(page.getByTestId("chat-open")).toContainText("Ask a question");
+  await expect(page.getByTestId("chat-open")).toContainText("Ask AI");
 
   await page.getByTestId("chat-open").click();
   await expect(page.getByTestId("chat-panel")).toHaveAttribute("data-chat-lang", "en", { timeout: 15_000 });
@@ -453,23 +453,20 @@ test("step-by-step beginner guide starts from image generation, steps through 1�
   expect(violations).toEqual([]);
 });
 
-test("desktop AI launcher sits in the header and passes WCAG A/AA while mobile stays bottom-right @a11y", async ({ page }) => {
-  // 와이드 데스크톱(1920x1080): '질문하기' 버튼은 우측 하단이 아니라 상단 헤더 안에 있습니다.
+test("AI launcher floats bottom-right as the large X on desktop and mobile and passes WCAG A/AA @a11y", async ({ page }) => {
+  // 허브 개편 시안(2026-12-23): 헤더가 아니라 우측 하단에 큰 X + 'AI 질문' 라벨로 떠 있습니다.
   await page.setViewportSize({ width: 1920, height: 1080 });
-  const header = page.locator("header[data-hub-header]");
   const launcher = page.getByTestId("chat-open");
-  await expect(header.getByTestId("chat-open")).toBeVisible();
-  await expect(launcher).toContainText("질문하기");
+  await expect(page.locator("header[data-hub-header]").getByTestId("chat-open")).toHaveCount(0);
+  await expect(launcher).toContainText("AI 질문");
   await expect(launcher).toContainText("도구 추천 · 제작 순서 · Q&A");
-  await expect(launcher).toHaveAttribute("data-launcher-place", "header");
+  await expect(launcher).toHaveAttribute("data-launcher", "6");
+  await expect(launcher).toHaveAttribute("data-launcher-place", "floating");
   const wideBox = (await launcher.boundingBox())!;
-  const headerBox = (await header.boundingBox())!;
-  // 헤더(64px) 안쪽, 세로 중앙에 놓입니다. 우측 하단 고정 버튼이 아닙니다.
-  expect(wideBox.y).toBeGreaterThanOrEqual(headerBox.y);
-  expect(wideBox.y + wideBox.height).toBeLessThanOrEqual(headerBox.y + headerBox.height);
-  expect(wideBox.y).toBeLessThan(64);
+  expect(1920 - (wideBox.x + wideBox.width)).toBeCloseTo(16, 0);
+  expect(1080 - (wideBox.y + wideBox.height)).toBeCloseTo(16, 0);
 
-  // 데스크톱 헤더 버튼 자체의 WCAG 2.1 A/AA 대비·접근성 검사
+  // 버튼 자체의 WCAG 2.1 A/AA 대비·접근성 검사
   await page.addScriptTag({ path: require.resolve("axe-core/axe.min.js") });
   const violations = await page.evaluate(async () => {
     const axe = (window as any).axe;
@@ -480,14 +477,14 @@ test("desktop AI launcher sits in the header and passes WCAG A/AA while mobile s
   });
   expect(violations).toEqual([]);
 
-  // 헤더 버튼으로 열고, 헤더 ✕ 로 닫으면 포커스가 헤더 버튼으로 돌아옵니다.
+  // 버튼으로 열고, 패널 ✕ 로 닫으면 포커스가 버튼으로 돌아옵니다.
   await launcher.click();
   await expect(page.getByTestId("chat-panel")).toBeVisible();
   await expect(page.getByTestId("chat-open")).toHaveCount(0);
   await page.getByTestId("chat-close").click();
-  await expect(header.getByTestId("chat-open")).toBeFocused();
+  await expect(launcher).toBeFocused();
 
-  // 모바일(390x844): 기존 컴팩트 우측 하단 버튼 유지
+  // 모바일(390x844): 같은 버튼이 작은 크기로 우측 하단에
   await page.setViewportSize({ width: 390, height: 844 });
   await expect(launcher).toHaveAttribute("data-launcher-place", "floating");
   const mobileBox = (await launcher.boundingBox())!;

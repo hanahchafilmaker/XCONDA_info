@@ -6,6 +6,7 @@ import { useContent } from "../content/ContentContext";
 import { formatDate, isNew } from "../notion";
 import { useLang } from "../i18n";
 import { IconArrow, IconPlus } from "./volt";
+import EntryListDialog from "./EntryListDialog";
 import { hubBase } from "../seo";
 
 /**
@@ -35,7 +36,7 @@ function QnaItem({ f, onOpen }: { f: Entry; onOpen: () => void }) {
         onClick={() => setOpen((v) => !v)}
         aria-expanded={open}
         aria-controls={answerId}
-        className="group grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-2 py-4 text-left transition-colors hover:bg-black/[0.02] min-[720px]:grid-cols-[minmax(0,1fr)_auto_auto_auto_auto] min-[720px]:gap-x-[18px]"
+        className="group grid w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 gap-y-1 px-2 py-4 text-left transition-colors hover:bg-black/[0.02] min-[720px]:grid-cols-[minmax(0,1fr)_auto_auto_auto] min-[720px]:gap-x-[18px]"
       >
         <span className="flex min-w-0 items-center gap-2.5">
           <span className="min-w-0 break-words text-[15px] font-bold leading-relaxed text-hub-text group-hover:text-neutral-600">
@@ -50,10 +51,7 @@ function QnaItem({ f, onOpen }: { f: Entry; onOpen: () => void }) {
         </span>
         <span className="justify-self-end text-xs text-hub-muted">{formatDate(f.date)}</span>
         <span className="hidden justify-self-end text-xs text-hub-muted min-[720px]:block">{f.author}</span>
-        <IconPlus
-          className={cn("hidden h-4 w-4 text-neutral-500 transition-transform duration-300 min-[720px]:block", open && "rotate-45 text-black")}
-        />
-        <IconPlus className={cn("h-4 w-4 text-neutral-500 transition-transform duration-300 min-[720px]:hidden", open && "rotate-45 text-black")} />
+        <IconPlus className={cn("h-4 w-4 text-neutral-500 transition-transform duration-300", open && "rotate-45 text-black")} />
       </button>
       <div
         id={answerId}
@@ -88,47 +86,41 @@ export default function Qna() {
   const { t, lang } = useLang();
   const supportEmail = supportEmailFor(lang);
   const { faqs, openEntry } = useContent();
-  const [showAll, setShowAll] = useState(false);
-  const visible = showAll ? faqs : faqs.slice(0, PAGE);
+  const [listOpen, setListOpen] = useState(false);
+  const visible = faqs.slice(0, PAGE);
 
   return (
-    <section id="faq" className="scroll-mt-20 py-8">
-      <div className="hub-shell">
+    <section id="faq" className="hub-shell">
+      <div className="border-b border-hub-line pb-[38px] pt-[30px]">
         <HubSectionHead
           title="Q&A"
           count={t("hub.qnaCount")}
-          sub={t("hub.qnaSub")}
+          sub={
+            <>
+              {t("hub.qnaSub")}{" "}
+              <a
+                href={`mailto:${supportEmail}`}
+                className="ml-1 inline-flex items-center gap-1 border-b border-hub-text/30 font-bold text-hub-text transition-colors hover:border-hub-text"
+              >
+                <span aria-hidden>→</span>
+                <span className="notranslate">{supportEmail}</span>
+              </a>
+            </>
+          }
           viewAllHref={`${hubBase()}qna/`}
           viewAllLabel={t("hub.viewAll")}
+          onViewAll={() => setListOpen(true)}
         />
-        <p className="-mt-2 mb-5 text-[13.5px] leading-snug text-[#6b6860]">
-          <a
-            href={`mailto:${supportEmail}`}
-            className="font-semibold text-hub-text underline underline-offset-2 hover:text-hub-muted"
-          >
-            {supportEmail}
-          </a>
-        </p>
         {faqs.length === 0 ? (
           <p className="text-sm text-neutral-500">{t("hub.qnaEmpty")}</p>
         ) : (
-          <>
-            <div className="border-t-[1.5px] border-hub-text">
-              {visible.map((f) => (
-                <QnaItem key={f.id} f={f} onOpen={() => openEntry(f)} />
-              ))}
-            </div>
-            {faqs.length > PAGE && (
-              <button
-                type="button"
-                onClick={() => setShowAll((v) => !v)}
-                className="mt-4 w-full rounded-lg border border-hub-line py-3 text-xs font-medium text-neutral-600 transition hover:bg-black/[0.02]"
-              >
-                {showAll ? t("hub.qnaLess") : `${t("hub.qnaMore")} (${faqs.length - PAGE})`}
-              </button>
-            )}
-          </>
+          <div className="border-t-[1.5px] border-hub-text">
+            {visible.map((f) => (
+              <QnaItem key={f.id} f={f} onOpen={() => openEntry(f)} />
+            ))}
+          </div>
         )}
+        <EntryListDialog title="Q&A" entries={faqs} open={listOpen} onClose={() => setListOpen(false)} />
       </div>
     </section>
   );

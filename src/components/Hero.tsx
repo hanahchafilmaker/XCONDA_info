@@ -55,13 +55,14 @@ export default function Hero({
       <div className="hub-hero-inner">
         <span
           aria-hidden
-          className="mx-auto mb-5 grid size-[68px] place-items-center rounded-2xl border-2 border-white bg-[#0b0b0b] shadow-[0_10px_26px_rgb(20_20_25/0.16),0_0_0_3px_rgb(247_209_23/0.28)]"
+          className="mx-auto mb-4 grid size-[68px] place-items-center rounded-[20px] border-2 border-white bg-[#0b0b0b] shadow-[0_10px_26px_rgb(20_20_25/0.16),0_0_0_3px_rgb(247_209_23/0.28)]"
         >
-          <LogoMark variant="brand" className="h-9 w-auto" />
+          <LogoMark variant="brand" className="h-12 w-auto" />
         </span>
-        <h1 className="mx-auto mb-[22px] max-w-full overflow-wrap-anywhere text-center text-[clamp(22px,4.2vw,31px)] font-extrabold leading-tight tracking-[-0.03em] text-white">
+        <h1 className="mx-auto mb-3.5 max-w-full overflow-wrap-anywhere text-center text-[clamp(22px,4.2vw,31px)] font-extrabold leading-tight tracking-[-0.03em] text-white">
           {t("hub.heroFirst")} <span className="text-hub-accent">{t("hub.heroAccent")}</span>
         </h1>
+        <div aria-hidden className="mx-auto mb-[22px] h-px w-[180px] bg-gradient-to-r from-transparent via-hub-accent/40 to-transparent" />
 
         <div
           className="mx-auto w-full max-w-[720px]"

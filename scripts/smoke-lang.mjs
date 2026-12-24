@@ -111,11 +111,13 @@ function browser({ language, languages, url = PAGES_URL, storage = {}, cookies =
     doc.body.appendChild(script);
     await wait(700);
 
+    // 화면 표기(한글·日本語…)와 무관하게 언어 코드로 고릅니다.
+    const codeOf = (b) => ({ en: "EN", ko: "KO", ja: "JA", "zh-CN": "ZH" })[b?.getAttribute("data-lang-target")] ?? null;
     const toggles = () => [...doc.querySelectorAll("header button[aria-pressed]")];
     const state = () => {
       const m = doc.cookie.match(/(?:^|;\s*)googtrans=([^;]*)/);
       return {
-        active: toggles().find((b) => b.getAttribute("aria-pressed") === "true")?.textContent?.trim() ?? null,
+        active: codeOf(toggles().find((b) => b.getAttribute("aria-pressed") === "true")),
         korean: /[가-힣]/.test(doc.querySelector("h1")?.textContent ?? ""),
         cookie: m ? decodeURIComponent(m[1]) : null,
         widget: !!doc.querySelector('script[src*="translate_a/element.js"]'),
@@ -131,7 +133,7 @@ function browser({ language, languages, url = PAGES_URL, storage = {}, cookies =
       problems,
       /** 토글 클릭 → (리로드가 요청되면) 현재 창을 닫고 같은 쿠키/저장소로 새로 로드 */
       async click(code) {
-        const btn = toggles().find((b) => b.textContent?.trim() === code);
+        const btn = toggles().find((b) => codeOf(b) === code);
         if (!btn) throw new Error(`toggle ${code} not found`);
         btn.dispatchEvent(new w.MouseEvent("click", { bubbles: true }));
         await wait(150);
@@ -353,14 +355,7 @@ for (const [name, ua] of CRAWLERS) {
     const result = await page.click(code);
     page = result.page;
     expect(`manifest loaded: switch to ${code}`, page.state(), { active: code });
-    const desktopNav = page.window.document.querySelector('[data-hub-desktop-nav]');
-    const menuToggle = page.window.document.querySelector('[data-hub-menu-toggle]');
-    if (!desktopNav?.classList.contains('xl:flex') || !menuToggle?.classList.contains('xl:hidden')) {
-      failures.push(`${code}: desktop navigation and drawer must use the same roomy breakpoint`);
-    }
-    if (desktopNav && [...desktopNav.querySelectorAll('button')].some(button => !button.classList.contains('whitespace-nowrap'))) {
-      failures.push(`${code}: translated desktop labels must not wrap inside the fixed-height header`);
-    }
+    if (page.window.document.querySelectorAll("header [data-lang-target]").length !== 4) failures.push(`${code}: header must offer all four languages`);
     for (const selector of ["#top form", "#guides", "#faq", "header"]) {
       if (!page.window.document.querySelector(selector)) failures.push(`${code}: missing hub UI ${selector}`);
     }

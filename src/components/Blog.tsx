@@ -1,8 +1,10 @@
+import { useState } from "react";
 import type { Entry } from "../content/types";
 import { useContent } from "../content/ContentContext";
 import { formatDate, isNew } from "../notion";
 import { categoryLabel, useLang } from "../i18n";
 import { Byline, HubSectionHead, SmartImage } from "./common";
+import EntryListDialog from "./EntryListDialog";
 import { hubBase } from "../seo";
 
 /** 시안: 가로 카드(썸네일 196px + 본문) 2열 그리드, 상위 6건. */
@@ -46,10 +48,8 @@ function BlogCard({ item, onOpen }: { item: Entry; onOpen: () => void }) {
               </span>
             )}
             <time dateTime={item.date}>{formatDate(item.date)}</time>
+            {item.author && <Byline author={item.author} className="text-xs text-[#5f5b54]" />}
           </span>
-          {item.author && (
-            <Byline author={item.author} className="mt-1.5 text-xs text-[#5f5b54]" />
-          )}
         </span>
       </button>
     </article>
@@ -59,27 +59,30 @@ function BlogCard({ item, onOpen }: { item: Entry; onOpen: () => void }) {
 export default function Blog() {
   const { t } = useLang();
   const { blogs, openEntry } = useContent();
+  const [listOpen, setListOpen] = useState(false);
   const visible = blogs.slice(0, PAGE);
 
   return (
-    <section id="blog" className="scroll-mt-20 border-b border-hub-line py-8">
-      <div className="hub-shell">
+    <section id="blog" className="hub-shell">
+      <div className="border-b border-hub-line pb-[38px] pt-[30px]">
         <HubSectionHead
           title={t("hub.tabBlog")}
           count={t("hub.blogCount")}
           sub={t("hub.blogSub")}
           viewAllHref={`${hubBase()}post/`}
           viewAllLabel={t("hub.viewAll")}
+          onViewAll={() => setListOpen(true)}
         />
         {!visible.length ? (
           <p className="text-sm text-neutral-500">{t("hub.blogEmpty")}</p>
         ) : (
-          <div className="grid grid-cols-1 gap-x-7 gap-y-7 lg:grid-cols-2">
+          <div className="grid grid-cols-1 gap-x-7 gap-y-[22px] min-[761px]:grid-cols-2 min-[761px]:gap-y-7">
             {visible.map((item) => (
               <BlogCard key={item.id} item={item} onOpen={() => openEntry(item)} />
             ))}
           </div>
         )}
+        <EntryListDialog title={t("hub.tabBlog")} entries={blogs} open={listOpen} onClose={() => setListOpen(false)} />
       </div>
     </section>
   );

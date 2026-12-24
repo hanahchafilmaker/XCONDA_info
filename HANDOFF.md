@@ -80,7 +80,7 @@ npm run build      # dist/dev.html 생성 → postbuild 가 루트 index.html �
 ### 2.3 온보딩 체크리스트
 
 - [ ] `npm ci` 성공, `npm run dev`로 `dev.html`이 뜬다
-- [ ] 상단 배지가 `Notion 동기화 · n분 전`(초록 점)으로 표시된다
+- [ ] 푸터 배지가 `Notion 동기화 · n분 전`(초록 점)으로 표시된다
 - [ ] `npm run test:unit` · `npm run test:smoke` 둘 다 `PASS`
 - [ ] `npm run build` 후 `git status`가 **깨끗하다**(빌드 재현성 확인 — 더러우면 산출물 불일치, 원인 파악 필요)
 - [ ] 노션 [XCONDA_NEWs](https://silicon-mascara-c7d.notion.site/XCONDA_NEWs-3e72ebc017ad8024a3f5ef8fb9f8c6dd) 페이지를 열람할 수 있다
@@ -115,7 +115,7 @@ npm run build      # dist/dev.html 생성 → postbuild 가 루트 index.html �
 | 글 주소 · 딥링크 | `/post/{slug}/` · `/qna/{slug}/` · `/guide/{slug}/` · `/notice/{slug}/` (공유 버튼이 이 주소를 복사). 예전 `#post=<페이지ID>` 링크는 주소가 있는 글이면 새 주소로 자동 이동 | `ContentContext` · `src/content/seo.js` |
 | 검색·공유 미리보기 | 글마다 `<title>`·설명·canonical·OG·트위터 태그가 **빌드된 HTML 에 미리 들어감**(JS 없이도 읽힘). 홈은 사이트 기본값 | `scripts/build-seo.mjs` · `src/seo.ts` |
 | 언어 전환 (EN/KO/JA/ZH) | 내비 4-토글 — **영어가 첫 번째, 한국어가 두 번째**(2026-11-15 대표 결정). EN·KO은 정제 사전, EN/JA/ZH는 Google 번역 위젯(`googtrans` 쿠키 + 리로드). 위젯은 EN/JA/ZH에서만 로드, 직접 고른 언어가 항상 최우선 | `src/i18n/` · `src/components/Nav.tsx` · `src/content/seo.js` › `SITE_LANGS` |
-| 수동 동기화 | 상단 배지의 🔄 | `src/components/common.tsx` `SyncButton` |
+| 수동 동기화 | 푸터 배지의 🔄 | `src/components/common.tsx` `SyncButton` |
 
 ---
 
@@ -737,7 +737,7 @@ Slack `#all-cuberry-mhw`(2026-11-26~27)에서 **이진서 대표가 도메인·�
 ### 17.1 일상 (콘텐츠 운영자)
 
 1. 노션에 글 작성 → `Type` 지정 → `Published` 체크
-2. 사이트 상단 배지 확인(초록 점 + 최근 시각)
+2. 사이트 푸터 배지 확인(초록 점 + 최근 시각)
 3. 즉시 반영이 필요하면 Actions → **Notion 동기화** → `Run workflow`
 4. 글을 검색·공유용 주소로 열고 싶으면 노션 **Slug**(영문 소문자·숫자·하이픈, 예: `flexboard-storyboard`)를 입력하고 **SEO 준비됨** 을 체크 (반영 후 `/post/flexboard-storyboard/`)
 5. 허브 도메인 `hub.xconda.ai` 이 연결되면 canonical·sitemap 은 기본값으로 맞습니다. 다른 주소로 바꿀 때만 개발자가 `SITE_URL` 을 등록

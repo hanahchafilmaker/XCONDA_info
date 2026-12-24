@@ -1,33 +1,39 @@
+import { useState } from "react";
 import { useContent } from "../content/ContentContext";
 import { isNew } from "../notion";
 import { useLang } from "../i18n";
+import EntryListDialog from "./EntryListDialog";
 
 /**
  * 허브 개편 시안 (2026-12-23) 하단 공지 바 — 한 줄짜리 최신 공지.
- * 클릭하면 최신 공지를 상세 모달로 엽니다.
+ * 시안대로 클릭하면 공지 전체 목록이 열립니다.
  */
 export default function BottomNoticeBar() {
   const { t } = useLang();
-  const { notices, openEntry } = useContent();
+  const { notices } = useContent();
+  const [listOpen, setListOpen] = useState(false);
   const latest = notices[0];
   if (!latest) return null;
 
   return (
-    <div className="border-y border-hub-line bg-white">
+    <div className="mt-6 border-y border-hub-line bg-white">
       <button
         type="button"
-        onClick={() => openEntry(latest)}
-        className="hub-shell flex w-full items-center gap-5 py-4 text-left"
+        data-bottom-notice
+        aria-haspopup="dialog"
+        onClick={() => setListOpen(true)}
+        className="group hub-shell flex w-full items-center gap-5 py-4 text-left"
       >
         <span className="shrink-0 text-sm font-extrabold text-hub-text">{t("hub.bottomNotice")}</span>
-        <span className="min-w-0 flex-1 truncate text-sm text-black underline underline-offset-2">
-          {latest.title}{" "}
+        <span className="flex min-w-0 flex-1 items-center gap-1.5 text-sm font-medium text-[#524f49] underline-offset-2 group-hover:text-black group-hover:underline">
+          <span className="truncate">{latest.title}</span>
           {isNew(latest.date) && (
-            <span aria-hidden className="ml-1 inline-block size-[7px] rounded-full bg-hub-accent align-middle" />
+            <span aria-label="NEW" role="img" className="shrink-0 rounded bg-hub-accent px-[5px] py-px text-[11px] font-black text-hub-text">N</span>
           )}
         </span>
         <span className="shrink-0 text-[13px] font-semibold text-hub-muted">{t("hub.bottomNoticeAll")}</span>
       </button>
+      <EntryListDialog title={t("hub.bottomNotice")} entries={notices} open={listOpen} onClose={() => setListOpen(false)} />
     </div>
   );
 }
