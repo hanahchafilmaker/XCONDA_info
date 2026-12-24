@@ -5767,17 +5767,134 @@
     },
     "qna/what-is-xconda": {
       "title": "What is Xconda?",
-      "summary": "Xconda is an AI video and image production platform developed by Cubeberry (xconda.ai). It brings multiple generative AI models and production tools together in one place. Its differentiator is pre-production control: Flex Board builds shot-by-shot storyboards, Blocking Board rehearses actor and camera movement, and Turn locks a 360-degree set, so characters, space and composition stay consistent before video is generated. The top menu is divided into Studio (one film, step by step) and Image and Video (generate one item right away), with Community for example videos. Questions: product@cubeberry.ai",
+      "summary": "Xconda is Cubeberry's AI video and image production platform: Seedance 2.6, Kling, Veo and PixVerse V7 in one account, with storyboard, virtual set and blocking tools.",
       "blocks": [
         {
+          "type": "p",
+          "text": "Xconda (xconda.ai) is an AI video and image production platform developed and operated by Cubeberry, a Korean company. It brings multiple generative models — Seedance, Kling, Veo, PixVerse and others — into one account with one credit balance. Its differentiator is pre-production control: storyboards, virtual sets and actor blocking are locked before any video is generated, so characters, space and composition stay consistent across cuts."
+        },
+        {
           "type": "h2",
-          "text": "Source"
+          "text": "At a glance"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Item",
+              "Detail"
+            ],
+            [
+              "Operator",
+              "Cubeberry Co., Ltd. (CEO Jinseo Lee)"
+            ],
+            [
+              "Website",
+              "https://www.xconda.ai / Hub https://hub.xconda.ai"
+            ],
+            [
+              "Core tools",
+              "Flex Board (shot-by-shot storyboard), Turn (360-degree virtual set), Blocking Board (actor/camera rehearsal) — connected in the Studio from script to final video"
+            ],
+            [
+              "Video models",
+              "Seedance 2.6 / 2.6 Flash, Kling, Veo, PixVerse V7 and more"
+            ],
+            [
+              "Image models",
+              "Seedream and more"
+            ],
+            [
+              "Pricing",
+              "Credits, charged per second by model, resolution and length"
+            ],
+            [
+              "New members",
+              "500 welcome credits after Verify (resumed Dec 18, 2026; existing members excluded)"
+            ],
+            [
+              "Languages",
+              "Korean, English, Japanese, Chinese"
+            ],
+            [
+              "Who it is for",
+              "Web-drama, advertising and short-form creators, production companies, educators"
+            ]
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Why pre-production"
         },
         {
           "type": "p",
-          "text": "Source: Xconda Hub: production workflow series / Cubeberry company profile (https://www.cubeberry.ai/)"
+          "text": "Text-only generation redraws faces, costumes and rooms in every cut. Xconda fixes the reference first: Flex Board turns a script into an editable storyboard, Turn locks a 360-degree set from a single photo, and Blocking Board rehearses actor movement and camera position in 3D before rendering. Blocking Board has been in free beta since October 20, 2026, with no card required. The free beta covers the stages before video generation; generation itself is charged in credits."
+        },
+        {
+          "type": "h2",
+          "text": "Example credit rates (as of Dec 23, 2026)"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Model",
+              "Resolution",
+              "Rate"
+            ],
+            [
+              "Seedance 2.6",
+              "720p / 1080p / 4K",
+              "100 / 247 / 401 credits/sec"
+            ],
+            [
+              "Seedance 2.6 Flash",
+              "720p / 1080p",
+              "40 / 81 credits/sec"
+            ],
+            [
+              "PixVerse V7",
+              "480p / 720p / 1080p / 2K",
+              "14 / 28 / 56 / 105 credits/sec"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "See the pricing page on the website for credit package prices."
+        },
+        {
+          "type": "h2",
+          "text": "Track record"
+        },
+        {
+          "type": "p",
+          "text": "Cubeberry produced four AI web dramas with Xconda (Division Zero, Mokguryong Podocheong, IEL IN WONDERLAND, Cold Site), runs AI production training for working drama professionals, and won an encouragement award at the K-AI Startup Pitch Awards 2026, held at the K-AI Partnership showcase."
+        },
+        {
+          "type": "h2",
+          "text": "FAQ"
+        },
+        {
+          "type": "p",
+          "text": "**Can I start for free?**\nYes. New members receive 500 welcome credits after Verify (existing members are excluded), and Blocking Board is free in beta for the stages before video generation."
+        },
+        {
+          "type": "p",
+          "text": "**Which models can I use?**\nSeedance 2.6 / 2.6 Flash, Kling, Veo, PixVerse V7 and other video and image models, switchable within one account."
+        },
+        {
+          "type": "p",
+          "text": "**Can I use the output commercially?**\nOwnership of generated content belongs to the member. You must clear rights for any images or footage you upload."
+        },
+        {
+          "type": "p",
+          "text": "**Contact**\nProduct: product@cubeberry.ai · Payments and contracts: info@cubeberry.ai"
         }
-      ]
+      ],
+      "seoTitle": "What is Xconda? AI Video Production Platform",
+      "seoDescription": "Xconda is Cubeberry's AI video and image production platform: Seedance 2.6, Kling, Veo and PixVerse V7 in one account, with storyboard, virtual set and blocking tools.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "qna/what-is-xconda-claude-skill": {
       "title": "What is an Xconda skill for Claude?",
