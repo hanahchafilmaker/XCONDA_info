@@ -1,4 +1,4 @@
-import { hubAssetUrl, hubBaseFromPathname, isProxiedLocalePath } from "./seo";
+import { hubAssetUrl, isProxiedLocalePath, siteAssetBaseFromPathname } from "./seo";
 import type { Target } from "../i18n/google";
 
 /**
@@ -13,7 +13,7 @@ export function siteAssetUrl(relative: string): string {
   if (typeof window === "undefined") return relative;
   const pathname = window.location.pathname;
   if (isProxiedLocalePath(pathname)) return hubAssetUrl(relative, undefined, pathname) ?? relative;
-  return new URL(relative, `${window.location.origin}${hubBaseFromPathname(pathname)}`).href;
+  return new URL(relative, `${window.location.origin}${siteAssetBaseFromPathname(pathname)}`).href;
 }
 
 export const CURRENT_GUIDE_BASE = "assets/guides/current";

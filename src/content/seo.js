@@ -676,6 +676,17 @@ export function hubBaseFromPathname(pathname) {
 }
 
 /**
+ * Base directory for static files shared by all locale pages.
+ * Locale HTML lives in /en/, /ja/, and /zh/, but the shared assets remain at
+ * the site root (or below the GitHub Pages repository prefix). Keeping the
+ * locale segment here makes those pages request /en/assets/... and returns
+ * the site's 404 HTML in embeds instead of the requested guide/media.
+ */
+export function siteAssetBaseFromPathname(pathname) {
+  return hubBaseFromPathname(pathname).replace(/\/(?:en|ja|zh)\/$/, "/");
+}
+
+/**
  * 언어 접두사 **별칭** — 제품 사이트처럼 언어 코드를 붙여 들어온 주소를 실제 허브 주소로.
  * ----------------------------------------------------------------------------- *
  * 아래 주소들은 저장소에 폴더가 없어 GitHub Pages 가 404 를 돌려줍니다

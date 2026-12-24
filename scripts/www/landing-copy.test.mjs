@@ -92,8 +92,12 @@ test("www llms.txt 는 짧은 안내문이고, 확정되지 않은 가격 숫자
   assert.match(llms, /Model-training crawling is not permitted/);
   // 아직 없는 에이전트 경로를 있다고 말하지 않습니다.
   assert.match(llms, /does not currently expose MCP, OpenAPI or `agent\.json`/);
-  // 2026-12-03 갱신 — 실제 요금 페이지는 구독제입니다("구독 없음" 문장으로 되돌아가지 않게 합니다).
-  assert.match(llms, /monthly subscriptions and one-time credit packs/);
+  // 요금·환불 안내 — 1년 유효기간과 7일 환불 기간을 혼동하지 않게 구분합니다.
+  assert.match(llms, /monthly and annual subscriptions and one-time credit packs/);
+  assert.match(llms, /Refund window is not the credit-validity period/);
+  assert.match(llms, /within 7 days of payment for the unused credits/);
+  assert.match(llms, /one-year refund window/);
+  assert.match(llms, /https:\/\/www\.xconda\.ai\/legal\/refund/);
   // 2026-11-28 결정으로 만들기로 한 MCP 는 "계획됨"으로만 적습니다(있다고 말하지 않습니다).
   assert.match(llms, /Planned, not yet available: a sign-in-free, read-only MCP endpoint/);
   // 자동화 접근은 약관 1.6 을 따른다는 안내만 합니다(허용한다고 쓰지 않습니다).

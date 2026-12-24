@@ -1193,8 +1193,13 @@ test("영어 허브 llms.txt — 검토된 번역 목록과 사이트맵을 영�
   assert.ok(txt, "en/llms.txt 가 생성되지 않았습니다");
   assert.match(txt, /^# Xconda Hub/);
   assert.match(txt, /^> English answers\.$/m);
+  assert.match(txt, /^## Pricing, credits and refunds — key terms$/m);
   assert.match(txt, /^## Sections$/m);
   assert.match(txt, /^## Q&A$/m);
+  assert.match(txt, /Refunds: .*within 7 days of payment.*After 7 days, refunds are not available/);
+  assert.match(txt, /Credit validity is separate from refund eligibility: credit packs are valid for one year/);
+  assert.match(txt, /\[Xconda support\]\(https:\/\/example\.test\/XCONDA_info\/en\/qna\/how-to-request-refund\/\)/);
+  assert.ok(txt.indexOf("## Pricing, credits and refunds — key terms") < txt.indexOf("## Sections"));
   // 섹션과 글 링크는 그 언어의 주소(/en/…)로
   assert.match(txt, /\[Xconda Q&A \(English\)\]\(https:\/\/example\.test\/XCONDA_info\/en\/qna\/\)/);
   assert.match(txt, /\[How do refunds work\?\]\(https:\/\/example\.test\/XCONDA_info\/en\/qna\/refund-policy\/\)/);
@@ -1203,7 +1208,12 @@ test("영어 허브 llms.txt — 검토된 번역 목록과 사이트맵을 영�
   assert.match(txt, /not available/);
   // 한국어 허브 문구가 섞이지 않습니다
   assert.doesNotMatch(txt, /섹션|기준일|출처/);
-  for (const m of txt.matchAll(/\]\(([^)]+)\)/g)) assert.match(m[1], /^https:\/\/example\.test\//);
+  for (const m of txt.matchAll(/\]\(([^)]+)\)/g)) {
+    assert.ok(
+      m[1].startsWith("https://example.test/") || ["https://www.xconda.ai/pricing", "https://www.xconda.ai/legal/refund"].includes(m[1]),
+      `unexpected link: ${m[1]}`,
+    );
+  }
 }));
 
 test("영어 허브 llms.txt — 프록시 아래에서는 공개 주소(www.xconda.ai/hub/)로 적는다", () => {
@@ -1220,6 +1230,8 @@ test("영어 허브 llms.txt — 프록시 아래에서는 공개 주소(www.xco
   assert.ok(txt);
   assert.match(txt, /Source: https:\/\/www\.xconda\.ai\/hub\/sitemap\.xml/);
   assert.match(txt, /\[How do refunds work\?\]\(https:\/\/www\.xconda\.ai\/hub\/qna\/refund-policy\/\)/);
+  assert.match(txt, /\[Xconda support\]\(https:\/\/www\.xconda\.ai\/hub\/qna\/how-to-request-refund\/\)/);
+  assert.match(txt, /\[regional refund details\]\(https:\/\/www\.xconda\.ai\/hub\/qna\/eu-uk-withdrawal-refund\/\)/);
   assert.doesNotMatch(txt, /example\.test/);
 });
 

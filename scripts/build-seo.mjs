@@ -1161,6 +1161,20 @@ export function localizedPages({ site, translations = {}, template, pageRecords 
         const date = String(i.record.modified || i.record.date || "");
         return date > newest ? date : newest;
       }, "");
+      const llmsPathUrl = (path) => moved
+        ? new URL(path, localeBaseUrl(code)).href
+        : localizedUrl(site, code, path);
+      const llmsFacts = {
+        heading: "Pricing, credits and refunds — key terms",
+        lines: [
+          "Billing: Xconda offers monthly and annual subscriptions plus one-time credit packs. Individual subscriptions renew until cancelled; credit packs do not auto-renew.",
+          "Refunds: For subscription payments (including renewals and upgrades) and credit packs, refunds are available within 7 days of payment for the unused credits granted by that payment. If none were used, the full amount is refundable. After 7 days, refunds are not available; free credits are not refundable.",
+          "Credit validity is separate from refund eligibility: credit packs are valid for one year from payment; organization subscription credits for up to one year from grant. Individual subscription credits expire at the end of the billing period and do not roll over.",
+          `Request a refund through [Xconda support](${llmsPathUrl("qna/how-to-request-refund/")}) with your account email, order number, payment date and reason. See the [Refund Policy](${WWW_URL}/legal/refund) for full terms.`,
+          `EEA and UK consumers may have a 14-day statutory right to withdraw if no credits from the purchase have been used. This does not limit statutory consumer rights; see [regional refund details](${llmsPathUrl("qna/eu-uk-withdrawal-refund/")}).`,
+          `Current amounts and credit costs are on the [Xconda pricing page](${WWW_URL}/pricing); do not infer prices from older articles.`,
+        ],
+      };
       files.set(
         `${lang.prefix}llms.txt`,
         llmsTxt({
@@ -1173,6 +1187,7 @@ export function localizedPages({ site, translations = {}, template, pageRecords 
           referenceDate: llmsDate,
           sourceUrl: localizedUrl(site, code, "sitemap.xml"),
           lang: "en",
+          facts: llmsFacts,
         }),
       );
     }

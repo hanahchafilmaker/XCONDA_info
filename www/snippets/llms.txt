@@ -25,7 +25,9 @@ Tool screens live at `/studio/*` and require sign-in. The descriptions above are
 ## Pricing
 
 - [Pricing](https://www.xconda.ai/pricing) is the only source of truth for amounts, currencies and credit validity. Amounts are deliberately not copied into this file: they change, and a stale copy misleads answer engines.
-- Confirmed: Xconda sells monthly subscriptions and one-time credit packs. Any specific amount, credit count or validity period must be read from the pricing page.
+- Confirmed: Xconda sells monthly and annual subscriptions and one-time credit packs. Any specific amount, credit count or validity period must be read from the pricing page.
+- **Refund window is not the credit-validity period.** For subscription payments (including renewals and upgrades) and credit packs, refunds are available within 7 days of payment for the unused credits granted by that payment; if none were used, the full amount is refundable. After 7 days, refunds are not available, and free credits are not refundable. Statutory consumer rights are not limited by these terms.
+- Credit packs can be valid for one year from purchase; that is an expiry period, **not** a one-year refund window. See the [Refund Policy](https://www.xconda.ai/legal/refund) for full terms.
 
 ## Accounts
 
