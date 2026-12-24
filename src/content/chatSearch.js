@@ -75,7 +75,7 @@ const TRIAL_ANCHOR = " 웰컴 크레딧 신규 지급 일시 중단 welcome cred
 const EN_STOP = new Set("a an the is are was were be do does did can could i you we my your it its to of in on for and or how what when where why which who with me please tell about there this that".split(" "));
 
 /** 질문 끝말처럼 어디에나 나오는 말은 빼고 검색 */
-const STOP = /(싶어요|싶은데|싶으면|싶다|뭐야|인가요|있나요|하나요|되나요|어떻게|무엇|뭔가요|뭐예요|뭐에요|이에요|예요|에요|해요|나요|까요|궁금|알려\s*주세요|알려줘|주세요)/g;
+const STOP = /(오늘|어때|싶어요|싶은데|싶으면|싶다|뭐야|인가요|있나요|하나요|되나요|어떻게|무엇|뭔가요|뭐예요|뭐에요|이에요|예요|에요|해요|나요|까요|궁금|알려\s*주세요|알려줘|주세요)/g;
 
 /** 검색이 잘 되도록 글(Slug)마다 손님이 쓸 법한 말을 덧붙임. 화면에 보이는 답변은 바뀌지 않습니다. */
 export const HINTS = {

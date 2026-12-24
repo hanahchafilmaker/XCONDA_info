@@ -1,5 +1,5 @@
 import { STUDIO_SLOGAN } from "../content/cta";
-import { RichText } from "./common";
+import { RichText, SyncStatus } from "./common";
 import { STUDIO_URL, TOOLS } from "../content/tools";
 import { socialChannelsFor } from "../content/channels";
 import { useLang } from "../i18n";
@@ -23,7 +23,7 @@ export default function Closing() {
   return (
     <>
       {/* CTA */}
-      <section className="pb-14 sm:pb-20">
+      <section className="py-14 sm:py-20">
         <div className="shell">
           <Reveal className="flex flex-col items-start justify-between gap-8 rounded-xl border border-neutral-200 bg-white p-8 shadow-sm sm:flex-row sm:items-center sm:p-12">
             <div>
@@ -45,6 +45,10 @@ export default function Closing() {
       {/* footer */}
       <footer className="border-t border-neutral-200 bg-neutral-50 py-12">
         <div className="shell">
+          {/* 동기화 배지 — 시안의 뉴스 섹션에는 자리가 없어 푸터로 옮겼습니다(운영자 확인용). */}
+          <div aria-label={t("v.news.syncAria")} role="group" className="mb-8 flex justify-end">
+            <SyncStatus />
+          </div>
           <div className="grid gap-10 sm:grid-cols-[2fr_1fr_1fr]">
             <div>
               <Logo />

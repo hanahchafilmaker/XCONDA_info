@@ -98,11 +98,6 @@ const WEB_CHANNEL: Channel = {
   descKey: "v.news.ch.web", Icon: IconGlobe,
 };
 
-/** Only the approved social accounts and the product site are public shortcuts. */
-export function newsChannelsFor(language: string): Channel[] {
-  return [...socialChannelsFor(language), WEB_CHANNEL];
-}
-
 /** Classification metadata, not the list of public account shortcuts. */
 export const CHANNELS: Channel[] = [
   ...socialChannelsFor("ko"),

@@ -2,6 +2,9 @@ import { useMemo, useState } from "react";
 import { Play } from "lucide-react";
 import { cn } from "../utils/cn";
 import { TOOLS, TOOL_GROUPS } from "../content/tools";
+import { FEATURED_GUIDES } from "../content/featuredGuides";
+import { sectionPageFromPathname } from "../content/seo";
+import { formatDate, isNew } from "../notion";
 import {
   CURRENT_GUIDE_DOCUMENT_COUNT,
   CURRENT_GUIDE_VIDEO_COUNT,
@@ -18,9 +21,6 @@ import { Button } from "./ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "./ui/dialog";
 
 type Group = (typeof TOOL_GROUPS)[number];
-
-/** 시안 가이드 표지 색 — 카드 순서대로 순환합니다. */
-const COVER_COLORS = ["c-amber", "c-dark", "c-purple", "c-green", "c-blue", "c-coral", "c-teal", "c-slate"] as const;
 
 export default function Guides() {
   const { t, lang, target } = useLang();
@@ -47,53 +47,69 @@ export default function Guides() {
     if (next.length && !next.some((tool) => tool.slug === activeSlug)) setActiveSlug(next[0].slug);
   };
 
-  const { openTool } = useContent();
+  const { entries, openEntry, openTool } = useContent();
+  // `/guide/` 주소로 들어온 사람은 전체 가이드를 찾는 중이므로 처음부터 펼칩니다.
+  const [showTools, setShowTools] = useState(
+    () => sectionPageFromPathname(window.location.pathname)?.anchor === "guides",
+  );
+  const cards = useMemo(() => {
+    const bySlug = new Map(entries.map((entry) => [entry.slug, entry]));
+    return FEATURED_GUIDES.map((guide) => ({ guide, entry: bySlug.get(guide.slug) }))
+      .filter(({ guide, entry }) => entry || guide.tool);
+  }, [entries]);
   return (
     <section
       id="guides"
       data-current-guide-count={CURRENT_GUIDE_DOCUMENT_COUNT}
       data-current-video-count={CURRENT_GUIDE_VIDEO_COUNT}
-      className="scroll-mt-20 border-b border-hub-line py-8"
+      className="hub-shell"
     >
-      <div className="hub-shell">
+      <div className="border-b border-hub-line pb-[38px] pt-[30px]">
         <HubSectionHead
           title={t("hub.tabGuides")}
           count={t("hub.guideCount")}
           sub={t("hub.guideSub")}
           viewAllHref={`${hubBase()}guide/`}
-          viewAllLabel={t("hub.viewAll")}
+          viewAllLabel={showTools ? t("hub.guideCollapse") : t("hub.viewAll")}
+          viewAllExpanded={showTools}
+          onViewAll={() => setShowTools((value) => !value)}
         />
 
-        {/* 시안의 툴사용법 카드 그리드 — 표지 색·해시 칩, 클릭하면 해당 툴의
-            일러스트 가이드(기존 openTool 동작)를 엽니다. */}
-        <div className="mb-10 grid grid-cols-1 gap-x-4 gap-y-6 min-[640px]:grid-cols-2 lg:grid-cols-4">
-          {tools.map((tool, i) => (
+        <div className="grid grid-cols-1 gap-x-4 gap-y-6 min-[561px]:grid-cols-2 min-[761px]:grid-cols-4">
+          {cards.map(({ guide, entry }) => (
             <button
-              key={tool.slug}
+              key={guide.slug}
               type="button"
-              data-tool-card={tool.slug}
-              onClick={() => openTool(tool.slug)}
-              className="group flex min-w-0 flex-col text-left"
+              data-guide-card={guide.slug}
+              data-tool-card={guide.tool}
+              onClick={() => (entry ? openEntry(entry) : guide.tool && openTool(guide.tool))}
+              className="group flex min-w-0 flex-col text-left transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0"
             >
-              <span className={`hub-guide-cover ${COVER_COLORS[i % COVER_COLORS.length]}`}>
-                <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-extrabold text-hub-text shadow-sm">
-                  #{groupLabel(tool.group, lang)}
-                </span>
-                <span className="rounded-full bg-white/90 px-2.5 py-1 text-[11px] font-extrabold text-hub-text shadow-sm">
-                  #{t("hub.guideSteps").replace("{n}", String(tool.steps.length))}
-                </span>
+              <span className={`hub-guide-cover c-${guide.cover}`}>
+                {entry && isNew(entry.date) && (
+                  <span className="absolute left-2 top-2 rounded-md bg-hub-accent px-[7px] py-0.5 text-[10px] font-black tracking-[0.04em] text-hub-text shadow-[0_2px_8px_rgb(20_20_19/0.28)]">
+                    NEW
+                  </span>
+                )}
+                {guide.tags[lang].map((tag) => (
+                  <span key={tag} className="hub-guide-hash">#{tag}</span>
+                ))}
               </span>
-              <span className="mb-1.5 line-clamp-2 text-[14.5px] font-bold leading-snug text-hub-text group-hover:underline group-hover:underline-offset-2">
-                {tool.tagline}
+              <span className="mb-1.5 line-clamp-2 text-[14.5px] font-bold leading-[1.42] tracking-[-0.015em] text-hub-text">
+                {guide.title[lang]}
               </span>
               <span className="flex items-center gap-1.5 text-xs text-[#5f5b54]">
-                <span className="notranslate font-medium">{tool.name}</span>
+                <span>{guide.label[lang]}</span>
+                {entry && <time dateTime={entry.date}>{formatDate(entry.date)}</time>}
               </span>
             </button>
           ))}
         </div>
 
-        <div className="mt-8">
+        {/* 「전체 보기」 — 툴 19개의 현재 가이드·영상 탐색기를 제자리에서 펼칩니다. */}
+        {showTools && (
+        <div id="guides-all" className="mt-10 border-t border-hub-line pt-8">
+        <div>
           <Tabs
             label={t("nav.tools")}
             value={group}
@@ -184,6 +200,8 @@ export default function Guides() {
             )}
           </article>
         </div>
+        </div>
+        )}
       </div>
 
       {/* Guide video popup — same-origin MP4, KO clip for KO, EN clip otherwise. */}

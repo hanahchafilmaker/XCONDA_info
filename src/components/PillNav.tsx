@@ -62,7 +62,7 @@ export default function PillNav() {
 
   return (
     <div ref={wrapRef} className="hub-pill-nav-wrap" data-pill-nav>
-      <div className="hub-shell w-full">
+      <div className="mx-auto w-full max-w-[980px]">
         <nav className="hub-pill-nav" aria-label={t("hub.navAria")}>
           {TABS.map((tab) => (
             <button

@@ -237,17 +237,24 @@ export function HubSectionHead({
   sub,
   viewAllHref,
   viewAllLabel,
+  onViewAll,
+  viewAllExpanded,
 }: {
   title: string;
   count?: string;
-  sub?: string;
+  sub?: ReactNode;
   viewAllHref?: string;
   viewAllLabel?: string;
+  /** 있으면 페이지를 옮기지 않고 홈에서 전체 목록을 엽니다(새 탭 열기·크롤러는 href 그대로). */
+  onViewAll?: () => void;
+  /** 제자리에서 펼치는 섹션만 — 펼침 상태 */
+  viewAllExpanded?: boolean;
 }) {
   return (
     <div className="mb-4 flex min-w-0 items-end justify-between gap-3">
       <div className="min-w-0">
-        <div className="flex min-w-0 flex-wrap items-center gap-x-3 gap-y-2">
+        <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-2">
+          <span aria-hidden className="ml-0.5 size-2 shrink-0 rounded-full bg-hub-accent shadow-[0_0_0_2px_var(--color-hub-text)]" />
           <h2 className="text-[20px] font-extrabold leading-tight tracking-[-0.02em] text-hub-text">{title}</h2>
           {count ? (
             <span className="rounded-full border border-[#dfdcd4] bg-[#eceae4] px-2 py-0.5 text-xs font-semibold text-[#524f49]">
@@ -260,6 +267,20 @@ export function HubSectionHead({
       {viewAllHref && viewAllLabel ? (
         <a
           href={viewAllHref}
+          data-view-all
+          aria-label={`${title} ${viewAllLabel}`}
+          aria-expanded={viewAllExpanded}
+          role={onViewAll ? "button" : undefined}
+          onKeyDown={(event) => {
+            if (!onViewAll || event.key !== " ") return;
+            event.preventDefault();
+            onViewAll();
+          }}
+          onClick={(event) => {
+            if (!onViewAll || event.metaKey || event.ctrlKey || event.shiftKey) return;
+            event.preventDefault();
+            onViewAll();
+          }}
           className="shrink-0 whitespace-nowrap text-[13px] font-semibold text-hub-muted transition-colors hover:text-hub-text"
         >
           {viewAllLabel}

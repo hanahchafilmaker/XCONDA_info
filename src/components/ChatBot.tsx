@@ -9,7 +9,6 @@ import {
   type FormEvent,
   type KeyboardEvent as ReactKeyboardEvent,
 } from "react";
-import { createPortal } from "react-dom";
 import type { Entry } from "../content/types";
 import { RichText } from "./common";
 import { useContent } from "../content/ContentContext";
@@ -53,7 +52,7 @@ import {
   RotateCcw,
   Video,
 } from "lucide-react";
-import { IconArrow, IconClose, Pill, XcondaAiAvatar } from "./volt";
+import { IconArrow, IconClose, LogoMark, Pill, XcondaAiAvatar } from "./volt";
 
 /**
  * Xconda AI 가이드 패널 (ChatBot.tsx).
@@ -149,18 +148,19 @@ type NewMsg = Msg extends infer M ? (M extends Msg ? Omit<M, "id"> : never) : ne
  *   3 브랜드 외곽선 흰 바탕 + 2px 테두리
  *   4 스튜디오 흰 pill  흰 바탕(#fff) + #111 텍스트 + 공식 마크 — 2026-12-04
  *     `XCONDA_AI_직접제작_Vibe_통합_PC_시안_1204_1.html` 의 챗봇(`.chb`)과 같은 디자인.
- *     기본값입니다. 패널도 같은 시안의 다크 테마(#17171b · 노랑 사용자 말풍선)로 맞췄습니다.
+ *     패널도 같은 시안의 다크 테마(#17171b · 노랑 사용자 말풍선)로 맞췄습니다.
  *   5 잉크 채움     #1c1c1a + 공식 마크
+ *   6 큰 X          허브 개편 시안(2026-12-23)의 플로팅 버튼. 기본값입니다.
  *
  * 전환 방법 (배포 없이 확인):
  *   브라우저 콘솔  localStorage.setItem("xconda-launcher", "4")  → 새로고침
  *   주소에 ?launcher=4 를 붙여도 됩니다.  지우기: removeItem(...)
- * 기본값은 4번입니다(DEFAULT_LAUNCHER). 5안 모두 16px 모서리 여백과
+ * 기본값은 6번입니다(DEFAULT_LAUNCHER). 6안 모두 16px 모서리 여백과
  * 부제 텍스트·aria 를 그대로 유지해 기존 UI 테스트와 어긋나지 않습니다.
  * ─────────────────────────────────────────────────────────────────────────── */
-export const LAUNCHER_VARIANTS = [1, 2, 3, 4, 5] as const;
+export const LAUNCHER_VARIANTS = [1, 2, 3, 4, 5, 6] as const;
 export type LauncherVariant = (typeof LAUNCHER_VARIANTS)[number];
-const DEFAULT_LAUNCHER: LauncherVariant = 4;
+const DEFAULT_LAUNCHER: LauncherVariant = 6;
 
 /** 저장된 선택 → 적용할 변형. 잘못된 값이면 기본값. */
 export function resolveLauncherVariant(raw?: string | null): LauncherVariant {
@@ -444,9 +444,6 @@ function isMobileViewport(): boolean {
   return window.innerWidth < 640;
 }
 
-/** 이 너비부터 '질문하기' 버튼을 우측 하단 대신 상단 헤더에 놓습니다(Tailwind md = 48rem, Nav.tsx 의 자리도 md:flex). */
-const HEADER_LAUNCHER_MIN_WIDTH = 768;
-
 function isCoarsePointer(): boolean {
   if (typeof window === "undefined" || typeof window.matchMedia !== "function") return false;
   return window.matchMedia("(pointer: coarse)").matches;
@@ -487,7 +484,7 @@ function buildFollowUpsFor(question: string, docs: Doc[], lang: "ko" | "en"): st
     .filter(Boolean);
 }
 
-/* ───────────────────────── 런처 버튼 (5가지 변형) ─────────────────────────
+/* ───────────────────────── 런처 버튼 (6가지 변형) ─────────────────────────
  * 공통으로 지키는 것 — 기존 UI 테스트·접근성과 어긋나지 않게:
  *   · label("질문하기") + hint("도구 추천 · 제작 순서 · Q&A") 를 항상 DOM 에 둡니다
  *     (2번 아이콘 전용도 sr-only 로 텍스트를 남겨 스크린리더·테스트가 읽습니다)
@@ -505,11 +502,13 @@ const LAUNCHER_SKIN: Record<LauncherVariant, string> = {
   2: "justify-center rounded-full bg-[#806000] p-0 text-white shadow-[0_10px_26px_-9px_rgba(128,96,0,0.55)] hover:bg-[#6b5000]",
   // 3 브랜드 외곽선 — 흰 바탕 + 2px 테두리
   3: "rounded-full gap-2.5 border-2 border-[#806000] bg-white px-3.5 py-1.5 text-[#1c1c1a] shadow-[0_10px_26px_-12px_rgba(20,20,18,0.25)] hover:bg-[#fffaf0]",
-  // 4 스튜디오 흰 pill (기본값) — 시안 `.chb` 그대로: 흰 바탕(#fff) + #111 텍스트 800 + 0 10px 30px 그림자.
+  // 4 스튜디오 흰 pill (2026-12-04 ~ 12-23 기본값) — 시안 `.chb` 그대로: 흰 바탕(#fff) + #111 텍스트 800 + 0 10px 30px 그림자.
   //   시안 원문은 "도움이 필요하세요?" 한 줄이지만, 허브는 label + hint 두 줄을 유지합니다(기존 UI 테스트 계약).
   4: "rounded-full gap-2.5 bg-white px-[18px] py-[11px] text-[#111111] shadow-[0_10px_30px_rgba(0,0,0,0.4)] hover:bg-[#f5f5f4]",
   // 5 잉크 채움 — 검정 + 공식 마크
   5: "rounded-full gap-2.5 bg-[#1c1c1a] px-3.5 py-2 text-white shadow-[0_12px_30px_-10px_rgba(20,20,18,0.5)] hover:bg-[#33322f]",
+  // 6 큰 X (기본값) — 허브 개편 시안(2026-12-23) `.floating-ai-btn`. 크기·라벨 색은 index.css 가 정합니다.
+  6: "flex-col gap-1 bg-transparent",
 };
 
 /* 마크 판(plate) — 2026-12-02 수정, 2026-12-03 애니메이션으로 교체.
@@ -529,7 +528,6 @@ function ChatLauncher({
   onClick,
   buttonRef,
   panelId,
-  inHeader = false,
 }: {
   variant: LauncherVariant;
   label: string;
@@ -537,8 +535,6 @@ function ChatLauncher({
   onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
   buttonRef: React.RefObject<HTMLButtonElement | null>;
   panelId: string;
-  /** true 이면 우측 하단 고정이 아니라 상단 헤더의 한 줄 버튼으로 그립니다(크기·그림자는 index.css 의 .chat-launcher--header). */
-  inHeader?: boolean;
 }) {
   const iconOnly = variant === 2;
 
@@ -551,17 +547,22 @@ function ChatLauncher({
       aria-controls={panelId}
       data-testid="chat-open"
       data-launcher={variant}
-      data-launcher-place={inHeader ? "header" : "floating"}
+      data-launcher-place="floating"
       aria-label={iconOnly ? label : undefined}
-      className={`chat-launcher group fixed z-[60] inline-flex items-center text-left transition-all active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#806000] ${LAUNCHER_SKIN[variant]} ${inHeader ? "chat-launcher--header" : ""}`}
+      className={`chat-launcher group fixed z-[60] inline-flex items-center text-left transition-all active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#806000] ${LAUNCHER_SKIN[variant]}`}
     >
-      {/* 공식 애니메이션 로고 — 2번에서도 유지(아이콘 역할). 다크 판 + 흰/노랑 두 획, 움직임 축소 설정 시 정적 마크 */}
-      <XcondaAiAvatar size={inHeader ? "sm" : "launcher"} />
+      {/* 6번은 시안의 큰 X, 나머지는 공식 애니메이션 로고(다크 판 + 흰/노랑 두 획) */}
+      {variant === 6 ? <LogoMark variant="brand" className="chat-launcher-x" /> : <XcondaAiAvatar size="launcher" />}
 
       {iconOnly ? (
         // 2번: 화면에는 안 보이지만 스크린리더·테스트가 읽도록 남깁니다.
         <span className="sr-only">
           {label} · {hint}
+        </span>
+      ) : variant === 6 ? (
+        <span className="chat-launcher-label">
+          {label}
+          <span className="sr-only"> · {hint}</span>
         </span>
       ) : (
         <span className="flex flex-col">
@@ -572,8 +573,7 @@ function ChatLauncher({
               // 11px 작은 글씨는 AA 4.5:1 이 필요합니다. white/75 는 3.20:1 이라 미달 →
               // 흰색 100%(5.85:1)로 올렸습니다. 로고 노랑·흰 바탕은 70% 검정도 5.16:1 이상으로 충분합니다.
               // 4번(기본값)은 '질문하기' 한 줄 버튼이라 설명 줄은 화면에서 숨기고 스크린리더에만 남깁니다.
-              // 헤더에서도 한 줄 버튼이므로 설명 줄은 스크린리더에만 남깁니다.
-              variant === 4 || inHeader ? "sr-only" : variant === 5 ? "text-white" : variant === 1 ? "text-[#1c1c1a]/70" : "text-neutral-600"
+              variant === 4 ? "sr-only" : variant === 5 ? "text-white" : variant === 1 ? "text-[#1c1c1a]/70" : "text-neutral-600"
             }`}
           >
             {hint}
@@ -602,8 +602,6 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
   const [isGenerating, setIsGenerating] = useState(false);
   const [mobileSheet, setMobileSheet] = useState(isMobileViewport);
   // '질문하기' 버튼 위치 — 데스크톱(>= 768px)은 상단 헤더의 자리, 그 아래(모바일)는 우측 하단 고정.
-  const [wideViewport, setWideViewport] = useState(() => typeof window !== "undefined" && window.innerWidth >= HEADER_LAUNCHER_MIN_WIDTH);
-  const [headerSlot, setHeaderSlot] = useState<HTMLElement | null>(null);
 
   const nextId = useRef(1);
   const panelRef = useRef<HTMLElement>(null);
@@ -640,20 +638,6 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
     const onResize = () => setMobileSheet(isMobileViewport());
     window.addEventListener("resize", onResize);
     return () => window.removeEventListener("resize", onResize);
-  }, []);
-
-  // '질문하기' 버튼을 헤더에 둘지(>= 768px) 우측 하단에 둘지 — 너비 변화에 따라 다시 판단합니다.
-  useEffect(() => {
-    if (typeof window === "undefined") return;
-    const onResize = () => setWideViewport(window.innerWidth >= HEADER_LAUNCHER_MIN_WIDTH);
-    window.addEventListener("resize", onResize);
-    return () => window.removeEventListener("resize", onResize);
-  }, []);
-
-  // 헤더의 빈 자리(Nav.tsx 의 data-chat-launcher-slot)를 찾아 그 안으로 버튼을 옮겨 붙입니다.
-  // 첫 그리기 전에 옮겨야 우측 하단에 잠깐 나타났다 사라지는 깜빡임이 없습니다.
-  useLayoutEffect(() => {
-    setHeaderSlot(document.querySelector<HTMLElement>("[data-chat-launcher-slot]"));
   }, []);
 
   // 데스크톱에서 패널이 열려 있으면 본문을 그만큼 밀어냅니다(도킹 — 허브 글 옆에 패널이 놓입니다).
@@ -1409,23 +1393,21 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
     </div>
   );
 
-  const inHeader = wideViewport && headerSlot !== null;
   const launcher = (
     <ChatLauncher
       variant={launcherVariant}
-      label={t("chat.open")}
+      label={t(launcherVariant === 6 ? "hub.floatingAsk" : "chat.open")}
       hint={t("chat.launcherHint")}
-      onClick={(e) => openPanel({ entryPoint: inHeader ? "header_button" : "floating_button", opener: e.currentTarget })}
+      onClick={(e) => openPanel({ entryPoint: "floating_button", opener: e.currentTarget })}
       buttonRef={openBtnRef}
       panelId={panelId}
-      inHeader={inHeader}
     />
   );
 
   return (
     <>
-      {/* 데스크톱은 헤더의 자리로, 모바일은 우측 하단 고정으로. 패널이 열려 있으면 버튼은 없습니다(헤더 ✕ 로 닫기). */}
-      {!open && (wideViewport && headerSlot ? createPortal(launcher, headerSlot) : launcher)}
+      {/* 우측 하단 고정. 패널이 열려 있으면 버튼은 없습니다(헤더 ✕ 로 닫기). */}
+      {!open && launcher}
 
       {open && (
         <section

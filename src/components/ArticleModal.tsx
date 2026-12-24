@@ -46,8 +46,8 @@ function ProductLinks({ lang, tool, title, placement }: { lang: string; tool?: s
 }
 
 const KIND_TONE = {
-  New: "border-emerald-400/25 bg-emerald-400/10 text-emerald-300",
-  Improved: "border-sky-400/25 bg-sky-400/10 text-sky-300",
+  New: "border-emerald-400/25 bg-emerald-400/10 text-emerald-800",
+  Improved: "border-sky-400/25 bg-sky-400/10 text-sky-800",
   Fixed: "border-volt-400/35 bg-volt-400/10 text-volt-300",
 };
 

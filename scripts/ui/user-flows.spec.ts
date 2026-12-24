@@ -82,6 +82,11 @@ for (const device of devices) {
     test("@a11y 툴 가이드 섹션: 도구 전환 → 선택 상태 반영", async ({ page }) => {
       const guides = page.locator("#guides");
       await guides.scrollIntoViewIfNeeded();
+      // 툴 탐색기는 홈에서 접혀 있고 「전체 보기」로 펼칩니다.
+      await expect(guides.locator("#guides-all")).toHaveCount(0);
+      const all = guides.locator("[data-view-all]");
+      await all.click();
+      await expect(all).toHaveAttribute("aria-expanded", "true");
       // 데스크톱은 왼쪽 목록(nav), 모바일은 가로 스위처. 보이는 쪽만 고릅니다.
       const tools = guides.locator("nav button:visible, div.lg\\:hidden button:visible");
       await expect(tools.first()).toBeVisible();
@@ -91,6 +96,27 @@ for (const device of devices) {
       await second.click();
       await expect(second).toHaveAttribute("aria-current", "true");
       await audit(page, "도구 전환 후");
+    });
+
+    test("@a11y 전체 보기 → 목록에서 글 열기 → 닫으면 원래 버튼으로 복귀", async ({ page }) => {
+      for (const id of ["notices", "news", "blog", "faq"]) {
+        const all = page.locator(`#${id} [data-view-all]`);
+        await all.click();
+        const list = page.locator("[data-entry-list-dialog]");
+        await expect(list).toBeVisible();
+        expect(await list.locator("[data-entry-list-row]").count()).toBeGreaterThan(6);
+        if (id === "notices") await audit(page, "전체 목록");
+        await list.locator("[data-entry-list-row]").last().click();
+        await expect(list).toHaveCount(0);
+        await expect(page.locator("#article-title")).toBeVisible();
+        await page.locator("[data-modal-close]").click();
+        await expect(all).toBeFocused();
+      }
+      const bar = page.locator("[data-bottom-notice]");
+      await bar.click();
+      await expect(page.locator("[data-entry-list-dialog]")).toBeVisible();
+      await page.keyboard.press("Escape");
+      await expect(bar).toBeFocused();
     });
 
     test("@a11y 헤더 검색 → 닫기 → 홈 복귀", async ({ page }) => {

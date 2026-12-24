@@ -1,12 +1,13 @@
+import { useMemo, useState } from "react";
 import { Play } from "lucide-react";
 import type { Entry } from "../content/types";
-import { CHANNELS, IconGlobe, newsChannelsFor } from "../content/channels";
+import { CHANNELS, IconGlobe } from "../content/channels";
 import { channelFromUrl } from "../content/classify";
 import { useContent } from "../content/ContentContext";
 import { formatDate, isNew } from "../notion";
 import { categoryLabel, useLang } from "../i18n";
-import { HubSectionHead, SmartImage, SyncStatus } from "./common";
-import { IconExternal } from "./volt";
+import { HubSectionHead, SmartImage } from "./common";
+import EntryListDialog from "./EntryListDialog";
 import { hubBase } from "../seo";
 
 /** 시안: 왼쪽 썸네일 카드 4개(2×2) + 오른쪽 헤드라인 목록 8개. */
@@ -23,28 +24,20 @@ function channelOf(entry: Entry): string | undefined {
   return channelFromUrl(entry.url);
 }
 
-/** 원문 링크 호스트 이름 — Notion 본체 링크는 칩을 만들지 않습니다(원본 DB 주소 노출 금지). */
-function sourceHostOf(url?: string): string {
-  if (!url || !/^https?:/i.test(url)) return "";
-  try {
-    const host = new URL(url).hostname.replace(/^www\./, "");
-    return /(^|\.)notion\.(so|site)$/i.test(host) ? "" : host;
-  } catch {
-    return "";
-  }
-}
-
 const shortDate = (iso: string) => {
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso ?? ""));
   return m ? `${Number(m[2])}.${m[3]}` : formatDate(iso);
 };
 
+const youTubeIdOf = (item: Entry) =>
+  item.url?.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/)?.[1];
+const hasVisual = (item: Entry) => Boolean(item.cover || item.ogImage || youTubeIdOf(item));
+
 function NewsThumb({ item, onOpen }: { item: Entry; onOpen: () => void }) {
   const { t, lang } = useLang();
   const channel = CHANNELS.find((c) => c.id === channelOf(item));
-  const ytId = item.url?.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([\w-]{6,})/)?.[1];
+  const ytId = youTubeIdOf(item);
   const thumbSrc = item.cover ?? item.ogImage ?? (ytId ? `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg` : undefined);
-  const sourceHost = sourceHostOf(item.url);
   const TileIcon = channel?.Icon ?? IconGlobe;
 
   return (
@@ -79,11 +72,11 @@ function NewsThumb({ item, onOpen }: { item: Entry; onOpen: () => void }) {
         <span className="sr-only">{t("v.news.play")}</span>
       </button>
       <button type="button" onClick={onOpen} className="group min-w-0 text-left">
-        <span className="block text-[14.5px] font-bold leading-snug text-hub-text underline underline-offset-2">
+        <span className="line-clamp-2 text-sm font-bold leading-[1.38] text-hub-text underline-offset-2 group-hover:underline">
           {item.title}
         </span>
       </button>
-      <span className="flex min-w-0 items-center gap-1.5 text-xs font-medium text-hub-muted">
+      <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-xs font-medium text-hub-muted">
         {channel ? (
           <span className="inline-flex items-center gap-1.5">
             {channel.Icon && <channel.Icon className="h-3.5 w-3.5" aria-hidden />}
@@ -94,80 +87,37 @@ function NewsThumb({ item, onOpen }: { item: Entry; onOpen: () => void }) {
         )}
         <span aria-hidden>·</span>
         <time dateTime={item.date}>{formatDate(item.date)}</time>
-        {sourceHost && (
-          <a
-            href={item.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`${t("v.news.sourceLink")}: ${sourceHost}`}
-            className="inline-flex max-w-[9rem] items-center gap-0.5 text-hub-muted transition-colors hover:text-hub-text"
-          >
-            <span className="truncate">{sourceHost}</span>
-            <IconExternal className="h-3 w-3 shrink-0" />
-          </a>
-        )}
       </span>
     </article>
   );
 }
 
-
-/** 타 SNS/외부 채널 바로가기 카드 */
-function ChannelCard({ channel }: { channel: (typeof CHANNELS)[number] }) {
-  const { t } = useLang();
-  const { Icon } = channel;
-  const body = (
-    <>
-      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-neutral-100 text-neutral-800">
-        <Icon className="h-4 w-4" />
-      </span>
-      <span className="min-w-0 flex-1">
-        <span className="block truncate text-[14px] font-medium text-black">{channel.name}</span>
-        <span className="notranslate mt-0.5 block truncate text-[11px] text-neutral-500">{channel.handle}</span>
-        <span className="mt-1 block text-xs leading-relaxed text-neutral-500">{t(channel.descKey)}</span>
-      </span>
-      {channel.href ? (
-        <IconExternal className="h-4 w-4 shrink-0 text-neutral-500" />
-      ) : (
-        <span className="shrink-0 rounded-full bg-black/[0.05] px-2 py-0.5 text-[11px] font-medium text-neutral-500">
-          {t("v.news.soon")}
-        </span>
-      )}
-    </>
-  );
-  const cls =
-    "flex w-full items-center gap-3 rounded-lg bg-white px-2 py-3 text-left transition-colors hover:bg-neutral-50";
-
-  return channel.href ? (
-    <a data-channel-card={channel.id} href={channel.href} target="_blank" rel="noopener noreferrer" className={cls}>
-      {body}
-    </a>
-  ) : (
-    <div className={cls}>{body}</div>
-  );
-}
-
 export default function News() {
-  const { t, lang } = useLang();
+  const { t } = useLang();
+  const [listOpen, setListOpen] = useState(false);
   const { news, openEntry } = useContent();
-  const thumbs = news.slice(0, THUMBS);
-  const list = news.slice(THUMBS, THUMBS + LIST);
+  // 시안: 썸네일 칸은 "이미지가 있는 최신 글" 4건. 모자라면 이미지 없는 최신 글로 채웁니다.
+  const { thumbs, list } = useMemo(() => {
+    const visual = news.filter(hasVisual).slice(0, THUMBS);
+    const fill = news.filter((n) => !visual.includes(n)).slice(0, THUMBS - visual.length);
+    const picked = new Set([...visual, ...fill]);
+    return {
+      thumbs: news.filter((n) => picked.has(n)),
+      list: news.filter((n) => !picked.has(n)).slice(0, LIST),
+    };
+  }, [news]);
 
   return (
-    <section id="news" className="scroll-mt-20 border-b border-hub-line py-8">
-      <div className="hub-shell">
+    <section id="news" className="hub-shell">
+      <div className="border-b border-hub-line pb-[38px] pt-[30px]">
         <HubSectionHead
           title={t("hub.tabNews")}
           count={t("hub.newsCount")}
           sub={t("hub.newsSub")}
           viewAllHref={`${hubBase()}post/`}
           viewAllLabel={t("hub.viewAll")}
+          onViewAll={() => setListOpen(true)}
         />
-        <div className="mb-4 flex justify-end">
-          <div aria-label={t("v.news.syncAria")}>
-            <SyncStatus />
-          </div>
-        </div>
         {!news.length ? (
           <p className="text-sm text-neutral-500">{t("hub.newsEmpty")}</p>
         ) : (
@@ -202,15 +152,7 @@ export default function News() {
             </div>
           </div>
         )}
-        <div className="mt-10">
-          <h3 className="text-[15px] font-medium text-black">{t("v.news.channels")}</h3>
-          <p className="mt-1 text-[13.5px] leading-relaxed text-neutral-500">{t("v.news.channelsSub")}</p>
-          <div className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
-            {newsChannelsFor(lang).map((c) => (
-              <ChannelCard key={c.id} channel={c} />
-            ))}
-          </div>
-        </div>
+        <EntryListDialog title={t("hub.tabNews")} entries={news} open={listOpen} onClose={() => setListOpen(false)} />
       </div>
     </section>
   );

@@ -167,11 +167,8 @@ test("@a11y desktop homepage and search populated/empty states", async ({ page }
 
 test("@a11y mobile search and navigation without horizontal overflow", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await expect(page.locator("#mobile-navigation")).toHaveAttribute("inert", "");
-  await page.locator("[data-hub-menu-toggle]").click();
-  await expect(page.locator("#mobile-navigation")).not.toHaveAttribute("inert", "");
-  await page.keyboard.press("Escape");
-  await expect(page.locator("[data-hub-menu-toggle]")).toBeFocused();
+  // 시안: 모바일에도 햄버거 없이 검색과 언어 4개가 상단바에 그대로 보입니다.
+  await expect(page.locator("header [data-lang-target]:visible")).toHaveCount(4);
   await trigger(page).click();
   await input(page).fill("FLEXBOARD");
   await audit(page);
@@ -211,20 +208,12 @@ test("hub final home: ask prompt, five pill tabs and tool card work", async ({ p
   await expect(page.getByTestId("chat-user-msg").last()).toContainText("Turn");
   await expect(page.getByTestId("chat-input")).toHaveValue("");
   await page.getByTestId("chat-close").click();
+  await expect(page.locator("[data-guide-card]")).toHaveCount(12);
   const featured = page.locator('[data-tool-card="flexboard"]');
   await featured.click();
-  // 현재판은 같은 출처 정적 자산이라 모달 안에서 바로 읽고 재생합니다.
-  const dialog = page.locator('[role="dialog"][aria-modal="true"]');
-  await expect(dialog.locator('iframe[data-html-guide="flexboard"]')).toHaveAttribute(
-    "src",
-    /\/assets\/guides\/current\/ko\/flexboard\.html\?embedded=1$/,
-  );
-  await expect(dialog.locator('video[data-tool-video="flexboard"]')).toHaveAttribute(
-    "src",
-    /\/assets\/guides\/current\/video\/19_ko\.mp4$/,
-  );
-  await expect(dialog.locator('a[data-html-guide="flexboard"]')).toHaveCount(0);
-  await expect(dialog.locator("[data-guide-view]")).toHaveCount(0);
+  // 카드는 시안이 가리키는 노션 글을 엽니다. (글이 없을 때 툴 가이드로 대신 여는 경로는 smoke-html-guides 가 검사)
+  await expect(page.locator('[role="dialog"][aria-modal="true"] #article-title')).not.toHaveText("");
+  await expect(page).toHaveURL(/\/guide\/flexboard-storyboard-guide\//);
   await page.locator("[data-modal-close]").click();
   await expect(featured).toBeFocused();
 });

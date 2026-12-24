@@ -77,7 +77,7 @@ const q = (s) => doc.querySelector(s);
 const qa = (s) => [...doc.querySelectorAll(s)];
 
 /* ---------- interaction phase ---------- */
-const click = (el) => el?.dispatchEvent(new window.MouseEvent("click", { bubbles: true }));
+const click = (el) => el?.dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true }));
 
 // 허브 개편 시안(2026-12-23) 히어로: 다크 질문 프롬프트 + 스티키 5탭.
 if (!/무엇이 궁금하신가요|What would you like to know/.test(q('#top h1')?.textContent ?? '')) throw new Error('Hub final hero missing');
@@ -122,7 +122,7 @@ await new Promise((r) => setTimeout(r, 300));
 const overlayClosed = !q("[data-search-dialog]");
 
 // 4) switch language to Korean and confirm copy changes
-const koBtn = qa("header button").find((b) => b.textContent?.trim().toLowerCase() === "ko");
+const koBtn = qa("header button").find((b) => b.getAttribute("data-lang-target") === "ko");
 click(koBtn);
 await new Promise((r) => setTimeout(r, 400));
 const h1AfterKo = q("h1")?.textContent?.trim().slice(0, 60) ?? null;
@@ -137,7 +137,7 @@ checkClosingCopy();
 
 // 4b) 글로벌(EN) 화면의 문의처는 cubeberry.ai 창구를 안내한다 — 도메인·메일 분리(2026-11-27).
 //     확인 후 다시 한국어로 돌려 이후 검사(한국어 화면 기준)를 그대로 이어 갑니다.
-const enBtn = qa("header button").find((b) => b.textContent?.trim().toLowerCase() === "en");
+const enBtn = qa("header button").find((b) => b.getAttribute("data-lang-target") === "en");
 click(enBtn);
 await new Promise((r) => setTimeout(r, 400));
 checkClosingCopy();
@@ -171,11 +171,15 @@ const interactions = {
   hitsFiltered,
   overlayClosedOnEsc: overlayClosed,
   h1AfterKo,
-  koreanActive: qa('header button[aria-pressed="true"]').some((b) => b.textContent?.trim().toLowerCase() === "ko"),
+  koreanActive: qa('header button[aria-pressed="true"]').some((b) => b.getAttribute("data-lang-target") === "ko"),
   ytFrameSrc,
 };
 
 const EXPECTED_ORDER = ["top", "notices", "news", "blog", "guides", "faq"];
+// 툴 탐색기는 접혀 있으므로 「전체 보기」로 펼친 뒤 셉니다.
+click(q("#guides [data-view-all]"));
+await new Promise((r) => setTimeout(r, 200));
+
 const sections = EXPECTED_ORDER.map((id) => ({
   id,
   present: !!doc.getElementById(id),
@@ -195,12 +199,10 @@ const result = {
   orderOk,
   counts: {
     guideToolButtons: qa("#guides ul li button").length,
-    noticeRows: qa("#notices li button").length,
+    noticeSlides: qa("#notices .hub-banner-slide").length,
     newsItems: qa("#news article").length,
     newsThumbnails: qa("#news article img").length,
-    newsSourceLinks: qa("#news article a[target='_blank']").length,
     newsTiles: qa("#news article [data-news-tile]").length,
-    channelCards: qa("#news a[target='_blank'], #news div.rounded-2xl").length,
     blogCards: qa("#blog article").length,
     blogThumbnails: qa("#blog article img").length,
     blogBylines: qa("#blog article [data-byline]").length,
@@ -211,12 +213,12 @@ const result = {
   voltPaletteActive: !!q("[class*='text-hub-accent'], [class*='text-volt-400']"),
   legacyPaletteLeft: qa("[class*='text-fuchsia-'], [class*='bg-brand'], [class*='gradient-border']").length,
   footer: !!q("footer"),
-  headerLogoProductLink: !!q('header a[href="https://www.xconda.ai"]'),
+  closingProductLink: !!q("footer")?.previousElementSibling?.querySelector('a[href="https://www.xconda.ai"]'),
   langToggleButtons: qa("button[aria-pressed]").length,
   // 언어 코드(KO/EN/JA/ZH)는 Google 번역기 오역(WHO/IN/AND) 대상이므로
   // notranslate 스팬으로 보호된 상태여야 합니다.
   langCodeTexts: qa("header button[aria-pressed] > span.notranslate").map((s) => s.textContent?.trim()),
-  syncStatus: qa("#news [aria-label]").length > 0,
+  syncStatus: !!q('footer [aria-live="polite"]'),
   // 문의 메일 — 한국어 화면은 한국(cuberry.kr), 영어(글로벌) 화면은 cubeberry.ai 창구
   contactEmails: qa('#faq a[href^="mailto:"], footer a[href^="mailto:"]').map((a) => a.getAttribute("href")),
   contactEmailsEn,
@@ -230,9 +232,8 @@ if (!result.orderOk) fail.push(`section order wrong: ${result.renderedOrder.join
 for (const s of sections) if (!s.present) fail.push(`missing section #${s.id}`);
 if (result.counts.guideToolButtons < 10) fail.push(`guides tool list short: ${result.counts.guideToolButtons}`);
 if (result.counts.newsItems < 3) fail.push(`news items missing: ${result.counts.newsItems}`);
-// 뉴스 강화: 썸네일(이미지) · 원문 링크 칩 · 이미지 없는 행의 채널 타일이 모두 나와야 합니다
+// 뉴스 강화: 썸네일(이미지) · 이미지 없는 행의 채널 타일이 모두 나와야 합니다
 if (!result.counts.newsThumbnails) fail.push("news cards render no thumbnail <img>");
-if (!result.counts.newsSourceLinks) fail.push("news cards render no source-link chip");
 if (!result.counts.newsTiles) fail.push("news cards render no channel tile for image-less items");
 if (result.counts.blogCards < 3) fail.push(`blog cards missing: ${result.counts.blogCards}`);
 if (!result.counts.blogThumbnails) fail.push("blog cards render no thumbnail <img>");
@@ -242,7 +243,7 @@ if (!modalProductLink) fail.push("article modal did not link back to Xconda");
 if (ytFrameSrc !== "https://www.youtube.com/embed/xconda360cm") {
   fail.push(`news modal did not embed the YouTube player: ${ytFrameSrc}`);
 }
-if (!result.headerLogoProductLink) fail.push("header logo did not link to Xconda");
+if (!result.closingProductLink) fail.push("closing CTA did not link to Xconda");
 if (!result.voltPaletteActive) fail.push("volt palette not applied");
 if (result.legacyPaletteLeft > 0) fail.push("legacy palette classes still present");
 if (!result.footer) fail.push("footer missing");
@@ -251,7 +252,7 @@ if (!interactions.hitsIdle) fail.push("search overlay returned no results");
 if (interactions.hitsFiltered > interactions.hitsIdle) fail.push("search filter did not narrow results");
 if (!interactions.overlayClosedOnEsc) fail.push("Escape did not close search overlay");
 if (!interactions.koreanActive) fail.push("language toggle did not switch to KO");
-if (JSON.stringify(result.langCodeTexts) !== JSON.stringify(["EN", "KO", "JA", "ZH"])) {
+if (JSON.stringify(result.langCodeTexts) !== JSON.stringify(["EN", "한글", "日本語", "中文"])) {
   fail.push(`language codes missing or not notranslate-protected: ${JSON.stringify(result.langCodeTexts)}`);
 }
 if (!/[가-힣]/.test(interactions.h1AfterKo ?? "")) fail.push("hero copy did not become Korean");

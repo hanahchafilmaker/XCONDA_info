@@ -37,21 +37,20 @@ for (const locale of ["ko", "en", "ja", "zh-CN"]) {
     }
     const document = window.document;
     const expected = socialAccountsFor(locale);
-    for (const [selector, attribute] of [["footer [data-social-channel]", "data-social-channel"], ['#news [data-channel-card]:not([data-channel-card="web"])', "data-channel-card"]]) {
+    for (const [selector, attribute] of [["footer [data-social-channel]", "data-social-channel"]]) {
       const links = [...document.querySelectorAll(selector)];
       assert.deepEqual(links.map((a) => [a.getAttribute(attribute), a.href]), expected.map((a) => [a.id, a.href]), `${locale}: ${selector}`);
       for (const [i, link] of links.entries()) {
         assert.equal(link.target, "_blank");
         assert.match(link.rel, /noopener/);
         assert.match(link.rel, /noreferrer/);
-        const label = attribute === "data-social-channel" ? link.getAttribute("aria-label") : link.textContent;
+        const label = link.getAttribute("aria-label");
         assert.ok(label.includes(expected[i].handle), `${locale}: missing account label`);
       }
     }
-    assert.equal(document.querySelectorAll('#news [data-channel-card="web"]').length, 1);
     assert.equal(document.querySelectorAll('[data-channel-card="naver"], [data-social-channel="naver"]').length, 0);
     assert.deepEqual(errors, [], `${locale}: runtime errors`);
-    process.stdout.write(`✔ ${locale}: news and footer share the correct ${expected.length} official accounts\n`);
+    process.stdout.write(`✔ ${locale}: footer shows the correct ${expected.length} official accounts\n`);
   } finally {
     window.close();
   }
