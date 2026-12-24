@@ -92,7 +92,7 @@ export const HINTS = {
   "where-to-get-skills":
     "다운로드 링크 다운받기 다운 받기 내려받기 zip 파일 드라이브 skill download link drive file 받는 곳 어디",
   "how-to-install-skills": "스킬 설치 업로드 upload skill customize skills 코드 실행",
-  "what-is-xconda": "서비스 소개 플랫폼",
+  "what-is-xconda": "엑스콘다 엑스콘다 엑스콘다란 무엇인가요 뭐예요 엑스콘다가 서비스 소개 플랫폼 xconda what is",
   "how-to-sign-up": "가입 계정 만들기 로그인",
   "welcome-credit-pause": "무료 공짜 체험 신규 가입 혜택 500 크레딧 500 credits welcome credits sign up today free trial 無料で試す 免费试用",
   "seedance-credit-pricing": "시댄스 가격 크레딧 단가 초당 해상도 몇 크레딧",

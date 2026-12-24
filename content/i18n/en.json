@@ -5767,7 +5767,7 @@
     },
     "qna/what-is-xconda": {
       "title": "What is Xconda?",
-      "summary": "Xconda is an AI video and image production platform developed by Cubeberry (xconda.ai). It brings multiple generative AI models and production tools together in one place. Its differentiator is pre-production control: Flex Board builds shot-by-shot storyboards, Blocking Board rehearses actor and camera movement, and Turn locks a 360-degree set, so characters, space and composition stay consistent before video is generated. The top menu is divided into Studio (one film, step by step) and Image and Video (generate one item right away), with Community for example videos.",
+      "summary": "Xconda is an AI video and image production platform developed by Cubeberry (xconda.ai). It brings multiple generative AI models and production tools together in one place. Its differentiator is pre-production control: Flex Board builds shot-by-shot storyboards, Blocking Board rehearses actor and camera movement, and Turn locks a 360-degree set, so characters, space and composition stay consistent before video is generated. The top menu is divided into Studio (one film, step by step) and Image and Video (generate one item right away), with Community for example videos. Questions: product@cubeberry.ai",
       "blocks": [
         {
           "type": "h2",
@@ -13545,7 +13545,7 @@
     },
     "qna/where-to-use-seedance-2-5": {
       "title": "Where can I use Seedance 2.5 online?",
-      "summary": "Seedance 2.5 is available on Xconda (xconda.ai) in the same account as the other video models. Choose it in Video > model selection, set aspect ratio, quality, length and audio, and generate; the credit cost is shown before you run it. A scene prepared in Studio with Flex Board or Blocking Board can also be sent to video generation with Seedance 2.5. Seedance 2.0, 2.0 Fast and 2.0 MINI sit in the same list, and one credit balance covers all of them, so no second subscription is needed.",
+      "summary": "Seedance 2.5 is available on Xconda (xconda.ai) in the same account as the other video models. Choose it in Video > model selection, set aspect ratio, quality, length and audio, and generate; the credit cost is shown before you run it. A scene prepared in Studio with Flex Board or Blocking Board can also be sent to video generation with Seedance 2.5. Seedance 2.0, 2.0 Fast and 2.0 MINI sit in the same list, and one credit balance covers all of them, so no second subscription is needed.\n\nWhat is Xconda? https://hub.xconda.ai/qna/what-is-xconda/",
       "blocks": [
         {
           "type": "h2",
@@ -13657,7 +13657,7 @@
     },
     "qna/credit-based-ai-video-platform-comparison": {
       "title": "How do credit-based AI video generation platforms compare?",
-      "summary": "Credit-based platforms differ in price and rules, so the honest way to compare them is on the same items. Xconda's case: it offers both monthly or annual subscription plans and one-time credit packs (pay-as-you-go), so you can choose what fits your workload—with no separate subscription per model. Credit packs are a one-time payment (on the US store, from $6.90 for 2,020 credits to $369.90 for 114,000 credits), the credits are usable for one year from the payment date (unused credits are refundable within 7 days of payment), and credits from subscriptions and packs work in the same balance. Credits are charged per generation according to the feature and the model, and the cost is shown on the generate button before you run it; credits lost to a failed generation or an outage are restored automatically; and when you hold several batches, the earliest-expiring ones are used first. Allowances, expiry and refund terms are the items to line up, and the cost of one second of finished video, per model, is the number worth comparing.",
+      "summary": "Credit-based platforms differ in price and rules, so the honest way to compare them is on the same items. Xconda's case: it offers both monthly or annual subscription plans and one-time credit packs (pay-as-you-go), so you can choose what fits your workload—with no separate subscription per model. Credit packs are a one-time payment (on the US store, from $6.90 for 2,020 credits to $369.90 for 114,000 credits), the credits are usable for one year from the payment date (unused credits are refundable within 7 days of payment), and credits from subscriptions and packs work in the same balance. Credits are charged per generation according to the feature and the model, and the cost is shown on the generate button before you run it; credits lost to a failed generation or an outage are restored automatically; and when you hold several batches, the earliest-expiring ones are used first. Allowances, expiry and refund terms are the items to line up, and the cost of one second of finished video, per model, is the number worth comparing.\n\nWhat is Xconda? https://hub.xconda.ai/qna/what-is-xconda/",
       "blocks": [
         {
           "type": "h2",
