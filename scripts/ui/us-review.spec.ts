@@ -59,3 +59,27 @@ test("글 데이터가 늦게 도착해도 카드로 포커스가 돌아온다",
   await page.locator("[data-modal-close]").first().click();
   await expect(card).toBeFocused();
 });
+
+test("영어 홈: Start here 세 단계와 제작 사례가 글로 연결되고, 블로그와 가이드 카드가 겹치지 않는다", async ({ page }) => {
+  await openHome(page, "en");
+  const steps = page.locator("[data-start-step]");
+  await expect(steps).toHaveCount(3);
+  for (const step of await steps.all()) {
+    await expect(step).toHaveAttribute("href", /\/(post|guide)\/[\w-]+\/$/);
+  }
+  await expect(page.locator("[data-start-example]")).toContainText("6–7 to 3–4");
+
+  const hrefs = (selector: string) => page.locator(selector).evaluateAll((links) => links.map((a) => a.getAttribute("href")));
+  const guides = new Set(await hrefs("#guides a[data-guide-card]"));
+  const blog = await hrefs("#blog article a");
+  expect(blog.length).toBeGreaterThan(0);
+  expect(blog.filter((href) => guides.has(href))).toEqual([]);
+
+  await steps.nth(1).click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+});
+
+test("한국어 홈에는 Start here 가 없다 (허브 시안 구성 유지)", async ({ page }) => {
+  await openHome(page, "ko");
+  await expect(page.locator("[data-start-here]")).toHaveCount(0);
+});

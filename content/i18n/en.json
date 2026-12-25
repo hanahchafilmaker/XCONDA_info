@@ -5283,7 +5283,7 @@
     },
     "qna/how-to-request-refund": {
       "title": "How do I request a refund, and how long does it take?",
-      "summary": "Contact support (cubeberry@cuberry.kr or +82-70-8095-2302, weekdays 10:00–17:00 KST) with your account email, order number, payment date, and reason. We review within 2–3 business days, and once approved the charge is cancelled through the original payment method; it can take 7–14 business days for the amount to appear. For first subscription payments, renewals, upgrades and credit packs alike, we refund the unused portion of the credits that payment granted within 7 days of payment (the full amount if none were used; no refund after 7 days). Refunds are processed by the selling entity (Cubeberry Co., Ltd. in the US for Stripe, Cubeberry Co., Ltd. in Korea for PortOne).",
+      "summary": "Contact support (product@cubeberry.ai) with your account email, order number, payment date, and reason. We review within 2–3 business days, and once approved the charge is cancelled through the original payment method; it can take 7–14 business days for the amount to appear. For first subscription payments, renewals, upgrades and credit packs alike, we refund the unused portion of the credits that payment granted within 7 days of payment (the full amount if none were used; no refund after 7 days). Refunds are processed by the selling entity (Cubeberry Co., Ltd. in the US for Stripe, Cubeberry Co., Ltd. in Korea for PortOne).",
       "blocks": [
         {
           "type": "h2",
@@ -6140,7 +6140,7 @@
     },
     "post/ai-video-beginner-guide": {
       "title": "AI Video Beginner Guide: How to Make AI Video with Xconda, From Script to Video",
-      "summary": "From writing a script to generating video, a beginner's guide to AI video on Xconda, in plain language even if you're new to video and to AI. (Proposed - New to AI video? This beginner guide shows how to make AI video with Xconda, from writing a script and splitting cuts to making reference images and generating your first video.)",
+      "summary": "From writing a script to generating video, a beginner's guide to AI video on Xconda, in plain language even if you're new to video and to AI.",
       "blocks": [
         {
           "type": "p",
@@ -7455,8 +7455,8 @@
           "text": "Cubeberry · Xconda. The story and image examples in this guide were created to help explain, and the credit numbers and prices shown on screen may vary with settings or change."
         }
       ],
-      "seoTitle": "AI Video for Beginners: A Step-by-Step Xconda Guide (Proposed - AI Video Beginner Guide: How to Make AI Videos)",
-      "seoDescription": "From writing a script to generating video, a beginner's guide to AI video on Xconda, in plain language even if you're new to video and to AI. (Proposed - New to AI video? This beginner guide shows how to make AI video with Xconda, from writing a script and splitting cuts to making reference images and generating your first video.)",
+      "seoTitle": "AI Video for Beginners: A Step-by-Step Xconda Guide",
+      "seoDescription": "From writing a script to generating video, a beginner's guide to AI video on Xconda, in plain language even if you're new to video and to AI.",
       "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "notice/video-upscaler": {

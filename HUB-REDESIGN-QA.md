@@ -233,6 +233,12 @@ QA에서 나온 결함을 원인을 확인해 수정했습니다. 미확인 항�
 
 모든 언어: 공지 · 뉴스 · 블로그 · 툴사용법 · Q&A 카드가 글 주소를 가진 링크입니다(`EntryLink`). 영 · 일 · 중 번역에서 Blocking Board "무료 베타" 문구를 뺐습니다.
 
+영어 홈에만 추가한 것(2026-12-25):
+- 「Start here」 구역(`src/components/StartHere.tsx`): 입문 글 → Flex Board → 첫 영상 세 단계와 제작 사례(재생성 6–7회 → 3–4회, `ai-video-background-consistency` 본문의 자체 집계). 연결 글이 하나라도 없으면 구역을 숨깁니다.
+- 가이드 카드로 보이는 글은 블로그 카드에서 뺍니다(글마다 대표 섹션 하나). 「전체 보기」 목록에는 그대로 있습니다.
+
+검수자가 속성 끝에 적은 대안 문구 `(Proposed - …)` 는 동기화가 떼고 저장합니다(`stripReviewNote`).
+
 **노션 영어 DB도 고쳐야 유지되는 글**: `what-is-xconda`, `scenario-to-final-video`, `ai-web-drama-first-episode-guide`. 승인 글은 `notion-en-sync` 가 노션 내용으로 다시 덮어씁니다. 그래서 옛 문구(무료 베타 · 미국 법인 연락처)가 남은 글은 동기화가 보류하고 허브의 지금 글을 유지합니다(`retiredWording`). 보류 중에는 그 글의 다른 노션 수정도 올라가지 않으며, 노션을 고치면 저절로 풀립니다.
 
 ## 6. 정리 후보 (결함 아님)

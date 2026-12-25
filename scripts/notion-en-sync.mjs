@@ -498,13 +498,16 @@ export function contactErrors(key, entry, { sources, allow }) {
     .map((e) => `번역 QC 오류 ${e.kind}: ${e.detail}`);
 }
 
+/** 검수자가 속성 끝에 적어 둔 대안 문구 "(Proposed - …)" 는 공개 화면에 내보내지 않습니다. */
+export const stripReviewNote = (text) => (typeof text === "string" ? text.replace(/\s*\(Proposed\s*[-–—:][\s\S]*\)\s*$/i, "") : text);
+
 /** en.json 에 쓸 항목. 검사와 저장이 같은 값을 보게 한 곳에서 만듭니다. */
 const entryOf = (r) => ({
-  title: r.entry.title,
-  summary: r.entry.summary,
+  title: stripReviewNote(r.entry.title),
+  summary: stripReviewNote(r.entry.summary),
   blocks: r.blocks,
-  seoTitle: r.entry.seoTitle,
-  seoDescription: r.entry.seoDescription,
+  seoTitle: stripReviewNote(r.entry.seoTitle),
+  seoDescription: stripReviewNote(r.entry.seoDescription),
   review: r.review,
 });
 

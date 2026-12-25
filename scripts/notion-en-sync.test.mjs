@@ -569,3 +569,12 @@ test("지금 허브에 올라간 영어 글은 되돌림 방지에 걸리지 않
   old.summary = old.summary.replace(/ Product inquiries:.*$/, "");
   assert.ok(contactErrors("qna/what-is-xconda", old, qc).length > 0);
 });
+
+test("검수자의 대안 문구 (Proposed - …) 는 공개 원고에서 뺀다", async () => {
+  const { stripReviewNote } = await import("./notion-en-sync.mjs");
+  assert.equal(stripReviewNote("AI Video for Beginners (Proposed - AI Video Beginner Guide: How to (Really) Start)"), "AI Video for Beginners");
+  assert.equal(stripReviewNote("Proposed changes to the plan (2026)"), "Proposed changes to the plan (2026)");
+  assert.equal(stripReviewNote(undefined), undefined);
+  const root = path.join(import.meta.dirname, "..");
+  assert.equal(fs.readFileSync(path.join(root, "content/i18n/en.json"), "utf8").includes("(Proposed"), false);
+});

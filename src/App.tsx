@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
 import PillNav from "./components/PillNav";
+import StartHere from "./components/StartHere";
 import Notices from "./components/Notices";
 import News from "./components/News";
 import Guides from "./components/Guides";
@@ -83,6 +84,7 @@ export default function App() {
 
         <main id="main" className="pt-[26px]">
           {/* 섹션 순서 (허브 개편 시안 2026-12-23): 공지 → 뉴스 → 블로그 → 툴사용법 → Q&A */}
+          <StartHere />
           <Notices />
           <News />
           <Blog />
