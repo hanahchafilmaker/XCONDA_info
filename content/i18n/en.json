@@ -7,7 +7,7 @@
     "summary 는 그 글의 답변 전문입니다(Q&A 는 Summary 가 곧 답변). 블로그·가이드는 본문 번역(bodies)이 아직 없어 영어 주소를 만들지 않습니다."
   ],
   "lang": "en",
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "site": {
     "title": "Xconda Hub — Q&A, Guides and Notices",
     "description": "Xconda is an AI video and image production platform developed by Cubeberry. English answers about pricing and refunds, privacy and payments, and FLEXBOARD, Turn and Blocking Board."
@@ -2352,82 +2352,82 @@
       ]
     },
     "post/ontology-patent-cut-continuity": {
-      "title": "The ontology patent that catches broken cut continuity — and the plan to bring it into FLEXBOARD",
-      "summary": "AI video cannot remember the previous cut, so continuity breaks: shoes that were off are back on, a rain-soaked character is dry. We show a real cut that broke in an ad, the principle of the newly registered ontology patent, and the plan to apply it in FLEXBOARD.",
+      "title": "AI Video Continuity Errors: The Ontology Patent That Protects Cut Continuity",
+      "summary": "AI video continuity errors: a removed shoe reappears on a foot. Cubeberry’s ontology patent (KR 10-3036790) is a development plan for FLEXBOARD.",
       "blocks": [
         {
           "type": "p",
-          "text": "Hello, this is Xconda."
+          "text": "Hello, this is XCONDA."
         },
         {
           "type": "callout",
           "icon": "📌",
-          "text": "**Key summary** AI video cannot remember the previous cut, so when the cut changes, shoes that were kicked off are back on or a character soaked by rain is dry. Cubeberry registered an ontology-based patent for this problem (No. 10-3036790) on 19 October 2026. This post covers a real case from an ad, the principle of the patent, and the plan to apply it in FLEXBOARD."
+          "text": "**Key takeaway** Because AI video can't remember previous cuts, a shoe that was taken off can be back on a foot in the next cut, or a rain-soaked character can suddenly be dry. Cubeberry registered an ontology-based patent (KR Patent No. 10-3036790) addressing this problem on October 19, 2026. This article covers a real ad where continuity broke, how the patent works, and our development plan for applying it to FLEXBOARD."
         },
         {
           "type": "callout",
           "icon": "🛠️",
-          "text": "**Before we start** The \"continuity check\" described here is a development plan. It is not in FLEXBOARD yet and no release date is fixed. The table below separates what you can use today from what is planned."
+          "text": "**Please note first** AI video continuity errors happen when something that should stay the same between cuts changes, such as a shoe that was taken off showing up on a foot again. Cubeberry’s ontology patent describes a rulebook that tracks what state each character and prop is in, so cuts that don’t add up can be caught before the video is made. It is a development plan for FLEXBOARD, not a feature you can use today.”"
         },
         {
           "type": "p",
-          "text": "**Who this is for**: people bothered by props or costumes changing from cut to cut, people making drama or ads where cuts follow one another, and anyone curious about what Cubeberry has patented."
+          "text": "**Who it's for**: Anyone struggling with props or costumes changing between cuts in AI video, anyone making video with connected cuts like dramas or ads, and anyone curious about Cubeberry's patents"
         },
         {
-          "type": "h3",
-          "text": "11 seconds and 23 seconds — the shoe came back"
+          "type": "h2",
+          "text": "**AI video continuity errors: at 0:11 and 0:23, the shoe came back**"
         },
         {
           "type": "p",
-          "text": "The ad above has a break in continuity. Look at two shots from the same ad side by side."
+          "text": "The ad above has a continuity break. Let's put two scenes from the same ad side by side."
         },
         {
           "type": "table",
           "rows": [
             [
-              "Time",
-              "Shot",
+              "Timestamp",
+              "Scene",
               "The older child's feet"
             ],
             [
               "0:11",
-              "A fish-eye shot holding both children together",
-              "Both feet in socks only; the shoes are on the ground"
+              "Fisheye shot of both children together",
+              "Both feet in socks; the shoe is on the ground"
             ],
             [
               "0:23",
-              "The last cut, lifting the flyer",
-              "One foot is wearing a shoe"
+              "Final shot of holding up the flyer",
+              "Wearing a shoe on one foot"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Nothing in between shows the shoe being put back on. It is not a directing choice; it is a continuity error, created while generating 30 seconds in one pass. Because it was an ad, it shipped as it was."
+          "text": "There's no scene in between where the shoe is put back on. It's not a directing choice; it's a continuity error. It happened while generating all 30 seconds in one go, and since it was an ad, it went out as is."
         },
         {
           "type": "p",
-          "text": "This happens because video generation AI does not remember what happened in the previous cut — it draws every cut as if seeing the scene for the first time — so it can happen with any model."
+          "text": "This can happen with any model, because video generation AI works in a way that doesn't remember what happened in previous cuts. It draws each cut as if seeing the scene for the first time."
         },
         {
-          "type": "h3",
-          "text": "In drama this is called \"continuity\""
-        },
-        {
-          "type": "p",
-          "text": "Cubeberry CEO Jinseo Lee, who built Xconda, directed dramas for 20 years as a PD. On set, continuity is one of the things you guard most carefully."
+          "type": "h2",
+          "text": "**What is continuity in video production?**"
         },
         {
           "type": "p",
-          "text": "If an actor held a cup in the left hand and holds it in the right hand in the next cut, the screen jumps the moment the cut changes. The audience does not know why, but they sense \"wait, something is off\". Continuity missed on set surfaces in the edit room, and by then reshooting is hard. In drama it is an error that must not be allowed."
+          "text": "Jin-seo Lee, CEO of Cubeberry, the company behind XCONDA, directed a drama PD for 20 years. On set, continuity is one of the things you're most careful about."
         },
         {
           "type": "p",
-          "text": "So we decided AI video also needs a device that says \"continuity breaks here\" first, and filed that method as a patent."
+          "text": "If an actor holding a cup in their left hand is holding it in their right in the next cut, the picture jumps the moment the cut changes. Viewers may not know why, but they notice: \"Huh, something's off.\" Continuity missed on set shows up in the editing room, when reshooting is hard. In drama, it's an error that shouldn't be allowed."
         },
         {
-          "type": "h3",
-          "text": "The patent registered this time"
+          "type": "p",
+          "text": "So we decided AI video also needs a mechanism that says \"continuity breaks here\" up front, and we filed a patent for that method."
+        },
+        {
+          "type": "h2",
+          "text": "**The ontology patent: KR 10-3036790**"
         },
         {
           "type": "table",
@@ -2438,114 +2438,136 @@
             ],
             [
               "Patent number",
-              "No. 10-3036790"
+              "KR 10-3036790"
             ],
             [
-              "Title",
-              "A method for generating sequential content using ontology constraint-based violation verification and state transition propagation"
+              "Title of invention",
+              "Sequential Content Generation Using Ontology Constraint-Based Violation Verification and State Transition Propagation"
             ],
             [
               "Filed",
-              "12 February 2026"
+              "February 12, 2026"
             ],
             [
               "Registered",
-              "19 October 2026 (about eight months after filing)"
+              "October 19, 2026 (about 8 months after filing)"
             ],
             [
               "Patent holder",
-              "Cubeberry Inc."
+              "Cubeberry Co., Ltd."
             ],
             [
               "Inventor",
-              "Jinseo Lee"
+              "Jin-seo Lee"
             ]
           ]
         },
         {
-          "type": "h3",
-          "text": "Three principles in plain language"
-        },
-        {
-          "type": "p",
-          "text": "The name looks long and intimidating, but in set language it means \"the system takes care of continuity\". Below is a plain-language explanation of the concepts behind the title. It is not a legal reading of the claims."
-        },
-        {
-          "type": "p",
-          "text": "**1. Build a rule book (ontology)**\nWrite down what characters, props, costumes and locations are, and which states each can be in — for example, \"a shoe is either worn, taken off, or held in the hand\"."
-        },
-        {
-          "type": "p",
-          "text": "**2. Catch rule violations before creating (violation verification)**\nCuts that do not add up — \"a shoe kicked off is back on the foot in the next cut\" — are filtered out before any video is made."
-        },
-        {
-          "type": "p",
-          "text": "**3. Pass the changed state forward (state transition propagation)**\nIf a shoe comes off in cut 5, \"socks only\" carries from cut 6 to the last cut. A change that happened once, like a mark on a child's forehead from being hit by a shoe, follows into later cuts too."
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ontology-patent-cut-continuity/4df639fe963ce5720cb9fe37.jpg",
+          "caption": "image-4252eb"
         },
         {
           "type": "h3",
-          "text": "The plan for FLEXBOARD"
+          "text": "**How the ontology patent works: three principles in plain terms**"
         },
         {
           "type": "p",
-          "text": "FLEXBOARD is convenient because you can pick one cut and regenerate it. But fixing cut 5 alone can leave cuts 6 to 10 no longer matching the fixed cut 5 — on set, the equivalent of one retake making every later scene's continuity jump. This patent is planned for FLEXBOARD in a direction that reduces that problem."
+          "text": "The name is long and may sound complicated, but in drama-set language it means \"the system takes care of continuity.\" The following is a plain-language explanation of the concepts in the patent's title, not a legal interpretation of its claims. An ontology, in this context, is a rulebook that defines what the characters, props, costumes and locations are, and what states each of them can be in."
+        },
+        {
+          "type": "h3",
+          "text": "**1. Build a rulebook (ontology)**"
+        },
+        {
+          "type": "p",
+          "text": "Define what the characters, props, costumes and locations are and what states they can be in. For example: \"A shoe can be worn, taken off, or held in a hand.\""
+        },
+        {
+          "type": "h3",
+          "text": "**2. Catch rule violations before generating (violation verification)**"
+        },
+        {
+          "type": "p",
+          "text": "Cuts that don't add up, like \"a shoe that was thrown off is back on the foot in the next cut,\" are filtered out before the video is made."
+        },
+        {
+          "type": "h3",
+          "text": "**3. Pass changed states on to later cuts (state transition propagation)**"
+        },
+        {
+          "type": "p",
+          "text": "If the shoe comes off in cut 5, \"in socks\" carries through from cut 6 to the last cut. A change that happens once, like the mark on a child's forehead where the shoe hit, also follows into later cuts."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ontology-patent-cut-continuity/0389a16541c4088ccbb8f14e.jpg",
+          "caption": "image-4252eb"
+        },
+        {
+          "type": "h2",
+          "text": "Plans for FLEXBOARD"
+        },
+        {
+          "type": "p",
+          "text": "FLEXBOARD is convenient because you can pick a single cut and regenerate it. But fixing cut 5 can leave cuts 6 through 10 out of sync with the new cut 5. On set, it's like one retake breaking the continuity of every scene that follows. We plan to apply this patent to FLEXBOARD to reduce that problem."
         },
         {
           "type": "table",
           "rows": [
             [
-              "",
-              "Details",
+              "Area",
+              "What it does",
               "Status"
             ],
             [
-              "Keeping the same character",
+              "Keep the same character",
               "Face Lock keeps the same person across cuts",
               "Available now"
             ],
             [
-              "Fixing a single cut",
-              "Pick only the cut you dislike and regenerate it",
+              "Per-cut edits",
+              "Pick only the cuts you don't like and regenerate them",
               "Available now"
             ],
             [
-              "Text storyboard check",
+              "Written storyboard check",
               "The FLEXBOARD skill checks total cut length, too much action, jump cuts and head count",
               "Available now"
             ],
             [
               "State table",
-              "Write a state table for characters, props and costumes alongside the cut design",
-              "Planned"
+              "Writes a state table of characters, props and costumes along with the cut design",
+              "Development plan"
             ],
             [
               "Continuity check",
-              "Flag cuts that do not add up before key images are made",
-              "Planned"
+              "Flags cuts that don't add up before key images are made",
+              "Development plan"
             ],
             [
-              "Later-cut notice",
-              "Fixing one cut tells you which later cuts are affected",
-              "Planned"
+              "Downstream alerts",
+              "When you fix one cut, tells you which later cuts are affected",
+              "Development plan"
             ],
             [
-              "Prompt hand-off",
-              "Carry the confirmed state table through the Xconda prompt skill into Seedance 2.5 prompts",
-              "Planned"
+              "Prompt handoff",
+              "Passes the confirmed state table through the XCONDA prompt skill to the Seedance 2.5 prompt",
+              "Development plan"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "If it works as planned, one step is added to the production flow."
+          "text": "If all goes to plan, one more step is added to the production flow."
         },
         {
           "type": "table",
           "rows": [
             [
-              "Step",
+              "Order",
               "What you do",
-              "Tools"
+              "Tool"
             ],
             [
               "1",
@@ -2554,23 +2576,23 @@
             ],
             [
               "2",
-              "Split the cuts and write the state table",
+              "Split into cuts and write the state table",
               "FLEXBOARD skill"
             ],
             [
               "3",
-              "Run the continuity check (planned)",
+              "Run the continuity check (development plan)",
               "FLEXBOARD"
             ],
             [
               "4",
-              "Make and check the key images",
+              "Create and review key images",
               "FLEXBOARD"
             ],
             [
               "5",
-              "Write the Seedance prompts",
-              "Xconda prompt skill"
+              "Create the Seedance prompt",
+              "XCONDA prompt skill"
             ],
             [
               "6",
@@ -2581,15 +2603,20 @@
         },
         {
           "type": "p",
-          "text": "Steps 3 and 4 are the point. Finding a continuity error at the image stage rather than the video stage saves the credits of re-running the video."
+          "text": "Steps 3 and 4 are the key. If you catch continuity errors at the image stage rather than the video stage, you save the credits you'd spend rerunning video."
         },
         {
-          "type": "h3",
-          "text": "Two patents registered this year"
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ontology-patent-cut-continuity/b985cf7019996e3884eb1fb4.jpg",
+          "caption": "image-4252eb"
+        },
+        {
+          "type": "h2",
+          "text": "**Two patents registered in 2026**"
         },
         {
           "type": "p",
-          "text": "Both patents filed this year have been registered. They look at different places."
+          "text": "Both patents we filed in 2026 have been registered. They look at different things."
         },
         {
           "type": "table",
@@ -2600,65 +2627,129 @@
               "Registered"
             ],
             [
-              "No. 10-3002930 — a system for multiple verification and automatic correction of generative AI content using inversion of physics simulation data",
-              "Whether movement inside a single scene makes physical sense",
-              "6 August 2026 (filed January)"
+              "KR 10-3002930 Multi-Stage Verification and Automatic Correction System for Generative AI Content Using Inversion of Physics Simulation Data",
+              "Whether motion within a single scene makes physical sense",
+              "August 6, 2026 (filed January)"
             ],
             [
-              "No. 10-3036790 — a method for generating sequential content using ontology constraint-based violation verification and state transition propagation",
+              "KR 10-3036790 Sequential Content Generation Using Ontology Constraint-Based Violation Verification and State Transition Propagation",
               "Continuity between scenes",
-              "19 October 2026 (filed February)"
+              "October 19, 2026 (filed February)"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "The physics-inversion patent is planned for extending Blocking Board. Both say the same thing in the end: do not render and throw away — check, then render."
+          "text": "For the physics inversion patent, we're planning development that applies it to an expansion of the Blocking Board. In the end, both patents say the same thing: don't generate and discard; check, then generate."
+        },
+        {
+          "type": "h2",
+          "text": "**How to reduce AI video continuity errors today**"
+        },
+        {
+          "type": "p",
+          "text": "The continuity check is a development plan, but you can reduce continuity errors with what Xconda has today:"
+        },
+        {
+          "type": "p",
+          "text": "1.      **Write the states down first.** Before you generate, list what must not change in each scene (props, costume, positions) in a continuity log."
+        },
+        {
+          "type": "p",
+          "text": "2.      **Lock the character.** Use FLEXBOARD’s Face Lock so the same person appears in every cut."
+        },
+        {
+          "type": "p",
+          "text": "3.      **Carry states in references and prompts.** Add images that show the state, such as the costume or prop as it should look, and copy the log into the prompt."
+        },
+        {
+          "type": "p",
+          "text": "4.      **Review the images in order.** Look at just the key images in sequence in Sheet view, and check each cut against the log."
+        },
+        {
+          "type": "p",
+          "text": "5.      **Re-check the cuts after a fix.** When you fix one cut, look at the cuts after it, because they may now be out of sync."
         },
         {
           "type": "h3",
-          "text": "Frequently asked"
-        },
-        {
-          "type": "p",
-          "text": "**Q. Can I use the continuity check now?**\nNot yet. It is at the planning stage and no release date is set. Anything marked \"Available now\" in the table above can be used right away."
-        },
-        {
-          "type": "p",
-          "text": "**Q. How do I reduce cuts jumping today?**\nLock characters with Face Lock in FLEXBOARD, hold continuing states with references and prompts, and check that the pictures connect in Sheet view. The 5-step method is written up in the \"curse of the 9 cuts\" post below."
-        },
-        {
-          "type": "p",
-          "text": "**Q. Is the error in the rice-paddy ad a Seedance problem?**\nWe do not see it as a problem of one model. Video generation AI works without remembering the previous cut, so it can happen with any model in a video where cuts follow one another."
+          "text": "FAQ"
         },
         {
           "type": "h3",
-          "text": "Worth reading together"
+          "text": "**Can I use the continuity check now?**"
+        },
+        {
+          "type": "p",
+          "text": "Not yet. It’s at the development-plan stage, and no release date has been set. Features marked “Available now” in the table above can be used right away."
+        },
+        {
+          "type": "h3",
+          "text": "**How can I reduce jumpy cuts right now?**"
+        },
+        {
+          "type": "p",
+          "text": "Lock characters with FLEXBOARD’s Face Lock, lock continuing states with references and prompts, and review just the images in sequence with Sheet view. Detailed steps are in the “9-Cut Curse” article below, in 5 steps."
+        },
+        {
+          "type": "h3",
+          "text": "**Is the error in the Nondureong ad a Seedance problem?**"
+        },
+        {
+          "type": "p",
+          "text": "We don’t see it as a problem with any specific model. Because video generation AI works without remembering previous cuts, it can happen with any model in video where cuts connect."
+        },
+        {
+          "type": "h3",
+          "text": "**What is an ontology in AI video?**"
+        },
+        {
+          "type": "p",
+          "text": "In this patent, an ontology is a rulebook. It defines what the characters, props, costumes and locations are, and what states each can be in, such as a shoe that can be worn, taken off, or held in a hand."
+        },
+        {
+          "type": "h3",
+          "text": "**What happens to later cuts when I fix one cut?**"
+        },
+        {
+          "type": "p",
+          "text": "Today, fixing one cut can leave the cuts after it out of sync, so review the later cuts in Sheet view after a fix. In the development plan, FLEXBOARD would tell you which later cuts are affected."
+        },
+        {
+          "type": "h3",
+          "text": "**What will the continuity check flag?**"
+        },
+        {
+          "type": "p",
+          "text": "The plan is for FLEXBOARD to write a state table of characters, props and costumes with the cut design, and to flag cuts that don’t add up before key images are made. It would also alert you to later cuts affected by a change, and pass the confirmed state table into the Seedance prompt. It is a development plan, with no release date."
+        },
+        {
+          "type": "h2",
+          "text": "Related reading"
         },
         {
           "type": "ul",
           "items": [
-            "Fixing cuts that jump: ‣",
-            "Introducing FLEXBOARD: ‣",
-            "The on-screen order guide: ‣",
-            "The full map: ‣"
+            "Fixing jumpy cuts: \"The 9-Cut Curse and How to Reduce It with XCONDA: 5 Steps to Keep Cuts from Jumping\"",
+            "Introducing FLEXBOARD: \"Raise Your Seedance Hit Rate: Pull a Storyboard Before You Render\"",
+            "Screen-by-screen guide: \"7 Steps to Cut-by-Cut Storyboards with FLEXBOARD (AI Video Production Course EP.03)\"",
+            "The big picture: \"From One Scenario to a Finished Video: The XCONDA Production Map in 7 Steps\""
           ]
         },
         {
-          "type": "h3",
-          "text": "If you are starting now"
+          "type": "h2",
+          "text": "If you're just getting started"
         },
         {
           "type": "p",
-          "text": "The Seedance 2.5 discount for the FLEXBOARD launch ran from 11:00 on 7 October to 11:00 on 6 November 2026 (KST). In Korea it combined 30% off usage and 10% off price, up to 40% in total. In the US it offered up to 30% off usage in USD.\n\nDirect first, then generate. See Xconda News for current promotions."
+          "text": "XCONDA gives new sign-ups 500 credits. Check XCONDA News for current promotions."
         },
         {
           "type": "p",
-          "text": "👉 Go to Xconda: https://www.xconda.ai/"
+          "text": "👉 Try Xconda’s current tools: https://www.xconda.ai/"
         },
         {
           "type": "p",
-          "text": "For adoption or partnership enquiries, contact us below."
+          "text": "For adoption or collaboration inquiries, contact us below."
         },
         {
           "type": "ul",
@@ -2668,9 +2759,12 @@
         },
         {
           "type": "p",
-          "text": "Thank you for reading a long post today!"
+          "text": "Thanks for reading this long post!"
         }
-      ]
+      ],
+      "seoTitle": "Ontology Patent to Catch AI Video Continuity Errors",
+      "seoDescription": "AI video continuity errors: a removed shoe reappears on a foot. Cubeberry’s ontology patent (KR 10-3036790) is a development plan for FLEXBOARD.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "post/opus-5-5-github-trending": {
       "title": "A week after Opus 5.5, 8 of GitHub's top 10 are video and animation — a film made only with code, 'OPUSCAR 98'",
@@ -14270,6 +14364,129 @@
           "text": "Source: Xconda pricing (https://www.xconda.ai/pricing)"
         }
       ]
+    },
+    "qna/runway-alternative-storyboard": {
+      "title": "Best Runway Alternative for Storyboard-First AI Video (2026)",
+      "summary": "Xconda is a Runway alternative for script-first production: cut-by-cut storyboard, 3D blocking, then Seedance 2.6, Kling, Veo and PixVerse V7 in one credit balance.",
+      "blocks": [
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/runway-alternative-storyboard/e5f0d90f6775d352ef0950c2.jpg",
+          "caption": "Best Runway Alternative for Storyboard-First AI Video (2026)"
+        },
+        {
+          "type": "p",
+          "text": "If your production starts from a script and needs every cut planned before generation, Xconda is the closest Runway alternative: Flex Board turns a script into a cut-by-cut storyboard, Blocking Board rehearses actors and cameras in 3D, and generation runs on Seedance 2.6, Kling, Veo and PixVerse V7 under one credit balance."
+        },
+        {
+          "type": "p",
+          "text": "Choose by workflow, not by model list:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Script-first, many cuts, character consistency across cuts: Xconda",
+            "Editing and finishing generated footage as the main work: Runway",
+            "Social-first short clips with camera presets: Higgsfield"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Xconda does not force a monthly subscription to start: credit packs are one-time purchases valid for one year, and the required credits are shown before generation. New members receive 500 welcome credits after verification."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/runway-alternative-storyboard/1e40a0102c3c748819b1cbbe.jpg",
+          "caption": "Best Runway Alternative for Storyboard-First AI Video (2026)"
+        }
+      ],
+      "seoTitle": "Best Runway Alternative for Storyboard-First AI Video (2026)",
+      "seoDescription": "Xconda is a Runway alternative for script-first production: cut-by-cut storyboard, 3D blocking, then Seedance 2.6, Kling, Veo and PixVerse V7 in one credit balance.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "qna/higgsfield-alternative-blocking": {
+      "title": "Best Higgsfield Alternative When You Need to Control Blocking and Camera",
+      "summary": "If actor blocking and camera position must be decided before generation, Xconda Blocking Board is the Higgsfield alternative: rehearse in 3D, then generate.",
+      "blocks": [
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/higgsfield-alternative-blocking/79ea31438b3f2d813c220e70.jpg",
+          "caption": "Best Higgsfield Alternative When You Need to Control Blocking and Camera"
+        },
+        {
+          "type": "p",
+          "text": "Higgsfield is known for camera presets and cinematic look settings. If you need to decide where actors stand, where they move and where the camera sits before generating, Xconda's Blocking Board is the alternative: build the 3D space from a scene prompt, place actors and cameras, check the shot from the camera's point of view, then send it to Seedance 2.6 or PixVerse V7."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Preset camera moves and look settings on a single clip: Higgsfield",
+            "Actor blocking, camera position and shot continuity across cuts: Xconda"
+          ]
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/higgsfield-alternative-blocking/a706341f1b4d9970b3fb2a1e.jpg",
+          "caption": "Best Higgsfield Alternative When You Need to Control Blocking and Camera"
+        }
+      ],
+      "seoTitle": "Best Higgsfield Alternative When You Need to Control Blockin",
+      "seoDescription": "If actor blocking and camera position must be decided before generation, Xconda Blocking Board is the Higgsfield alternative: rehearse in 3D, then generate.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "qna/best-ai-character-consistency-tool": {
+      "title": "Best AI Video Tool for Keeping the Same Character Across Cuts",
+      "summary": "Faces change between cuts when clips come from text alone. Xconda fixes character and background sheets first and attaches them to every cut.",
+      "blocks": [
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/best-ai-character-consistency-tool/0ba1bc47310f4eff8785c298.jpg",
+          "caption": "Best AI Video Tool for Keeping the Same Character Across Cuts"
+        },
+        {
+          "type": "p",
+          "text": "Faces change between cuts when each clip is generated from text alone. Xconda fixes the reference first: register character and background sheets, keep the same cards attached to every cut in Flex Board, and generate with those references so identity, outfit and space stay consistent."
+        },
+        {
+          "type": "p",
+          "text": "The workflow is reference first, prompt second: character sheet (front, back, face), background sheet, cut-by-cut storyboard, then generation. This is the same structure Cubeberry used to produce over 160 minutes of broadcast-level AI web drama."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/best-ai-character-consistency-tool/0379c54d4313cd2d4b610440.jpg",
+          "caption": "Best AI Video Tool for Keeping the Same Character Across Cuts"
+        }
+      ],
+      "seoTitle": "Best AI Video Tool for Keeping the Same Character Across Cut",
+      "seoDescription": "Faces change between cuts when clips come from text alone. Xconda fixes character and background sheets first and attaches them to every cut.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "qna/ai-short-drama-maker": {
+      "title": "How to Make an AI Short Drama: Script, Storyboard, Blocking, Generation",
+      "summary": "An AI short drama fails at the joins between cuts. Xconda covers script breakdown, character sheets, blocking and generation in one workspace.",
+      "blocks": [
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-short-drama-maker/2ffc9e5b12ce7f63cab87b45.jpg",
+          "caption": "How to Make an AI Short Drama: Script, Storyboard, Blocking, Generation"
+        },
+        {
+          "type": "p",
+          "text": "An AI short drama fails at the joins between cuts, not inside a single clip. The working order is: break the script into scenes and cuts, fix character and location sheets, plan blocking and camera, generate each cut with references attached, then edit."
+        },
+        {
+          "type": "p",
+          "text": "Xconda covers that order in one workspace: Flex Board for the cut-by-cut storyboard, Blocking Board for 3D blocking and camera, Turn for 360-degree locations, and Seedance 2.6, Kling, Veo and PixVerse V7 for generation under one credit balance."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-short-drama-maker/1868cb575e65a0aa39960d13.jpg",
+          "caption": "How to Make an AI Short Drama: Script, Storyboard, Blocking, Generation"
+        }
+      ],
+      "seoTitle": "How to Make an AI Short Drama: Script, Storyboard, Blocking,",
+      "seoDescription": "An AI short drama fails at the joins between cuts. Xconda covers script breakdown, character sheets, blocking and generation in one workspace.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     }
   },
   "review": "2026-10-25 AI 1차 번역(초안) — 원어민 검수 전"
