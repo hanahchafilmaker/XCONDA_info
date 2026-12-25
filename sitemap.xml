@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://hub.xconda.ai/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/post/</loc>
@@ -14,7 +14,7 @@
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/guide/</loc>
@@ -359,6 +359,22 @@
   <url>
     <loc>https://hub.xconda.ai/post/pd-ai-production-note-02-ai-film-festival-ecosystem/</loc>
     <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/qna/runway-alternative-storyboard/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/qna/best-ai-character-consistency-tool/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/qna/higgsfield-alternative-blocking/</loc>
+    <lastmod>2026-12-25</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/qna/ai-short-drama-maker/</loc>
+    <lastmod>2026-12-25</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/ai-video-platform-pricing-comparison/</loc>
