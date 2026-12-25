@@ -501,8 +501,36 @@ export function contactErrors(key, entry, { sources, allow }) {
 /** 검수자가 속성 끝에 적어 둔 대안 문구 "(Proposed - …)" 는 공개 화면에 내보내지 않습니다. */
 export const stripReviewNote = (text) => (typeof text === "string" ? text.replace(/\s*\(Proposed\s*[-–—:][\s\S]*\)\s*$/i, "") : text);
 
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const KR_PHONE = "+82-70-8095-2302";
+
+/**
+ * 영어 글(post·guide·notice·news)의 표기를 미국 독자 기준으로 맞춥니다(MHW 2026-12-24 A-3·A-7).
+ *   · 한국 문의 메일 → 글로벌 창구 product@cubeberry.ai, 한국 전화만 적힌 목록 항목은 뺍니다.
+ *   · 2026.10.07 → Oct 7, 2026
+ * 회사 정보·문의처 Q&A는 한국 연락처가 사실 그 자체라 건드리지 않습니다.
+ */
+export function usReaderStyle(key, value) {
+  if (key.startsWith("qna/")) return value;
+  if (typeof value === "string") {
+    return value
+      .replaceAll("cubeberry@cuberry.kr", "product@cubeberry.ai")
+      .replace(/\b(20\d\d)\.(0?[1-9]|1[0-2])\.(0?[1-9]|[12]\d|3[01])\b(?!\.\d)/g, (_, y, m, d) => `${MONTHS[m - 1]} ${Number(d)}, ${y}`);
+  }
+  if (Array.isArray(value)) {
+    return value
+      .filter((item) => !(typeof item === "string" && /^\W*(phone|tel)\b/i.test(item) && item.includes(KR_PHONE)))
+      .map((item) => usReaderStyle(key, item));
+  }
+  if (value && typeof value === "object") {
+    // 주소(url·src·href)는 글자가 아니라 경로이므로 그대로 둡니다.
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, /^(url|src|href)$/i.test(k) ? v : usReaderStyle(key, v)]));
+  }
+  return value;
+}
+
 /** en.json 에 쓸 항목. 검사와 저장이 같은 값을 보게 한 곳에서 만듭니다. */
-const entryOf = (r) => ({
+const entryOf = (r) => usReaderStyle(r.key, {
   title: stripReviewNote(r.entry.title),
   summary: stripReviewNote(r.entry.summary),
   blocks: r.blocks,
