@@ -389,8 +389,8 @@
       ]
     },
     "notice/blocking-board-beta-free-open": {
-      "title": "Blocking Board ベータを無料公開：プロンプトで 3D ブロッキング、Seedance まで一気に",
-      "summary": "Blocking Board ベータを無料で公開します（映像生成の前段階まで）。\n\nシーンプロンプトを入れるだけで 3D 空間と人物が構成され、マネキン映像を Seedance にそのまま送って映像を生成します。",
+      "title": "Blocking Board（3D）の始め方：プロンプトで 3D ブロッキング、Seedance まで一気に",
+      "summary": "シーンプロンプトを入れるだけで 3D 空間と人物が構成され、マネキン映像を Seedance にそのまま送って映像を生成します。",
       "blocks": [
         {
           "type": "p",
@@ -419,7 +419,7 @@
         },
         {
           "type": "p",
-          "text": "ベータ期間中も継続的にアップデートする予定です。"
+          "text": "今後も継続的にアップデートする予定です。"
         }
       ]
     },
@@ -2674,7 +2674,7 @@
         },
         {
           "type": "p",
-          "text": "ブロッキングボードは現在ベータで無料公開中です（動画生成の前段階まで）。場面のプロンプトを貼り付けて Create を押すと 3D 空間と人物が構成され、Add camera でカメラを追加したあと Output タブから Seedance に送れます。詳しい紹介は ‣ のお知らせをご覧ください。"
+          "text": "ブロッキングボードでは、場面のプロンプトを貼り付けて Create を押すと 3D 空間と人物が構成され、Add camera でカメラを追加したあと Output タブから Seedance に送れます。詳しい紹介は ‣ のお知らせをご覧ください。"
         },
         {
           "type": "p",
@@ -3767,7 +3767,7 @@
         },
         {
           "type": "p",
-          "text": "Blocking Board は現在ベータとして無料公開中です（映像生成の前段階まで）。シーンプロンプトを貼り付けて Create を押すと 3D 空間と人物が構成され、Add camera でカメラを追加し、Output タブから Seedance に送れます。詳しい紹介は Blocking Board ベータのお知らせを参照してください。"
+          "text": "Blocking Board では、シーンプロンプトを貼り付けて Create を押すと 3D 空間と人物が構成され、Add camera でカメラを追加し、Output タブから Seedance に送れます。詳しい紹介は Blocking Board のお知らせを参照してください。"
         },
         {
           "type": "p",

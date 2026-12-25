@@ -389,7 +389,7 @@ test("QA 05 & 09: English UI copy, welcome credit pause, international support e
   // 영문 히어로 문구 확인
   await expect(page.locator("#top textarea")).toHaveAttribute(
     "placeholder",
-    "Ask anything about Xconda credits, FlexBoard, or Blocking Board",
+    "Ask anything about Xconda credits, Flex Board, or Blocking Board",
   );
   await expect(page.getByTestId("hero-ai-example")).toHaveText("How to get 500 welcome credits");
   await expect(page.getByTestId("chat-open")).toContainText("Ask AI");

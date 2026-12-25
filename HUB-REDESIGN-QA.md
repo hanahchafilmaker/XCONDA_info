@@ -227,6 +227,14 @@ QA에서 나온 결함을 원인을 확인해 수정했습니다. 미확인 항�
 
 계속 다른 것: 언어 순서(EN 먼저, 2026-11-15 대표 결정), Q&A 좋아요·조회·댓글 수(데이터 없음), 동작 없는 `+` 버튼, 실제 AI 패널, 실제 푸터와 하단 CTA.
 
+## 10. MHW 미국 사용자 관점 피드백 반영 (2026-12-24 수신)
+
+영어판에만 적용한 것: 히어로 제목 "What can we help you find?"와 소개 문구, "Can I use it commercially?" 칩, `Oct 29, 2026` 날짜, `NEW` 배지, 가이드 제목 이모지 제거, Flex Board 띄어쓰기. 한국어 화면은 시안 그대로입니다.
+
+모든 언어: 공지 · 뉴스 · 블로그 · 툴사용법 · Q&A 카드가 글 주소를 가진 링크입니다(`EntryLink`). 영 · 일 · 중 번역에서 Blocking Board "무료 베타" 문구를 뺐습니다.
+
+**노션 영어 DB도 고쳐야 유지되는 글**: `what-is-xconda`, `scenario-to-final-video`, `ai-web-drama-first-episode-guide`. 승인 글은 `notion-en-sync` 가 노션 내용으로 다시 덮어씁니다. 특히 `what-is-xconda` 에 `info@cubeberry.ai` 가 돌아오면 단위 테스트가 실패해 배포가 막힙니다.
+
 ## 6. 정리 후보 (결함 아님)
 
 - `src/i18n/dict.ts`의 `hub.bottomNoticeAria` 키는 하단 공지 바의 `aria-label` 제거 후 미사용 상태입니다. 삭제해도 되지만, 한 건짜리 정리라 별도 커밋으로 남겨두는 것도 가능합니다.

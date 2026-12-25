@@ -9,7 +9,7 @@ import EntryListDialog from "./EntryListDialog";
  * 시안대로 클릭하면 공지 전체 목록이 열립니다.
  */
 export default function BottomNoticeBar() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const { notices } = useContent();
   const [listOpen, setListOpen] = useState(false);
   const latest = notices[0];
@@ -28,7 +28,7 @@ export default function BottomNoticeBar() {
         <span className="flex min-w-0 flex-1 items-center gap-1.5 text-sm font-medium text-[#524f49] underline-offset-2 group-hover:text-black group-hover:underline">
           <span className="truncate">{latest.title}</span>
           {isNew(latest.date) && (
-            <span aria-label="NEW" role="img" className="shrink-0 rounded bg-hub-accent px-[5px] py-px text-[11px] font-black text-hub-text">N</span>
+            <span aria-label="NEW" role="img" className="shrink-0 rounded bg-hub-accent px-[5px] py-px text-[11px] font-black text-hub-text">{lang === "en" ? "NEW" : "N"}</span>
           )}
         </span>
         <span className="shrink-0 text-[13px] font-semibold text-hub-muted">{t("hub.bottomNoticeAll")}</span>

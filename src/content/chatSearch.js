@@ -105,6 +105,8 @@ export const HINTS = {
   "what-is-flexboard": "대화 장면 실내 대화 컷 순서 9컷 스토리보드 flexboard dialogue scene storyboard cut order",
   "what-is-blocking-board": "배우 위치 카메라 이동 동선 top view 블로킹보드 actor positions camera movement",
   "blocking-board-getting-started": "배우 위치 카메라 이동 동선 top view 시작 블로킹보드 actor positions camera movement",
+  // 영·일·중 제목에서 "무료 베타" 문구를 뺐어도(MHW 2026-12-24) 그렇게 묻는 질문은 이 글로 이어 줍니다.
+  "blocking-board-beta-free-open": "블로킹보드 무료 베타 blocking board beta free",
   "commercial-use": "유튜브 광고 판매 수익 상업 사용",
   // 공식 스튜디오 툴 가이드 (tool:<slug>) 검색 힌트
   "tool:flexboard": "flexboard 플렉스보드 9컷 스토리보드 대화 장면 컷 순서 카메라 지시 dialogue scene storyboard cut order",

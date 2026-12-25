@@ -389,8 +389,8 @@
       ]
     },
     "notice/blocking-board-beta-free-open": {
-      "title": "Blocking Board 测试版免费开放：用提示词做 3D 走位，一路到 Seedance",
-      "summary": "Blocking Board 测试版免费开放（到视频生成前阶段为止）。\n\n只要输入场景提示词，就会构建 3D 空间与人物，把人体模型视频直接发送到 Seedance 生成视频。",
+      "title": "Blocking Board（3D）入门：用提示词做 3D 走位，一路到 Seedance",
+      "summary": "只要输入场景提示词，就会构建 3D 空间与人物，把人体模型视频直接发送到 Seedance 生成视频。",
       "blocks": [
         {
           "type": "p",
@@ -419,7 +419,7 @@
         },
         {
           "type": "p",
-          "text": "测试期间会持续更新。"
+          "text": "后续会持续更新。"
         }
       ]
     },
@@ -2674,7 +2674,7 @@
         },
         {
           "type": "p",
-          "text": "Blocking Board 目前正在免费公测（到视频生成前的阶段）。贴上场面提示词按 Create，就会搭好 3D 空间和人物；用 Add camera 添加相机，然后在 Output 标签里送到 Seedance。详细介绍请看 ‣ 的通知。"
+          "text": "在 Blocking Board 中，贴上场面提示词按 Create，就会搭好 3D 空间和人物；用 Add camera 添加相机，然后在 Output 标签里送到 Seedance。详细介绍请看 ‣ 的通知。"
         },
         {
           "type": "p",
@@ -3767,7 +3767,7 @@
         },
         {
           "type": "p",
-          "text": "Blocking Board 目前作为测试版免费开放（到视频生成前阶段为止）。粘贴场景提示词并按 Create，就会构建 3D 空间与人物，用 Add camera 添加相机后，可在 Output 标签页发送到 Seedance。详细说明请参阅 Blocking Board 测试版公告。"
+          "text": "在 Blocking Board 中，粘贴场景提示词并按 Create，就会构建 3D 空间与人物，用 Add camera 添加相机后，可在 Output 标签页发送到 Seedance。详细说明请参阅 Blocking Board 公告。"
         },
         {
           "type": "p",

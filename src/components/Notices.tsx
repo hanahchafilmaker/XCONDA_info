@@ -3,7 +3,7 @@ import type { Entry } from "../content/types";
 import { useContent } from "../content/ContentContext";
 import { formatDate, isNew } from "../notion";
 import { categoryLabel, useLang } from "../i18n";
-import { HubSectionHead } from "./common";
+import { EntryLink, HubSectionHead } from "./common";
 import EntryListDialog from "./EntryListDialog";
 import { hubBase } from "../seo";
 
@@ -95,14 +95,14 @@ export default function Notices() {
                 aria-label={t("hub.tabNotices")}
               >
                 {slides.map((n, i) => (
-                  <button
+                  <EntryLink
                     key={n.id}
-                    type="button"
+                    entry={n}
                     data-featured-notice={i === 0 ? "" : undefined}
                     aria-hidden={i !== safeIndex}
                     tabIndex={i === safeIndex ? 0 : -1}
                     inert={i !== safeIndex}
-                    onClick={() => openEntry(n)}
+                    onOpen={() => openEntry(n)}
                     className={`hub-banner-slide s${(i % 3) + 1}`}
                   >
                     <span className="relative z-[2] flex max-w-[560px] flex-col gap-2 text-left">
@@ -126,7 +126,7 @@ export default function Notices() {
                         {(categoryLabel(n.category, lang) || t("hub.tabNotices")).toUpperCase()}
                       </span>
                     </span>
-                  </button>
+                  </EntryLink>
                 ))}
               </div>
             </div>

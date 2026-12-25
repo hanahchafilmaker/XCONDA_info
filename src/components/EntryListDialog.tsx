@@ -3,6 +3,7 @@ import type { Entry } from "../content/types";
 import { useContent } from "../content/ContentContext";
 import { formatDate, isNew } from "../notion";
 import { categoryLabel, useLang } from "../i18n";
+import { EntryLink } from "./common";
 import { IconClose } from "./volt";
 import { Button } from "./ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "./ui/dialog";
@@ -61,10 +62,10 @@ export default function EntryListDialog({
         <ul className="min-h-0 divide-y divide-hub-line overflow-y-auto overscroll-contain">
           {entries.map((entry) => (
             <li key={entry.id}>
-              <button
-                type="button"
+              <EntryLink
+                entry={entry}
                 data-entry-list-row
-                onClick={() => {
+                onOpen={() => {
                   pendingEntry.current = entry;
                   onClose();
                 }}
@@ -79,7 +80,7 @@ export default function EntryListDialog({
                 )}
                 <span className="min-w-0 flex-1 text-[14.5px] font-semibold leading-snug text-hub-text">{entry.title}</span>
                 <time dateTime={entry.date} className="shrink-0 text-xs text-hub-muted">{formatDate(entry.date)}</time>
-              </button>
+              </EntryLink>
             </li>
           ))}
         </ul>

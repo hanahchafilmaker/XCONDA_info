@@ -15,7 +15,7 @@ import { getToolVideo } from "../content/toolVideos";
 import { groupLabel, localizeTool, useLang } from "../i18n";
 import { useContent } from "../content/ContentContext";
 import { hubBase } from "../seo";
-import { HubSectionHead } from "./common";
+import { EntryLink, HubSectionHead } from "./common";
 import { IconClose, Tabs } from "./volt";
 import { Button } from "./ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "./ui/dialog";
@@ -77,12 +77,13 @@ export default function Guides() {
 
         <div className="grid grid-cols-1 gap-x-4 gap-y-6 min-[561px]:grid-cols-2 min-[761px]:grid-cols-4">
           {cards.map(({ guide, entry }) => (
-            <button
+            <EntryLink
               key={guide.slug}
-              type="button"
+              // 글이 아직 없으면 툴 가이드 주소(#post=tool-…)를 둡니다.
+              entry={entry ?? { id: `tool-${guide.tool}`, type: "guide" }}
               data-guide-card={guide.slug}
               data-tool-card={guide.tool}
-              onClick={() => (entry ? openEntry(entry) : guide.tool && openTool(guide.tool))}
+              onOpen={() => (entry ? openEntry(entry) : guide.tool && openTool(guide.tool))}
               className="group flex min-w-0 flex-col text-left transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0"
             >
               <span className={`hub-guide-cover c-${guide.cover}`}>
@@ -102,7 +103,7 @@ export default function Guides() {
                 <span>{guide.label[lang]}</span>
                 {entry && <time dateTime={entry.date}>{formatDate(entry.date)}</time>}
               </span>
-            </button>
+            </EntryLink>
           ))}
         </div>
 

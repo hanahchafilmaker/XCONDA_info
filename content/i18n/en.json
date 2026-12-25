@@ -524,8 +524,8 @@
       "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "notice/blocking-board-beta-free-open": {
-      "title": "Blocking Board beta is free: 3D blocking from a prompt, straight through to Seedance",
-      "summary": "The Blocking Board beta is open free of charge, up to the step before video generation.\n\nPaste a scene prompt and a 3D space with characters is built, then send the mannequin video straight to Seedance to generate the video.",
+      "title": "Getting started with Blocking Board (3D): from a prompt straight through to Seedance",
+      "summary": "Paste a scene prompt and a 3D space with characters is built, then send the mannequin video straight to Seedance to generate the video.",
       "blocks": [
         {
           "type": "p",
@@ -554,7 +554,7 @@
         },
         {
           "type": "p",
-          "text": "It will keep being updated during the beta."
+          "text": "It will keep being updated."
         }
       ]
     },
@@ -3369,7 +3369,7 @@
         },
         {
           "type": "p",
-          "text": "Blocking Board is currently available as a free beta (up to the step before video generation). Paste in a scene prompt and click Create to build the 3D space and characters, add a camera with Add camera, and send it to Seedance from the Output tab. For details, see the announcement \"Blocking Board Beta Opens for Free: 3D Blocking from a Prompt, Straight to Seedance.\""
+          "text": "In Blocking Board, paste in a scene prompt and click Create to build the 3D space and characters, add a camera with Add camera, and send it to Seedance from the Output tab. For details, see the notice \"Getting started with Blocking Board (3D).\""
         },
         {
           "type": "p",
@@ -3658,7 +3658,7 @@
               "EP.04",
               "Storyboard and Blocking Board",
               "Setting key frames, locking blocking with puppet video",
-              "\"7 Steps to Cut-by-Cut Storyboards with FLEXBOARD (EP.03)\", \"Blocking Board Beta Opens for Free\""
+              "\"7 Steps to Cut-by-Cut Storyboards with FLEXBOARD (EP.03)\", \"Getting started with Blocking Board (3D)\""
             ],
             [
               "EP.05",
@@ -4654,7 +4654,7 @@
         },
         {
           "type": "p",
-          "text": "Blocking Board is currently open as a free beta (up to the stage before video generation). Paste a scene prompt and press Create to compose the 3D space and characters, add cameras with Add camera, and send to Seedance from the Output tab. See the Blocking Board beta notice for the full introduction."
+          "text": "In Blocking Board, paste a scene prompt and press Create to compose the 3D space and characters, add cameras with Add camera, and send to Seedance from the Output tab. See the Blocking Board notice for the full introduction."
         },
         {
           "type": "p",
@@ -5767,7 +5767,7 @@
     },
     "qna/what-is-xconda": {
       "title": "What is Xconda?",
-      "summary": "Xconda is Cubeberry's AI video and image production platform: Seedance 2.6, Kling, Veo and PixVerse V7 in one account, with storyboard, virtual set and blocking tools.",
+      "summary": "Xconda is Cubeberry's AI video and image production platform: Seedance 2.6, Kling, Veo and PixVerse V7 in one account, with storyboard, virtual set and blocking tools. Product inquiries: product@cubeberry.ai.",
       "blocks": [
         {
           "type": "p",
@@ -5828,7 +5828,7 @@
         },
         {
           "type": "p",
-          "text": "Text-only generation redraws faces, costumes and rooms in every cut. Xconda fixes the reference first: Flex Board turns a script into an editable storyboard, Turn locks a 360-degree set from a single photo, and Blocking Board rehearses actor movement and camera position in 3D before rendering. Blocking Board has been in free beta since October 20, 2026, with no card required. The free beta covers the stages before video generation; generation itself is charged in credits."
+          "text": "Text-only generation redraws faces, costumes and rooms in every cut. Xconda fixes the reference first: Flex Board turns a script into an editable storyboard, Turn locks a 360-degree set from a single photo, and Blocking Board rehearses actor movement and camera position in 3D before rendering. Video generation itself is charged in credits."
         },
         {
           "type": "h2",
@@ -5877,7 +5877,7 @@
         },
         {
           "type": "p",
-          "text": "**Can I start for free?**\nYes. New members receive 500 welcome credits after Verify (existing members are excluded), and Blocking Board is free in beta for the stages before video generation."
+          "text": "**Can I start for free?**\nYes. New members receive 500 welcome credits after Verify (existing members are excluded)."
         },
         {
           "type": "p",
@@ -5889,7 +5889,7 @@
         },
         {
           "type": "p",
-          "text": "**Contact**\nProduct: product@cubeberry.ai · Payments and contracts: info@cubeberry.ai"
+          "text": "**Contact**\nProduct inquiries: product@cubeberry.ai"
         }
       ],
       "seoTitle": "What is Xconda? AI Video Production Platform",
@@ -10419,7 +10419,7 @@
         },
         {
           "type": "p",
-          "text": "**Directing tip**: It's like a rehearsal on set where you run actors and blocking before rolling the camera. The more characters cross paths in a scene, the more you should set positions and paths here in advance. Blocking Board is available as a free beta on the website, with no card required."
+          "text": "**Directing tip**: It's like a rehearsal on set where you run actors and blocking before rolling the camera. The more characters cross paths in a scene, the more you should set positions and paths here in advance. Blocking Board is available on the website."
         },
         {
           "type": "h2",
@@ -13926,11 +13926,11 @@
     },
     "qna/ai-tool-blocking-actors-camera-before-shooting": {
       "title": "AI tool for blocking actors and camera movement before shooting",
-      "summary": "Blocking Board builds a 3D space and places actors and cameras from a scene prompt before shooting. The beta is free up to the stage before video generation.",
+      "summary": "Blocking Board builds a 3D space and places actors and cameras from a scene prompt before shooting.",
       "blocks": [
         {
           "type": "p",
-          "text": "Blocking Board builds a 3D space and places actors and cameras from a scene prompt before shooting. The beta is free up to the stage before video generation."
+          "text": "Blocking Board builds a 3D space and places actors and cameras from a scene prompt before shooting."
         }
       ]
     },

@@ -64,7 +64,7 @@ export const DICT: Dict = {
   "nav.notices": { ko: "공지사항", en: "Notices" },
   "nav.news": { ko: "뉴스", en: "News" },
   "nav.start": { ko: "시작하기", en: "Get Started" },
-  "nav.tools": { ko: "툴 사용법", en: "Tool Guides" },
+  "nav.tools": { ko: "툴 사용법", en: "Guides" },
   "nav.blog": { ko: "블로그", en: "Blog" },
   "nav.qna": { ko: "Q&A", en: "Q&A" },
   "nav.openStudioShort": { ko: "스튜디오 열기", en: "Open Studio" },
@@ -508,11 +508,16 @@ export const DICT: Dict = {
   /* ---------------- 허브 개편 시안 (2026-12-23, xconda-hub-final) ----------------
      시안의 하드코딩 문구를 React 소스로 옮긴 것. 내용은 Notion 데이터(공지·뉴스·
      블로그·가이드·Q&A)에서 채우고, 시안은 레이아웃·문구·색상만 제공합니다. */
-  "hub.heroFirst": { ko: "무엇이", en: "What would you" },
-  "hub.heroAccent": { ko: "궁금하신가요?", en: "like to know?" },
+  "hub.heroFirst": { ko: "무엇이", en: "What can we" },
+  "hub.heroAccent": { ko: "궁금하신가요?", en: "help you find?" },
+  // 히어로 아래 한 줄 소개 — 영어판만 씁니다(MHW 2026-12-24 A-5). 한국어 시안(2026-12-23)에는 없습니다.
+  "hub.heroSub": {
+    ko: "",
+    en: "Find Xconda guides, product updates and answers about credits, Flex Board and Blocking Board.",
+  },
   "hub.askPlaceholder": {
     ko: "엑스콘다 크레딧, 플렉스보드, 블로킹보드 뭐든 물어보세요",
-    en: "Ask anything about Xconda credits, FlexBoard, or Blocking Board",
+    en: "Ask anything about Xconda credits, Flex Board, or Blocking Board",
   },
   "hub.askAria": { ko: "Xconda AI에게 질문하기", en: "Ask Xconda AI" },
   "hub.askSend": { ko: "질문 보내기", en: "Send question" },
@@ -520,9 +525,9 @@ export const DICT: Dict = {
   "hub.askSuggest": { ko: "추천 질문", en: "Suggested questions" },
   "hub.chip1Label": { ko: "웰컴 크레딧 500 받는 법", en: "How to get 500 welcome credits" },
   "hub.chip1Query": { ko: "웰컴 크레딧 500은 어떻게 받나요?", en: "How do I get the 500 welcome credits?" },
-  "hub.chip2Label": { ko: "플렉스보드 7단계 사용법", en: "FlexBoard in 7 steps" },
-  "hub.chip2Query": { ko: "플렉스보드 7단계 사용법 알려줘", en: "Show me the FlexBoard 7-step guide" },
-  "hub.chip3Label": { ko: "상업적 이용 가능한가요?", en: "Commercial use?" },
+  "hub.chip2Label": { ko: "플렉스보드 7단계 사용법", en: "Flex Board in 7 steps" },
+  "hub.chip2Query": { ko: "플렉스보드 7단계 사용법 알려줘", en: "Show me the Flex Board 7-step guide" },
+  "hub.chip3Label": { ko: "상업적 이용 가능한가요?", en: "Can I use it commercially?" },
   "hub.chip3Query": { ko: "상업적으로 이용해도 되나요?", en: "Can I use Xconda commercially?" },
   "hub.chip4Label": { ko: "크레딧 환불 · 유효기간", en: "Credit refunds · expiry" },
   "hub.chip4Query": { ko: "크레딧 환불과 유효기간 규정 알려줘", en: "Tell me about credit refunds and expiry" },
@@ -548,7 +553,7 @@ export const DICT: Dict = {
   "hub.blogSub": { ko: "제작 노트, 워크플로우 해설, 인터뷰를 카드 형태로 정리했어요.", en: "Production notes, workflow explainers and interviews, as cards." },
   "hub.blogEmpty": { ko: "등록된 글이 없습니다.", en: "No posts yet." },
   "hub.guideCount": { ko: "핵심 가이드", en: "Core guides" },
-  "hub.guideSub": { ko: "플렉스보드·블로킹보드·생성기 옵션까지 단계별로 정리한 실전 가이드예요.", en: "Step-by-step practical guides for FlexBoard, Blocking Board and generator options." },
+  "hub.guideSub": { ko: "플렉스보드·블로킹보드·생성기 옵션까지 단계별로 정리한 실전 가이드예요.", en: "Step-by-step practical guides for Flex Board, Blocking Board and generator options." },
   "hub.guideCollapse": { ko: "접기 ↑", en: "Collapse ↑" },
   "hub.guideEmpty": { ko: "가이드가 준비 중입니다.", en: "Guides are coming soon." },
   "hub.qnaCount": { ko: "주간 인기글", en: "Weekly popular" },
