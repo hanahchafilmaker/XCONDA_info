@@ -116,7 +116,7 @@ test("focus trap, dismissal, shortcuts and editable-field protection", async ({ 
  * 카드를 차례로 열어 [data-code-copy] 가 있는 글을 고르고, 첫 페이지에 없으면 '더 보기' 로 목록을 펼칩니다.
  */
 async function openBlogPostWithCodeBlock(page: Page) {
-  const cards = page.locator("#blog article button");
+  const cards = page.locator("#blog article a");
   await expect(cards.first()).toBeVisible();
   let checked = 0;
   for (;;) {
@@ -186,7 +186,7 @@ test("@a11y English search labels and article share feedback", async ({ page }) 
   await expect(dialog(page).getByRole("button", { name: "Clear search" })).toHaveCount(0);
   await audit(page);
   await page.keyboard.press("Escape");
-  await page.locator("#blog article button").first().click();
+  await page.locator("#blog article a").first().click();
   await page.evaluate(() => Object.defineProperty(navigator, "clipboard", { configurable: true, value: undefined }));
   await page.locator("[data-modal-share]").click();
   await expect(page.locator("[data-sonner-toast][data-type=error]")).toContainText("Could not copy the link");
@@ -234,8 +234,8 @@ test("notice carousel and FAQ answers remain keyboard accessible", async ({ page
   await expect(answer).not.toHaveAttribute("inert", "");
   await expect(answer.locator("p")).toBeVisible();
   await question.press("Tab");
-  await expect(answer.getByRole("button")).toBeFocused();
-  await answer.getByRole("button").click();
+  await expect(answer.getByRole("link")).toBeFocused();
+  await answer.getByRole("link").click();
   await expect(page.locator("#article-title")).toBeVisible();
 });
 

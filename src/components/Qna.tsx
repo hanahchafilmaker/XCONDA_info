@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { cn } from "../utils/cn";
 import type { Entry } from "../content/types";
-import { RichText, HubSectionHead } from "./common";
+import { EntryLink, RichText, HubSectionHead } from "./common";
 import { useContent } from "../content/ContentContext";
 import { formatDate, isNew } from "../notion";
 import { useLang } from "../i18n";
@@ -65,13 +65,13 @@ function QnaItem({ f, onOpen }: { f: Entry; onOpen: () => void }) {
             <p className="whitespace-pre-line">
               <RichText value={f.summary} />
             </p>
-            <button
-              type="button"
-              onClick={onOpen}
+            <EntryLink
+              entry={f}
+              onOpen={onOpen}
               className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-medium text-neutral-500 transition-colors hover:text-hub-text"
             >
               {t("hub.qnaFull")} <IconArrow className="h-4 w-4" />
-            </button>
+            </EntryLink>
           </div>
         </div>
       </div>

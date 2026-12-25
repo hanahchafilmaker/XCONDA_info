@@ -3,7 +3,7 @@ import type { Entry } from "../content/types";
 import { useContent } from "../content/ContentContext";
 import { formatDate, isNew } from "../notion";
 import { categoryLabel, useLang } from "../i18n";
-import { Byline, HubSectionHead, SmartImage } from "./common";
+import { Byline, EntryLink, HubSectionHead, SmartImage } from "./common";
 import EntryListDialog from "./EntryListDialog";
 import { hubBase } from "../seo";
 
@@ -14,9 +14,9 @@ function BlogCard({ item, onOpen }: { item: Entry; onOpen: () => void }) {
   const { lang } = useLang();
   return (
     <article className="min-w-0">
-      <button
-        type="button"
-        onClick={onOpen}
+      <EntryLink
+        entry={item}
+        onOpen={onOpen}
         className="group grid w-full grid-cols-[120px_minmax(0,1fr)] items-start gap-4 text-left transition duration-200 hover:-translate-y-0.5 sm:grid-cols-[196px_minmax(0,1fr)]"
       >
         <span className="relative block aspect-[16/10] shrink-0 overflow-hidden rounded-xl bg-[#eae7e0]">
@@ -51,7 +51,7 @@ function BlogCard({ item, onOpen }: { item: Entry; onOpen: () => void }) {
             {item.author && <Byline author={item.author} className="text-xs text-[#5f5b54]" />}
           </span>
         </span>
-      </button>
+      </EntryLink>
     </article>
   );
 }

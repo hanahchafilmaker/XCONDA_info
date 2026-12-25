@@ -285,7 +285,7 @@ export default function ArticleModal() {
                 <span className="inline-flex items-center gap-1.5 text-neutral-500">
                   <CalendarDays className="h-3.5 w-3.5" />
                   <Byline author={active.author} date={active.date} className="text-xs" />
-                  {active.modified && <span className="text-xs text-neutral-500">수정 {formatDate(active.modified)}</span>}
+                  {active.modified && <span className="text-xs text-neutral-500">{lang === "en" ? "Updated" : "수정"} {formatDate(active.modified)}</span>}
                 </span>
               ) : null}
               {isNew(active.date) && active.type !== "faq" && !active.id.startsWith("tool-") && <NewBadge />}

@@ -6,7 +6,8 @@ import { channelFromUrl } from "../content/classify";
 import { useContent } from "../content/ContentContext";
 import { formatDate, isNew } from "../notion";
 import { categoryLabel, useLang } from "../i18n";
-import { HubSectionHead, SmartImage } from "./common";
+import type { Lang } from "../i18n/dict";
+import { EntryLink, HubSectionHead, SmartImage } from "./common";
 import EntryListDialog from "./EntryListDialog";
 import { hubBase } from "../seo";
 
@@ -24,7 +25,9 @@ function channelOf(entry: Entry): string | undefined {
   return channelFromUrl(entry.url);
 }
 
-const shortDate = (iso: string) => {
+/** 목록용 짧은 날짜. 영어판은 "10.29" 대신 "Oct 29, 2026" 으로 씁니다(MHW 2026-12-24 A-7). */
+const shortDate = (iso: string, lang: Lang) => {
+  if (lang === "en") return formatDate(iso);
   const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso ?? ""));
   return m ? `${Number(m[2])}.${m[3]}` : formatDate(iso);
 };
@@ -42,9 +45,9 @@ function NewsThumb({ item, onOpen }: { item: Entry; onOpen: () => void }) {
 
   return (
     <article className="flex min-w-0 flex-col gap-[7px]">
-      <button
-        type="button"
-        onClick={onOpen}
+      <EntryLink
+        entry={item}
+        onOpen={onOpen}
         className="group relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-black/[0.08] bg-[#1b1916] text-left transition duration-200 hover:shadow-[0_10px_24px_-12px_rgb(20_20_19/0.35)]"
       >
         {thumbSrc ? (
@@ -70,12 +73,12 @@ function NewsThumb({ item, onOpen }: { item: Entry; onOpen: () => void }) {
           {isNew(item.date) ? "NEW" : (categoryLabel(item.category, lang) || channel?.name || "NEWS").toUpperCase()}
         </span>
         <span className="sr-only">{t("v.news.play")}</span>
-      </button>
-      <button type="button" onClick={onOpen} className="group min-w-0 text-left">
+      </EntryLink>
+      <EntryLink entry={item} onOpen={onOpen} className="group min-w-0 text-left">
         <span className="line-clamp-2 text-sm font-bold leading-[1.38] text-hub-text underline-offset-2 group-hover:underline">
           {item.title}
         </span>
-      </button>
+      </EntryLink>
       <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-xs font-medium text-hub-muted">
         {channel ? (
           <span className="inline-flex items-center gap-1.5">
@@ -93,7 +96,7 @@ function NewsThumb({ item, onOpen }: { item: Entry; onOpen: () => void }) {
 }
 
 export default function News() {
-  const { t } = useLang();
+  const { t, lang } = useLang();
   const [listOpen, setListOpen] = useState(false);
   const { news, openEntry } = useContent();
   // 시안: 썸네일 칸은 "이미지가 있는 최신 글" 4건. 모자라면 이미지 없는 최신 글로 채웁니다.
@@ -130,23 +133,23 @@ export default function News() {
             <div className="border-t border-hub-line">
               {list.map((item) => (
                 <article key={item.id}>
-                  <button
-                    type="button"
-                    onClick={() => openEntry(item)}
+                  <EntryLink
+                    entry={item}
+                    onOpen={() => openEntry(item)}
                     className="group flex w-full items-center justify-between gap-3 border-b border-hub-line py-[13px] px-1 text-left transition hover:bg-black/[0.02] hover:pl-2"
                   >
                     <span className="flex min-w-0 items-center gap-1.5 truncate text-[14.5px] font-semibold leading-snug text-hub-text">
                       <span className="truncate">{item.title}</span>
                       {isNew(item.date) && (
-                        <span aria-label="N" className="shrink-0 rounded bg-hub-text px-1 text-[10px] font-extrabold text-hub-accent">
-                          N
+                        <span role="img" aria-label="NEW" className="shrink-0 rounded bg-hub-text px-1 text-[10px] font-extrabold text-hub-accent">
+                          {lang === "en" ? "NEW" : "N"}
                         </span>
                       )}
                     </span>
                     <time dateTime={item.date} className="shrink-0 text-xs text-hub-muted">
-                      {shortDate(item.date)}
+                      {shortDate(item.date, lang)}
                     </time>
-                  </button>
+                  </EntryLink>
                 </article>
               ))}
             </div>

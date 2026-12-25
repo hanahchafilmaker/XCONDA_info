@@ -62,6 +62,11 @@ export default function Hero({
         <h1 className="mx-auto mb-3.5 max-w-full overflow-wrap-anywhere text-center text-[clamp(22px,4.2vw,31px)] font-extrabold leading-tight tracking-[-0.03em] text-white">
           {t("hub.heroFirst")} <span className="text-hub-accent">{t("hub.heroAccent")}</span>
         </h1>
+        {t("hub.heroSub") && (
+          <p data-hero-sub className="mx-auto mb-3.5 max-w-[560px] text-center text-[15px] leading-relaxed text-white/75">
+            {t("hub.heroSub")}
+          </p>
+        )}
         <div aria-hidden className="mx-auto mb-[22px] h-px w-[180px] bg-gradient-to-r from-transparent via-hub-accent/40 to-transparent" />
 
         <div

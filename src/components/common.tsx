@@ -1,10 +1,11 @@
-import { Fragment, useEffect, useState, type ReactNode, type SyntheticEvent } from "react";
+import { Fragment, useEffect, useState, type HTMLAttributes, type ReactNode, type SyntheticEvent } from "react";
 import { Check, Copy, ExternalLink, ImageOff, PenLine } from "lucide-react";
-import type { Block, EntryType, Rich } from "../content/types";
+import type { Block, Entry, EntryType, Rich } from "../content/types";
 import { STUDIO_SLOGAN } from "../content/cta";
 import { useContent } from "../content/ContentContext";
 import { useLang, typeLabel } from "../i18n";
 import { formatDate, isPublicEndpoint, timeAgo } from "../notion";
+import { entryUrl } from "../seo";
 import { cachedSyncHealth, loadSyncHealth, type SyncHealth } from "../syncHealth";
 import { cn } from "../utils/cn";
 import { toast } from "sonner";
@@ -287,6 +288,39 @@ export function HubSectionHead({
         </a>
       ) : null}
     </div>
+  );
+}
+
+/**
+ * 글 카드 링크 — 글마다 있는 실제 주소를 href 로 둡니다(새 탭 열기 · 링크 복사 · 크롤러).
+ * 그냥 누르면 페이지를 옮기지 않고 `onOpen` 으로 글 창을 엽니다. 주소가 없는 카드는 버튼으로 그립니다.
+ */
+export function EntryLink({
+  entry,
+  onOpen,
+  children,
+  ...rest
+}: {
+  entry?: Pick<Entry, "type" | "slug">;
+  onOpen: () => void;
+  children: ReactNode;
+} & Omit<HTMLAttributes<HTMLElement>, "onClick">) {
+  const href = entry ? entryUrl(entry) : null;
+  if (!href) return <button type="button" onClick={onOpen} {...rest}>{children}</button>;
+  return (
+    <a
+      href={href}
+      onClick={(event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        event.preventDefault();
+        // Safari 는 링크를 눌러도 포커스를 옮기지 않아, 글을 닫을 때 돌아올 자리를 직접 잡습니다.
+        event.currentTarget.focus();
+        onOpen();
+      }}
+      {...rest}
+    >
+      {children}
+    </a>
   );
 }
 

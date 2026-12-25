@@ -80,7 +80,7 @@ const qa = (s) => [...doc.querySelectorAll(s)];
 const click = (el) => el?.dispatchEvent(new window.MouseEvent("click", { bubbles: true, cancelable: true }));
 
 // 허브 개편 시안(2026-12-23) 히어로: 다크 질문 프롬프트 + 스티키 5탭.
-if (!/무엇이 궁금하신가요|What would you like to know/.test(q('#top h1')?.textContent ?? '')) throw new Error('Hub final hero missing');
+if (!/무엇이 궁금하신가요|What can we help you find/.test(q('#top h1')?.textContent ?? '')) throw new Error('Hub final hero missing');
 if (!q('#top[data-home-design="hub-final-20261223"]')) throw new Error('Hub final design marker missing');
 if (q('#top textarea')?.placeholder.includes('hub.')) throw new Error('Untranslated hero placeholder');
 const pillTabs = qa('[data-pill-nav] [data-pill-tab]');
@@ -91,10 +91,10 @@ if (JSON.stringify(pillTabs.map((el) => el.getAttribute('data-pill-tab'))) !== J
 }
 // 추천 질문 칩(플렉스보드)은 입력칸을 채우고, 통합검색은 헤더에서 엽니다.
 // 기본 언어(EN/KO)에 따라 칩 문구가 다르므로 제목 키워드로 찾습니다.
-click(qa('#top button').find((button) => /FlexBoard|플렉스보드/.test(button.textContent ?? '')));
+click(qa('#top button').find((button) => /Flex ?Board|플렉스보드/.test(button.textContent ?? '')));
 await new Promise((resolve) => setTimeout(resolve, 150));
 const heroAsk = q('#top textarea');
-if (!/FlexBoard 7-step guide|플렉스보드 7단계 사용법 알려줘/.test(heroAsk?.value ?? '')) throw new Error('Hero quick chip did not fill the prompt');
+if (!/Flex Board 7-step guide|플렉스보드 7단계 사용법 알려줘/.test(heroAsk?.value ?? '')) throw new Error('Hero quick chip did not fill the prompt');
 
 // 1) open the unified search overlay via the header trigger
 const searchBtn = qa("header button").find((b) => /검색|Search/.test(b.textContent ?? ""));
