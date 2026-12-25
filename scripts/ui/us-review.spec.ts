@@ -44,3 +44,18 @@ test("홈 카드는 글마다 실제 주소를 가진 링크이고, 누르면 �
   await expect(page.getByRole("dialog")).toBeVisible();
   expect(new URL(page.url()).pathname).toBe(path);
 });
+
+test("글 데이터가 늦게 도착해도 카드로 포커스가 돌아온다", async ({ page }) => {
+  let release = () => {};
+  const arrived = new Promise<void>((resolve) => { release = resolve; });
+  await page.route("**/notion-content.json*", async (route) => { await arrived; await route.continue(); });
+  await openHome(page, "ko");
+  const card = page.locator('[data-tool-card="flexboard"]');
+  await expect(card).toHaveAttribute("href", /#post=tool-flexboard$/);
+  await card.click();
+  await expect(page.getByRole("dialog")).toBeVisible();
+  release();
+  await expect(card).toHaveAttribute("href", /\/guide\/[\w-]+\/$/);
+  await page.locator("[data-modal-close]").first().click();
+  await expect(card).toBeFocused();
+});

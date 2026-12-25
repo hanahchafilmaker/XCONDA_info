@@ -79,7 +79,8 @@ export default function Guides() {
           {cards.map(({ guide, entry }) => (
             <EntryLink
               key={guide.slug}
-              entry={entry}
+              // 글이 아직 없으면 툴 가이드 주소(#post=tool-…)를 둡니다.
+              entry={entry ?? { id: `tool-${guide.tool}`, type: "guide" }}
               data-guide-card={guide.slug}
               data-tool-card={guide.tool}
               onOpen={() => (entry ? openEntry(entry) : guide.tool && openTool(guide.tool))}

@@ -146,7 +146,7 @@ click(koBtn);
 await new Promise((r) => setTimeout(r, 400));
 
 // 5) open a blog post and confirm the article modal shows the author byline
-const blogCard = qa("#blog article button")[0];
+const blogCard = qa("#blog article a")[0];
 click(blogCard);
 await new Promise((r) => setTimeout(r, 500));
 const modal = q('div[role="dialog"][aria-modal="true"]');
@@ -156,7 +156,7 @@ window.document.dispatchEvent(new window.KeyboardEvent("keydown", { key: "Escape
 await new Promise((r) => setTimeout(r, 300));
 
 // 6) YouTube 링크가 있는 뉴스를 열면 상단에 바로 재생 플레이어(iframe) 가 뜬다
-const ytNewsCard = qa("#news article button").find((b) => /Turn/.test(b.textContent ?? ""));
+const ytNewsCard = qa("#news article a").find((b) => /Turn/.test(b.textContent ?? ""));
 click(ytNewsCard);
 await new Promise((r) => setTimeout(r, 500));
 const ytFrame = q('div[role="dialog"][aria-modal="true"] iframe[src*="youtube.com/embed/"]');
