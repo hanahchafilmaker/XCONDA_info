@@ -90,7 +90,7 @@
 <figure><img src="https://www.notion.so/image/attachment%3A7d56a367-8a08-436f-8ad2-bc8ec0ccae78%3Aflex_13.png?table=block&amp;id=23d3af00-ede7-4504-916b-7e839e3f62dc&amp;cache=v2" alt="수정 전: POV · Low Angle · Handheld" loading="lazy" decoding="async"></figure>
 <figure><img src="https://www.notion.so/image/attachment%3Ae11c7f02-c85d-4ffd-93c3-5d3f7742586f%3Aflex_14.png?table=block&amp;id=bb059692-7624-48bd-9189-4467f0ad2c2a&amp;cache=v2" alt="수정 후: Extreme Wide Shot · Dutch Angle · Track Out" loading="lazy" decoding="async"></figure>
 <aside class="callout notion-default"><p>📌 <strong>Xconda ブロッキングボード：人物の動線を動画で見せる</strong><br>「左のドアから入り、テーブルを回って窓辺に立つ」といった動きは、文字だけで書くとモデルが思わぬ方向に歩かせることがあります。特に複数の人物が同時に動く場面は崩れやすいです。ブロッキングボードは空間の中で灰色のマネキン（パペット）が動く動画を作り、この動画を生成時に入れると、Seedance が動線を文字ではなく動画として読み取ります。<br><br>顔と衣装はリファレンス画像が、動きの経路とタイミングはパペット動画が担う役割分担です。</p></aside>
-<p class="notion-default">ブロッキングボードは現在ベータで無料公開中です（動画生成の前段階まで）。場面のプロンプトを貼り付けて Create を押すと 3D 空間と人物が構成され、Add camera でカメラを追加したあと Output タブから Seedance に送れます。詳しい紹介は ‣ のお知らせをご覧ください。</p>
+<p class="notion-default">ブロッキングボードでは、場面のプロンプトを貼り付けて Create を押すと 3D 空間と人物が構成され、Add camera でカメラを追加したあと Output タブから Seedance に送れます。詳しい紹介は ‣ のお知らせをご覧ください。</p>
 <p class="notion-default">パペットは人間に見える必要はありません。位置、方向、速度だけが合っていれば十分です。05 動画生成のときにパペット動画を一緒に添付する点だけ覚えておいてください。</p>
 <figure><img src="https://www.notion.so/image/attachment%3Ab088bc45-c238-47b4-8063-d9e26f31c07f%3Astep04_blocking.png?table=block&amp;id=4002ebc0-17ad-803c-be35-e368f07af463&amp;cache=v2" alt="シナリオから完成動画まで、Xconda 制作 7 ステップ" loading="lazy" decoding="async"></figure>
 <aside class="callout notion-default"><p>📌 <strong>ここで直すのが一番安い。</strong> 構図が違うまま動画を出すと、動画の段階で何度も再生成することになります。ストーリーボードで先に直してください。</p></aside>
