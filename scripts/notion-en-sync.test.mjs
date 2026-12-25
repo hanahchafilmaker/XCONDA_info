@@ -578,3 +578,20 @@ test("검수자의 대안 문구 (Proposed - …) 는 공개 원고에서 뺀다
   const root = path.join(import.meta.dirname, "..");
   assert.equal(fs.readFileSync(path.join(root, "content/i18n/en.json"), "utf8").includes("(Proposed"), false);
 });
+
+test("영어 글은 글로벌 문의처와 미국식 날짜로 저장하고, 회사 정보 Q&A와 주소는 그대로 둔다", async () => {
+  const { usReaderStyle } = await import("./notion-en-sync.mjs");
+  const block = {
+    text: "See the original post on X (@Xconda_official, 2026.10.07)",
+    url: "https://example.com/2026.10.07/a",
+    items: ["Email: cubeberry@cuberry.kr", "Phone: +82-70-8095-2302 (weekdays 10:00 AM – 5:00 PM KST)", "Website: xconda.ai"],
+  };
+  assert.deepEqual(usReaderStyle("post/a", { blocks: [block] }).blocks[0], {
+    text: "See the original post on X (@Xconda_official, Oct 7, 2026)",
+    url: "https://example.com/2026.10.07/a",
+    items: ["Email: product@cubeberry.ai", "Website: xconda.ai"],
+  });
+  assert.deepEqual(usReaderStyle("qna/company-business-info", block), block);
+  const { entries } = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "../content/i18n/en.json"), "utf8"));
+  for (const [key, entry] of Object.entries(entries)) assert.deepEqual(usReaderStyle(key, entry), entry, key);
+});
