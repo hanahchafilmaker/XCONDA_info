@@ -529,3 +529,43 @@ test("노션이 429 를 주면 잠시 뒤 다시 시도해 반영을 이어 간�
     globalThis.fetch = realFetch;
   }
 });
+
+test("허브에서 내린 문구가 노션에 남아 있으면 보류한다 (무료 베타 · 미국 법인 연락처)", async () => {
+  const { retiredWording } = await import("./notion-en-sync.mjs");
+  const held = (text, key = "post/x") => retiredWording(key, { title: "T", blocks: [{ type: "p", text }] }).length;
+  // 2026-12-25 기준 노션에 남아 있던 실제 문장
+  for (const text of [
+    "Blocking Board has been in free beta since October 20, 2026, with no card required.",
+    "Yes. New members receive 500 welcome credits, and Blocking Board is free in beta for the stages before video generation.",
+    "Blocking Board is currently available as a free beta (up to the step before video generation).",
+    'See "Blocking Board Beta Opens for Free: 3D Blocking from a Prompt, Straight to Seedance."',
+    "Blocking Board beta is free: 3D blocking from a prompt",
+    "Payments and contracts: info@cubeberry.ai",
+  ]) assert.equal(held(text), 1, text);
+  // 표 칸·목록 안에 있어도 찾습니다
+  assert.equal(retiredWording("post/x", { blocks: [{ type: "table", rows: [["a", "Blocking Board Beta Opens for Free"]] }] }).length, 1);
+  assert.equal(retiredWording("post/x", { blocks: [{ type: "ul", items: ["Blocking Board free beta"] }] }).length, 1);
+  // 고친 문장, 다른 제품의 베타, 문의처 안내 글은 막지 않습니다
+  for (const text of [
+    "Blocking Board is available on the website.",
+    'See the notice "Getting started with Blocking Board (3D)."',
+    "XCONDA Workspace beta: start with a free consultation.",
+    "PixVerse V7 opened a free beta of its 60-second mode.",
+  ]) assert.equal(held(text), 0, text);
+  assert.equal(held("Payments and contracts: info@cubeberry.ai", "qna/contact-inquiry"), 0);
+});
+
+test("지금 허브에 올라간 영어 글은 되돌림 방지에 걸리지 않는다", async () => {
+  const { retiredWording, contactErrors } = await import("./notion-en-sync.mjs");
+  const { koSources, loadAllowlist } = await import("./i18n-qc.mjs");
+  const root = path.join(import.meta.dirname, "..");
+  const read = (file) => JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
+  const qc = { sources: koSources(read("notion-content.json")), allow: loadAllowlist(root) };
+  for (const [key, entry] of Object.entries(read("content/i18n/en.json").entries)) {
+    assert.deepEqual([...retiredWording(key, entry), ...contactErrors(key, entry, qc)], [], key);
+  }
+  // 문의처가 빠진 옛 요약은 쓰기 전에 걸립니다(쓰면 다음 동기화와 배포가 멈춥니다)
+  const old = structuredClone(read("content/i18n/en.json").entries["qna/what-is-xconda"]);
+  old.summary = old.summary.replace(/ Product inquiries:.*$/, "");
+  assert.ok(contactErrors("qna/what-is-xconda", old, qc).length > 0);
+});
