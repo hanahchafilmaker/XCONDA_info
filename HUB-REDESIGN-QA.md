@@ -233,7 +233,7 @@ QA에서 나온 결함을 원인을 확인해 수정했습니다. 미확인 항�
 
 모든 언어: 공지 · 뉴스 · 블로그 · 툴사용법 · Q&A 카드가 글 주소를 가진 링크입니다(`EntryLink`). 영 · 일 · 중 번역에서 Blocking Board "무료 베타" 문구를 뺐습니다.
 
-**노션 영어 DB도 고쳐야 유지되는 글**: `what-is-xconda`, `scenario-to-final-video`, `ai-web-drama-first-episode-guide`. 승인 글은 `notion-en-sync` 가 노션 내용으로 다시 덮어씁니다. 특히 `what-is-xconda` 에 `info@cubeberry.ai` 가 돌아오면 단위 테스트가 실패해 배포가 막힙니다.
+**노션 영어 DB도 고쳐야 유지되는 글**: `what-is-xconda`, `scenario-to-final-video`, `ai-web-drama-first-episode-guide`. 승인 글은 `notion-en-sync` 가 노션 내용으로 다시 덮어씁니다. 그래서 옛 문구(무료 베타 · 미국 법인 연락처)가 남은 글은 동기화가 보류하고 허브의 지금 글을 유지합니다(`retiredWording`). 보류 중에는 그 글의 다른 노션 수정도 올라가지 않으며, 노션을 고치면 저절로 풀립니다.
 
 ## 6. 정리 후보 (결함 아님)
 

@@ -27,6 +27,8 @@
  *   · 게이트를 통과하지 못한 글은 en.json 에 쓰지 않고 경고만 남깁니다.
  *   · `review`(검수 표시)는 **사람이 쓴 값이 있으면 절대 덮어쓰지 않습니다.**
  *     새 글은 "초안(자동 변환) — MHW 승인분; 사람 검수 필요" 로 시작합니다.
+ *   · 허브에서 내린 문구(Blocking Board 무료 베타)나 잘못된 문의처가 노션에 남아 있으면 그 글은
+ *     **쓰지 않고** 허브의 지금 글을 유지합니다(`retiredWording`·`contactErrors`). 노션을 고치면 저절로 풀립니다.
  *   · 이미지 1장이라도 받지 못하면 그 글은 **쓰지 않습니다**(깨진 이미지로 공개 방지).
  *   · 기본은 dry-run. `--write` 를 줘야 파일을 쓰고, 노션에도 Hub URL 을 씁니다.
  *   · 노션 통합에 쓰기 권한이 없으면 Hub URL 기록은 경고만 남기고 게시는 계속합니다.
@@ -48,6 +50,7 @@ import path from "node:path";
 import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { EN_PUBLIC_BASE, gateArticle, koSections, liveEnSlugs, koSlugs } from "./mhw-approval-gate.mjs";
+import { koSources, loadAllowlist, qcLanguage } from "./i18n-qc.mjs";
 import { syncApprovalsToNotion, APPROVALS_URL_DEFAULT } from "./sync-dashboard-approvals-to-notion.mjs";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -448,6 +451,63 @@ async function syncHubLinks({ pages, P, dryRun, root = ROOT, log = console.log }
   return { linked, failed, skipped, results };
 }
 
+/* --------------------------- 되돌림 방지 --------------------------- */
+
+/** 문의처 안내 글만 미국 법인 창구를 함께 적습니다(`seo.test.mjs` 와 같은 기준). */
+const US_ENTITY_CONTACT_KEY = "qna/contact-inquiry";
+const US_ENTITY_CONTACTS = ["info@cubeberry.ai", "+1-888-202-1989"];
+const FREE_BETA = /\bfree\s+(?:open\s+)?beta\b|\bfree\s+in\s+beta\b|\bbeta\s+(?:is\s+)?(?:now\s+)?(?:open(?:s|ed)?\s+)?(?:for\s+)?free\b/i;
+
+/** 원고 안의 글자를 문단·칸 단위로 모읍니다. */
+function textChunks(value) {
+  if (typeof value === "string") return [value];
+  if (Array.isArray(value)) return value.flatMap(textChunks);
+  if (value && typeof value === "object") return Object.values(value).flatMap(textChunks);
+  return [];
+}
+
+/**
+ * 허브에서 이미 내린 문구가 노션 원고에 남아 있는지 봅니다(2026-12-25).
+ * 노션 영어 글은 허브를 통째로 덮어쓰므로, 노션을 고치기 전에는 허브에서 고친 문구가 되돌아옵니다.
+ *
+ * @param {string} key `qna/what-is-xconda` 같은 항목 키
+ * @param {object} entry 허브에 쓸 항목(title·summary·blocks·seo…)
+ * @returns {string[]} 보류 사유(없으면 빈 배열)
+ */
+export function retiredWording(key, entry) {
+  // 노션에서 바로 찾을 수 있게 문제 문구 앞뒤를 함께 보여 줍니다.
+  const quote = (text, at) => `"…${text.slice(Math.max(0, at - 40), at + 50).replace(/\s+/g, " ").trim()}…"`;
+  const out = [];
+  for (const text of textChunks(entry)) {
+    // 다른 제품의 베타 소식은 그대로 둡니다 — Blocking Board 를 말하는 문단만 봅니다.
+    if (/blocking\s*board/i.test(text) && FREE_BETA.test(text)) {
+      out.push(`Blocking Board 무료 베타 문구가 노션에 남아 있습니다: ${quote(text, text.search(FREE_BETA))}`);
+    }
+    if (key === US_ENTITY_CONTACT_KEY) continue;
+    for (const contact of US_ENTITY_CONTACTS) {
+      if (text.includes(contact)) out.push(`미국 법인 연락처(${contact})가 노션에 남아 있습니다: ${quote(text, text.indexOf(contact))}`);
+    }
+  }
+  return [...new Set(out)];
+}
+
+/** 번역 QC 의 **오류**(문의처·주소 누락)만 미리 봅니다. 쓰고 나면 다음 동기화와 배포가 함께 막힙니다. */
+export function contactErrors(key, entry, { sources, allow }) {
+  return qcLanguage("en", { entries: { [key]: entry } }, sources, allow)
+    .errors.filter((e) => e.key === key)
+    .map((e) => `번역 QC 오류 ${e.kind}: ${e.detail}`);
+}
+
+/** en.json 에 쓸 항목. 검사와 저장이 같은 값을 보게 한 곳에서 만듭니다. */
+const entryOf = (r) => ({
+  title: r.entry.title,
+  summary: r.entry.summary,
+  blocks: r.blocks,
+  seoTitle: r.entry.seoTitle,
+  seoDescription: r.entry.seoDescription,
+  review: r.review,
+});
+
 /* --------------------------- 메인 --------------------------- */
 
 function arg(argv, name, fallback = "") {
@@ -530,6 +590,10 @@ async function main(argv) {
   const ko = koSlugs(ROOT);
   const koSec = koSections(ROOT);
   const live = liveEnSlugs(ROOT);
+  const qc = {
+    sources: koSources(JSON.parse(fs.readFileSync(path.join(ROOT, "notion-content.json"), "utf8"))),
+    allow: loadAllowlist(ROOT),
+  };
   const written = [];
   const held = [];
 
@@ -565,6 +629,10 @@ async function main(argv) {
       result.pageId = pageId;
 
       if (body.imageFailures) result.blocking.push(`이미지 ${body.imageFailures}장을 받지 못했습니다 — 깨진 이미지로 공개하지 않습니다`);
+      if (result.entry) {
+        const entry = entryOf(result);
+        result.blocking.push(...retiredWording(result.key, entry), ...contactErrors(result.key, entry, qc));
+      }
       if (result.blocking.length) {
         log("  ⛔ 보류:");
         for (const b of result.blocking) log(`     · ${b}`);
@@ -583,14 +651,7 @@ async function main(argv) {
 
   if (!dryRun && written.length) {
     for (const r of written) {
-      translations.entries[r.key] = {
-        title: r.entry.title,
-        summary: r.entry.summary,
-        blocks: r.blocks,
-        seoTitle: r.entry.seoTitle,
-        seoDescription: r.entry.seoDescription,
-        review: r.review,
-      };
+      translations.entries[r.key] = entryOf(r);
     }
     translations.updated = new Date().toISOString().slice(0, 10);
     const file = path.join(ROOT, "content/i18n/en.json");
