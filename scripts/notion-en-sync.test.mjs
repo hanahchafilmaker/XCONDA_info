@@ -595,3 +595,21 @@ test("영어 글은 글로벌 문의처와 미국식 날짜로 저장하고, 회
   const { entries } = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "../content/i18n/en.json"), "utf8"));
   for (const [key, entry] of Object.entries(entries)) assert.deepEqual(usReaderStyle(key, entry), entry, key);
 });
+
+test("fixEnglishPhrases: 인증 안내는 verify your email or phone 으로 통일하고 오역을 바로잡는다", async () => {
+  const { fixEnglishPhrases } = await import("./notion-en-sync.mjs");
+  assert.deepEqual(
+    fixEnglishPhrases({
+      title: "Welcome Credit Is Back: 500 Credits for New Members After Verify",
+      summary: "New members who complete Verify (by email or mobile phone) receive 500 credits.",
+      blocks: [{ text: "Granted once Verify is completed", url: "https://example.com/after Verify is completed" }, { text: "She directed a drama PD for 20 years." }],
+    }),
+    {
+      title: "Welcome Credit Is Back: 500 Credits for New Members After Verification",
+      summary: "New members who verify their email or phone receive 500 credits.",
+      blocks: [{ text: "Granted after you verify your email or phone", url: "https://example.com/after Verify is completed" }, { text: "She directed dramas for 20 years as a PD." }],
+    },
+  );
+  const { entries } = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, "../content/i18n/en.json"), "utf8"));
+  assert.deepEqual(fixEnglishPhrases(entries), entries);
+});

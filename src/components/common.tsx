@@ -292,6 +292,25 @@ export function HubSectionHead({
 }
 
 /**
+ * 글 제목 · 요약. 검수된 번역이면 Google 번역이 다시 손대지 않게 막습니다.
+ * `key` 를 글자로 두는 이유: Google 번역이 바꿔 놓은 글자 노드는 React 가 고쳐 쓰지 못하므로,
+ * 번역이 늦게 도착하면 요소째 새로 그려야 화면이 바뀝니다.
+ */
+export function EntryText({ entry, field, className }: { entry: Entry; field: "title" | "summary"; className?: string }) {
+  const text = entry[field];
+  return (
+    <span
+      key={text}
+      translate={entry.approvedText ? "no" : undefined}
+      lang={entry.approvedText ? "en" : undefined}
+      className={cn(entry.approvedText && "notranslate", className) || undefined}
+    >
+      <RichText value={text} />
+    </span>
+  );
+}
+
+/**
  * 글 카드 링크 — 글마다 있는 실제 주소를 href 로 둡니다(새 탭 열기 · 링크 복사 · 크롤러).
  * 그냥 누르면 페이지를 옮기지 않고 `onOpen` 으로 글 창을 엽니다. 주소가 없는 글은 공유 링크와 같은 `#post=ID` 를 씁니다.
  * 항상 `<a>` 로 그립니다 — 글이 도착하기 전후로 요소가 바뀌면, 글 창을 닫을 때 포커스가 돌아올 자리를 잃습니다.

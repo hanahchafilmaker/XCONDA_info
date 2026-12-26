@@ -2415,7 +2415,7 @@
         },
         {
           "type": "p",
-          "text": "Jin-seo Lee, CEO of Cubeberry, the company behind XCONDA, directed a drama PD for 20 years. On set, continuity is one of the things you're most careful about."
+          "text": "Jin-seo Lee, CEO of Cubeberry, the company behind XCONDA, directed dramas for 20 years as a PD. On set, continuity is one of the things you're most careful about."
         },
         {
           "type": "p",
@@ -5898,7 +5898,7 @@
             ],
             [
               "New members",
-              "500 welcome credits after Verify (resumed Dec 18, 2026; existing members excluded)"
+              "500 welcome credits after they verify their email or phone (resumed Dec 18, 2026; existing members excluded)"
             ],
             [
               "Languages",
@@ -5965,7 +5965,7 @@
         },
         {
           "type": "p",
-          "text": "**Can I start for free?**\nYes. New members receive 500 welcome credits after Verify (existing members are excluded)."
+          "text": "**Can I start for free?**\nYes. New members receive 500 welcome credits after they verify their email or phone (existing members are excluded)."
         },
         {
           "type": "p",
@@ -6179,8 +6179,8 @@
       ]
     },
     "notice/welcome-credit-resume": {
-      "title": "Welcome Credit Is Back: 500 Credits for New Members After Verify",
-      "summary": "XCONDA Welcome Credit is back. New members who complete Verify by email or mobile phone automatically receive 500 credits. Existing members are excluded.",
+      "title": "Welcome Credit Is Back: 500 Credits for New Members After Verification",
+      "summary": "XCONDA Welcome Credit is back. New members who verify their email or phone automatically receive 500 credits. Existing members are excluded.",
       "blocks": [
         {
           "type": "img",
@@ -6193,12 +6193,12 @@
         },
         {
           "type": "p",
-          "text": "New members who complete Verify (by email or mobile phone) after signing up will automatically receive 500 Welcome Credits."
+          "text": "New members who verify their email or phone after signing up will automatically receive 500 Welcome Credits."
         },
         {
           "type": "callout",
           "icon": "📌",
-          "text": "**Only new members are eligible. Existing members are excluded.**\n**Credits are granted automatically once Verify is completed.**"
+          "text": "**Only new members are eligible. Existing members are excluded.**\n**Credits are granted automatically after you verify your email or phone.**"
         },
         {
           "type": "h2",
@@ -6209,8 +6209,8 @@
           "items": [
             "Eligibility: New members only (existing members excluded)",
             "Credit: 500 Welcome Credits",
-            "Verification: Email or mobile phone Verify",
-            "How it works: Automatically granted after Verify is completed"
+            "Verification: Email or phone",
+            "How it works: Automatically granted after you verify your email or phone"
           ]
         },
         {
@@ -6223,7 +6223,7 @@
         }
       ],
       "seoTitle": "XCONDA Welcome Credit 500 Is Back | New Members",
-      "seoDescription": "XCONDA Welcome Credit is back. New members who complete Verify by email or mobile phone automatically receive 500 credits. Existing members are excluded.",
+      "seoDescription": "XCONDA Welcome Credit is back. New members who verify their email or phone automatically receive 500 credits. Existing members are excluded.",
       "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "post/ai-video-beginner-guide": {

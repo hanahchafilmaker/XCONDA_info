@@ -19,6 +19,7 @@
  *   NOTION_DATABASE_ID  페이지 안 데이터베이스 ID/URL   (선택, 있으면 우선)
  * ========================================================================== */
 
+import { applyFactFixes } from "../src/content/factFixes.js";
 import { SECTION_LABELS, TYPE_CHOICES, classifyType, pickRow } from "../src/content/classify.js";
 import { AUTHOR_KEYS, COVER_KEYS, COVER_SOURCE_LABELS, coverFromPageMap, personNames, signNotionImage } from "../src/content/fields.js";
 import {
@@ -1269,7 +1270,7 @@ if (isMain) {
       /* 첫 생성이거나 읽을 수 없음 → 새로 씁니다 */
     }
 
-    const snapshot = await buildSnapshot({ previous });
+    const snapshot = applyFactFixes(await buildSnapshot({ previous }));
     // 스냅샷 파일에는 generatedAt · source · rows · pages 만 저장합니다.
     // (report 는 Actions 요약 전용 — 파일 크기와 커밋 노이즈를 늘리지 않습니다)
     const payload = { generatedAt: snapshot.generatedAt, source: snapshot.source, rows: snapshot.rows, pages: snapshot.pages };

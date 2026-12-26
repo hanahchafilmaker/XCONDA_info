@@ -6,7 +6,7 @@ import { categoryLabel, changeLabel, useLang } from "../i18n";
 import type { Block } from "../content/types";
 import { cleanFaqBlocks } from "../content/body";
 import { fetchBlocks, formatDate } from "../notion";
-import { Blocks, Byline, CategoryBadge, NewBadge, RichText, SmartImage, TypeLabel, youTubeEmbed } from "./common";
+import { Blocks, Byline, CategoryBadge, EntryText, NewBadge, RichText, SmartImage, TypeLabel, youTubeEmbed } from "./common";
 import { isNew } from "../notion";
 import { cn } from "../utils/cn";
 import { toast } from "sonner";
@@ -298,9 +298,9 @@ export default function ArticleModal() {
                 active.id.startsWith("tool-") && "notranslate"
               )}
             >
-              {active.title}
+              <EntryText entry={active} field="title" />
             </h2>
-            {active.summary && <p className="mt-3 text-pretty text-base leading-relaxed text-neutral-500"><RichText value={active.summary} /></p>}
+            {active.summary && <p className="mt-3 text-pretty text-base leading-relaxed text-neutral-500"><EntryText entry={active} field="summary" /></p>}
             <ProductLinks lang={String(target).slice(0, 2)} tool={active.tool} title={active.title} placement="top" />
 
             {active.changes && active.changes.length > 0 && (
@@ -358,7 +358,7 @@ export default function ArticleModal() {
                         onClick={() => openEntry(r)}
                         className="group flex w-full items-center justify-between gap-4 py-3 text-left"
                       >
-                        <span className="truncate text-sm text-neutral-700 transition group-hover:text-black">{r.title}</span>
+                        <span className="truncate text-sm text-neutral-700 transition group-hover:text-black"><EntryText entry={r} field="title" /></span>
                         <span className="shrink-0 text-xs text-neutral-500">{formatDate(r.date)}</span>
                       </button>
                     </li>

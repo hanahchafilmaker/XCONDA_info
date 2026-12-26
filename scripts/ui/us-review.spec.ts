@@ -83,3 +83,26 @@ test("한국어 홈에는 Start here 가 없다 (허브 시안 구성 유지)", 
   await openHome(page, "ko");
   await expect(page.locator("[data-start-here]")).toHaveCount(0);
 });
+
+test("영어 홈: 검수된 번역이 있는 글은 그 제목을 쓰고 Google 번역을 막는다", async ({ page }) => {
+  const title = "Approved English title";
+  await page.route("**/assets/card-i18n-en.json", async (route) => {
+    const snapshot = await (await page.request.get("/notion-content.json")).json();
+    const entries = Object.fromEntries(
+      snapshot.rows.filter((row: { __type?: string }) => row.__type === "news").map((row: { Slug: string }) => [`post/${row.Slug}`, { title, summary: "Approved summary" }]),
+    );
+    await route.fulfill({ json: { entries } });
+  });
+  await openHome(page, "en");
+  const card = page.locator("#news article").first().getByText(title);
+  await expect(card).toBeVisible();
+  await expect(card).toHaveAttribute("translate", "no");
+});
+
+test("한국어 홈은 검수된 영어 제목을 받지 않는다", async ({ page }) => {
+  let requested = false;
+  page.on("request", (request) => { requested ||= request.url().includes("card-i18n-en"); });
+  await openHome(page, "ko");
+  await expect(page.locator("#news article").first()).toContainText(/[가-힣]/);
+  expect(requested).toBe(false);
+});

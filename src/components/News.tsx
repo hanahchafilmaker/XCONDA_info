@@ -7,7 +7,7 @@ import { useContent } from "../content/ContentContext";
 import { formatDate, isNew } from "../notion";
 import { categoryLabel, useLang } from "../i18n";
 import type { Lang } from "../i18n/dict";
-import { EntryLink, HubSectionHead, SmartImage } from "./common";
+import { EntryLink, EntryText, HubSectionHead, SmartImage } from "./common";
 import EntryListDialog from "./EntryListDialog";
 import { hubBase } from "../seo";
 
@@ -76,7 +76,7 @@ function NewsThumb({ item, onOpen }: { item: Entry; onOpen: () => void }) {
       </EntryLink>
       <EntryLink entry={item} onOpen={onOpen} className="group min-w-0 text-left">
         <span className="line-clamp-2 text-sm font-bold leading-[1.38] text-hub-text underline-offset-2 group-hover:underline">
-          {item.title}
+          <EntryText entry={item} field="title" />
         </span>
       </EntryLink>
       <span className="flex min-w-0 flex-wrap items-center gap-x-1.5 text-xs font-medium text-hub-muted">
@@ -139,7 +139,7 @@ export default function News() {
                     className="group flex w-full items-center justify-between gap-3 border-b border-hub-line py-[13px] px-1 text-left transition hover:bg-black/[0.02] hover:pl-2"
                   >
                     <span className="flex min-w-0 items-center gap-1.5 truncate text-[14.5px] font-semibold leading-snug text-hub-text">
-                      <span className="truncate">{item.title}</span>
+                      <EntryText entry={item} field="title" className="truncate" />
                       {isNew(item.date) && (
                         <span role="img" aria-label="NEW" className="shrink-0 rounded bg-hub-text px-1 text-[10px] font-extrabold text-hub-accent">
                           {lang === "en" ? "NEW" : "N"}

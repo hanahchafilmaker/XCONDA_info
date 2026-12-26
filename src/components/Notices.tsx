@@ -3,7 +3,7 @@ import type { Entry } from "../content/types";
 import { useContent } from "../content/ContentContext";
 import { formatDate, isNew } from "../notion";
 import { categoryLabel, useLang } from "../i18n";
-import { EntryLink, HubSectionHead } from "./common";
+import { EntryLink, EntryText, HubSectionHead } from "./common";
 import EntryListDialog from "./EntryListDialog";
 import { hubBase } from "../seo";
 
@@ -111,10 +111,10 @@ export default function Notices() {
                         {isNew(n.date) ? " · NEW" : ""} · {formatDate(n.date)}
                       </span>
                       <span className="text-[clamp(20px,3vw,28px)] font-extrabold leading-[1.28] tracking-[-0.03em] text-white">
-                        {n.title}
+                        <EntryText entry={n} field="title" />
                       </span>
                       {n.summary ? (
-                        <span className="line-clamp-2 text-sm leading-relaxed text-white/80">{n.summary}</span>
+                        <span className="line-clamp-2 text-sm leading-relaxed text-white/80"><EntryText entry={n} field="summary" /></span>
                       ) : null}
                       <span className="inline-flex items-center gap-1 text-[13.5px] font-bold text-white">
                         {t("hub.noticeReadMore")}

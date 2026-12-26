@@ -241,6 +241,10 @@ QA에서 나온 결함을 원인을 확인해 수정했습니다. 미확인 항�
 
 **노션 영어 DB도 고쳐야 유지되는 글**: `what-is-xconda`, `scenario-to-final-video`, `ai-web-drama-first-episode-guide`. 승인 글은 `notion-en-sync` 가 노션 내용으로 다시 덮어씁니다. 그래서 옛 문구(무료 베타 · 미국 법인 연락처)가 남은 글은 동기화가 보류하고 허브의 지금 글을 유지합니다(`retiredWording`). 보류 중에는 그 글의 다른 노션 수정도 올라가지 않으며, 노션을 고치면 저절로 풀립니다.
 
+검수된 영어 제목 · 요약(2026-12-26): 영어 홈 카드 · 목록 · 검색 · 글 창은 `assets/card-i18n-en.json`(빌드 생성)의 검수 번역을 쓰고 Google 번역을 막습니다(`src/content/approvedCards.ts`). 번역이 없는 글은 지금처럼 Google 번역입니다.
+
+옛 안내 문장 교정(2026-12-26): 노션 한국어 Q&A 두 건의 웰컴 크레딧 중단 문장은 스냅샷 저장 때 바꿉니다(`src/content/factFixes.js`). **지급을 다시 중단하면 이 목록부터 지워야 합니다.** 영어 글의 어색한 문구는 `fixEnglishPhrases`(`scripts/notion-en-sync.mjs`)가 고칩니다.
+
 ## 6. 정리 후보 (결함 아님)
 
 - `src/i18n/dict.ts`의 `hub.bottomNoticeAria` 키는 하단 공지 바의 `aria-label` 제거 후 미사용 상태입니다. 삭제해도 되지만, 한 건짜리 정리라 별도 커밋으로 남겨두는 것도 가능합니다.

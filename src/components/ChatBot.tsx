@@ -588,7 +588,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
   const { t, lang, target } = useLang();
   // 답을 못 찾았을 때 안내하는 문의 메일도 화면 언어(시장)를 따릅니다 — ko=cuberry.kr, 그 밖=cubeberry.ai.
   const supportEmail = supportEmailFor(target);
-  const { faqs, notices, guides, blogs, news, endpoint, openEntry, openTool, active } = useContent();
+  const { original: { faqs, notices, guides, blogs, news }, endpoint, openEntry, openTool, active } = useContent();
   const [open, setOpen] = useState(false);
   // 사이드 패널 너비(360/380/420)와 시안 검토용 미리보기(?chat=preview) — 둘 다 첫 렌더에서 한 번만 읽습니다.
   const [panelWidth, setPanelWidth] = useState<PanelWidth>(readPanelWidth);

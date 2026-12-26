@@ -353,3 +353,19 @@ test("reusableBody: 재사용해도 스냅샷 내용 지문은 달라지지 않�
   };
   assert.equal(snapshotContentKey(previous), snapshotContentKey(reused));
 });
+
+test("applyFactFixes: 웰컴 크레딧 중단 문장만 지급 중 문장으로 바꾸고, 다른 글과 새 문장은 그대로 둔다", async () => {
+  const { applyFactFixes, FACT_FIXES } = await import("../src/content/factFixes.js");
+  const other = { id: "x", Slug: "other", Summary: FACT_FIXES[0].from };
+  const snapshot = {
+    source: "s",
+    rows: [...FACT_FIXES.map((fix, i) => ({ id: `p${i}`, Slug: fix.slug, Summary: `앞 ${fix.from} 뒤` })), other],
+    pages: { p0: { b: { value: { properties: { title: [[FACT_FIXES[0].from]] } } } }, x: { t: FACT_FIXES[0].from } },
+  };
+  const out = applyFactFixes(snapshot);
+  FACT_FIXES.forEach((fix, i) => assert.equal(out.rows[i].Summary, `앞 ${fix.to} 뒤`));
+  assert.equal(out.pages.p0.b.value.properties.title[0][0], FACT_FIXES[0].to);
+  assert.equal(out.rows.at(-1), other);
+  assert.equal(out.pages.x, snapshot.pages.x);
+  assert.deepEqual(applyFactFixes(out), out);
+});
