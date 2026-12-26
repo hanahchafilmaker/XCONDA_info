@@ -8,6 +8,7 @@ export const SITE_NAME: string;
 export function siteNameFor(lang?: string): string;
 export const DEFAULT_SITE_URL: string;
 export const DEFAULT_OG_IMAGE_PATH: string;
+export const CRAWLER_UA_RE: RegExp;
 export const SITE_META: Record<"ko" | "en" | "ja" | "zh-CN", { title: string; description: string }>;
 export type SiteLang = {
   code: string;
@@ -85,6 +86,10 @@ export function isProxiedLocalePath(pathname?: string): boolean;
 export function hubAssetUrl(src: string | undefined, base?: string, pathname?: string): string | undefined;
 /** `assets/i18n-paths.json` 을 지금 주소에서 읽히는 절대 경로로 풀어 줍니다. */
 export function i18nPathsUrl(pathname?: string): string;
+export function alternateBase(
+  pageUrl: string,
+  location: { origin: string; pathname: string },
+): { site: string; path: string } | null;
 export function hubBaseFromPathname(pathname: string): string;
 export function siteAssetBaseFromPathname(pathname: string): string;
 /**
@@ -168,7 +173,7 @@ export type ArticleJsonLdInput = {
 export function articleJsonLd(input: ArticleJsonLdInput): Record<string, unknown>;
 
 /** 제품 명찰 — 허브 홈에만 넣습니다(가격 Offer 는 가격이 적힌 www 페이지 몫). */
-export function appJsonLd(): Record<string, unknown>;
+export function appJsonLd(lang?: string): Record<string, unknown>;
 
 /** 목록형 페이지 명찰 (홈 · 섹션 인덱스) — ItemList 로 글 목록을 기계에 알립니다. */
 export function listJsonLd(input: {
@@ -177,6 +182,7 @@ export function listJsonLd(input: {
   description?: string;
   items?: { url: string; name?: string }[];
   siteUrl?: string;
+  lang?: string;
 }): Record<string, unknown>;
 
 /** 사용법 글의 절차 명찰 (Article 과 나란히 넣습니다). 단계가 2개 미만이면 null. */

@@ -7,7 +7,7 @@
  * 규칙 자체(우선순위 · 주소 · 기본 이미지)는 src/content/seo.js 에 있습니다.
  * ========================================================================== */
 
-import { DEFAULT_OG_IMAGE_PATH, HUB_MANUALS_BASE_URL, hubBaseFromPathname, i18nPathsUrl, localeEntryUrlMode, localizedUrl, resolveArticleMeta, routePathFor, sectionPageFromPathname, siteMetaFor } from "./content/seo";
+import { alternateBase, DEFAULT_OG_IMAGE_PATH, HUB_MANUALS_BASE_URL, hubBaseFromPathname, i18nPathsUrl, isProxiedLocalePath, localeEntryUrlMode, localizedUrl, resolveArticleMeta, routePathFor, sectionPageFromPathname, siteAssetBaseFromPathname, siteMetaFor } from "./content/seo";
 import type { Entry } from "./content/types";
 
 /** 자산 절대 주소 해석은 순수 로직이라 `content/seo.js` 에 두고 여기서 다시 내보냅니다(테스트용). */
@@ -119,10 +119,13 @@ function applyHead(v: HeadValues) {
     el.href = href;
     document.head.appendChild(el);
   };
-  addAlternate("ko", v.url);
-  addAlternate("x-default", v.url);
-  const base = hubAbsolute("");
-  const path = v.url.startsWith(base) ? v.url.slice(base.length) : null;
+  // 기준은 언어 조각을 뗀 실제 사이트 주소 — 프록시(/hub/) 주소로 만들면 /hub/ja/ 같은 404 가 됩니다.
+  const alt = alternateBase(v.url, window.location);
+  const base = alt?.site ?? hubAbsolute("");
+  const path = alt?.path ?? null;
+  const koUrl = path === null ? v.url : localizedUrl(base, "ko", path);
+  addAlternate("ko", koUrl);
+  addAlternate("x-default", koUrl);
   if (path !== null && typeof fetch === "function") {
     // 프록시(`/hub/*`) 아래에서는 `/hub/assets/*` 가 404 → 앱 셸 HTML 이라 JSON 이 아닙니다.
     // 같은 저장소 자산은 원본 도메인 절대 주소로 읽습니다(hubAssetUrl 과 같은 규칙).
@@ -138,8 +141,18 @@ function applyHead(v: HeadValues) {
   }
 }
 
-/** 홈 화면 — 언어별 사이트 기본 메타 */
-export function applySiteMeta(target: string, options: { dropArticleLd?: boolean } = {}): void {
+/**
+ * 홈의 정식 주소. 번역 홈(`/ja/` 등)은 사람을 `/?lang=ja` 앱으로 넘기므로, 그 화면의 정식 주소는
+ * 한국어 루트가 아니라 원래의 언어 홈입니다. 프록시(`/hub/`)는 그 자체가 영어 홈입니다.
+ */
+function homeCanonical(addressLang: string | null): string {
+  if (!addressLang || addressLang === "ko" || isProxiedLocalePath(window.location.pathname)) return homeUrl();
+  const site = `${window.location.origin}${siteAssetBaseFromPathname(window.location.pathname)}`;
+  return localizedUrl(site, addressLang === "zh-CN" ? "zh" : addressLang, "");
+}
+
+/** 홈 화면 — 언어별 사이트 기본 메타. `addressLang` 은 주소가 정해 준 언어(없으면 null). */
+export function applySiteMeta(target: string, options: { dropArticleLd?: boolean; addressLang?: string | null } = {}): void {
   if (typeof document === "undefined") return;
   // 글별 구조화 데이터(JSON-LD)는 정적 페이지가 기준입니다. 홈으로 돌아오면 이전 글의
   // 명찰이 남지 않게 걷어 냅니다(사이트 공통 명찰은 data-article-jsonld 가 없어 유지됨).
@@ -155,7 +168,7 @@ export function applySiteMeta(target: string, options: { dropArticleLd?: boolean
     ogDescription: m.ogDescription,
     ogType: "website",
     image: defaultImage(),
-    url: section ? hubAbsolute(`${section.prefix}/`) : homeUrl(),
+    url: section ? hubAbsolute(`${section.prefix}/`) : homeCanonical(options.addressLang ?? null),
   });
 }
 

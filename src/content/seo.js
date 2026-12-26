@@ -217,17 +217,19 @@ export const SITE_META = {
     title: "Xconda허브 — 공지사항 · 뉴스 · 툴 사용법 · 블로그 · Q&A",
     description: "Xconda허브에서 공지사항, 타 SNS 뉴스, 툴 사용법, 블로그, Q&A를 한곳에 확인하세요.",
   },
+  // 번역 언어는 정적 언어 홈(`content/i18n/<언어>.json` › site)과 **같은 문구**여야 합니다.
+  // 다르면 앱이 뜨는 순간 검색용 제목·설명이 바뀝니다(scripts/hub-meta.test.mjs 가 막음).
   en: {
-    title: "Xconda Hub — Notices, News, Tool Guides, Blog & Q&A",
-    description: "Xconda Hub gathers notices, social news, tool guides, blog posts and Q&A in one place.",
+    title: "Xconda Hub — Q&A, Guides and Notices",
+    description: "Xconda is an AI video and image production platform developed by Cubeberry. English answers about pricing and refunds, privacy and payments, and FLEXBOARD, Turn and Blocking Board.",
   },
   ja: {
-    title: "Xcondaハブ — お知らせ · ニュース · ツール使い方 · ブログ · Q&A",
-    description: "Xcondaの通知、SNSニュース、ツールガイド、ブログ、Q&Aを1ページで確認できます。",
+    title: "Xconda ハブ — Q&A・ガイド・お知らせ",
+    description: "Xconda についての日本語での回答。料金と返金、プライバシーと決済、FLEXBOARD・Turn・Blocking Board の使い方まで。Cubeberry 提供。",
   },
   "zh-CN": {
-    title: "Xconda中心 — 公告 · 新闻 · 工具使用指南 · 博客 · Q&A",
-    description: "在 Xconda 中心一站式查看公告、社媒新闻、工具使用指南、博客与 Q&A。",
+    title: "Xconda Hub — 问答、指南与公告",
+    description: "关于 Xconda 的中文解答：价格与退款、隐私与支付，以及 FLEXBOARD、Turn、Blocking Board 工具的使用方法。由 Cubeberry 发布。",
   },
 };
 
@@ -354,6 +356,13 @@ export function langFromPathname(pathname) {
   const m = /^\/(en|ja|zh)(\/|$)/.exec(String(pathname ?? ""));
   return m ? m[1] : "ko";
 }
+
+/**
+ * 검색엔진·AI 크롤러 User-Agent — 앱(`isCrawlerUA`)과 번역 홈의 이동 스크립트가 같이 씁니다.
+ * `bot` 은 뒤에 `/`·`;`·`)` 가 올 때만 봅니다(`CUBOT X19` 같은 기기 이름 제외).
+ */
+export const CRAWLER_UA_RE =
+  /bot[/;)]|crawler|crawling|spider|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-web|anthropic-ai|perplexity|google-extended|googlebot|bingbot|yandex|baiduspider|yeti|duckduck|applebot|facebookexternalhit|slackbot|telegrambot|discordbot|linkedinbot|twitterbot|embedly|iframely|headlesschrome|lighthouse|python-requests|python-urllib|curl\/|wget\//i;
 
 /** 섹션 유형 → 주소 앞부분 (route prefix) */
 export const ROUTE_PREFIX = {
@@ -662,6 +671,30 @@ export function localeEntryUrlMode(pathname, path, i18nPaths) {
   const code = lang ? (lang === "zh-CN" ? "zh" : lang) : isProxiedLocalePath(pathname) ? "en" : null;
   if (!code || !i18nPaths) return "current";
   return Array.isArray(i18nPaths[code]) && i18nPaths[code].includes(path) ? "current" : "origin";
+}
+
+/**
+ * 앱이 실행 중에 hreflang 을 다시 쓸 때의 기준 — 언어 조각을 뗀 사이트 주소와 경로.
+ * -------------------------------------------------------------------------------
+ * 제품 사이트 프록시(`/hub/`)나 번역 홈(`/en/`)의 현재 주소를 그대로 기준으로 삼으면
+ * `www.xconda.ai/hub/ja/` · `/hub/zh/` 처럼 **없는 주소**가 만들어집니다(2026-12-24 D6).
+ * 한국어·일본어·중국어 허브는 원본 도메인에만 있으므로 그쪽을 기준으로 돌려줍니다.
+ *
+ * @param {string} pageUrl 이 페이지의 정식 주소(절대 주소)
+ * @param {{ origin: string, pathname: string }} location 현재 주소
+ * @returns {{ site: string, path: string } | null} 사이트 밖 주소면 null
+ */
+export function alternateBase(pageUrl, { origin, pathname }) {
+  const proxied = isProxiedLocalePath(pathname);
+  const site = proxied ? HUB_MANUALS_BASE_URL : `${origin}${siteAssetBaseFromPathname(pathname)}`;
+  const roots = [
+    localeBaseUrl("en"),
+    proxied ? `${origin}/hub/` : "",
+    ...SITE_LANGS.filter((l) => l.prefix).map((l) => `${site}${l.prefix}`),
+    site,
+  ].filter(Boolean);
+  const root = roots.find((r) => pageUrl.startsWith(r));
+  return root ? { site, path: pageUrl.slice(root.length) } : null;
 }
 
 /**
@@ -1128,12 +1161,22 @@ export function isEndedTitle(...titles) {
   return titles.some((t) => /\((?:[^()]*[,·\s–—]*)?(?:종료|ended)\)/i.test(String(t ?? "")));
 }
 
+const APP_DESCRIPTION = {
+  ko: "광고·드라마용 AI 스토리보드와 영상을 만드는 SaaS 플랫폼. 시나리오 한 편으로 컷별 스토리보드(FLEXBOARD)를 만들고, 360도 가상 세트(Turn)와 블로킹 보드로 인물·공간·구도를 고정한 뒤 영상으로 넘깁니다.",
+  en: "A SaaS platform for making AI storyboards and videos for ads and dramas. Turn one scenario into a shot-by-shot storyboard (FLEXBOARD), lock characters, space and framing with 360-degree virtual sets (Turn) and Blocking Board, then move on to video.",
+  ja: "広告・ドラマ向けのAIストーリーボードと映像を制作するSaaSプラットフォーム。シナリオ1本からカットごとのストーリーボード（FLEXBOARD）を作り、360度バーチャルセット（Turn）とBlocking Boardで人物・空間・構図を固定してから映像化します。",
+  zh: "用于制作广告与剧集 AI 分镜和视频的 SaaS 平台。用一份剧本生成逐镜头分镜（FLEXBOARD），再用 360 度虚拟场景（Turn）和 Blocking Board 固定人物、空间与构图，然后生成视频。",
+};
+
+/** 구조화 데이터의 페이지 언어 표기 — 한국어(기본)는 기존과 같게 "ko-KR" */
+const ldLanguage = (lang) => (langByCode(lang) && lang !== "ko" ? langByCode(lang).hreflang : "ko-KR");
+
 /**
  * 제품 명찰 (SoftwareApplication). 가격(Offer)은 **가격이 실제로 적힌 페이지**(www 요금·패키지)에
  * 선언해야 합니다 — 허브에서 숫자를 따로 적으면 화면 값과 어긋나 검색엔진이 불일치로 봅니다.
  * 그래서 여기서는 제품 정체성만 선언하고 `offers` 는 넣지 않습니다.
  */
-export function appJsonLd() {
+export function appJsonLd(lang = "ko") {
   return {
     "@type": "SoftwareApplication",
     "@id": APP_ID,
@@ -1142,12 +1185,11 @@ export function appJsonLd() {
     applicationCategory: "MultimediaApplication",
     operatingSystem: "Web",
     url: WWW_URL,
-    inLanguage: "ko-KR",
+    inLanguage: ldLanguage(lang),
     publisher: { "@id": ORG_ID },
     creator: { "@id": ORG_ID },
     sameAs: OFFICIAL_SAME_AS,
-    description:
-      "광고·드라마용 AI 스토리보드와 영상을 만드는 SaaS 플랫폼. 시나리오 한 편으로 컷별 스토리보드(FLEXBOARD)를 만들고, 360도 가상 세트(Turn)와 블로킹 보드로 인물·공간·구도를 고정한 뒤 영상으로 넘깁니다.",
+    description: APP_DESCRIPTION[lang] ?? APP_DESCRIPTION.ko,
   };
 }
 
@@ -1155,14 +1197,14 @@ export function appJsonLd() {
  * 목록형 페이지 명찰 (홈·섹션 인덱스). `ItemList` 로 "이 페이지에 어떤 글이 있는지"를
  * 기계가 순서대로 읽게 합니다 — AI 가 "Xconda 허브에 무슨 자료가 있나"를 한 번에 파악합니다.
  */
-export function listJsonLd({ url, name, description, items = [], siteUrl = DEFAULT_SITE_URL }) {
+export function listJsonLd({ url, name, description, items = [], siteUrl = DEFAULT_SITE_URL, lang = "ko" }) {
   return {
     "@type": "CollectionPage",
     "@id": `${url}#collection`,
     url,
     name: normalizeBrandText(textOf(name)),
     description: normalizeBrandText(textOf(description)),
-    inLanguage: "ko-KR",
+    inLanguage: ldLanguage(lang),
     isPartOf: { "@id": `${absoluteUrl(siteUrl, "")}#website` },
     publisher: { "@id": ORG_ID },
     mainEntity: {
