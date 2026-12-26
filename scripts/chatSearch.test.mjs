@@ -509,3 +509,13 @@ test("한국어 답변의 글로벌 문의 메일은 한국 고객센터로 바�
   assert.ok(out.includes(SUPPORT_EMAIL_KR), out);
   assert.ok(!out.includes(SUPPORT_EMAIL_GLOBAL), out);
 });
+
+test("build makes card titles for the English home (blog posts included, no bodies)", async () => {
+  const { cardTranslationsOf } = await import("./build-seo.mjs");
+  const dict = JSON.parse(readFileSync(new URL("../content/i18n/en.json", import.meta.url), "utf8"));
+  const cards = cardTranslationsOf(dict);
+  assert.ok(Object.keys(cards.entries).some((k) => k.startsWith("post/")), "blog and news are included");
+  assert.ok(Object.values(cards.entries).every((e) => Object.keys(e).join() === "title,summary"), "titles and summaries only");
+  assert.ok(!/\bXCONDA\b(?! 허브)/.test(Object.values(cards.entries).map((e) => e.title).join("\n")), "brand spelling is normalized");
+  assert.ok(JSON.stringify(cards).length < 120_000, "small enough to fetch on the home page");
+});

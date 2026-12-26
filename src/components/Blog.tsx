@@ -4,7 +4,7 @@ import { useContent } from "../content/ContentContext";
 import { FEATURED_GUIDES } from "../content/featuredGuides";
 import { formatDate, isNew } from "../notion";
 import { categoryLabel, useLang } from "../i18n";
-import { Byline, EntryLink, HubSectionHead, SmartImage } from "./common";
+import { Byline, EntryLink, EntryText, HubSectionHead, SmartImage } from "./common";
 import EntryListDialog from "./EntryListDialog";
 import { hubBase } from "../seo";
 
@@ -37,10 +37,10 @@ function BlogCard({ item, onOpen }: { item: Entry; onOpen: () => void }) {
         </span>
         <span className="flex min-w-0 flex-col">
           <span className="mb-1.5 line-clamp-2 text-base font-extrabold leading-[1.38] tracking-[-0.02em] text-hub-text">
-            {item.title}
+            <EntryText entry={item} field="title" />
           </span>
           {item.summary ? (
-            <span className="mb-2.5 line-clamp-2 text-[13.5px] leading-relaxed text-[#6b6860]">{item.summary}</span>
+            <span className="mb-2.5 line-clamp-2 text-[13.5px] leading-relaxed text-[#6b6860]"><EntryText entry={item} field="summary" /></span>
           ) : null}
           <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#5f5b54]">
             {item.category && <span className="font-bold text-[#3f3d38]">{categoryLabel(item.category, lang)}</span>}

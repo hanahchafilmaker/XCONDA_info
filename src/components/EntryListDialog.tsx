@@ -3,7 +3,7 @@ import type { Entry } from "../content/types";
 import { useContent } from "../content/ContentContext";
 import { formatDate, isNew } from "../notion";
 import { categoryLabel, useLang } from "../i18n";
-import { EntryLink } from "./common";
+import { EntryLink, EntryText } from "./common";
 import { IconClose } from "./volt";
 import { Button } from "./ui/button";
 import { Dialog, DialogClose, DialogContent, DialogDescription, DialogTitle } from "./ui/dialog";
@@ -78,7 +78,7 @@ export default function EntryListDialog({
                     {isNew(entry.date) ? "NEW" : categoryLabel(entry.category, lang)}
                   </span>
                 )}
-                <span className="min-w-0 flex-1 text-[14.5px] font-semibold leading-snug text-hub-text">{entry.title}</span>
+                <span className="min-w-0 flex-1 text-[14.5px] font-semibold leading-snug text-hub-text"><EntryText entry={entry} field="title" /></span>
                 <time dateTime={entry.date} className="shrink-0 text-xs text-hub-muted">{formatDate(entry.date)}</time>
               </EntryLink>
             </li>

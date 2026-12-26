@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { cn } from "../utils/cn";
 import type { Entry } from "../content/types";
-import { EntryLink, RichText, HubSectionHead } from "./common";
+import { EntryLink, EntryText, HubSectionHead } from "./common";
 import { useContent } from "../content/ContentContext";
 import { formatDate, isNew } from "../notion";
 import { useLang } from "../i18n";
@@ -40,7 +40,7 @@ function QnaItem({ f, onOpen }: { f: Entry; onOpen: () => void }) {
       >
         <span className="flex min-w-0 items-center gap-2.5">
           <span className="min-w-0 break-words text-[15px] font-bold leading-relaxed text-hub-text group-hover:text-neutral-600">
-            {f.title}
+            <EntryText entry={f} field="title" />
           </span>
           {isNew(f.date) && (
             <span className="shrink-0 text-[11px] font-extrabold tracking-wide text-hub-muted">
@@ -63,7 +63,7 @@ function QnaItem({ f, onOpen }: { f: Entry; onOpen: () => void }) {
         <div className="overflow-hidden">
           <div className="px-2 pb-[18px] text-[14px] leading-[1.68] text-[#6b6860]">
             <p className="whitespace-pre-line">
-              <RichText value={f.summary} />
+              <EntryText entry={f} field="summary" />
             </p>
             <EntryLink
               entry={f}

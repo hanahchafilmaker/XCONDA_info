@@ -614,7 +614,9 @@ export const CATEGORY_LABELS: Record<string, Entry> = {
   "네이버 블로그": { ko: "네이버 블로그", en: "Naver Blog" },
   Notion: { ko: "Notion", en: "Notion" },
   SNS: { ko: "SNS", en: "Social" },
+  뉴스: { ko: "뉴스", en: "News" },
   /* 블로그 */
+  "제작 가이드": { ko: "제작 가이드", en: "Production guide" },
   워크플로우: { ko: "워크플로우", en: "Workflow" },
   튜토리얼: { ko: "튜토리얼", en: "Tutorial" },
   인터뷰: { ko: "인터뷰", en: "Interview" },

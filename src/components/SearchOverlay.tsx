@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import type { Entry } from "../content/types";
 import { useContent } from "../content/ContentContext";
+import { EntryText } from "./common";
 import { formatDate } from "../notion";
 import { useLang } from "../i18n";
 import { IconArrow, IconClose, IconSearch, Pill } from "./volt";
@@ -108,7 +109,7 @@ export default function SearchOverlay({ open, onClose, initialQuery = "" }: { op
                 onSelect={() => { pendingEntry.current = h.entry; onClose(); }}>
                 <span className="mt-0.5 shrink-0"><Pill tone={KIND_TONE[h.kind]}>{kindLabel[h.kind]}</Pill></span>
                 <span className="min-w-0 flex-1">
-                  <span data-search-title className="block text-[14px] font-medium leading-snug">{h.title}</span>
+                  <span data-search-title className="block text-[14px] font-medium leading-snug"><EntryText entry={h.entry} field="title" /></span>
                   <span className="mt-1 line-clamp-1 text-xs text-neutral-600">{h.sub}</span>
                   <span className="mt-1 block text-[11px] text-neutral-600">{h.meta}</span>
                 </span>

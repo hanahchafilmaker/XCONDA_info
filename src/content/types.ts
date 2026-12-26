@@ -91,6 +91,8 @@ export type Entry = {
   changes?: Change[];
   /** 샘플/정적 콘텐츠의 본문. Notion 항목은 모달을 열 때 블록을 불러옵니다. */
   blocks?: Block[];
+  /** 제목 · 요약이 검수된 번역이라 Google 번역을 거치면 안 되는지 (approvedCards.ts) */
+  approvedText?: boolean;
   /** 본문을 Notion에서 지연 로딩해야 하는지 */
   remote?: boolean;
   /** 정적 콘텐츠 또는 Notion의 언어별 보조 필드 */

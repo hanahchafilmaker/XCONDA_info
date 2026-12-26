@@ -4,6 +4,8 @@ import { SAMPLE_ENTRIES } from "./sample";
 import { TOOLS, toolToEntry } from "./tools";
 import { readCache, resolveEndpoint, syncFromNotion } from "../notion";
 import { localizeEntry, useLang } from "../i18n";
+import { loadApprovedCards, withApprovedCard } from "./approvedCards";
+import type { ChatTranslations } from "./chatI18n";
 import { parseRoute, routePathFor, routePrefixFor } from "./seo";
 import { applyArticleMeta, applySiteMeta, hubBase } from "../seo";
 
@@ -18,6 +20,8 @@ const POLL_MS = 10 * 60 * 1000;
 
 type Status = "loading" | "ready" | "syncing" | "error";
 
+type Lists = Record<"notices" | "news" | "guides" | "blogs" | "faqs", Entry[]>;
+
 type Ctx = {
   entries: Entry[];
   notices: Entry[];
@@ -25,6 +29,8 @@ type Ctx = {
   guides: Entry[];
   blogs: Entry[];
   faqs: Entry[];
+  /** 노션 원문 그대로의 목록 — 챗봇은 원문 낱말로 찾고 번역은 따로 붙입니다. */
+  original: Lists;
   source: "notion" | "sample";
   status: Status;
   syncedAt: number | null;
@@ -45,6 +51,17 @@ const byOrder = (a: Entry, b: Entry) => (a.order ?? 999) - (b.order ?? 999) || b
 const remoteGuideFor = (entries: Entry[], toolName: string) =>
   entries.find((e) => e.type === "guide" && e.tool?.toLowerCase() === toolName.toLowerCase() && e.remote);
 
+/** 섹션별 목록 */
+const listsOf = (entries: Entry[]): Lists => ({
+  notices: entries
+    .filter((entry) => entry.type === "notice")
+    .sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || byDateDesc(a, b)),
+  news: entries.filter((entry) => entry.type === "news").sort(byDateDesc),
+  guides: entries.filter((entry) => entry.type === "guide").sort(byOrder),
+  blogs: entries.filter((entry) => entry.type === "blog").sort(byDateDesc),
+  faqs: entries.filter((entry) => entry.type === "faq").sort(byOrder),
+});
+
 export function ContentProvider({ children }: { children: ReactNode }) {
   const { lang, target, hasSaved } = useLang();
   const endpoint = useMemo(() => resolveEndpoint(), []);
@@ -56,6 +73,16 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   const [status, setStatus] = useState<Status>(endpoint && !cached ? "loading" : "ready");
   const [active, setActive] = useState<Entry | null>(null);
   const [activeToolSlug, setActiveToolSlug] = useState<string | null>(null);
+  // 영어 화면에서만 받는 검수된 제목 · 요약
+  const [cards, setCards] = useState<ChatTranslations | null>(null);
+  useEffect(() => {
+    if (lang !== "en" || cards) return;
+    let alive = true;
+    void loadApprovedCards().then((map) => alive && map.size && setCards(map));
+    return () => {
+      alive = false;
+    };
+  }, [lang, cards]);
   const inflight = useRef<AbortController | null>(null);
   const syncedAtRef = useRef(syncedAt);
   syncedAtRef.current = syncedAt;
@@ -210,16 +237,12 @@ export function ContentProvider({ children }: { children: ReactNode }) {
 
   const value = useMemo<Ctx>(() => {
     const localized = entries.map((entry) => localizeEntry(entry, lang));
-    const notices = localized
-      .filter((entry) => entry.type === "notice")
-      .sort((a, b) => Number(!!b.pinned) - Number(!!a.pinned) || byDateDesc(a, b));
+    const shown = (entry: Entry) => (lang === "en" ? withApprovedCard(entry, cards) : entry);
+    const visible = localized.map(shown);
     return {
-      entries: localized,
-      notices,
-      news: localized.filter((entry) => entry.type === "news").sort(byDateDesc),
-      guides: localized.filter((entry) => entry.type === "guide").sort(byOrder),
-      blogs: localized.filter((entry) => entry.type === "blog").sort(byDateDesc),
-      faqs: localized.filter((entry) => entry.type === "faq").sort(byOrder),
+      entries: visible,
+      ...listsOf(visible),
+      original: listsOf(localized),
       source,
       status,
       syncedAt,
@@ -228,10 +251,10 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       openEntry,
       openTool,
       closeEntry,
-      active: active ? localizeEntry(active, lang) : null,
+      active: active ? shown(localizeEntry(active, lang)) : null,
       activeToolSlug,
     };
-  }, [entries, lang, source, status, syncedAt, endpoint, refresh, openEntry, openTool, closeEntry, active, activeToolSlug]);
+  }, [entries, lang, cards, source, status, syncedAt, endpoint, refresh, openEntry, openTool, closeEntry, active, activeToolSlug]);
 
   return <ContentCtx.Provider value={value}>{children}</ContentCtx.Provider>;
 }

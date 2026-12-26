@@ -529,15 +529,37 @@ export function usReaderStyle(key, value) {
   return value;
 }
 
+/**
+ * 승인 글에 남은 어색한 영어를 바로잡습니다(MHW 2026-12-24 A-8: 인증 안내는 "verify your email or phone").
+ * 노션 영어 글을 고치면 일치하는 곳이 없어 저절로 쉬게 됩니다.
+ */
+const EN_PHRASES = [
+  [/New Members After Verify\b/g, "New Members After Verification"],
+  [/complete Verify (?:by email or mobile phone|\(by email or mobile phone\))/g, "verify their email or phone"],
+  [/Email or mobile phone Verify\b/g, "Email or phone"],
+  [/(?:once|after) Verify is completed/g, "after you verify your email or phone"],
+  [/500 welcome credits after Verify\b/g, "500 welcome credits after they verify their email or phone"],
+  [/directed a drama PD for 20 years/g, "directed dramas for 20 years as a PD"],
+];
+
+export function fixEnglishPhrases(value) {
+  if (typeof value === "string") return EN_PHRASES.reduce((text, [from, to]) => text.replace(from, to), value);
+  if (Array.isArray(value)) return value.map(fixEnglishPhrases);
+  if (value && typeof value === "object") {
+    return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, /^(url|src|href)$/i.test(k) ? v : fixEnglishPhrases(v)]));
+  }
+  return value;
+}
+
 /** en.json 에 쓸 항목. 검사와 저장이 같은 값을 보게 한 곳에서 만듭니다. */
-const entryOf = (r) => usReaderStyle(r.key, {
+const entryOf = (r) => fixEnglishPhrases(usReaderStyle(r.key, {
   title: stripReviewNote(r.entry.title),
   summary: stripReviewNote(r.entry.summary),
   blocks: r.blocks,
   seoTitle: stripReviewNote(r.entry.seoTitle),
   seoDescription: stripReviewNote(r.entry.seoDescription),
   review: r.review,
-});
+}));
 
 /* --------------------------- 메인 --------------------------- */
 
