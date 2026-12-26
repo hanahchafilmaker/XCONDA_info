@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import useEmblaCarousel from "embla-carousel-react";
 import type { Entry } from "../content/types";
 import { useContent } from "../content/ContentContext";
 import { formatDate, isNew } from "../notion";
@@ -31,31 +32,48 @@ export default function Notices() {
   const { notices, openEntry } = useContent();
   const [index, setIndex] = useState(0);
   const [listOpen, setListOpen] = useState(false);
-  const timerRef = useRef<number | null>(null);
   const pausedRef = useRef(false);
+  const draggingRef = useRef(false);
 
   const slides = notices.slice(0, SLIDES);
   const safeIndex = slides.length ? index % slides.length : 0;
 
+  // 스와이프/드래그(Embla) — 화살표·도트·자동 재생은 기존 동작 그대로 둡니다.
+  // loop 로 마지막→첫 슬라이드도 기존처럼 이어집니다. 드래그 뒤 클릭은 Embla 가 막습니다.
+  const [emblaRef, emblaApi] = useEmblaCarousel({
+    loop: slides.length > 1,
+    watchDrag: slides.length > 1,
+  });
+
   const go = useCallback(
     (next: number) => {
-      if (!slides.length) return;
-      setIndex(((next % slides.length) + slides.length) % slides.length);
+      if (!slides.length || !emblaApi) return;
+      emblaApi.scrollTo(((next % slides.length) + slides.length) % slides.length);
     },
-    [slides.length],
+    [emblaApi, slides.length],
   );
 
-  // 자동 재생 4.5초 — 호버·포커스에서는 멈추고, reduced-motion 에서는 켜지 않습니다.
+  // Embla 가 고른 슬라이드를 도트·tabIndex·aria 상태와 맞춥니다.
   useEffect(() => {
-    if (!slides.length || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const tick = () => {
-      if (!pausedRef.current) setIndex((prev) => (prev + 1) % slides.length);
-    };
-    timerRef.current = window.setInterval(tick, 4500);
+    if (!emblaApi) return;
+    const onSelect = () => setIndex(emblaApi.selectedScrollSnap());
+    onSelect();
+    emblaApi.on("select", onSelect);
+    emblaApi.on("reInit", onSelect);
     return () => {
-      if (timerRef.current) window.clearInterval(timerRef.current);
+      emblaApi.off("select", onSelect);
+      emblaApi.off("reInit", onSelect);
     };
-  }, [slides.length]);
+  }, [emblaApi]);
+
+  // 자동 재생 4.5초 — 호버·포커스·드래그 중에는 멈추고, reduced-motion 에서는 켜지 않습니다.
+  useEffect(() => {
+    if (!emblaApi || slides.length < 2 || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const timer = window.setInterval(() => {
+      if (!pausedRef.current && !draggingRef.current) emblaApi.scrollNext();
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, [emblaApi, slides.length]);
 
   if (!notices.length) {
     return (
@@ -86,13 +104,19 @@ export default function Notices() {
             onMouseLeave={() => (pausedRef.current = false)}
             onFocus={() => (pausedRef.current = true)}
             onBlur={() => (pausedRef.current = false)}
+            onPointerDown={() => (draggingRef.current = true)}
+            onPointerUp={() => (draggingRef.current = false)}
+            onPointerCancel={() => (draggingRef.current = false)}
           >
-            <div className="overflow-hidden rounded-[22px] shadow-[0_12px_32px_rgb(20_20_19/0.12)]">
+            <div
+              ref={emblaRef}
+              className="overflow-hidden rounded-[22px] shadow-[0_12px_32px_rgb(20_20_19/0.12)]"
+            >
               <div
                 className="hub-carousel-track"
-                style={{ transform: `translateX(-${safeIndex * 100}%)` }}
                 role="region"
                 aria-label={t("hub.tabNotices")}
+                onDragStart={(event) => event.preventDefault()}
               >
                 {slides.map((n, i) => (
                   <EntryLink
