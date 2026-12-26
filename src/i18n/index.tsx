@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
-import { hubBaseFromPathname, i18nPathsUrl, isProxiedLocalePath, localeBaseUrl, pathLanguage } from "../content/seo";
+import { CRAWLER_UA_RE, hubBaseFromPathname, i18nPathsUrl, isProxiedLocalePath, localeBaseUrl, pathLanguage } from "../content/seo";
 import { prefetchI18nPaths } from "../seo";
 import { setCurrentLang, translate, type Lang } from "./dict";
 import { applyGoogtransCookie, isTarget, loadTranslateWidget, readGoogtransTarget, type Target } from "./google";
@@ -109,15 +109,14 @@ function browserPrefersKorean(): boolean {
  * **그 주소의 언어를 확정하지 못합니다.** 정적 HTML 의 `<html lang="ko">`·
  * hreflang(`ko` · `x-default`)·JSON-LD `inLanguage: ko-KR` 와 실제 내용이 어긋나기 때문입니다.
  * (해외 데이터센터에서 온 크롤러가 영어 화면을 받아가는 것을 실제로 확인 — 2026-10 GEO 진단)
- * 그래서 크롤러에게는 **항상 한국어 원문**을 돌려주고, 기계번역 위젯도 띄우지 않습니다.
+ * 그래서 크롤러에게는 **그 주소의 언어**(기본 한국어, 영어 허브 `/hub/` 는 영어)를 돌려주고,
+ * 기계번역 위젯도 띄우지 않습니다.
  */
 export function isCrawlerUA(ua: string = typeof navigator === "undefined" ? "" : navigator.userAgent): boolean {
   if (!ua) return false;
   // `bot` 는 반드시 `/`·`;`·`)` 가 뒤따를 때만 봅니다 — `CUBOT X19` 처럼 기기 이름에 들어간
   // "BOT" 를 크롤러로 오인해 실제 사용자의 언어를 한국어로 고정하는 일을 막기 위해서입니다.
-  return /bot[/;)]|crawler|crawling|spider|gptbot|oai-searchbot|chatgpt-user|claudebot|claude-web|anthropic-ai|perplexity|google-extended|googlebot|bingbot|yandex|baiduspider|yeti|duckduck|applebot|facebookexternalhit|slackbot|telegrambot|discordbot|linkedinbot|twitterbot|embedly|iframely|headlesschrome|lighthouse|python-requests|python-urllib|curl\/|wget\//i.test(
-    ua
-  );
+  return CRAWLER_UA_RE.test(ua);
 }
 
 /**
@@ -151,10 +150,22 @@ function pathTarget(): Target | null {
   }
 }
 
+/**
+ * **주소가 정해 주는 언어** — `?lang=` · `/en/` 같은 언어 조각 · 제품 사이트 프록시(`/hub/*` = 영어).
+ * 주소로 정해지지 않으면 null. 검색용 메타는 이 값을 먼저 씁니다: 방문자의 브라우저 언어나 저장된
+ * 선택이 달라도 같은 주소의 제목·설명은 흔들리면 안 됩니다.
+ * 크롤러는 `?lang=` 을 보지 않습니다(정식 주소는 언어 조각이 있는 쪽입니다).
+ */
+export function addressTarget(): Target | null {
+  if (typeof window === "undefined") return null;
+  const fromUrl = isCrawlerUA() ? null : urlTarget();
+  return fromUrl ?? pathTarget() ?? (isProxiedLocalePath(window.location.pathname) ? "en" : null);
+}
+
 export function detectInitialTarget(): Target {
   if (typeof window === "undefined") return "ko";
-  // ① 크롤러 — 항상 한국어 원문 (위 isCrawlerUA 설명)
-  if (isCrawlerUA()) return "ko";
+  // ① 크롤러 — 주소가 정해 주는 언어(영어 허브 `/hub/`), 없으면 한국어 원문 (위 isCrawlerUA 설명)
+  if (isCrawlerUA()) return addressTarget() ?? "ko";
   // ② 주소로 명시한 언어
   const fromUrl = urlTarget();
   if (fromUrl) return fromUrl;
@@ -295,7 +306,7 @@ export function bootstrapLanguage(): Target {
     prefetchLocalizedPaths();
     prefetchI18nPaths();
     try {
-      loadTranslateWidget(target);
+      if (!isCrawlerUA()) loadTranslateWidget(target);
     } catch {
       /* noop — 위젯이 없어도 KO/EN 정제 사전은 동작 */
     }

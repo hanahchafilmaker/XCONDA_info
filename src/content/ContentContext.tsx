@@ -3,7 +3,7 @@ import type { Entry } from "./types";
 import { SAMPLE_ENTRIES } from "./sample";
 import { TOOLS, toolToEntry } from "./tools";
 import { readCache, resolveEndpoint, syncFromNotion } from "../notion";
-import { localizeEntry, useLang } from "../i18n";
+import { addressTarget, localizeEntry, useLang } from "../i18n";
 import { loadApprovedCards, withApprovedCard } from "./approvedCards";
 import type { ChatTranslations } from "./chatI18n";
 import { parseRoute, routePathFor, routePrefixFor } from "./seo";
@@ -229,8 +229,10 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       hadActiveRef.current = true;
       applyArticleMeta(localizeEntry(active, lang));
     } else {
-      // 검색용 메타는 사용자가 명시적으로 선택한 언어만 반영합니다.
-      applySiteMeta(hasSaved ? target : "ko", { dropArticleLd: hadActiveRef.current });
+      // 검색용 메타는 주소가 정한 언어 → 사용자가 직접 고른 언어 → 한국어 순서입니다.
+      // (자동 감지한 브라우저 언어는 반영하지 않습니다 — 같은 주소의 메타가 흔들립니다)
+      const addressLang = addressTarget();
+      applySiteMeta(addressLang ?? (hasSaved ? target : "ko"), { dropArticleLd: hadActiveRef.current, addressLang });
       hadActiveRef.current = false;
     }
   }, [active, target, lang, hasSaved]);

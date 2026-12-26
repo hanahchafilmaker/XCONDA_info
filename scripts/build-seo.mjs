@@ -51,6 +51,7 @@ import {
   siteNameFor,
   absoluteUrl,
   appJsonLd,
+  CRAWLER_UA_RE,
   articleJsonLd,
   escapeHtml,
   fileUrlOf,
@@ -783,7 +784,8 @@ export function localizedHubEntry(site, code, anchor = "") {
   const basePath = new URL(site).pathname.replace(/\/?$/, "/");
   const target = code === "zh" ? "zh-CN" : code;
   const config = JSON.stringify({ basePath, target, anchor }).replace(/</g, "\\u003c");
-  return `<script data-hub-entry>(function(){var c=${config};var u=new URL(location.href);u.pathname=c.basePath;u.searchParams.set("lang",c.target);if(!u.hash&&c.anchor)u.hash=c.anchor;location.replace(u.href)})();</script>`;
+  // 크롤러는 옮기지 않습니다 — 옮기면 `/ja/` 를 색인하러 온 검색엔진이 `/?lang=ja`(한국어 원문 앱)를 보게 됩니다.
+  return `<script data-hub-entry>(function(){if(${CRAWLER_UA_RE}.test(typeof navigator==="undefined"?"":navigator.userAgent))return;var c=${config};var u=new URL(location.href);u.pathname=c.basePath;u.searchParams.set("lang",c.target);if(!u.hash&&c.anchor)u.hash=c.anchor;location.replace(u.href)})();</script>`;
 }
 
 /**
@@ -899,6 +901,7 @@ export function localizedPages({ site, translations = {}, template, pageRecords 
       items.push({ key, prefix, record, tr: t.entries[key] });
     }
     if (!items.length) continue;
+    const ldItem = (it) => ({ url: localizedUrl(site, code, `${it.prefix}/${it.record.slug}/`), name: it.tr.title ?? it.record.title });
 
     // 글 페이지
     for (const it of items) {
@@ -1076,7 +1079,7 @@ export function localizedPages({ site, translations = {}, template, pageRecords 
         publishedTime: "",
         ogLocale: lang.ogLocale,
         alternates: hreflangAlternates(site, path, langCodes),
-        siteLd: jsonLdGraph(site, [], code),
+        siteLd: jsonLdGraph(site, [listJsonLd({ url, siteUrl: site, name: title, description, items: list.map(ldItem), lang: code })], code),
       });
       const body = [
         `<div id="root"><main class="seo-article" data-lang="${code}">`,
@@ -1112,7 +1115,11 @@ export function localizedPages({ site, translations = {}, template, pageRecords 
       publishedTime: "",
       ogLocale: lang.ogLocale,
       alternates: homeAlternates,
-      siteLd: jsonLdGraph(site, [], code),
+      // 한국어 홈과 같은 제품·목록 명찰을 번역 홈에도 넣습니다(값만 그 언어).
+      siteLd: jsonLdGraph(site, [
+        appJsonLd(code),
+        listJsonLd({ url: homeUrl, siteUrl: site, name: homeTitle, description: homeDescription, items: items.filter((i) => !i.record.ended).map(ldItem), lang: code }),
+      ], code),
     });
     const body = [
       `<div id="root"><main class="seo-article" data-lang="${code}">`,

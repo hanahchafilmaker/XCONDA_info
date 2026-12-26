@@ -341,6 +341,41 @@ for (const [name, ua] of CRAWLERS) {
   page.close();
 }
 
+// 10-2) 영어 허브(www.xconda.ai/hub/) — 주소가 영어이므로 크롤러·첫 방문·한국어 저장 사용자 모두
+//       제목과 언어 주소가 영어 홈 기준이어야 합니다(2026-12-26 A13 · A15).
+for (const [name, options, active, widget] of [
+  ["Googlebot", { userAgent: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" }, "EN", false],
+  ["첫 방문", {}, "EN", true],
+  ["한국어를 저장한 방문자", { storage: { "xconda-lang": "ko" } }, "KO", false],
+]) {
+  const page = await browser({ language: "ko-KR", url: "https://www.xconda.ai/hub/", localizedManifest: true, ...options }).open();
+  expect(`/hub/ ${name}`, page.state(), { active, widget });
+  const head = page.window.document.head;
+  const alternates = Object.fromEntries([...head.querySelectorAll('link[rel="alternate"][hreflang]')].map((el) => [el.hreflang, el.href]));
+  expect(`/hub/ ${name} 메타`, {
+    title: page.window.document.title,
+    canonical: head.querySelector('link[rel="canonical"]')?.href,
+    ...alternates,
+  }, {
+    title: "Xconda Hub — Q&A, Guides and Notices",
+    canonical: "https://www.xconda.ai/hub/",
+    ko: "https://hub.xconda.ai/",
+    en: "https://www.xconda.ai/hub/",
+    ja: "https://hub.xconda.ai/ja/",
+    "zh-Hans": "https://hub.xconda.ai/zh/",
+    "x-default": "https://hub.xconda.ai/",
+  });
+  page.close();
+}
+{
+  const page = await browser({ language: "ko-KR", url: "https://hub.xconda.ai/?lang=ja", localizedManifest: true }).open();
+  expect("/?lang=ja 메타 = 일본어 홈", {
+    title: page.window.document.title,
+    canonical: page.window.document.head.querySelector('link[rel="canonical"]')?.href,
+  }, { title: "Xconda ハブ — Q&A・ガイド・お知らせ", canonical: "https://hub.xconda.ai/ja/" });
+  page.close();
+}
+
 // 11) ?lang= 로 명시한 언어는 자동 감지보다 우선합니다
 {
   const page = await browser({ language: "ko-KR", url: `${PAGES_URL}?lang=en` }).open();

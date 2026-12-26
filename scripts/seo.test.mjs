@@ -1889,6 +1889,13 @@ test("언어 홈·목록 직접 방문은 같은 출처의 인터랙티브 허�
       assert.equal(destination.searchParams.get("campaign"), "test");
       assert.equal(destination.hash, hash);
       assert.match(html, /hreflang="ko"/);
+      // 한국어 홈·목록과 같은 명찰을 번역 언어로 갖습니다(2026-12-26 A15).
+      const graph = ldJsonOf(html)["@graph"];
+      const list = graph.find((n) => n["@type"] === "CollectionPage");
+      assert.equal(list.mainEntity.numberOfItems, 1);
+      assert.equal(list.inLanguage, code === "zh" ? "zh-Hans" : code);
+      assert.match(list.mainEntity.itemListElement[0].url, new RegExp(`/${code}/qna/refund-policy/$`));
+      assert.equal(graph.some((n) => n["@type"] === "SoftwareApplication"), path === "");
       // No-JS visitors and crawlers still receive translated document links.
       assert.match(html, /How do refunds work/);
     }
