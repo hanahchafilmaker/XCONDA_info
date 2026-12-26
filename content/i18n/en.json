@@ -943,8 +943,8 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse-fix/f88d606ca6a60f3cb20024de.png",
-          "caption": "image-4252eb"
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse-fix/9d032e8ccdb29c1369267c87.png",
+          "caption": "image-4422eb"
         },
         {
           "type": "img",
@@ -1041,8 +1041,8 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse-fix/b6fc4b110ab1ddfd854e57c9.png",
-          "caption": "image-4252eb"
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse-fix/cce708284e25f9644eb638d9.png",
+          "caption": "image-4422eb"
         },
         {
           "type": "ul",
@@ -1052,8 +1052,8 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse-fix/8c6df0f04cb92ee0ebc6b83c.png",
-          "caption": "image-4252eb"
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse-fix/49ac0232986b46b43d53f374.png",
+          "caption": "image-4422eb"
         },
         {
           "type": "p",
@@ -1085,13 +1085,13 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse-fix/dd18b4dcbfc7cd428004caa1.png",
-          "caption": "image-4252eb"
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse-fix/3a548e6d70bf3a55e3cc1e3e.png",
+          "caption": "image-4422eb"
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse-fix/4a985d58dc97d9682e24d962.png",
-          "caption": "image-4252eb"
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse-fix/990fb27a3a859dc97fc68498.png",
+          "caption": "image-4422eb"
         },
         {
           "type": "img",
@@ -1365,8 +1365,8 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-background-consistency/e70be1858db76c35da26d477.png",
-          "caption": "image-4252eb"
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-background-consistency/ce26847ef4d40730607d19bf.png",
+          "caption": "image-4422eb"
         },
         {
           "type": "h2",
@@ -4119,7 +4119,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/seedance-storyboard-before-render/dd18b4dcbfc7cd428004caa1.png",
+          "src": "https://www.xconda.ai/hub/assets/en/seedance-storyboard-before-render/3a548e6d70bf3a55e3cc1e3e.png",
           "caption": "Xconda video generation screen: add the locked key images as Seedance 2.5 references"
         },
         {
@@ -4337,100 +4337,103 @@
       ]
     },
     "post/xconda-global-beta-launch": {
-      "title": "Cubeberry launches Xconda, an AI video production platform",
-      "summary": "Cubeberry has begun the global beta of its AI video production SaaS, Xconda. It brings together eight of its own AI tools plus Veo3, Kling 2.6 Pro and Runway Gen 4.5, with the 9-cut auto storyboard 'Director's Cut'.",
+      "title": "Cubeberry Launches XCONDA, an AI Video Production Platform",
+      "summary": "Cubeberry has launched the global beta of XCONDA, its AI video SaaS platform, combining 8 in-house AI tools with Veo3, Kling 2.6 Pro and Runway Gen 4.5.",
       "blocks": [
         {
           "type": "p",
-          "text": "AI content company **Cubeberry (CEO Jinseo Lee)** has begun the global beta of **Xconda**, its AI video production SaaS platform, TechWorld reported."
+          "text": "AI content solutions company **Cubeberry Co., Ltd. (CEO Lee Jin-seo)** has launched the global beta of **XCONDA**, its AI video production SaaS platform, Techworld reported."
         },
         {
           "type": "h2",
-          "text": "The strategy for entering the global market"
+          "text": "Global Market Entry Strategy"
         },
         {
           "type": "ul",
           "items": [
-            "It enters a market already claimed by overseas AI platforms such as Higgsfield and Freepik.",
-            "Its differentiator is technology that unifies fragmented AI tools and guarantees **logical completeness in video production**."
+            "XCONDA enters a market already led by overseas AI platforms such as Higgsfield and Freepik.",
+            "Its differentiators are bringing fragmented AI tools together in one place and technology that ensures the logical completeness of video production."
           ]
         },
         {
           "type": "h2",
-          "text": "AI models offered in one place"
+          "text": "Integrated AI Models"
         },
         {
           "type": "ul",
           "items": [
-            "**Eight AI tools developed in-house** by Cubeberry",
-            "The latest generative models — **Veo3, Kling 2.6 Pro, Runway Gen 4.5** — integrated through their APIs",
-            "Users spend less time and money switching tools and can focus on the production itself"
+            "8 AI tools developed in-house by Cubeberry",
+            "Latest generative AI models such as Veo3, Kling 2.6 Pro and Runway Gen 4.5, integrated via API",
+            "Users save the time and cost of switching between tools and can focus on the production process itself."
           ]
         },
         {
           "type": "h2",
-          "text": "Headline feature — the 9-cut auto storyboard, Director's Cut"
+          "text": "Key Feature: \"Director's Cut,\" a 9-Cut Auto Storyboard"
         },
         {
           "type": "ul",
           "items": [
-            "Set the **year and city** of the setting and choose a directing style.",
-            "Apply a range of **art styles** — live action (Arri Alexa), Ghibli animation, Pixar and more.",
-            "Add a product image or model photo and enter a scenario, and **a 9-cut storyboard, per-cut director's notes and detailed prompts** are generated automatically.",
-            "You can edit the prompt of a single cut, or regenerate just that cut on its own."
+            "Set the year and city of the setting and choose a directing style.",
+            "Apply a range of art styles, including live action (Arri Alexa), Ghibli-style animation and Pixar style.",
+            "Add product images or model photos and enter a scenario, and a 9-cut storyboard + director's notes for each cut + detailed prompts are generated automatically.",
+            "You can edit just one cut's prompt, or regenerate that cut on its own."
           ]
         },
         {
           "type": "h2",
-          "text": "Other built-in features"
+          "text": "Other Features"
         },
         {
           "type": "ul",
           "items": [
-            "**Lipsync-2-Pro** — lip-sync that matches multiple speakers",
-            "**33 Auto Angle Generator** — turns one shot into 33 different angles"
+            "Lipsync-2-Pro: a lip-sync solution that matches mouth movements for multiple speakers",
+            "33 Auto Angle Generator: turns a single shot into 33 different angles"
           ]
         },
         {
           "type": "h2",
-          "text": "What the CEO said"
+          "text": "Comment from the CEO"
         },
         {
           "type": "p",
-          "text": "CEO Jinseo Lee said the aim was to fill the gaps left by existing global tools and deliver the detail working productions need, transplanting the directing know-how he gained over 28 years as a KBS PD into AI. He added that Xconda would become \"a partner global creators can use in real work\"."
+          "text": "CEO Lee Jin-seo said the goal was to make up for the limits of existing global tools and deliver the detail that working professionals need, adding that he brought the directing know-how he gained over 28 years as a KBS producer into the AI technology. He also said he hopes XCONDA will become \"a partner that global creators can use in their real work.\""
         },
         {
           "type": "h2",
-          "text": "What comes next"
+          "text": "Future Plans"
         },
         {
           "type": "ul",
           "items": [
-            "Last year Cubeberry was selected as an **'Export Voucher Tech Service' company** by the Korea SMEs and Startups Agency.",
-            "It plans to deepen its business model by linking with **Acconda**, a matching platform for commissioning demanding work to experts (CPs)."
+            "Last year, Cubeberry was selected as an \"Export Voucher Tech Service\" company by the Korea SMEs and Startups Agency.",
+            "Cubeberry plans to advance its business model by linking XCONDA with Acconda, a matching platform where users can commission high-difficulty work from experts (CPs)."
           ]
         },
         {
           "type": "p",
-          "text": "Read the original TechWorld article"
+          "text": "Read the original Techworld article"
         },
         {
           "type": "p",
-          "text": "Source: TechWorld News / reporter Kyungjoo Kim (Mar 3, 2026)"
+          "text": "Source: Techworld News / Reporter Kim Kyung-ju (Mar 3, 2026)"
         }
-      ]
+      ],
+      "seoTitle": "Cubeberry Launches XCONDA AI Video Platform",
+      "seoDescription": "Cubeberry has launched the global beta of XCONDA, its AI video SaaS platform, combining 8 in-house AI tools with Veo3, Kling 2.6 Pro and Runway Gen 4.5.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "post/xconda-open-100-credits": {
-      "title": "Xconda’s March 2026 launch offer included 100 credits for new users",
-      "summary": "At the launch of its all-in-one AI video platform Xconda, Cubeberry offered new users 100 free credits. The 9-cut auto storyboard 'Art Director Pro', the first to implement basic causality, also shipped officially.",
+      "title": "Cubeberry Celebrates XCONDA Launch with 100 Free Credits for Every New Sign-Up",
+      "summary": "To celebrate the XCONDA launch, Cubeberry gave every new sign-up 100 free credits. The 9-cut auto storyboard Art Director Pro also officially launched.",
       "blocks": [
         {
           "type": "p",
-          "text": "At the launch of **Xconda**, its all-in-one AI video production platform, AI content company **Cubeberry (CEO Jinseo Lee)** offered 100 free credits to new users."
+          "text": "AI content solutions company **Cubeberry Co., Ltd. (CEO Lee Jin-seo)** is running an opening promotion to celebrate the launch of **XCONDA**, its all-in-one AI video production platform, giving every new sign-up 100 free credits."
         },
         {
           "type": "h2",
-          "text": "Terms of the March 2026 launch offer (no longer current)"
+          "text": "Opening Promotion: 100 Free Credits"
         },
         {
           "type": "table",
@@ -4441,72 +4444,72 @@
             ],
             [
               "Who",
-              "**Every new sign-up**"
+              "All new sign-ups"
             ],
             [
               "Benefit",
-              "**100** free credits"
+              "100 free credits"
             ],
             [
-              "How it arrives",
-              "**Automatic** on sign-up (no extra conditions or verification)"
+              "How it's given",
+              "Credited automatically on sign-up (no extra conditions or verification)"
             ],
             [
               "Period",
-              "**No end date** until further notice"
+              "No time limit until further notice"
             ],
             [
-              "How to get it",
-              "Applied automatically when you sign up on the official site"
+              "How to apply",
+              "Applied automatically when you sign up on the official website"
             ]
           ]
         },
         {
           "type": "p",
-          "text": "Direct first, then generate."
+          "text": "Just sign up and you can try all of XCONDA's core features right away."
         },
         {
           "type": "h2",
-          "text": "Also shipping officially — Art Director Pro"
+          "text": "Also Launching: Art Director Pro"
         },
         {
           "type": "p",
-          "text": "Cubeberry's in-house 9-cut auto storyboard is **the first in the world to implement 'basic causality'**. The result of one cut automatically becomes the reference for the next, so the story carries like a film."
+          "text": "Art Director Pro is a 9-cut auto storyboard feature developed in-house by Cubeberry, and it is **the world's first to apply \"Basic Causality.\"** The result of each cut is automatically used as the reference for the next cut, building a cinematic narrative."
         },
         {
           "type": "h3",
-          "text": "The 'context collapse' problem of existing AI tools"
+          "text": "The \"Context Collapse\" Problem in Existing AI Tools"
         },
         {
           "type": "p",
-          "text": "Existing tools do not understand the link between cuts, so a character's clothes change or the situation resets. Art Director Pro keeps visual and situational information consistent across every cut."
+          "text": "Existing tools don't understand how one cut relates to the next, so characters' clothes often change or the situation resets. Art Director Pro keeps visual and situational information consistent across all cuts."
         },
         {
           "type": "ul",
           "items": [
-            "**The coffee stain from a spill in the café scene is still there in the next cut**",
-            "A character soaked by heavy rain **stays wet even in the following indoor scene**"
+            "A stain from coffee spilled in a café scene stays visible in the next cut",
+            "A character's clothes, soaked in a downpour, stay wet in the next scene after moving indoors"
           ]
         },
         {
           "type": "p",
-          "text": "This is AI that understands the logic of a story rather than just generating images, and Xconda is the only commercially available service that implements it."
+          "text": "It is an AI that goes beyond simple image generation to understand \"the logic of a story,\" and XCONDA is currently the only commercial service that has implemented this technology."
         },
         {
           "type": "h2",
-          "text": "Next step — ontology-based refinement"
+          "text": "Next Step: Ontology-Based Upgrade"
         },
         {
           "type": "p",
-          "text": "A next version is in development that refines the causality technology on an **ontology basis**. By structurally defining and reasoning about the relationships between objects, characters and situations in a scene, it will hold context far more precisely than the current version. Cubeberry plans to grow this into the core engine of its next product."
+          "text": "Cubeberry is developing the next version, which upgrades the current causality technology with an **ontology-based** approach. By structurally defining and reasoning about the relationships between objects, characters and situations in a scene, it will keep context far more precisely than the current version. Cubeberry plans to develop this into the core engine of its next product."
         },
         {
           "type": "h2",
-          "text": "What the CEO said"
+          "text": "Comment from the CEO"
         },
         {
           "type": "p",
-          "text": "CEO Jinseo Lee explained that causality-based technology solves **\"contextual continuity\"** — the problem existing AI tools could not. He added that the ontology work will take AI beyond generating scenes to the level of understanding a story."
+          "text": "CEO Lee Jin-seo explained that causality-based technology solves the problem of **\"continuity of context\"** that existing AI tools have not been able to solve. He added that, through the ontology upgrade, he plans to take AI beyond simply generating scenes to the level of understanding stories."
         },
         {
           "type": "p",
@@ -4514,9 +4517,12 @@
         },
         {
           "type": "p",
-          "text": "Source: Digital Times / reporter Daesung Kim (Mar 10, 2026)"
+          "text": "Source: Digital Times / Reporter Kim Dae-sung (Mar 10, 2026)"
         }
-      ]
+      ],
+      "seoTitle": "XCONDA Launch Offer: 100 Free Credits for New Sign-Ups",
+      "seoDescription": "To celebrate the XCONDA launch, Cubeberry gave every new sign-up 100 free credits. The 9-cut auto storyboard Art Director Pro also officially launched.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "post/xconda-production-map": {
       "title": "From one scenario to a finished video: the Xconda production map in 7 steps",
@@ -6179,8 +6185,8 @@
       ]
     },
     "notice/welcome-credit-resume": {
-      "title": "Welcome Credit Is Back: 500 Credits for New Members After Verification",
-      "summary": "XCONDA Welcome Credit is back. New members who verify their email or phone automatically receive 500 credits. Existing members are excluded.",
+      "title": "Welcome Credit Is Back: 500 Credits for New Members After You Verify",
+      "summary": "XCONDA Welcome Credit is back. New members who verify by email or mobile phone automatically receive 500 credits. Existing members are excluded.",
       "blocks": [
         {
           "type": "img",
@@ -6193,12 +6199,12 @@
         },
         {
           "type": "p",
-          "text": "New members who verify their email or phone after signing up will automatically receive 500 Welcome Credits."
+          "text": "New members automatically receive 500 Welcome Credits after they verify their email or mobile phone."
         },
         {
           "type": "callout",
           "icon": "📌",
-          "text": "**Only new members are eligible. Existing members are excluded.**\n**Credits are granted automatically after you verify your email or phone.**"
+          "text": "**Only new members are eligible. Existing members are excluded.**\n**Credits are granted automatically after you verify.**"
         },
         {
           "type": "h2",
@@ -6209,8 +6215,8 @@
           "items": [
             "Eligibility: New members only (existing members excluded)",
             "Credit: 500 Welcome Credits",
-            "Verification: Email or phone",
-            "How it works: Automatically granted after you verify your email or phone"
+            "Verification: Verify by email or mobile phone",
+            "How it works: Automatically granted after you verify"
           ]
         },
         {
@@ -6223,7 +6229,7 @@
         }
       ],
       "seoTitle": "XCONDA Welcome Credit 500 Is Back | New Members",
-      "seoDescription": "XCONDA Welcome Credit is back. New members who verify their email or phone automatically receive 500 credits. Existing members are excluded.",
+      "seoDescription": "XCONDA Welcome Credit is back. New members who verify by email or mobile phone automatically receive 500 credits. Existing members are excluded.",
       "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     },
     "post/ai-video-beginner-guide": {
@@ -6354,7 +6360,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/e968f2a7c6207839decd0880.png",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/85f321f489ad679a7c44f1ab.png",
           "caption": "Describe it in words, and AI draws a new picture based on what it learned"
         },
         {
@@ -6486,7 +6492,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/af22eb1328f0587a8616759e.png",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/7195c0f6196f1e751d85c107.png",
           "caption": "A drawing made to show what a blockout scene feels like. Color mannequins stand in place, and the dotted lines are the characters' paths."
         },
         {
@@ -6569,7 +6575,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/87e4378561274e100b8d1532.png",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/e94067f404123de51d7fad2a.png",
           "caption": "The same scene can be split into several cuts by changing camera distance (WS, MS and CU are explained below)"
         },
         {
@@ -6682,7 +6688,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/d31eb8face658e4db9cfddd3.png",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/dc6d400bf2335f3a1882236b.png",
           "caption": "Three scenes where the same character and room appear even as the cut changes"
         },
         {
@@ -6691,7 +6697,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/3e00703fe3a63c305c0bc177.png",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/1f58a094413c4a670e456bc0.png",
           "caption": "Three scenes where the character and room change with every cut"
         },
         {
@@ -6712,7 +6718,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/54884d89f721568ea0677c52.png",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/463e123efae0c1ff7a17c980.png",
           "caption": "Ask in words only and you get different people; hand over the same photo and you get the same person"
         },
         {
@@ -6725,7 +6731,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/0167eb4179ea67a098f09694.png",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/964d73b0802fbb5d194616eb.png",
           "caption": "Character sheet example (rooms and objects are organized the same way, not just people)"
         },
         {
@@ -6742,7 +6748,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/cdee1492d365d2c844e4234b.png",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/576cbc9748f1f68904b936ed.png",
           "caption": "Described only in words, thousands of people fit the description; show a photo and you can point to exactly this person"
         },
         {
@@ -6821,7 +6827,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/751ba44f50c6bf14ca44b5ca.png",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/a3001d64d6566fcdfdd89ac6.png",
           "caption": "The image generator screen, with five areas numbered"
         },
         {
@@ -6860,7 +6866,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/c0b852f345c96c885f61640b.png",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/f5a33252220c89ee48b005cb.png",
           "caption": "The Xconda Library screen, with the Uploads tab, Add asset button and a named card numbered"
         },
         {
@@ -6881,7 +6887,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/887c400eeda8429aa8ba5a9e.png",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/577a4620c2a2f3a1804c2879.png",
           "caption": "A real Library card example. One image is registered as a named card, and the name under the card is the asset's name."
         },
         {
@@ -6902,7 +6908,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/bc62fbdf910637ce7152de68.png",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/fbf49f6492d3dccf67dfa41a.png",
           "caption": "An example of Xconda's New Asset window (the name and note on screen are examples)"
         },
         {
@@ -6936,7 +6942,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/d42f061526de63ce4081376b.png",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/ccb5aa748f0c5aaed536f390.png",
           "caption": "A vague order gives a different person every time; a specific order gives a similar person"
         },
         {
@@ -7066,7 +7072,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/2e484a8bbd9226428f11facc.png",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/65ba9b7a2cc07c377d9bae89.png",
           "caption": "The Manage panel, with the Reference tab, Asset Library tab, card checkboxes and Use Selected Assets button numbered"
         },
         {
@@ -7142,7 +7148,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/986d61fe6b9fa2c9d0f6423d.png",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/260dced24870e26ad4c75fda.png",
           "caption": "Three steps: make a draft with Draft, check composition and movement, then request 1080p if you like it"
         },
         {
@@ -7249,7 +7255,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/6c95ff9bb93e10711652264d.png",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/76da8d7b46a8f89577d4bd3d.png",
           "caption": "One reference image handed equally to cuts 1, 2 and 3 gives the same person"
         },
         {
@@ -7450,7 +7456,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/ed4846e3ef790fb0adad8739.png",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-beginner-guide/44eb28965bdd16af535c437e.png",
           "caption": "A one-page summary of the terms above. Save it for reference."
         },
         {
@@ -14486,6 +14492,1831 @@
       ],
       "seoTitle": "How to Make an AI Short Drama: Script, Storyboard, Blocking,",
       "seoDescription": "An AI short drama fails at the joins between cuts. Xconda covers script breakdown, character sheets, blocking and generation in one workspace.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "post/ai-video-character-sheet-guide": {
+      "title": "When Faces Change Every Cut in AI Video: How to Make a Character Sheet",
+      "summary": "Why faces and outfits change from cut to cut in AI video, and how to build a character sheet that fixes it, with side-by-side tests and two failures fixed.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "When you make videos with AI, the main character's face shifts a little every time the cut changes."
+        },
+        {
+          "type": "p",
+          "text": "To stop this, make one character sheet and add that sheet to every cut."
+        },
+        {
+          "type": "p",
+          "text": "The sheet holds a full-body front view, a full-body back view, and a bust shot where the face is clearly visible."
+        },
+        {
+          "type": "p",
+          "text": "Here, **it's best to leave the head out of the full-body front view entirely.**"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-character-sheet-guide/125eac07a6ef8711eb4b0234.jpg",
+          "caption": "A character sheet on a gray background: a full-body front view with the head removed, a full-body back view, and a bust shot with a clear face"
+        },
+        {
+          "type": "h2",
+          "text": "Why the Face Still Changes Even With a Sheet"
+        },
+        {
+          "type": "p",
+          "text": "AI doesn't know what face appeared in the previous cut."
+        },
+        {
+          "type": "p",
+          "text": "If you only write \"female detective with a bob,\" you get a female detective with a bob, but a different person every time."
+        },
+        {
+          "type": "p",
+          "text": "That's why you add a reference image to work from."
+        },
+        {
+          "type": "p",
+          "text": "But sometimes the face changes even with a sheet."
+        },
+        {
+          "type": "p",
+          "text": "In a full-body image especially, the face is small and the eyes, nose and mouth blur easily, and the AI sometimes copies this blurry face instead of the bust shot."
+        },
+        {
+          "type": "p",
+          "text": "If you remove the head from the full-body front view, only the large, clear face remains, so there's less room for confusion."
+        },
+        {
+          "type": "p",
+          "text": "Below are the two faces from the same sheet, enlarged to the same size. The full-body face is on the left, the bust shot on the right."
+        },
+        {
+          "type": "p",
+          "text": "The scar above the eyebrow is faint in the full-body view and sharp in the bust shot."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-character-sheet-guide/cd14c8f4bbf5547b7fbb76d8.jpg",
+          "caption": "The full-body face and the bust-shot face enlarged to the same size for comparison"
+        },
+        {
+          "type": "h2",
+          "text": "Making a Character Sheet"
+        },
+        {
+          "type": "h3",
+          "text": "1. Write Down Who the Character Is First"
+        },
+        {
+          "type": "p",
+          "text": "Before you start, write down at least the age, hairstyle, clothes and shoes."
+        },
+        {
+          "type": "p",
+          "text": "If you add one noticeable feature, like a scar or glasses, it's also easier to check later whether the face has changed."
+        },
+        {
+          "type": "p",
+          "text": "Here, we'll make a female detective in her late 20s."
+        },
+        {
+          "type": "p",
+          "text": "She has a short black bob and a small scar above her left eyebrow."
+        },
+        {
+          "type": "p",
+          "text": "She wears a khaki jacket, a gray T-shirt, jeans and black sneakers."
+        },
+        {
+          "type": "h3",
+          "text": "2. Generate the Sheet"
+        },
+        {
+          "type": "p",
+          "text": "I make mine in 16:9."
+        },
+        {
+          "type": "p",
+          "text": "The wide frame makes it easy to place the three views side by side."
+        },
+        {
+          "type": "p",
+          "text": "Use a plain gray background with nothing in it."
+        },
+        {
+          "type": "p",
+          "text": "If the background has objects or colors, they can bleed into the video."
+        },
+        {
+          "type": "p",
+          "text": "Here is the prompt to put into Seedream."
+        },
+        {
+          "type": "code",
+          "text": "Character sheet in a 16:9 horizontal frame. Plain gray background, even lighting.\nLeft: full-body front view. Visible from head to toe, arms relaxed at the sides.\nCenter: full-body back view of the same person.\nRight: bust shot of the same person. Facing front, neutral expression, hair not cropped.\nCharacter: Korean female detective in her late 20s. Short black bob, small scar above the left eyebrow.\nOutfit: khaki jacket, gray T-shirt, jeans, black sneakers.\nSame person and same outfit in all three views. No text or logos. Live-action film still look.",
+          "language": ""
+        },
+        {
+          "type": "p",
+          "text": "Here's the result. At this point, the full-body front view still has a face."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-character-sheet-guide/c6e7290be8798d4123dccade.jpg",
+          "caption": "The first character sheet generated with Seedream"
+        },
+        {
+          "type": "h3",
+          "text": "3. Remove the Head From the Full-Body Front View"
+        },
+        {
+          "type": "p",
+          "text": "Open the sheet in Paint or Photoshop and cover the head in the full-body front view with the same gray as the background."
+        },
+        {
+          "type": "p",
+          "text": "**Don't just smudge the face. Make sure there's no head at all above the neck.**"
+        },
+        {
+          "type": "p",
+          "text": "If editing it yourself is a hassle, you can put the sheet back into Seedream and write this instead."
+        },
+        {
+          "type": "code",
+          "text": "In this sheet, erase only the head of the full-body front view on the left.\nRemove the face, hair and ears completely, and fill that area with the gray background behind it.\nLeave just a little of the neck above the jacket collar.\nKeep the long sleeves of the khaki jacket, the gray T-shirt, jeans, hands and pose exactly as in the original.\nKeep the back view in the center and the bust shot on the right unchanged.",
+          "language": ""
+        },
+        {
+          "type": "p",
+          "text": "Now the bust shot is the only front-facing face left."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-character-sheet-guide/e17937c34af0b19f3e389d81.jpg",
+          "caption": "The full-body front view before and after removing the head"
+        },
+        {
+          "type": "p",
+          "text": "If you ask the image model to make a full-body shot without a face from the start, it's likely to come out wrong."
+        },
+        {
+          "type": "p",
+          "text": "Example 1) To get rid of the face, the front view alone got bigger, was cropped at the top of the frame, and didn't match the size of the back view."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-character-sheet-guide/a5055b5e4e85d897a471fe54.jpg",
+          "caption": "A sheet where the full-body front view is cropped at the top and differs in size from the back view"
+        },
+        {
+          "type": "p",
+          "text": "Example 2) The head was gone, but a mannequin-like neck cross-section remained, and the outfit differed between the front and back."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-character-sheet-guide/c9369f6b0d085b5b8226fec6.jpg",
+          "caption": "A sheet with no head but a visible neck cross-section and different clothes front and back"
+        },
+        {
+          "type": "p",
+          "text": "So it's better to generate the sheet properly first and erase the head afterward."
+        },
+        {
+          "type": "h3",
+          "text": "4. Add the Same Sheet to Every Cut"
+        },
+        {
+          "type": "p",
+          "text": "Now just add this sheet every time you generate a cut."
+        },
+        {
+          "type": "p",
+          "text": "You don't need to describe the character's appearance at length in the prompt again."
+        },
+        {
+          "type": "p",
+          "text": "Just write \"the person in the reference image,\" and only describe what they're doing in that cut and how the camera should move."
+        },
+        {
+          "type": "p",
+          "text": "Add one more line for small features like a scar or a mole. I'll show you why in the comparison right below."
+        },
+        {
+          "type": "h2",
+          "text": "Comparing Cuts Made Without a Sheet"
+        },
+        {
+          "type": "p",
+          "text": "We placed the same detective in two scenes: a night alley and an office. These are results generated with Seedream 5.5 on XCONDA on December 24, 2026."
+        },
+        {
+          "type": "h3",
+          "text": "Failure 1. Text Alone Changed the Outfit"
+        },
+        {
+          "type": "p",
+          "text": "First, without a sheet, we wrote the same character description for both scenes."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-character-sheet-guide/c06e891baf17a2f768e28e9e.jpg",
+          "caption": "Two cuts generated from text only, without a sheet. The jacket in the alley cut has a chest pocket; the one in the office cut doesn't"
+        },
+        {
+          "type": "p",
+          "text": "At a glance they look similar, but the jackets are different garments."
+        },
+        {
+          "type": "p",
+          "text": "In the alley, the jacket has a chest pocket; in the office, it doesn't."
+        },
+        {
+          "type": "p",
+          "text": "In the office, an extra scar also appeared on her forehead."
+        },
+        {
+          "type": "h3",
+          "text": "Fix 1. With the Sheet, the Same Outfit Came Out"
+        },
+        {
+          "type": "p",
+          "text": "This time we added the sheet with the head removed and deleted the appearance description."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-character-sheet-guide/3a3fb7c7e7a55ab6bff7366a.jpg",
+          "caption": "Two cuts generated with the character sheet. She wears the same jacket in the alley and the office"
+        },
+        {
+          "type": "p",
+          "text": "In both cuts, she came out wearing exactly the jacket from the sheet."
+        },
+        {
+          "type": "h3",
+          "text": "Failure 2. But the Scar Disappeared"
+        },
+        {
+          "type": "p",
+          "text": "Look closely at the office cut and the scar above her eyebrow is gone."
+        },
+        {
+          "type": "p",
+          "text": "Small features like a scar can sometimes drop out even with a sheet."
+        },
+        {
+          "type": "h3",
+          "text": "Fix 2. One Line About the Scar Brought It Back"
+        },
+        {
+          "type": "p",
+          "text": "We kept the sheet as is and added only this sentence to the prompt."
+        },
+        {
+          "type": "code",
+          "text": "The same small scar as in the reference is clearly visible above the left eyebrow.",
+          "language": ""
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-character-sheet-guide/c5005ec3d6468b3205f1f4d5.jpg",
+          "caption": "Left: the cut where the scar disappeared. Right: the cut regenerated with the scar sentence added"
+        },
+        {
+          "type": "p",
+          "text": "Left is before the fix, right is after."
+        },
+        {
+          "type": "p",
+          "text": "Generating the 5 comparison cuts cost 49 credits in total. Without a sheet it was 8 credits per image; with a sheet, 11 credits."
+        },
+        {
+          "type": "p",
+          "text": "These results come from generating just one image per condition, so it doesn't mean you'll get the same result every time. For important cuts, put them side by side with the sheet and check the clothes and small features once."
+        },
+        {
+          "type": "h2",
+          "text": "If It Still Looks Off"
+        },
+        {
+          "type": "p",
+          "text": "**If the face changes in a cut shot from a distance,** check the full-body front view again."
+        },
+        {
+          "type": "p",
+          "text": "If the head is still there, erase it and generate again."
+        },
+        {
+          "type": "p",
+          "text": "**If the clothes change when the character turns around,** look at the back view."
+        },
+        {
+          "type": "p",
+          "text": "If there's no back view, or its clothes differ from the front view, the AI will draw the back however it likes."
+        },
+        {
+          "type": "p",
+          "text": "**If the teeth look strange when the character smiles or talks,** try adding one more bust shot with the mouth open."
+        },
+        {
+          "type": "p",
+          "text": "If you only have a closed-mouth face, the AI has to invent the teeth, so they can differ from cut to cut."
+        },
+        {
+          "type": "p",
+          "text": "The rule is to add only one face image, but when you really need a smiling expression, you can add one more like this."
+        },
+        {
+          "type": "p",
+          "text": "In that case, use an image of the same face with only the expression changed."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-character-sheet-guide/960820eeafaec127e26182b5.jpg",
+          "caption": "A neutral bust shot and a smiling bust shot showing teeth of the same character"
+        },
+        {
+          "type": "h2",
+          "text": "FAQ"
+        },
+        {
+          "type": "h3",
+          "text": "What if there's a scene where the character changes clothes?"
+        },
+        {
+          "type": "p",
+          "text": "Add the finished sheet and ask to change only the clothes, to make one more sheet."
+        },
+        {
+          "type": "p",
+          "text": "If you generate it from scratch again, the face may change too."
+        },
+        {
+          "type": "h3",
+          "text": "If two people appear, can I put them on one sheet?"
+        },
+        {
+          "type": "p",
+          "text": "It's better to make a separate sheet for each person."
+        },
+        {
+          "type": "p",
+          "text": "If you put them together, the AI may mix up their faces."
+        },
+        {
+          "type": "h3",
+          "text": "What tool do I use to make a character sheet?"
+        },
+        {
+          "type": "p",
+          "text": "Any image generation tool that lets you add images as references will work."
+        },
+        {
+          "type": "p",
+          "text": "All the sheets and cuts in this article were generated with Seedream 5.5 in the XCONDA image generation screen."
+        },
+        {
+          "type": "p",
+          "text": "In XCONDA, you can also register a finished sheet as a character card in FLEXBOARD and pull it out for each cut."
+        }
+      ],
+      "seoTitle": "AI Video Faces Changing Every Cut? Build a Character Sheet",
+      "seoDescription": "Why faces and outfits change from cut to cut in AI video, and how to build a character sheet that fixes it, with side-by-side tests and two failures fixed.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "notice/seedance-26-4k-pixverse-v7": {
+      "title": "Seedance 2.6 4K + PixVerse V7, Now Available on XCONDA",
+      "summary": "Seedance 2.6 now supports 4K and PixVerse V7 is newly added on XCONDA. See per-second credit pricing and key features for both models, available today.",
+      "blocks": [
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/seedance-26-4k-pixverse-v7/588966d01b4f9a4921da3cd3.png",
+          "caption": "image-4402eb"
+        },
+        {
+          "type": "p",
+          "text": "Seedance 2.6 now supports 4K. PixVerse V7 newly added. Available on XCONDA starting today."
+        },
+        {
+          "type": "h2",
+          "text": "Credit Pricing (per second)"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Model",
+              "480p",
+              "720p",
+              "1080p",
+              "2K",
+              "4K"
+            ],
+            [
+              "Seedance 2.6",
+              "-",
+              "100",
+              "247",
+              "-",
+              "401"
+            ],
+            [
+              "Seedance 2.6 Flash",
+              "-",
+              "40",
+              "81",
+              "-",
+              "-"
+            ],
+            [
+              "PixVerse V7",
+              "14",
+              "28",
+              "56",
+              "105",
+              "-"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "※ Additional charges for video references are not included in the rates above."
+        },
+        {
+          "type": "h2",
+          "text": "Seedance 2.6"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "References: 30 images, 10 videos and 10 audio files, up to 50 in total (flagship tier)",
+            "Length: Generates 4~30 seconds in a single run",
+            "Motion: Fast movement is sharper than before\n👉 Go to Seedance 2.6"
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "PixVerse V7"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Prompt: Up to 20,000 characters. Give detailed directions for characters, background, dialogue and camera",
+            "Timing: Use timestamps in 0.1-second steps to set when cuts, dialogue and sound effects happen",
+            "Shot structure: Up to 40 shots in a single generation\n👉 Go to PixVerse V7"
+          ]
+        }
+      ],
+      "seoTitle": "Seedance 2.6 4K and PixVerse V7 Now on XCONDA",
+      "seoDescription": "Seedance 2.6 now supports 4K and PixVerse V7 is newly added on XCONDA. See per-second credit pricing and key features for both models, available today.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "post/veteran-directors-xconda-blocking-case": {
+      "title": "What Did Veteran Directors and Writers Lock First When Facing AI? Directing Standards from Four Web Dramas Completed with XCONDA",
+      "summary": "How veteran directors and writers behind Chuno, Bread, Love and Dreams and IRIS used XCONDA character sheets, blocking and cut standards to direct AI.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "This year, when we produced four AI web dramas (EL in a Strange Land, DIVISION 0, Cold Sight and Mokguryeong Podocheong, 목구령 포도청) with support from the Korea Creative Content Agency (KOCCA), we were joined by veteran creators including director Kwak Jung-hwan of \"Chuno,\" director Lee Jung-sub of \"Bread, Love and Dreams,\" director Lee Tae-gon of \"Korean Ghost Stories,\" director Choi Eun-kyung and writer Cho Kyu-won of \"IRIS.\""
+        },
+        {
+          "type": "p",
+          "text": "The most interesting thing on the job was **what these directors, with decades of experience, took hold of first** when they met AI tools."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/veteran-directors-xconda-blocking-case/c69b1cfeab378bebd50dd318.jpg",
+          "caption": "2026 Four AI Web Drama Pilots (English)"
+        },
+        {
+          "type": "h3",
+          "text": "▣ They checked that the standards were locked before any fancy prompts"
+        },
+        {
+          "type": "p",
+          "text": "The veteran directors didn't start by generating moving video at random. Instead, they spent their time confirming three standards first inside XCONDA."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Locking the range of expression and impression in the character sheet: They set the lighting and facial proportions of the reference sheet first, so that a character would read as the same person whether angry or smiling.",
+            "Camera height and eyeline axis in blocking: Even within the same dialogue scene, judgments such as \"lower the camera just a little and the tension comes alive\" or \"let's have their eyelines miss each other here\" were finished at the blocking stage, before any video was generated.",
+            "Choosing cuts where silence and breath are alive: Among the generated results, they focused on picking cuts where a line of dialogue is taken out and an expression remains, over cuts with flashy movement."
+          ]
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/veteran-directors-xconda-blocking-case/cd1fe225f0523abe72a49540.jpg",
+          "caption": "How the tool and the director divide roles (English)"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/veteran-directors-xconda-blocking-case/7965704ff7f9c73f85f69079.webp",
+          "caption": "Comparing lighting and mood within the same space"
+        },
+        {
+          "type": "h3",
+          "text": "▣ The tool is only a brush; the director sets the standards"
+        },
+        {
+          "type": "p",
+          "text": "In the end, the reason the four works won a warm response from the audience at the Seoul Film Center showcase is that the veterans' directing judgment worked, intact, inside XCONDA's structure of character sheets, blocking and cut design."
+        },
+        {
+          "type": "p",
+          "text": "The more the technology advances, the more the gap between works comes from the standard for deciding what to lock first and what to throw away."
+        },
+        {
+          "type": "p",
+          "text": "**Jin-seo Lee, CEO**"
+        },
+        {
+          "type": "p",
+          "text": "Jin-seo Lee is CEO and lead producer of Cubeberry Co., Ltd. and also serves as vice president of the Korea AI Content Creative Association (AICCA). Lee spent 28 years in the field as a terrestrial TV drama PD (producer-director), and produced four artificial intelligence (AI) web dramas in 2026."
+        },
+        {
+          "type": "p",
+          "text": "👉 Go to XCONDA"
+        }
+      ],
+      "seoTitle": "How Veteran Directors Set Standards for AI Drama",
+      "seoDescription": "How veteran directors and writers behind Chuno, Bread, Love and Dreams and IRIS used XCONDA character sheets, blocking and cut standards to direct AI.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "post/xconda-reducing-rework-cost-4dramas": {
+      "title": "How Cutting Rework Costs Let Us Finish Four Dramas at Once: 3 Principles for Protecting an AI Drama Budget",
+      "summary": "How four AI web dramas were finished at once for less than one broadcast episode's budget, and three structures XCONDA uses to cut regeneration costs.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "It's easy to assume that making a drama with AI will always cost less. But once you get into the actual work, credits and time leak away in unexpected places. The culprit is **the cost of rework: regenerating everything from scratch because the cuts before and after don't match**."
+        },
+        {
+          "type": "p",
+          "text": "This year, with support from KOCCA, we completed four dramas with entirely different characters at the same time, for less than the typical production cost of a single episode of a terrestrial TV drama: a historical drama (Mokguryeong Podocheong, 목구령 포도청), a mystery (Cold Sight), an action sci-fi (DIVISION 0) and a fantasy romance (EL in a Strange Land). Along the way, we settled on three principles for defending the budget."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/xconda-reducing-rework-cost-4dramas/457c9178a135a0920bcb81d3.jpg",
+          "caption": "Design-First structure that reduces rework (English)"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/xconda-reducing-rework-cost-4dramas/c69b1cfeab378bebd50dd318.jpg",
+          "caption": "Four AI web dramas completed at the same time (English)"
+        },
+        {
+          "type": "h3",
+          "text": "▣ 1. Stop spaces and characters from breaking down before you generate"
+        },
+        {
+          "type": "p",
+          "text": "If you only discover after generating a video that a face is different or the layout of a room has changed, the whole cut has to be thrown away. In XCONDA, we confirmed the **character sheets** and the **360-degree virtual set (TURN)** first and worked on cuts only within those standards, which greatly lowered the discard rate afterward."
+        },
+        {
+          "type": "h3",
+          "text": "▣ 2. Filter out movement and framing errors in advance with blocking"
+        },
+        {
+          "type": "p",
+          "text": "If you leave movement to the video generation model along with everything else, actors often walk the wrong way or the camera axis flips. When you first set the movement paths on the floor plan and the camera angles in **Blocking Board**, and only then produce key images, you can clearly cut down on regeneration that relies on luck."
+        },
+        {
+          "type": "h3",
+          "text": "▣ 3. Fix only the cut that has the problem"
+        },
+        {
+          "type": "p",
+          "text": "Instead of regenerating the entire work, we revised only the key image and connecting parts of the specific cut that was off in **FlexBoard**, protecting the cost and schedule of the whole pipeline."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/xconda-reducing-rework-cost-4dramas/f241e5d93f346565747af923.png",
+          "caption": "Managing partial edits and regeneration in FlexBoard (English UI)"
+        },
+        {
+          "type": "p",
+          "text": "In the AI era, production savings don't come from finding a cheap model. They come from **a design order that eliminates unnecessary rework**."
+        },
+        {
+          "type": "p",
+          "text": "**Jin-seo Lee, CEO**"
+        },
+        {
+          "type": "p",
+          "text": "Jin-seo Lee is CEO and lead producer of Cubeberry Co., Ltd. and also serves as vice president of the Korea AI Content Creative Association (AICCA). Lee spent 28 years in the field as a terrestrial TV drama PD (producer-director), and produced four artificial intelligence (AI) web dramas in 2026."
+        },
+        {
+          "type": "p",
+          "text": "👉 Go to XCONDA"
+        }
+      ],
+      "seoTitle": "3 Ways to Cut Rework Costs in AI Drama Production",
+      "seoDescription": "How four AI web dramas were finished at once for less than one broadcast episode's budget, and three structures XCONDA uses to cut regeneration costs.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "post/bytedance-dreamina-drama-studio-global-launch": {
+      "title": "ByteDance's Dreamina Launches Drama Studio Worldwide, an All-in-One Pipeline for AI Short-Drama Series",
+      "summary": "ByteDance's Drama Studio is now global: DreamScript, Anycook and Seedance 2.5 take AI short dramas from script to rendering in 10-episode batches.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "In late November, ByteDance launched Drama Studio worldwide inside its Dreamina web suite, for making vertical short dramas and multi-shot series. What sets it apart is that everything from script breakdown to character and space consistency, storyboarding and batch episode rendering is brought together in one workspace."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/bytedance-dreamina-drama-studio-global-launch/224e5fc95fe33d9eefe13a24.png",
+          "caption": "Editorial image depicting Drama Studio's short-drama series pipeline (AI-generated)"
+        },
+        {
+          "type": "h2",
+          "text": "At a glance"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Everything on one screen: Script writing and breakdown (DreamScript), consistent character and space sheets (Anycook), and storyboards with 3D camera control plus batch rendering (DreamShot + Seedance 2.5 and Flash) all sit in one interface.",
+            "Scripts of up to 100,000 words: DreamScript handles scripts of up to 100,000 words and also supports .docx uploads.",
+            "Watermarks on the free plan: The free plan's credits renew daily, but exports carry a watermark and the higher-tier video models are restricted. Paid plans start at about $15 per month in the U.S."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Key details"
+        },
+        {
+          "type": "p",
+          "text": "Drama Studio was first introduced in October and expanded worldwide in late November. Starting from a short prompt or an uploaded Word script, it guides you through character setup, storyboarding and batch video generation in units of 10 episodes."
+        },
+        {
+          "type": "p",
+          "text": "Three model families are connected inside. DreamScript drafts and breaks down scripts for originals, adaptations and localized cuts, while Anycook creates consistent character designs and scenes in a variety of styles. DreamShot and Seedance 2.5 (including Seedance 2.5 Flash) render shots with 3D camera controls. Also included are Smart Preview, for quickly testing scenes, and video remake and breakdown tools that extract assets from existing clips or change their style."
+        },
+        {
+          "type": "p",
+          "text": "This launch shows the competition shifting from generating a single cut to producing a series in 10-episode units. According to WorkflowShelf, however, exports on the free plan carry a watermark, and in the U.S. paid plans start at about $15 per month for Basic (about 1,575 credits) and about $36 per month for Standard (about 3,885 credits), with prices and discounts varying by country."
+        },
+        {
+          "type": "h2",
+          "text": "How to put it to use"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "For a project that continues across episodes, like a short drama, lock your character and space sheets before moving on to the next episode. It is the same principle as XCONDA's character and background sheet workflow.",
+            "Rather than feeding in the whole script at once, you'll cut down on rework by first making a breakdown by scene and cut, then passing each cut to a tool with 3D camera controls.",
+            "When you compare platforms, weigh watermarks and credit consumption together with generation quality. Test output from a free plan can't be used as is for delivery."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Sources"
+        },
+        {
+          "type": "p",
+          "text": "WorkflowShelf — ByteDance's Dreamina launches Drama Studio for end-to-end AI short-drama series (Dec 4, 2026)"
+        }
+      ],
+      "seoTitle": "ByteDance Dreamina Launches Drama Studio Worldwide",
+      "seoDescription": "ByteDance's Drama Studio is now global: DreamScript, Anycook and Seedance 2.5 take AI short dramas from script to rendering in 10-episode batches.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "post/sand-ai-magi-2-30s-audiovisual-model": {
+      "title": "Sand.ai Announces MAGI-2, an AI Model That Generates 30 Seconds of 1080p Video and Sound Together",
+      "summary": "Announced November 24, Sand.ai's MAGI-2 is a 480B-parameter MoE model that makes 30-second 1080p video with sound in one pass. Weights have no date yet.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Sand.ai unveiled its next-generation video generation model, MAGI-2, on November 24. Its defining feature is that video and sound are generated together in one model rather than made separately, and CineD presented it as a leading example of the trend toward the \"single 30-second take.\""
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/sand-ai-magi-2-30s-audiovisual-model/1ab65523e622d2b272a85595.png",
+          "caption": "Editorial image depicting MAGI-2 generating video and sound at the same time (AI-generated)"
+        },
+        {
+          "type": "h2",
+          "text": "At a glance"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Video and sound at the same time: With no dubbing or separate audio pass, a single generation produces lip-synced dialogue, sound effects (foley), ambient sound and music together.",
+            "Up to 30 seconds at 1080p, 25fps: It supports six aspect ratios, and one request can include up to 10 images, 5 videos and 5 audio files as references.",
+            "Weights promised, but not yet released: Sand.ai has said it will release the model but has not set a date. For now it is available through the Sand.ai API, VidMuse, Higgsfield and others."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Key details"
+        },
+        {
+          "type": "p",
+          "text": "According to CineD, MAGI-2 is a mixture-of-experts (MoE) model with a total of 480 billion parameters, of which about 28 billion are activated per token. It is far larger than the previously released MAGI-2 Preview (about 114 billion parameters). Its sound covers lip-synced dialogue, sound effects, ambient sound and music."
+        },
+        {
+          "type": "p",
+          "text": "CineD pointed out that what sets MAGI-2 apart is directing rather than resolution. A Sand.ai demo showed a shot timeline that splits a 30-second prompt into 15 shots at 2-second intervals, each with its own camera description. In a scene of a conversation on a boat, the model was given only character and set references and three story beats, yet reportedly chose the framing, angle changes and close-ups on its own. The company itself, however, named continuity artifacts in fast motion, overly smooth movement in 2D animation and less realistic sound as weaknesses."
+        },
+        {
+          "type": "p",
+          "text": "Sand.ai said MAGI-2 recorded an average Elo of 1150.3 in the Artificial Analysis Video Arena, but that figure is based on comparisons and samples the company selected itself. According to TakeBench, MAGI-2 has been available on Higgsfield since the day of the announcement, November 24, and as a ComfyUI hosted partner node since November 28. Pricing for the full model has not been disclosed."
+        },
+        {
+          "type": "h2",
+          "text": "How to put it to use"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "For scenes of 30 seconds or less with dialogue, you can test everything at once instead of generating dialogue, sound effects and music separately. It is safest to check lip-sync quality with a short dialogue cut first, then use it alongside proven models in actual production.",
+            "MAGI-2 is said to favor prompts in a shot-timeline format, so it works well to make a cut breakdown or storyboard in XCONDA first and carry that order straight over into your prompt.",
+            "The release date and license for the weights have not been set and pricing is undisclosed, so it is better to decide on an adoption schedule after a release announcement or API price list comes out."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Sources"
+        },
+        {
+          "type": "p",
+          "text": "CineD — Kling 4.0, MAGI-2, Pika Enact and Topview Film Studio – What the Latest AI Video Tools Mean for Filmmakers (Dec 1, 2026)"
+        },
+        {
+          "type": "p",
+          "text": "TakeBench — AI video in November 2026: Omni 1.2 Flash, MAGI-2 and the EU's marking deadline (Nov 30, 2026)"
+        }
+      ],
+      "seoTitle": "Sand.ai MAGI-2: 30-Second AI Video with Built-In Sound",
+      "seoDescription": "Announced November 24, Sand.ai's MAGI-2 is a 480B-parameter MoE model that makes 30-second 1080p video with sound in one pass. Weights have no date yet.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "post/kling-4-0-native-4k-10bit-hdr-dolby-vision": {
+      "title": "Kling 4.0 Begins Supporting Native 4K and 10-Bit HDR (Dolby Vision) Output",
+      "summary": "As of December 1, Kling 4.0 outputs native 4K plus 10-bit HDR (Dolby Vision) at 1080p and 4K, generating at delivery resolution with no upscaling.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Kling AI announced on December 1 that it has switched on native 4K output and a 10-bit HDR workflow for Kling 4.0. AWN reported that users can get results straight at delivery resolution, with no separate upscaling step."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/kling-4-0-native-4k-10bit-hdr-dolby-vision/52f74ed4cfea83287efef2eb.png",
+          "caption": "Editorial image depicting Kling 4.0's native 4K and 10-bit HDR (AI-generated)"
+        },
+        {
+          "type": "h2",
+          "text": "At a glance"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Native 4K: 4K output is officially open, and HDR is supported at 1080p as well as 4K. According to CineD, it has also been available through the API since November 19.",
+            "10-bit HDR and Dolby Vision: On its website, Kling describes itself as the first AI video platform to support Dolby Vision. It has not yet disclosed the file codec and container or the pricing for 4K and HDR.",
+            "Kling 4.0 basics: Single passes of up to 30 seconds, up to 10 keyframes, up to 15 reference assets and 21:9 ultrawide support all remain the same."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Key details"
+        },
+        {
+          "type": "p",
+          "text": "10-bit output smooths the gradation between light and dark in night, neon and backlit scenes, and reduces banding, where colors break up into visible steps. Kling's user guide explains that it preserves more detail in highlights and shadows, leaving more room for color grading (DI) in post."
+        },
+        {
+          "type": "p",
+          "text": "AWN noted that Kling has yet to disclose the file format (codec and container) or the cost of 4K and HDR generation. CineD reported that HDR is a separate parameter in the Kling API and carries an additional per-second charge. When you plan a project schedule, it's a good idea to check the 4K and HDR rates of the platform you are using first."
+        },
+        {
+          "type": "p",
+          "text": "Kling has also previewed a feature that extends clips to as long as two minutes by joining them several times. This works by stitching together multiple passes rather than in a single generation."
+        },
+        {
+          "type": "h2",
+          "text": "How to put it to use"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "For scenes with delicate color gradients, such as night, neon and backlit cuts, generating straight in 4K 10-bit HDR can save you a separate upscaling step and time spent correcting banding in post.",
+            "HDR costs extra and the rate has not been published yet, though, so it is more economical to apply HDR only to confirmed cuts and generate test cuts in standard mode.",
+            "Try 21:9 ultrawide for cinematic wide cuts or trailer cuts. In the XCONDA video generator too, check the supported resolutions and aspect ratios for each model first."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Sources"
+        },
+        {
+          "type": "p",
+          "text": "AWN — Kling 4.0 AI Video Model Now Outputs 4K With 10-Bit HDR (Dec 1, 2026)"
+        }
+      ],
+      "seoTitle": "Kling 4.0 Adds Native 4K and 10-Bit HDR Output",
+      "seoDescription": "As of December 1, Kling 4.0 outputs native 4K plus 10-bit HDR (Dolby Vision) at 1080p and 4K, generating at delivery resolution with no upscaling.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "post/kling-4-5-preview-45s-draft-mode": {
+      "title": "Kling 4.5 Preview Opens: 45-Second Single Takes, Low-Cost 480p Draft Mode and MCP Support",
+      "summary": "Kling 4.5 Preview opened to subscribers on December 14, with single passes up to 45 seconds, 16,000-token prompts, a 480p Draft mode, and MCP and CLI.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Kling AI opened Kling 4.5 Preview to subscribers on December 14. It is available on the web, desktop, MCP and CLI, and can make up to 45 seconds of video in a single generation."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/kling-4-5-preview-45s-draft-mode/bcc399d93e9eb39cc8c21210.png",
+          "caption": "Editorial image depicting the flow from a 480p draft to a final 1080p generation (AI-generated)"
+        },
+        {
+          "type": "h2",
+          "text": "At a glance"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Up to 45 seconds and 16,000 tokens: It generates 45 seconds in a single pass, and complex prompts of up to 16,000 tokens let you direct cut order, detail, acting and pacing all at once.",
+            "480p Draft mode: Test your direction first in low-cost 480p, then generate only the confirmed cuts in 1080p. According to The Decoder, 480p drafts cost $0.014 per second and 1080p starts at $0.072 per second.",
+            "Web, desktop, MCP and CLI: Subscribers can use it right away on the web and desktop, while the API is open to some enterprise customers and developers. A mobile app is coming soon."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Key details"
+        },
+        {
+          "type": "p",
+          "text": "Kling says Kling 4.5 Preview handles fast motion, complex camera moves (tracking, orbits, fly-throughs) and the physics of a scene better than before. Characters show emotional shifts through expression, gaze, tone of voice and gesture, and in conversation the timing of listening, pausing and then reacting has become more natural."
+        },
+        {
+          "type": "p",
+          "text": "Sound has been strengthened as well. The number of languages supported for stereo music, sound effects and lip-synced dialogue has grown by 18, including French, Arabic, Italian and Thai, joining the existing Chinese, English, Japanese, Korean, Spanish, German, Portuguese and Hindi. Enterprise customers can use the API's \"precision mode\" to keep results closer to a locked script or storyboard."
+        },
+        {
+          "type": "p",
+          "text": "According to The Decoder's report, pricing is $0.014 per second for 480p drafts and from $0.072 per second for 1080p video, with discounts of up to 50% during launch week. Since this is a preview, Kling said it will keep widening the range of styles and expression as it prepares the official version."
+        },
+        {
+          "type": "h2",
+          "text": "How to put it to use"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Don't generate new cuts straight in 1080p. Work out the cut order and camera in 480p Draft first. Generating only the cuts whose direction is settled in 1080p can greatly reduce credits and time.",
+            "When you use a 45-second, 16,000-token prompt, it works well to organize a cut breakdown or storyboard in XCONDA first, then write in the shot order and timing chronologically.",
+            "Because it supports MCP and CLI, you can look into automating repeated tests or connecting it with production tools like XCONDA. The API is open only to some companies and developers, though, so check the terms of use first."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Sources"
+        },
+        {
+          "type": "p",
+          "text": "Kling AI — Kling 4.5 Preview is Now Live! Subscribers Get Early Access (Dec 14, 2026)"
+        },
+        {
+          "type": "p",
+          "text": "The Decoder — Kling AI launches Kling 4.5 Preview, generating 45-second AI video clips in one pass (Dec 15, 2026)"
+        }
+      ],
+      "seoTitle": "Kling 4.5 Preview: 45-Second Takes and 480p Draft Mode",
+      "seoDescription": "Kling 4.5 Preview opened to subscribers on December 14, with single passes up to 45 seconds, 16,000-token prompts, a 480p Draft mode, and MCP and CLI.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "post/alibaba-happywan-45s-70-references": {
+      "title": "Alibaba Unveils HappyWan, an AI Video Model with 45-Second Single Passes and 70 References",
+      "summary": "Alibaba's HappyWan generates up to 45 seconds of video in one pass, takes up to 70 references, and syncs multilingual dialogue and on-screen text.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Alibaba unveiled its next-generation AI video model, HappyWan, on December 8. Built on Wan and HappyHorse, it makes videos of up to 45 seconds in a single generation and accepts up to 70 references, the company said."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/alibaba-happywan-45s-70-references/b08373649f8b1fcc10de4239.png",
+          "caption": "Editorial image depicting HappyWan's 45-second generation and multiple references (AI-generated)"
+        },
+        {
+          "type": "h2",
+          "text": "At a glance"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "45 seconds in a single pass: It generates 45 seconds at once, 50% longer than the 30-second cap of existing models. Alibaba introduced it as the industry's first model to sustain 45 seconds.",
+            "Up to 70 references: You can supply 70 images, videos and audio files combined (40% more than before), and direct camera paths and character blocking yourself with rough sketches and movement diagrams.",
+            "Multilingual support and partial edits: It syncs dialogue, on-screen text and audio in dozens of languages, including Korean, English, Chinese and Japanese, and lets you pick out and edit only specific segments or details."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Key details"
+        },
+        {
+          "type": "p",
+          "text": "HappyWan is built on Alibaba's video models Wan and HappyHorse. According to the company, it automatically composes shots to fit the logic of the story even in complex dialogue and action scenes, and keeps characters, props and narrative consistent as camera angles change."
+        },
+        {
+          "type": "p",
+          "text": "References can include video and audio as well as images. According to People's Daily, the 70 inputs break down into 50 images, 10 videos and 10 audio files. Language support has expanded to dozens of languages, including English, Chinese, Japanese, Korean, Spanish, French, German and Portuguese, as well as regional dialects, and the model syncs dialogue, on-screen text and audio together to produce localized results."
+        },
+        {
+          "type": "p",
+          "text": "HappyWan is available now on Alibaba Cloud's AI development platform Model Studio, on Qwen Cloud and on the official website (happywan.com). The company said it is aimed at a range of uses including short dramas, film and TV, advertising, e-commerce and social media, but the announcement does not give generation prices."
+        },
+        {
+          "type": "h2",
+          "text": "How to put it to use"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Being able to generate 45 seconds at once can save you the trouble of splitting a long cut of continuous dialogue and action into several pieces and stitching them together. Start with a short test in Model Studio to check the dialogue and action continuity of your own scene.",
+            "The ability to use sketches and movement diagrams as references pairs well with the camera and movement guides you make in XCONDA's Blocking Board. A workflow worth trying is to tidy up your Blocking Board result like a sketch and pass it along as a reference.",
+            "The company says it supports syncing Korean dialogue and on-screen text, so it is safest to check actual pronunciation, lip-sync and subtitle quality with a Korean short-drama cut before deciding to adopt it."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Sources"
+        },
+        {
+          "type": "p",
+          "text": "Alibaba Cloud Community — Alibaba's New Video Model Can Generate Up to 50% Longer Outputs (Dec 8, 2026)"
+        },
+        {
+          "type": "p",
+          "text": "People's Daily Online / Global Times — Chinese AI video models roll out flurry of new releases; expert credit R&D, application strengths (Dec 18, 2026)"
+        }
+      ],
+      "seoTitle": "Alibaba HappyWan: 45-Second AI Video with 70 References",
+      "seoDescription": "Alibaba's HappyWan generates up to 45 seconds of video in one pass, takes up to 70 references, and syncs multilingual dialogue and on-screen text.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "post/bytedance-seedance-2-6-flash-runway-launch": {
+      "title": "ByteDance Unveils Seedance 2.6 and Flash, Available at Once on Runway's App, API and MCP",
+      "summary": "ByteDance's Seedance 2.6 and 2.6 Flash are on Runway's app, API and MCP, with steadier fights and chases, face lock in moving shots, 4K and native audio.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "ByteDance unveiled its next-generation video model, Seedance 2.6, on December 16. Then on December 18, Runway officially added Seedance 2.6 and a lighter version, Seedance 2.6 Flash, to its app, API and MCP."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/bytedance-seedance-2-6-flash-runway-launch/d94aa5a4179ed1a60c77844f.png",
+          "caption": "Editorial image depicting Seedance 2.6's fast action and face locking (AI-generated)"
+        },
+        {
+          "type": "h2",
+          "text": "At a glance"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Unveiled December 16, on Runway December 18: Seedance 2.6 makes 4 to 30-second clips with native audio at up to 4K. Flash goes up to 720p and 1080p.",
+            "Stronger motion and face locking: Compared with 2.5, Runway says action consistency is better during fights, chases and fast camera moves, faces wobble less even when the camera is moving, and the model follows multi-step direction more closely, down to individual timeline beats.",
+            "References, edits and extensions: The full model accepts up to 30 images, 10 videos and 10 audio files (30 seconds each). You can also fix just part of an existing clip or continue from its last frame."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Key details"
+        },
+        {
+          "type": "p",
+          "text": "According to a Global Times report carried by People's Daily, ByteDance described Seedance 2.6 as a full upgrade of Seedance 2.5. Camera movement and acting are said to be richer, lighting and texture feel more cinematic, and the model is a better match for complex planning and directing intent. The company said it beat 2.5 in all six categories of its internal Elo evaluation."
+        },
+        {
+          "type": "p",
+          "text": "According to Runway's product page, Seedance 2.6 can start from a prompt, a start frame, or start and end frames, and you can add image, video and audio references. Prompts can run up to 15,000 characters. Native audio covers dialogue, sound effects and ambient sound, and it can be turned off. Runway recommends making 720p drafts with Flash first to test pacing and framing, then rendering only the chosen cuts with Seedance 2.6 in 1080p or 4K."
+        },
+        {
+          "type": "p",
+          "text": "Based on Runway's price list, Seedance 2.6 costs 32 credits per second at 720p, 72 credits at 1080p and 117 credits at 4K (minimum 128 credits per generation), and is available on the Standard plan and above. That is 2 credits more than Seedance 2.5 at 720p, 4 credits more at 1080p and 7 credits more at 4K. Separate pricing for Flash had not been published as of December 18."
+        },
+        {
+          "type": "h2",
+          "text": "How to put it to use"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Test action cuts with fast motion or a lot of camera movement on Seedance 2.6 first. Face locking and action consistency are said to have improved, so the surest way to judge is to run the same prompt side by side with 2.5.",
+            "The prompt grammar is nearly the same as in XCONDA's Seedance 2.5 workflow. Writing a shot plan divided into time beats, such as 0–5 seconds and 5–12 seconds, with one action per beat, works well in 2.6 too.",
+            "It costs more than 2.5, so set your direction first with Flash or a lower resolution and render only the confirmed cuts in 4K. When you're fixing a single cut, using the partial edit and extension features is cheaper than regenerating the whole thing."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Sources"
+        },
+        {
+          "type": "p",
+          "text": "Camera Not Found — Runway adds ByteDance's Seedance 2.6 and 2.6 Flash, with 4K clips up to 30 seconds (Dec 18, 2026)"
+        },
+        {
+          "type": "p",
+          "text": "People's Daily Online / Global Times — Chinese AI video models roll out flurry of new releases; expert credit R&D, application strengths (Dec 18, 2026)"
+        }
+      ],
+      "seoTitle": "Seedance 2.6 and Flash Arrive on Runway App, API and MCP",
+      "seoDescription": "ByteDance's Seedance 2.6 and 2.6 Flash are on Runway's app, API and MCP, with steadier fights and chases, face lock in moving shots, 4K and native audio.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "post/pd-ai-production-note-01-four-ai-dramas": {
+      "title": "A PD's AI Production Notes ①: What I Found After Shooting Four AI Dramas as a 28-Year Drama PD",
+      "summary": "A veteran drama PD who made four AI web dramas in 2026 explains why one prompt line isn't a drama, how rework changes form, and why directing remains.",
+      "blocks": [
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/pd-ai-production-note-01-four-ai-dramas/6f70d87070ba0402877cce7c.jpg",
+          "caption": "▲ The workroom of a director designing scenes with artificial intelligence — AI-generated concept image. Image: Korea Media Startup News (한국미디어창업뉴스)"
+        },
+        {
+          "type": "p",
+          "text": "I directed terrestrial TV dramas for 28 years. My job was to catch the moment an actor's breathing changes in front of the camera. In 2026, I made four web dramas with artificial intelligence (AI). A person who stood on set had moved to a seat off-screen, designing the screen itself."
+        },
+        {
+          "type": "h3",
+          "text": "▣ One line of prompt does not make a drama"
+        },
+        {
+          "type": "p",
+          "text": "Expectations were high at first. I heard that a few short sentences would produce a scene, and I tried it right away. The result was not what I expected. One scene looked plausible, but in the next scene the character's face had changed, and the same room became a different house in the next cut. A drama is built not on the polish of a single scene but on the connections between scenes. That did not change, no matter which tool I used."
+        },
+        {
+          "type": "p",
+          "text": "So I reversed the order. I did not think about shooting first; I designed the screen first. I wrote down each character's look and costume, and the light and movement of each space, in sentences and numbers, and made scenes within those standards. The work a director does has not disappeared. The decisions once made on set are simply moved into a document before shooting. If you skip this step, the tool brings back a different drama every time."
+        },
+        {
+          "type": "p",
+          "text": "The language of the set changed too. Where I once explained emotion to an actor, I now spend more time writing expression and gaze direction in sentences, and where I once matched lighting with the cinematographer, we now agree on the strength and color of light in numbers. Directing did not vanish; what is being translated has changed. It is closer to one more channel through which a director's judgment reaches the screen."
+        },
+        {
+          "type": "callout",
+          "icon": "🖼️",
+          "text": "**Image placement 2 — Figure 1** · File: xconda_hub_01_fig1_workflow_en.jpg (1080×810, 4:3 · English version) · Drag the image into this callout, then delete the callout."
+        },
+        {
+          "type": "p",
+          "text": "▲ An AI drama production flow that sets the screen standards before shooting — AI-generated concept image. Image: Korea Media Startup News (한국미디어창업뉴스)"
+        },
+        {
+          "type": "h3",
+          "text": "▣ Reshooting never goes away"
+        },
+        {
+          "type": "p",
+          "text": "Time and cost are usually named as the advantages of AI production. Half of that is true. But what I confirmed on the job is something else. Rework does not disappear; it changes form. Instead of reshooting an actor's performance, you remake the same scene, and instead of rebuilding the lighting, you repeatedly pick through results. There are more scenes to throw away than scenes you can use. The labor of choosing and discarding grows."
+        },
+        {
+          "type": "p",
+          "text": "The four dramas I made this year are \"Isanghan Nara-ui Iel (이상한 나라의 이엘),\" DIVISION 0, Cold Sight (콜드사이트), and \"Mokgu-ryeong Podocheong (목구령 포도청).\" We made them with support from the Korea Creative Content Agency (KOCCA) 2026 New Media Technology Content Lab, using XCONDA, the tool our own team built. The genres and lengths differed, but the order of work was the same: set the standards, throw away the scenes that broke them, and reconnect what remained."
+        },
+        {
+          "type": "p",
+          "text": "Three challenges remain after the four dramas:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Keeping a character consistent all the way through",
+            "Adjusting the intensity of emotion scene by scene",
+            "Matching sound and music to the screen at the same density"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "All three are closer to problems of judgment than of technology."
+        },
+        {
+          "type": "callout",
+          "icon": "🖼️",
+          "text": "**Image placement 3 — Figure 2** · File: xconda_hub_01_fig2_4dramas_en.jpg (1080×810, 4:3 · English version) · Drag the image into this callout, then delete the callout."
+        },
+        {
+          "type": "p",
+          "text": "▲ Official posters of the four AI web dramas produced by Cubeberry. Photo: courtesy of Cubeberry"
+        },
+        {
+          "type": "h3",
+          "text": "▣ Audiences don't come to see technology"
+        },
+        {
+          "type": "p",
+          "text": "In November 2026, we showed all four works together in a screening room at Seoul Film Center. The roughly 140 people who filled the room knew the screen had been made with AI. Yet what we heard after the screening was not about technology. They asked why a character made a certain choice, and why the ending had to end the way it did. Audiences see the power of the story, not the performance of the tool. That principle is the same as it was 28 years ago. At a tech demo, the moment would have ended in applause; here, the audience asked about the gaps in the story. I welcomed those questions, because they mean people are more curious about what the screen said than how it was made."
+        },
+        {
+          "type": "h3",
+          "text": "▣ In the end, directing remains"
+        },
+        {
+          "type": "p",
+          "text": "AI has lowered the threshold to filming. But when more people step into the space where the threshold was lowered, what decides the result is the judgment about what to say. Just as the skill of handling a camera did not create directing, the skill of handling prompts does not replace it. The better the tools get, the heavier a director's responsibility becomes. Deciding what not to shoot, being able to discard the scenes that must be discarded — that judgment creates the value of a work."
+        },
+        {
+          "type": "p",
+          "text": "The young and the older generations I meet at lectures these days ask the same question: if I learn the tools, can I make a drama? My answer is always the same. Tools make scenes; people make stories. What I learned first over the years was not good scenes but good judgment, and I believe that order will stay the same."
+        },
+        {
+          "type": "callout",
+          "icon": "🖼️",
+          "text": "**Image placement 4 — Figure 3** · File: xconda_hub_01_fig3_directing_en.jpg (1080×810, 4:3 · English version) · Drag the image into this callout, then delete the callout."
+        },
+        {
+          "type": "p",
+          "text": "▲ A concept diagram comparing the roles of AI production tools and the director's judgment — AI-generated concept image. Image: Korea Media Startup News (한국미디어창업뉴스)"
+        },
+        {
+          "type": "p",
+          "text": "**Jin-seo Lee, CEO**"
+        },
+        {
+          "type": "p",
+          "text": "Jin-seo Lee is CEO and lead producer of Cubeberry Co., Ltd. and also serves as vice president of the AI Drama Creator Association (AI드라마크리에이터협회). Lee spent 28 years in the field as a drama PD (producer-director) in terrestrial broadcasting, and produced four artificial intelligence (AI) web dramas in 2026. Lee is also registered as the inventor on three patents related to Cubeberry."
+        },
+        {
+          "type": "p",
+          "text": "👉 Go to XCONDA"
+        }
+      ],
+      "seoTitle": "28 Years a Drama PD, Four AI Dramas Later: What Remains",
+      "seoDescription": "A veteran drama PD who made four AI web dramas in 2026 explains why one prompt line isn't a drama, how rework changes form, and why directing remains.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "post/pd-ai-production-note-02-ai-film-festival-ecosystem": {
+      "title": "A PD's AI Production Notes ②: From AI Video Tech Demos to an Industry — What a Korean AI Film Festival and a New Creative Ecosystem Need",
+      "summary": "Why AI video events that end with prizes and demos fall short, and what a Korean AI film festival needs: training, tools, screenings and industry ties.",
+      "blocks": [
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/pd-ai-production-note-02-ai-film-festival-ecosystem/20f3793f23d7d397ae75ecd8.jpg",
+          "caption": "▲ A future AI film festival venue that brings AI video screenings and creative studios together — AI-generated concept image. Image: Korea Media Startup News (한국미디어창업뉴스)"
+        },
+        {
+          "type": "p",
+          "text": "For the past few years, artificial intelligence (AI) video events have all looked much the same. Short videos play on a screen, judges hand out prize money, and articles run the next day. The stage was dazzling. But no one checks whether the creators who stood on it came back together the following year."
+        },
+        {
+          "type": "h3",
+          "text": "▣ Prize money draws people in, but it doesn't keep them"
+        },
+        {
+          "type": "p",
+          "text": "Competitions are good at opening the door. For someone trying for the first time, a deadline and a prize are clear reasons to start. The problem is what comes next. Those who don't win are left with only a finished file and a brief experience. If what they learned doesn't lead to the next work, and the work they made doesn't reach an audience, participants become people who have to be recruited from scratch every year. Even among the students I have met while teaching, few kept working after the event was over. After several online competitions, the finished files had piled up, but there was no one to watch them again and no place to talk about them. The events repeat, but the creators don't accumulate. A one-off demo remains an entrance to an event, not an entrance to an industry."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/pd-ai-production-note-02-ai-film-festival-ecosystem/30eab111af66ed176849be79.jpg",
+          "caption": "▲ How a one-off tech demo competition and an ecosystem-style AI film festival compare in structure — AI-generated concept image. Image: Korea Media Startup News (한국미디어창업뉴스)"
+        },
+        {
+          "type": "h3",
+          "text": "▣ The technology is already amazing enough"
+        },
+        {
+          "type": "p",
+          "text": "In my last column, I wrote about making four web dramas with AI. What that work confirmed for me is that the technology is already close to the level of polish that can draw an audience. The people who filled the theater at Seoul Film Center this past November came knowing that what they would see on screen had been made with AI. Yet the questions they asked after the screening were not about technology. They asked why a character made a certain choice, and why the ending had to end the way it did. A demo ends in admiration, but a story leaves questions behind. To become an industry, there has to be a place where admiration turns into questions. This is also why tools perform better every year while the average result doesn't rise to match. What raised the quality on screen was not the tools alone, but the sense of which scenes to keep and which to throw away."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/pd-ai-production-note-02-ai-film-festival-ecosystem/a8ab7942a5f79019bbec9f12.jpg",
+          "caption": "▲ The key shift from the era of tech demos to the era of a story industry — AI-generated concept image. Image: Korea Media Startup News (한국미디어창업뉴스)"
+        },
+        {
+          "type": "h3",
+          "text": "▣ The circle has to run all the way from education to screening"
+        },
+        {
+          "type": "p",
+          "text": "\"Ecosystem\" is a grand word, but its conditions come down to four: ▲ education that builds production skills; ▲ tools and infrastructure that let one person finish a work; ▲ screenings where finished works meet audiences on a big screen and audiences can experience them firsthand; and ▲ follow-up production and distribution joined by local regions, companies and media. If these four are held separately, each one ends as an event. Only when they connect and come full circle do creators remain. It is a cycle in which someone you met in a class stands in a theater the next year with a work of their own, and that work leads to the next project for a region or a company. Without education, tools become expensive toys; without screenings, works end their lives inside a folder. Tools have already greatly lowered the barrier to one person completing a production from start to finish. What remains is the training of the people who use those tools, and a channel for the finished works to go out into the world."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/pd-ai-production-note-02-ai-film-festival-ecosystem/9b21b64c02009eef4352a015.jpg",
+          "caption": "▲ The four pillars supporting a Korean AI creative ecosystem — AI-generated concept image. Image: Korea Media Startup News (한국미디어창업뉴스)"
+        },
+        {
+          "type": "h3",
+          "text": "▣ A film festival is production infrastructure, not an event"
+        },
+        {
+          "type": "p",
+          "text": "Just as regional film festivals set filming locations, crews, lodging and tourism in motion, an AI film festival can become production infrastructure. When theaters and workshops, equipment and data, judging and feedback all come together in one place, creators gain a studio rather than an event hall. Companies build up proven talent and content, and regions gain people who return every year. What companies want is not a day of publicity but production talent proven in the field, and what regions want is not a one-time festival but people who come every year. At an offline exhibition, visitors don't stay in front of a screen for long. That is why the value of a film festival lies less in the size of its booths than in the conversations that follow the screenings. What matters more than the total prize money is how much work one person leaves behind over the course of a year."
+        },
+        {
+          "type": "h3",
+          "text": "▣ In the end, what remains is people and their work"
+        },
+        {
+          "type": "p",
+          "text": "What a Korean AI film festival should aim for is not scale but continuity. Even with the biggest prize in the world, if creators don't come back the next year, it is not a festival but an event. We first need to build a structure in which education leads to production, production to screening, and screening to the next production. What creators need, more than prize money, is a budget for their next work and a screen on which to show their work again. The technology already has its stage. Now it is time to prepare the people who will stand on it."
+        },
+        {
+          "type": "p",
+          "text": "**Jin-seo Lee, CEO**"
+        },
+        {
+          "type": "p",
+          "text": "Jin-seo Lee is CEO and lead producer of Cubeberry Co., Ltd. and also serves as vice president of the AI Drama Creator Association (AI드라마크리에이터협회). Lee spent 28 years in the field as a drama PD (producer-director) in terrestrial broadcasting, and produced four artificial intelligence (AI) web dramas in 2026. Lee is also registered as the inventor on three patents related to Cubeberry."
+        },
+        {
+          "type": "p",
+          "text": "👉 Go to XCONDA"
+        }
+      ],
+      "seoTitle": "Beyond AI Video Demos: Building a Korean AI Film Festival",
+      "seoDescription": "Why AI video events that end with prizes and demos fall short, and what a Korean AI film festival needs: training, tools, screenings and industry ties.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "post/blocking-board-blocking-first": {
+      "title": "How We Locked Blocking First with Blocking Board",
+      "summary": "What changes when you lock blocking first? Follow five webinar demo screens through space, actor paths, camera, lens and video generation.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "This post walks through what changes when you lock blocking first, following the exact order shown in the 2026-11-25 webinar demo (18:00~18:25). The demo scene is a two-person scene with Minji and Junho, staged on the 7×4m Office sample floor plan. The screens shown use the Korean UI."
+        },
+        {
+          "type": "p",
+          "text": "The flow has five steps: set the space, draw the actor paths, place the camera, check the lens view, then hand the locked blocking off to video generation. Each step has to be finished before moving to the next. If any one of them is left open, that step's decisions just get pushed further down the line."
+        },
+        {
+          "type": "h2",
+          "text": "What gets locked before the shoot"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "Item locked",
+              "What you decide before the shoot",
+              "Screen"
+            ],
+            [
+              "Space",
+              "The space that serves as the stage, and its floor plan",
+              "Screen 1"
+            ],
+            [
+              "Actor paths",
+              "Each actor marker's start position, path and end position",
+              "Screen 2"
+            ],
+            [
+              "Camera position",
+              "The camera marker's position and direction, and the subjects it frames",
+              "Screen 3"
+            ],
+            [
+              "Lens view",
+              "The range the camera captures depending on the lens (mm)",
+              "Screen 4"
+            ],
+            [
+              "Handoff to video generation",
+              "The point where the locked blocking passes to video generation",
+              "Screen 5"
+            ]
+          ]
+        },
+        {
+          "type": "p",
+          "text": "Once these five are set, the questions \"Where does the actor move from and to? Where does the camera stand and what does it frame?\" already have answers before the shoot. If even one of them is left open when you get to set, you have to decide it on the spot."
+        },
+        {
+          "type": "h2",
+          "text": "Five screens, step by step"
+        },
+        {
+          "type": "h3",
+          "text": "Screen 1 — Space and floor plan (1 Top View)"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/blocking-board-blocking-first/07dfdd3ce622df476f870b04.png",
+          "caption": "Screen 1: Choosing a sample floor plan and setting the scene's space"
+        },
+        {
+          "type": "p",
+          "text": "**What you see on screen:** The scene's space is loaded as a floor plan. In this example, it's the \"Office\" sample floor plan, which measures 7×4m. The step name on screen is \"Top View.\""
+        },
+        {
+          "type": "p",
+          "text": "**What this step locks:** The space that serves as the stage for this scene, and its floor plan. Once the space is set, the actor paths you draw and the camera you place next have a reference point."
+        },
+        {
+          "type": "p",
+          "text": "**Condition for moving on:** The space where you'll draw paths on the floor plan must be locked. If you draw paths before the space is set, you'll have to start over by working out where those paths even go."
+        },
+        {
+          "type": "h3",
+          "text": "Screen 2 — Actor paths (3 PLAN)"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/blocking-board-blocking-first/d0dd505fc10ac7c026c43787.png",
+          "caption": "Screen 2: The actor's movement path drawn as a line on the floor plan"
+        },
+        {
+          "type": "p",
+          "text": "**What you see on screen:** You place the actor marker at its start position and draw the movement path as a line. Each point you click extends the path, and the last point becomes the end position. In this example, Minji moves from the window to the front of the desk. The on-screen tooltip reads \"Minji: departs at 1.2s, arrives at 2.0s.\" Next to the waypoint in front of the desk is a \"5.8s\" marker. The total duration of this path is about 5.8 seconds. The step name on screen is \"PLAN.\""
+        },
+        {
+          "type": "p",
+          "text": "**What this step locks:** The actor marker's start position, path, end position, and how long the move takes. Once the path is set, where the actor goes and how long it takes are answered within the scene."
+        },
+        {
+          "type": "p",
+          "text": "**Condition for moving on:** The start position, end position and the path between them must be drawn on the floor plan. Without a locked path, you can't decide where the camera should stand either."
+        },
+        {
+          "type": "h3",
+          "text": "Screen 3 — Camera position (4 Side panel · Shoot)"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/blocking-board-blocking-first/360acc39b42075403a4fffaa.png",
+          "caption": "Screen 3: Setting the camera's position and direction, with both actors assigned as subjects"
+        },
+        {
+          "type": "p",
+          "text": "**What you see on screen:** You set the camera marker's position and direction, and assign both actors as subjects: Minji and Junho. The fan shape drawn on the floor plan shows the direction the camera is facing. The side panel is on the \"Shoot\" step."
+        },
+        {
+          "type": "p",
+          "text": "**What this step locks:** The camera marker's position and direction, and the subjects this camera will frame. The paths have to be set before you know where the camera should stand, and the camera has to be set before you can see how those paths will look on screen."
+        },
+        {
+          "type": "p",
+          "text": "**Condition for moving on:** The camera's position, direction and subject assignment must be complete. Without a locked camera, you can't move on to checking the lens view, because the lens view depends on where the camera stands."
+        },
+        {
+          "type": "h3",
+          "text": "Screen 4 — Checking the lens view (Camera view)"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/blocking-board-blocking-first/3423815a1c95297affe738fb.png",
+          "caption": "Screen 4: The camera view through a 50mm lens"
+        },
+        {
+          "type": "p",
+          "text": "**What you see on screen:** This is the camera view through a 50mm lens. When you pick a lens, you can immediately check what the camera view captures. The shot movement dropdown is set to \"Tilt.\""
+        },
+        {
+          "type": "p",
+          "text": "**What this step locks:** The range the camera captures depending on the lens (mm), and the camera movement for this shot. In this example, the camera movement is a tilt."
+        },
+        {
+          "type": "p",
+          "text": "**Condition for moving on:** The lens and camera movement must be set. Viewed at 24mm, the same scene captures the space widely; at 50mm, it focuses on the two people. What's shown on screen is the 50mm view."
+        },
+        {
+          "type": "h3",
+          "text": "Screen 5 — Handing off to video generation (5 Export)"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/blocking-board-blocking-first/d1c634f2e8aa7b0de43ec26f.png",
+          "caption": "Screen 5: The blocking organized into time-coded prompts and sent to the video tool"
+        },
+        {
+          "type": "p",
+          "text": "**What you see on screen:** The locked blocking is organized into time-coded prompts, and [Send to Video Tool] passes it on to the video generation step. The step name on screen is \"Export.\""
+        },
+        {
+          "type": "p",
+          "text": "**What this step locks:** The point where the locked blocking is handed off to video generation. This is where the blocking step connects to the video-making step."
+        },
+        {
+          "type": "p",
+          "text": "**Condition for moving on:** All five items (space, paths, camera, lens view, handoff to video generation) must be set. If you go to generation before the blocking is locked, you'll have to rework the paths and camera in the generated video."
+        },
+        {
+          "type": "h2",
+          "text": "Before and after blocking (based on the webinar demo)"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "",
+              "Before blocking is set",
+              "After blocking is set (all 5 steps done)"
+            ],
+            [
+              "Space",
+              "The space serving as the stage isn't decided",
+              "The 7×4m Office sample floor plan is locked in as the floor plan"
+            ],
+            [
+              "Actor paths",
+              "Where the actor moves from and to isn't decided",
+              "Minji's path is locked: window → front of the desk, about 5.8 seconds total"
+            ],
+            [
+              "Camera position",
+              "Where the camera stands and what it frames isn't decided",
+              "The camera's position, direction and subjects (Minji and Junho) are locked"
+            ],
+            [
+              "Lens view",
+              "The lens and camera movement aren't decided",
+              "The 50mm lens view and tilt movement are locked"
+            ],
+            [
+              "Handoff to video generation",
+              "There's no point at which to pass the blocking to video generation",
+              "The locked blocking is organized into time-coded prompts and passed on via [Send to Video Tool]"
+            ],
+            [
+              "Work left on set",
+              "Paths, camera and lens have to be decided for the first time on set",
+              "On set, you just check the locked blocking and handle what isn't set yet (performance, lighting, texture)"
+            ]
+          ]
+        },
+        {
+          "type": "h3",
+          "text": "How it differs from a paper blocking chart and on-set rehearsal"
+        },
+        {
+          "type": "table",
+          "rows": [
+            [
+              "",
+              "Paper blocking chart",
+              "On-set rehearsal",
+              "Blocking Board"
+            ],
+            [
+              "When it's locked",
+              "Before the shoot, on paper",
+              "On shoot day, on set",
+              "Before the shoot, on a 3D floor plan"
+            ],
+            [
+              "Changing a path",
+              "Redraw the chart",
+              "Move actors and camera again on set",
+              "Move the marker and check again right away"
+            ],
+            [
+              "Checking what the camera frames",
+              "Estimate it in your head",
+              "Set up the camera and decide",
+              "Pick a lens, then check in the camera view"
+            ],
+            [
+              "Passing to video generation",
+              "Reorganize it as a separate step",
+              "Reorganize the rehearsal results",
+              "Pass the locked blocking on within the same flow"
+            ]
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Limits — what blocking can't decide"
+        },
+        {
+          "type": "p",
+          "text": "Blocking is the work of setting paths and camera. Everything else isn't locked by blocking."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "An actor's performance details aren't decided by blocking. You can set where a marker stops, but the expression and gestures at that spot belong to the performance.",
+            "Lighting and the final look and texture aren't locked at the blocking stage. Even with the space and paths set, light and color need to be revisited in the next step.",
+            "Video generation results only use the locked blocking as a starting point. Whether the generated video fully matches the blocking has to be checked again by a person at the generation stage.",
+            "The example in this post is a demo flow. It isn't a scene from an actual production, so this post doesn't show how things changed before and after locking blocking first on a real production. A before-and-after comparison from a real production scene will be covered separately once the material is available."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "So read this flow not as \"once blocking is set, you're done,\" but as \"once blocking is set, there's less to rework in the next step.\""
+        },
+        {
+          "type": "h2",
+          "text": "Next steps"
+        },
+        {
+          "type": "p",
+          "text": "After the locked blocking is handed off to video generation, the work of the generation stage continues. How to choose between models and how to fix just one shot will be covered in follow-up posts."
+        },
+        {
+          "type": "p",
+          "text": "👉 Go to xconda.ai"
+        }
+      ],
+      "seoTitle": "Blocking First with Blocking Board | XCONDA",
+      "seoDescription": "What changes when you lock blocking first? Follow five webinar demo screens through space, actor paths, camera, lens and video generation.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "notice/ai-festival-2026-ddp-booth": {
+      "title": "XCONDA at the 2026 National AI Festival: Try Making an AI Web Drama at DDP",
+      "summary": "Visit the Cubeberry booth (C-02) at DDP, Dec 11-13, and make an AI web drama scene with XCONDA in 5 minutes. Free entry, 500 welcome credits on sign-up.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Cubeberry is taking part in the 2026 National AI Festival, held December 11–13 at Dongdaemun Design Plaza (DDP) in Seoul. At our booth, you can make your own AI web drama scene with XCONDA. 🎬"
+        },
+        {
+          "type": "p",
+          "text": "**Event Details**"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Dates: Friday, December 11 – Sunday, December 13, 10 a.m. to 5 p.m. daily",
+            "Venue: Art Hall 1 & 2, Dongdaemun Design Plaza (DDP), Seoul",
+            "Booth: AI Lifestyle Content Zone, C-02",
+            "Hosted by the Ministry of Science and ICT / Organized by the Korea Foundation for the Advancement of Science and Creativity"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**What You Can Try**"
+        },
+        {
+          "type": "p",
+          "text": "Under the theme \"Making a Web Drama with AI,\" you complete a scene in three steps. Each session takes about 5 minutes."
+        },
+        {
+          "type": "ol",
+          "items": [
+            "Write a story",
+            "Create characters and scenes",
+            "Finish your AI video"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Participation Benefits**"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Free entry",
+            "Sign up for XCONDA with the on-site QR code and get 500 welcome credits (enough to make roughly 1–5 minutes of video)"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Four Web Dramas Made with XCONDA**"
+        },
+        {
+          "type": "p",
+          "text": "You can also see four AI web dramas at the booth, made with XCONDA with support from the Korea Creative Content Agency (KOCCA)."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-festival-2026-ddp-booth/a1413bf77e982fa17f3b83f8.png",
+          "caption": "A scene from the sci-fi thriller web drama \"Cold Site,\" released on Cubeberry's official website. Photo = Cubeberry\nSource: Korea Media Startup News (http://www.kmedia-news.com)"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Cold Site: A sci-fi thriller set at an Antarctic base after a nuclear war (Director Lee Jeong-seop)",
+            "Mokguryeong Podocheong: A historical fantasy sitcom about a rookie constable disguised as a man (Director Lee Tae-gon)",
+            "Division Zero: An occult mystery crime drama (Director Kwak Jeong-hwan)",
+            "Iel in Wonderland: A fantasy coming-of-age drama (Director Choi Eun-kyung)"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "👉 Go to xconda.ai"
+        }
+      ],
+      "seoTitle": "XCONDA at 2026 National AI Festival: AI Web Drama Booth",
+      "seoDescription": "Visit the Cubeberry booth (C-02) at DDP, Dec 11-13, and make an AI web drama scene with XCONDA in 5 minutes. Free entry, 500 welcome credits on sign-up.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "post/ai-video-9-cut-curse": {
+      "title": "The '9-Cut Curse' of AI Video: Can You Afford 20 Minutes of Fixes per Cut?",
+      "summary": "Why AI video breaks continuity from cut to cut, and what it costs: real cases from Cubeberry's KBS documentary and AI short film work, by CEO Lee Jin-seo.",
+      "blocks": [
+        {
+          "type": "p",
+          "text": "Hello. I'm Lee Jin-seo, CEO of **Cubeberry**, the company developing XCONDA, a causality-based AI video workflow."
+        },
+        {
+          "type": "p",
+          "text": "I spent 28 years as a drama producer and director at KBS, and today I'm building a new paradigm for video production with AI."
+        },
+        {
+          "type": "p",
+          "text": "Since OpenAI introduced GPT-4o in May 2024, AI has evolved into something with \"eyes and ears,\" handling images and audio in real time. AI video production has been spreading fast as a result."
+        },
+        {
+          "type": "p",
+          "text": "But anyone who makes video with AI runs into one problem sooner or later: **what happens on screen stops connecting from one shot to the next.**"
+        },
+        {
+          "type": "h3",
+          "text": "What is \"Context Collapse\"?"
+        },
+        {
+          "type": "p",
+          "text": "Imagine a romance drama where the female lead accidentally spills coffee on the male lead's trousers."
+        },
+        {
+          "type": "p",
+          "text": "In real life, the stain stays unless he changes. But **what if, in the next cut, the stain has simply vanished with no explanation?**"
+        },
+        {
+          "type": "p",
+          "text": "The story loses its credibility, and the production team pours huge amounts of time and money into manual fixes."
+        },
+        {
+          "type": "p",
+          "text": "When AI can't remember what came before and changes backgrounds or props from cut to cut, we call it **\"Context Collapse\"**, also known as the \"9-Cut Curse.\""
+        },
+        {
+          "type": "h3",
+          "text": "Real cases from Cubeberry's productions"
+        },
+        {
+          "type": "p",
+          "text": "1. KBS 1TV documentary <Korean War Mobile Trauma Center> (500 cuts)"
+        },
+        {
+          "type": "p",
+          "text": "A scene of wounded soldiers being carried in on stretchers. Cuts 1 through 4 were perfect."
+        },
+        {
+          "type": "p",
+          "text": "From cut 5, though, severe context collapse set in."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "A bandage on the left arm moved to the right arm",
+            "Bloodstains on the uniform disappeared without a trace",
+            "The IV drip on the stretcher suddenly turned into a water bottle"
+          ]
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse/896cf8289445755cbfcc9c79.png",
+          "caption": "image-42c2eb"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse/ae657eec7cdd149330927d25.png",
+          "caption": "image-42c2eb"
+        },
+        {
+          "type": "p",
+          "text": "It was a critical problem that went straight to the credibility of the work."
+        },
+        {
+          "type": "p",
+          "text": "2. AI short film <Falling for Mir> (700 cuts)"
+        },
+        {
+          "type": "p",
+          "text": "An **over-the-shoulder (OTS)** shot meant to draw viewers into a conversation. Every time the cut changed, the AI redrew the space behind the character."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "The window over the female lead's shoulder changed from a wooden frame to a metal one"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "The emotional thread viewers should have been sinking into, and their immersion, broke in an instant."
+        },
+        {
+          "type": "h3",
+          "text": "The 9-Cut Curse in numbers"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/ai-video-9-cut-curse/f302516deb46f508a55eeaaa.png",
+          "caption": "image-42c2eb"
+        },
+        {
+          "type": "p",
+          "text": "In the end, people fixed the frames by hand, one by one. Humans correcting video that AI made: an irony."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Time to fix one cut: 15–20 minutes on average",
+            "Context collapse per 9 cuts: 3–4 times on average",
+            "Extra work: about 1 hour of manual fixes per sequence"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "You might let it slide for one or two cuts in a short-form clip, but for long-form commercial storytelling it is a **structural flaw** that simply can't hold up."
+        },
+        {
+          "type": "h3",
+          "text": "Next time"
+        },
+        {
+          "type": "p",
+          "text": "**Why** does AI cause context collapse?\nAnd **what solution** did Cubeberry build to break the curse?"
+        },
+        {
+          "type": "p",
+          "text": "In the next part, we'll walk through practical ways to reduce context collapse with XCONDA today."
+        },
+        {
+          "type": "p",
+          "text": "**Want to experience the 9-Cut Curse and overcome it yourself?**\nBuild a consistent sequence on **XCONDA** now!"
+        },
+        {
+          "type": "p",
+          "text": "👉 **Try XCONDA**"
+        }
+      ],
+      "seoTitle": "The 9-Cut Curse of AI Video: 20 Minutes of Fixes per Cut",
+      "seoDescription": "Why AI video breaks continuity from cut to cut, and what it costs: real cases from Cubeberry's KBS documentary and AI short film work, by CEO Lee Jin-seo.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "notice/wan-30-xconda": {
+      "title": "Wan 3.0 Is Live on XCONDA: Lighter, Up to 30 Seconds at 1080p",
+      "summary": "Wan 3.0 opens on XCONDA on November 30. Generate text, image and reference-based video for less than Seedance 2.5, up to 30 seconds at 480p, 720p or 1080p.",
+      "blocks": [
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/wan-30-xconda/fb7f55191dd88d2aea9b60df.png",
+          "caption": "image-42c2eb"
+        },
+        {
+          "type": "p",
+          "text": "Wan 3.0 opens on XCONDA on November 30 🎬"
+        },
+        {
+          "type": "p",
+          "text": "Alibaba's latest video generation model lets you make video for less than Seedance 2.5. It suits work where you try many takes or need a large volume of video."
+        },
+        {
+          "type": "h3",
+          "text": "Key features"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Great value: Generate video at a lower cost than Seedance 2.5",
+            "Wide creative range",
+            "Every generation mode in one model: text-to-video, image-to-video and reference-based video",
+            "Frame control: Set the start of a scene with a first frame, or the start and end with first and last frames",
+            "Videos up to 30 seconds",
+            "Resolution: 480p, 720p, 1080p",
+            "Fast generation: Shorter generation times while keeping quality"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "👉 Go to xconda.ai"
+        }
+      ],
+      "seoTitle": "Wan 3.0 on XCONDA: Affordable Video, Up to 30s at 1080p",
+      "seoDescription": "Wan 3.0 opens on XCONDA on November 30. Generate text, image and reference-based video for less than Seedance 2.5, up to 30 seconds at 480p, 720p or 1080p.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "notice/hub-chatbot": {
+      "title": "The Hub Chatbot Is Open: Ask Anything with the Ask a Question Widget",
+      "summary": "The XCONDA Hub now has a Q&A chatbot. Ask about how-to guides, credits and features anytime with the question widget and get an answer right away.",
+      "blocks": [
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/hub-chatbot/601db579b3f847bedc743b50.png",
+          "caption": "image-42c2eb"
+        },
+        {
+          "type": "p",
+          "text": "A Q&A chatbot is now open on the XCONDA Hub 💬"
+        },
+        {
+          "type": "p",
+          "text": "Tap the question widget on the Hub screen to ask the chatbot directly. No more hunting through articles: get an answer anytime, right away."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "How-to guides: how features work, the order of production steps",
+            "Credits: how credits are deducted, top-ups and usage questions",
+            "Features: FLEXBOARD, TURN, video and image generation and other XCONDA features"
+          ]
+        },
+        {
+          "type": "p",
+          "text": "👉 Ask a question on the XCONDA Hub"
+        }
+      ],
+      "seoTitle": "XCONDA Hub Chatbot: Get Answers from the Question Widget",
+      "seoDescription": "The XCONDA Hub now has a Q&A chatbot. Ask about how-to guides, credits and features anytime with the question widget and get an answer right away.",
       "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     }
   },
