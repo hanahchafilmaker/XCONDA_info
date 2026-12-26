@@ -505,7 +505,8 @@ html:lang(ja) body, html:lang(zh-CN) body { word-break: normal; }
 /* ── 공지 배너 캐러셀 (시안 .banner-slide) ── */
 .hub-carousel-track {
   display: flex;
-  transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+  /* Embla 가 transform 을 직접 움직입니다. 세로 스크롤은 브라우저에 맡기고 가로만 잡습니다. */
+  touch-action: pan-y pinch-zoom;
 }
 .hub-banner-slide {
   flex: 0 0 100%;
