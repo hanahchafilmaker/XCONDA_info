@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://hub.xconda.ai/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/post/</loc>
@@ -10,7 +10,7 @@
   </url>
   <url>
     <loc>https://hub.xconda.ai/notice/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/</loc>
@@ -383,6 +383,10 @@
   <url>
     <loc>https://hub.xconda.ai/post/pd-ai-production-note-02-ai-film-festival-ecosystem/</loc>
     <lastmod>2026-12-10</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/notice/flexboard-3-0-update/</loc>
+    <lastmod>2026-12-28</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/post/turn-blocking-board-reusable-asset-library/</loc>
