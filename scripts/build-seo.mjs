@@ -11,6 +11,7 @@
  *   guide/{slug}/index.html    툴 사용법 (노션 가이드)
  *   sitemap.xml                주소 조건을 통과한 글만 (게시 해제된 글은 다음 생성 때 빠집니다)
  *   robots.txt                 사이트맵 위치 안내 + /reports/ 색인 차단(사고 대응 문서)
+ *   feed.xml                   RSS 2.0 피드 (최신 글 50건, 네이버 수집·신선도 신호)
  *   index.html                 홈 — 기본 메타 (한국어 문구는 src/content/seo.js 한 곳)
  *
  * 각 글 파일은 빌드된 앱 HTML(index.html)을 그대로 쓰고 <head> 와 #root 만 바꿉니다.
@@ -78,6 +79,7 @@ import {
   pickProp,
   resolveArticleMeta,
   robotsTxt,
+  rssXml,
   routePathFor,
   seoEligibility,
   seoFieldsOf,
@@ -1279,6 +1281,7 @@ export function headBlock(meta) {
     `<meta name="description" content="${e(meta.description)}" />`,
     meta.robots ? `<meta name="robots" content="${e(meta.robots)}" />` : "",
     `<link rel="canonical" href="${e(meta.url)}" />`,
+    meta.feedUrl ? `<link rel="alternate" type="application/rss+xml" title="Xconda허브 RSS" href="${e(meta.feedUrl)}" />` : "",
     // 언어 신호 — 기준 언어(ko) + x-default 는 항상 자기 자신을 가리킵니다.
     // 번역 주소가 있는 페이지는 meta.alternates 로 언어 전체를 서로 연결합니다(hreflang 묶음).
     ...(meta.alternates?.length
@@ -1996,6 +1999,7 @@ function renderSeoSiteWith({ rows, pages = {}, template: inputTemplate, siteUrl 
 
   const home = siteMetaFor("ko");
   const homeHead = headBlock({
+    feedUrl: absoluteUrl(site, "feed.xml"),
     title: home.title,
     description: home.description,
     url: site,
@@ -2197,6 +2201,24 @@ function renderSeoSiteWith({ rows, pages = {}, template: inputTemplate, siteUrl 
   files.set("sitemap.xml", sitemapXml(sitemapUrls));
 
   files.set("robots.txt", robotsTxt(site));
+  // RSS 피드 — 사이트맵과 같은 글 목록(pageRecords)에서 최신 50건. 게시 해제 글은 함께 빠집니다.
+  files.set(
+    "feed.xml",
+    rssXml({
+      siteUrl: site,
+      title: home.title,
+      description: home.description,
+      items: pageRecords.map((p) => ({
+        title: p.pageTitle || p.title,
+        url: p.url,
+        summary: p.summary,
+        description: p.description,
+        date: p.date,
+        modified: p.modified,
+        type: p.type,
+      })),
+    }),
+  );
   // llms.txt — AI 도우미용 사이트 안내문(섹션 + 전체 글 목록 + 요금·환불 핵심 기준).
   // 사이트맵과 같은 목록에서 만들어 항상 일치하고, 목록은 이제 자르지 않습니다(2026-12-11).
   files.set(
