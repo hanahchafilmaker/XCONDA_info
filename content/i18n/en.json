@@ -7,7 +7,7 @@
     "summary 는 그 글의 답변 전문입니다(Q&A 는 Summary 가 곧 답변). 블로그·가이드는 본문 번역(bodies)이 아직 없어 영어 주소를 만들지 않습니다."
   ],
   "lang": "en",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "site": {
     "title": "Xconda Hub — Q&A, Guides and Notices",
     "description": "Xconda is an AI video and image production platform developed by Cubeberry. English answers about pricing and refunds, privacy and payments, and FLEXBOARD, Turn and Blocking Board."
@@ -16317,6 +16317,111 @@
       ],
       "seoTitle": "XCONDA Hub Chatbot: Get Answers from the Question Widget",
       "seoDescription": "The XCONDA Hub now has a Q&A chatbot. Ask about how-to guides, credits and features anytime with the question widget and get an answer right away.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "notice/flexboard-3-0-update": {
+      "title": "FlexBoard 3.0 Update — Direct First, Then Generate",
+      "summary": "FlexBoard 3.0 is live. Add a script, register characters and locations, review cuts, fix only the cuts you need, then press Make video.",
+      "blocks": [
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/flexboard-3-0-update/513dd494bf8f65645398680c.png",
+          "caption": "image-4442eb"
+        },
+        {
+          "type": "p",
+          "text": "Hello, this is XCONDA."
+        },
+        {
+          "type": "p",
+          "text": "FlexBoard has been updated to 3.0, and the update is now live.\nHere is the five-step flow for turning one scene of a script into a cut-by-cut storyboard."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/flexboard-3-0-update/2d4e757751119305bc3a0865.png",
+          "caption": "image-4452eb"
+        },
+        {
+          "type": "p",
+          "text": "FlexBoard 3.0 — five steps to a cut-by-cut storyboard"
+        },
+        {
+          "type": "h3",
+          "text": "1. Add your script"
+        },
+        {
+          "type": "p",
+          "text": "You can bring in a rough idea with automatic prompt refinement, or drop in a finished script with Apply Now. In the scenario field, write who is doing what, and where."
+        },
+        {
+          "type": "h3",
+          "text": "2. Register characters and locations"
+        },
+        {
+          "type": "p",
+          "text": "Register your characters and locations with @image name tags so the same face and the same place carry over from cut to cut. This is also where you set the number of panels and the shot length."
+        },
+        {
+          "type": "h3",
+          "text": "3. Review your cuts"
+        },
+        {
+          "type": "p",
+          "text": "Use Sheet view to see the images in sequence and check the overall flow, and Panel view to check the timing and edit buttons for each cut."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/flexboard-3-0-update/d956429eabce7c3c41991584.png",
+          "caption": "image-4452eb"
+        },
+        {
+          "type": "p",
+          "text": "Step 3 — Review your cuts with Sheet view"
+        },
+        {
+          "type": "h3",
+          "text": "4. Fix only the cuts you need"
+        },
+        {
+          "type": "p",
+          "text": "Instead of regenerating everything, pick only the cuts that need changes. Describe what should change and what should stay the same. You can also choose shot size, camera angle and camera movement, and the credit cost is shown on the button."
+        },
+        {
+          "type": "h3",
+          "text": "5. Send it to the next step"
+        },
+        {
+          "type": "p",
+          "text": "Click Make Video to send your confirmed cuts to video generation. (Sending to Blocking Board is not yet available and will be released in stages.)"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/flexboard-3-0-update/7afeef85c88ed9f9c3aab7b0.png",
+          "caption": "image-4452eb"
+        },
+        {
+          "type": "p",
+          "text": "Step 5 — Press Make video to send confirmed cuts to video"
+        },
+        {
+          "type": "p",
+          "text": "Planning and chatting are free; credits are deducted only for generations you approve."
+        },
+        {
+          "type": "p",
+          "text": "For detailed instructions, see the video guide and the Hub guide."
+        },
+        {
+          "type": "p",
+          "text": "**Direct first, then generate.**"
+        },
+        {
+          "type": "p",
+          "text": "👉 xconda.ai · Flex Board"
+        }
+      ],
+      "seoTitle": "FlexBoard 3.0 Update: Cut-by-Cut Storyboards in 5 Steps",
+      "seoDescription": "FlexBoard 3.0 is live. Add a script, register characters and locations, review cuts, fix only the cuts you need, then press Make video.",
       "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     }
   },
