@@ -9,7 +9,7 @@ import {
 } from "react";
 import { CRAWLER_UA_RE, hubBaseFromPathname, i18nPathsUrl, isProxiedLocalePath, localeBaseUrl, pathLanguage } from "../content/seo";
 import { prefetchI18nPaths } from "../seo";
-import { setCurrentLang, translate, type Lang } from "./dict";
+import { FIXED_LABELS, setCurrentLang, translate, type Lang } from "./dict";
 import { applyGoogtransCookie, isTarget, loadTranslateWidget, readGoogtransTarget, type Target } from "./google";
 
 export type { Lang } from "./dict";
@@ -412,4 +412,19 @@ export function useLang() {
   const ctx = useContext(LangCtx);
   if (!ctx) throw new Error("useLang must be used within LanguageProvider");
   return ctx;
+}
+
+/**
+ * 메뉴·"전체 보기" 같은 고정 라벨. KO/EN 은 사전 글자 그대로이고, JA/ZH 는 직접 적은 번역을
+ * `notranslate` 로 감싸 Google 번역 위젯이 한국어로 오인해 다시 바꾸지 않게 합니다.
+ */
+export function UiLabel({ k }: { k: string }) {
+  const { t, target } = useLang();
+  const fixed = target === "ja" || target === "zh-CN" ? FIXED_LABELS[k]?.[target] : undefined;
+  if (!fixed) return <>{t(k)}</>;
+  return (
+    <span lang={target} translate="no" className="notranslate">
+      {fixed}
+    </span>
+  );
 }

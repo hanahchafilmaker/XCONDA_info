@@ -2549,7 +2549,7 @@ test("문의 메일은 시장(도메인)을 따른다 — ko=cuberry.kr, en·ja�
     /function supportEmailFor\(lang\?: string\): string \{\s*\n\s*return lang && !String\(lang\)\.toLowerCase\(\)\.startsWith\("ko"\) \? SUPPORT_EMAIL_GLOBAL : SUPPORT_EMAIL_KO;/,
     "Q&A 가 화면 언어별 분기를 갖고 있지 않습니다",
   );
-  assert.match(fs.readFileSync(path.join(here, "..", "src/components/Closing.tsx"), "utf8"), /supportEmailFor\(lang\)/, "푸터가 Q&A 의 함수를 쓰지 않습니다");
+  assert.match(fs.readFileSync(path.join(here, "..", "src/components/Closing.tsx"), "utf8"), /supportEmailFor\(target\)/, "푸터가 Q&A 의 함수를 쓰지 않습니다");
   assert.match(fs.readFileSync(path.join(here, "..", "src/components/ChatBot.tsx"), "utf8"), /supportEmailFor\(target\)/, "챗봇 폴백이 화면 언어를 따르지 않습니다");
 
   // 미국 법인 노드는 결제·계약 창구로 유지 — Stripe 판매사 표기용

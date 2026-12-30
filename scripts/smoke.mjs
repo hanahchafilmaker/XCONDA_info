@@ -89,12 +89,19 @@ if (JSON.stringify(pillTabs.map((el) => el.getAttribute('data-pill-tab'))) !== J
     pillTabs.some((el) => !doc.getElementById(el.getAttribute('data-pill-tab')))) {
   throw new Error(`Pill nav missing or invalid: ${pillTabs.map((el) => el.getAttribute('data-pill-tab')).join(', ')}`);
 }
-// 추천 질문 칩(플렉스보드)은 입력칸을 채우고, 통합검색은 헤더에서 엽니다.
+// 추천 질문 칩은 질문창에 글만 채우고, 화살표를 눌러야 패널이 열리며 전송됩니다.
 // 기본 언어(EN/KO)에 따라 칩 문구가 다르므로 제목 키워드로 찾습니다.
-click(qa('#top button').find((button) => /Flex ?Board|플렉스보드/.test(button.textContent ?? '')));
+if (qa('#top [data-hero-chip]').length !== 4) throw new Error('Hero quick chips missing');
+click(qa('#top [data-hero-chip]').find((button) => /Flex ?Board|플렉스보드/.test(button.textContent ?? '')));
+await new Promise((resolve) => setTimeout(resolve, 300));
+if (!/Flex ?Board in 7 steps|플렉스보드 7단계 사용법/.test(q('#top textarea')?.value ?? '')) throw new Error('Hero quick chip did not fill the prompt');
+if (q('[data-testid="chat-user-msg"]')) throw new Error('Hero quick chip should not send by itself');
+click(q('[data-testid="hero-ai-open"]'));
+await new Promise((resolve) => setTimeout(resolve, 300));
+if (!/Flex ?Board in 7 steps|플렉스보드 7단계 사용법/.test(q('[data-testid="chat-user-msg"]')?.textContent ?? '')) throw new Error('Hero send button did not send the filled question');
+if (q('#top textarea')?.value) throw new Error('Hero prompt should be empty after sending');
+click(q('[data-testid="chat-close"]'));
 await new Promise((resolve) => setTimeout(resolve, 150));
-const heroAsk = q('#top textarea');
-if (!/Flex Board 7-step guide|플렉스보드 7단계 사용법 알려줘/.test(heroAsk?.value ?? '')) throw new Error('Hero quick chip did not fill the prompt');
 
 // 1) open the unified search overlay via the header trigger
 const searchBtn = qa("header button").find((b) => /검색|Search/.test(b.textContent ?? ""));
@@ -126,12 +133,9 @@ const koBtn = qa("header button").find((b) => b.getAttribute("data-lang-target")
 click(koBtn);
 await new Promise((r) => setTimeout(r, 400));
 const h1AfterKo = q("h1")?.textContent?.trim().slice(0, 60) ?? null;
+// 하단 안내 상자(CTA)는 시안에 없어 뺐습니다(2026-12-24) — 푸터 바로 앞은 본문(main)입니다.
 const checkClosingCopy = () => {
-  const cta = q("footer")?.previousElementSibling;
-  if (cta?.querySelector('[lang="en"][translate="no"]')?.textContent !== "Direct first, then generate." ||
-      /가입 즉시 크레딧|credits land in your account/i.test(cta.textContent)) {
-    throw new Error("Closing CTA must show the untranslated slogan, not a sign-up credit offer");
-  }
+  if (q("footer")?.previousElementSibling?.id !== "main") throw new Error("Nothing should sit between main and the footer");
 };
 checkClosingCopy();
 
@@ -213,7 +217,7 @@ const result = {
   voltPaletteActive: !!q("[class*='text-hub-accent'], [class*='text-volt-400']"),
   legacyPaletteLeft: qa("[class*='text-fuchsia-'], [class*='bg-brand'], [class*='gradient-border']").length,
   footer: !!q("footer"),
-  closingProductLink: !!q("footer")?.previousElementSibling?.querySelector('a[href="https://www.xconda.ai"]'),
+  closingProductLink: !!q('footer a[href^="https://www.xconda.ai"]'),
   langToggleButtons: qa("button[aria-pressed]").length,
   // 언어 코드(KO/EN/JA/ZH)는 Google 번역기 오역(WHO/IN/AND) 대상이므로
   // notranslate 스팬으로 보호된 상태여야 합니다.
@@ -243,7 +247,7 @@ if (!modalProductLink) fail.push("article modal did not link back to Xconda");
 if (ytFrameSrc !== "https://www.youtube.com/embed/xconda360cm") {
   fail.push(`news modal did not embed the YouTube player: ${ytFrameSrc}`);
 }
-if (!result.closingProductLink) fail.push("closing CTA did not link to Xconda");
+if (!result.closingProductLink) fail.push("footer did not link to Xconda");
 if (!result.voltPaletteActive) fail.push("volt palette not applied");
 if (result.legacyPaletteLeft > 0) fail.push("legacy palette classes still present");
 if (!result.footer) fail.push("footer missing");

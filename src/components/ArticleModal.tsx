@@ -23,10 +23,11 @@ import { DRIVE_GUIDE_UPDATED } from "../content/driveGuides";
  * 제품 사이트 링크(관련 툴 · 시작 · 요금). 정적 페이지(scripts/build-seo.mjs)와 같은
  * 함수(src/content/cta.js)로 주소를 만들어 UTM 이 어긋나지 않게 합니다.
  */
-function ProductLinks({ lang, tool, title, placement }: { lang: string; tool?: string; title: string; placement: "top" | "bottom" }) {
-  const { label, links } = productLinks({ lang, tool, title, placement });
+function ProductLinks({ lang, tool, title, placement, pricingOnly = false }: { lang: string; tool?: string; title: string; placement: "top" | "bottom"; pricingOnly?: boolean }) {
+  const { label, links: all } = productLinks({ lang, tool, title, placement });
+  const links = pricingOnly ? all.filter((link) => link.kind === "pricing") : all;
   return (
-    <nav aria-label={label} data-cta={placement} className={cn("notranslate flex flex-wrap gap-2", placement === "top" ? "mt-5" : "mt-10")}>
+    <nav aria-label={label} data-cta={placement} className={cn("notranslate flex flex-wrap gap-2", pricingOnly ? "" : placement === "top" ? "mt-5" : "mt-10")}>
       {links.map((link, i) => (
         <a
           key={link.kind}
@@ -34,7 +35,7 @@ function ProductLinks({ lang, tool, title, placement }: { lang: string; tool?: s
           data-cta-kind={link.kind}
           className={cn(
             "inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition active:scale-95",
-            i === 0 ? "border-black bg-black text-white hover:opacity-80" : "border-black/20 text-neutral-800 hover:border-black"
+            i === 0 && !pricingOnly ? "border-black bg-black text-white hover:opacity-80" : "border-black/20 text-neutral-800 hover:border-black"
           )}
         >
           <RichText value={link.label} />
@@ -44,6 +45,21 @@ function ProductLinks({ lang, tool, title, placement }: { lang: string; tool?: s
     </nav>
   );
 }
+
+/** 이보다 긴 글만 버튼을 위·아래에 둘 다 둡니다. 짧은 글은 한 화면에 같은 버튼이 두 번 보입니다. */
+const LONG_ARTICLE_CHARS = 900;
+
+/** 본문 글자 수(대략). 블록 모양이 여러 가지라 안쪽의 text 값만 모두 더합니다. */
+function textLength(value: unknown): number {
+  if (typeof value === "string") return value.length;
+  if (Array.isArray(value)) return value.reduce<number>((sum, item) => sum + textLength(item), 0);
+  if (value && typeof value === "object")
+    return Object.entries(value).reduce((sum, [key, item]) => (/^(id|type|href|url|src|color|lang|language)$/.test(key) ? sum : sum + textLength(item)), 0);
+  return 0;
+}
+
+/** 글의 주 버튼(스튜디오에서 해보기 등)이 이미 Xconda 로 가는지 */
+const isXcondaUrl = (url?: string) => Boolean(url && /^https?:\/\/(?:www\.)?xconda\.ai(?:[/?#]|$)/i.test(url));
 
 const KIND_TONE = {
   New: "border-emerald-400/25 bg-emerald-400/10 text-emerald-800",
@@ -147,6 +163,11 @@ export default function ArticleModal() {
   }, [focusKey, closeEntry]);
 
   if (!active) return null;
+
+  // 툴 사용법은 모두 길어서 항상 위에도 둡니다(툴마다 달라 보이지 않게).
+  const isLong = active.type === "guide" || (!loading && textLength(blocks) >= LONG_ARTICLE_CHARS);
+  // 주 버튼이 이미 Xconda 로 가면 같은 버튼을 또 두지 않고, 옆에 요금 보기만 붙입니다.
+  const ownsXcondaCta = isXcondaUrl(active.url);
 
   const related = entries
     // 끝난 행사 글(제목에 「종료」)은 추천하지 않습니다 — 정적 페이지의 관련 글과 같은 기준.
@@ -301,7 +322,7 @@ export default function ArticleModal() {
               <EntryText entry={active} field="title" />
             </h2>
             {active.summary && <p className="mt-3 text-pretty text-base leading-relaxed text-neutral-500"><EntryText entry={active} field="summary" /></p>}
-            <ProductLinks lang={String(target).slice(0, 2)} tool={active.tool} title={active.title} placement="top" />
+            {isLong && <ProductLinks lang={String(target).slice(0, 2)} tool={active.tool} title={active.title} placement="top" />}
 
             {active.changes && active.changes.length > 0 && (
               <ul className="mt-6 space-y-2 rounded-none bg-black/[0.03] p-4 border border-black/[0.07]">
@@ -336,15 +357,18 @@ export default function ArticleModal() {
             )}
 
             {active.url && (
+              <div className="mt-8 flex flex-wrap items-center gap-2">
               <a
                 href={active.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-black px-5 py-3 text-sm font-extrabold text-white transition hover:opacity-80 active:scale-95"
+                className="inline-flex items-center gap-2 rounded-full bg-black px-5 py-2.5 text-sm font-extrabold text-white transition hover:opacity-80 active:scale-95"
               >
                 {active.type === "guide" ? t("modal.tryInStudio") : t("common.readMore")}
                 <ArrowUpRight className="h-4 w-4" />
               </a>
+              {ownsXcondaCta && <ProductLinks lang={String(target).slice(0, 2)} tool={active.tool} title={active.title} placement="bottom" pricingOnly />}
+              </div>
             )}
 
             {related.length > 0 && (
@@ -366,7 +390,7 @@ export default function ArticleModal() {
                 </ul>
               </div>
             )}
-            <ProductLinks lang={String(target).slice(0, 2)} tool={active.tool} title={active.title} placement="bottom" />
+            {!ownsXcondaCta && <ProductLinks lang={String(target).slice(0, 2)} tool={active.tool} title={active.title} placement="bottom" />}
           </article>
         </div>
       </div>

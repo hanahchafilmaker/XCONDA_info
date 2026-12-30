@@ -3,7 +3,7 @@ import type { Entry } from "../content/types";
 import { useContent } from "../content/ContentContext";
 import { FEATURED_GUIDES } from "../content/featuredGuides";
 import { formatDate, isNew } from "../notion";
-import { categoryLabel, useLang } from "../i18n";
+import { categoryLabel, UiLabel, useLang } from "../i18n";
 import { Byline, EntryLink, EntryText, HubSectionHead, SmartImage } from "./common";
 import EntryListDialog from "./EntryListDialog";
 import { hubBase } from "../seo";
@@ -73,11 +73,11 @@ export default function Blog() {
     <section id="blog" className="hub-shell">
       <div className="border-b border-hub-line pb-[38px] pt-[30px]">
         <HubSectionHead
-          title={t("hub.tabBlog")}
+          title={<UiLabel k="hub.tabBlog" />}
           count={t("hub.blogCount")}
           sub={t("hub.blogSub")}
           viewAllHref={`${hubBase()}post/`}
-          viewAllLabel={t("hub.viewAll")}
+          viewAllLabel={<UiLabel k="hub.viewAll" />}
           onViewAll={() => setListOpen(true)}
         />
         {!visible.length ? (
@@ -89,7 +89,7 @@ export default function Blog() {
             ))}
           </div>
         )}
-        <EntryListDialog title={t("hub.tabBlog")} entries={blogs} open={listOpen} onClose={() => setListOpen(false)} />
+        <EntryListDialog title={<UiLabel k="hub.tabBlog" />} entries={blogs} open={listOpen} onClose={() => setListOpen(false)} />
       </div>
     </section>
   );
