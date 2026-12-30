@@ -269,9 +269,10 @@ export function auditSnapshot(snapshot, { root = ROOT, translations } = {}) {
     languageSummary[lang] = {
       total: withSlug.length,
       built: withSlug.filter((i) => i.langs[lang].built).length,
+      // 네 칸은 서로 겹치지 않습니다 — 이동 스텁이 있는 주소는 404 가 아니므로 "번역 없음"에 넣지 않습니다.
       stubOnly: withSlug.filter((i) => i.langs[lang].stub && !i.langs[lang].built).length,
-      inDictOnly: withSlug.filter((i) => i.langs[lang].inDict && !i.langs[lang].built).length,
-      missing: withSlug.filter((i) => !i.langs[lang].inDict && !i.langs[lang].built).length,
+      inDictOnly: withSlug.filter((i) => i.langs[lang].inDict && !i.langs[lang].built && !i.langs[lang].stub).length,
+      missing: withSlug.filter((i) => !i.langs[lang].inDict && !i.langs[lang].built && !i.langs[lang].stub).length,
     };
   }
 
