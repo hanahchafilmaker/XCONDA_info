@@ -1,10 +1,10 @@
-import { useId, useState } from "react";
+import { useId, useMemo, useState } from "react";
 import { cn } from "../utils/cn";
 import type { Entry } from "../content/types";
 import { EntryLink, EntryText, HubSectionHead } from "./common";
 import { useContent } from "../content/ContentContext";
 import { formatDate, isNew } from "../notion";
-import { useLang } from "../i18n";
+import { UiLabel, useLang } from "../i18n";
 import { IconArrow, IconPlus } from "./volt";
 import EntryListDialog from "./EntryListDialog";
 import { hubBase } from "../seo";
@@ -83,10 +83,13 @@ function QnaItem({ f, onOpen }: { f: Entry; onOpen: () => void }) {
 const PAGE = 6;
 
 export default function Qna() {
-  const { t, lang } = useLang();
-  const supportEmail = supportEmailFor(lang);
+  const { t, target } = useLang();
+  // JA/ZH 도 글로벌 메일입니다 — 화면 사전(lang)은 ko 라 목표 언어(target)로 봅니다.
+  const supportEmail = supportEmailFor(target);
   const { faqs, openEntry } = useContent();
   const [listOpen, setListOpen] = useState(false);
+  // 첫 화면은 노션 순서(대표 질문) 그대로, 전체 보기 창은 최신 날짜순입니다.
+  const byDate = useMemo(() => [...faqs].sort((a, b) => b.date.localeCompare(a.date)), [faqs]);
   const visible = faqs.slice(0, PAGE);
 
   return (
@@ -108,7 +111,7 @@ export default function Qna() {
             </>
           }
           viewAllHref={`${hubBase()}qna/`}
-          viewAllLabel={t("hub.viewAll")}
+          viewAllLabel={<UiLabel k="hub.viewAll" />}
           onViewAll={() => setListOpen(true)}
         />
         {faqs.length === 0 ? (
@@ -120,7 +123,7 @@ export default function Qna() {
             ))}
           </div>
         )}
-        <EntryListDialog title="Q&A" entries={faqs} open={listOpen} onClose={() => setListOpen(false)} />
+        <EntryListDialog title="Q&A" entries={byDate} thumbs={false} open={listOpen} onClose={() => setListOpen(false)} />
       </div>
     </section>
   );

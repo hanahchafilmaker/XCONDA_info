@@ -5,7 +5,7 @@ import { CHANNELS, IconGlobe } from "../content/channels";
 import { channelFromUrl } from "../content/classify";
 import { useContent } from "../content/ContentContext";
 import { formatDate, isNew } from "../notion";
-import { categoryLabel, useLang } from "../i18n";
+import { categoryLabel, UiLabel, useLang } from "../i18n";
 import type { Lang } from "../i18n/dict";
 import { EntryLink, EntryText, HubSectionHead, SmartImage } from "./common";
 import EntryListDialog from "./EntryListDialog";
@@ -114,11 +114,11 @@ export default function News() {
     <section id="news" className="hub-shell">
       <div className="border-b border-hub-line pb-[38px] pt-[30px]">
         <HubSectionHead
-          title={t("hub.tabNews")}
+          title={<UiLabel k="hub.tabNews" />}
           count={t("hub.newsCount")}
           sub={t("hub.newsSub")}
           viewAllHref={`${hubBase()}post/`}
-          viewAllLabel={t("hub.viewAll")}
+          viewAllLabel={<UiLabel k="hub.viewAll" />}
           onViewAll={() => setListOpen(true)}
         />
         {!news.length ? (
@@ -155,7 +155,7 @@ export default function News() {
             </div>
           </div>
         )}
-        <EntryListDialog title={t("hub.tabNews")} entries={news} open={listOpen} onClose={() => setListOpen(false)} />
+        <EntryListDialog title={<UiLabel k="hub.tabNews" />} entries={news} open={listOpen} onClose={() => setListOpen(false)} />
       </div>
     </section>
   );

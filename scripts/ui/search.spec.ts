@@ -253,3 +253,104 @@ test("@a11y hub final home stays inside mobile, tablet and desktop viewports", a
   await page.setViewportSize({ width: 390, height: 844 });
   await audit(page);
 });
+
+/* 2026-12-24 인수인계 D1~D10 회귀 방지 */
+test("hero chips fill the prompt and only sending opens the panel", async ({ page }) => {
+  const ask = page.locator("#top textarea");
+  await ask.fill("크레딧 환불 되나요?");
+  await ask.press("Enter");
+  await expect(page.getByTestId("chat-user-msg")).toHaveText(["크레딧 환불 되나요?"]);
+  await expect(ask).toHaveValue("");
+  for (let i = 0; i < 4; i += 1) {
+    await page.reload();
+    const chip = page.locator("[data-hero-chip]").nth(i);
+    const text = (await chip.textContent())!;
+    await chip.click();
+    await expect(ask).toHaveValue(text);
+    await expect(ask).toBeFocused();
+    await expect(page.getByTestId("chat-panel")).toBeHidden();
+    await page.getByTestId("hero-ai-open").click();
+    await expect(page.getByTestId("chat-user-msg")).toHaveText([text]);
+    await expect(ask).toHaveValue("");
+  }
+});
+
+test("notice banner slides show the original cover image", async ({ page }) => {
+  const slides = await page.locator(".hub-banner-slide").count();
+  await expect(page.locator(".hub-banner-slide [data-banner-image]")).toHaveCount(slides);
+  // 그림은 오른쪽 상자가 아니라 배너 전체에 깔립니다.
+  const [slide, art] = await Promise.all([".hub-banner-slide", ".hub-banner-slide .hub-banner-art"].map((s) => page.locator(s).first().boundingBox()));
+  expect(art).toEqual(slide);
+});
+
+test("list window shows thumbnails, and Q&A is sorted by newest date @a11y", async ({ page }) => {
+  const dialog = page.locator("[data-entry-list-dialog]");
+  for (const id of ["notices", "news", "blog", "faq"]) {
+    await page.locator(`#${id} [data-view-all]`).click();
+    const rows = await dialog.locator("[data-entry-list-row]").count();
+    expect(await dialog.locator("[data-list-thumb]").count()).toBe(id === "faq" ? 0 : rows);
+    if (id === "news") await audit(page);
+    if (id === "faq") {
+      const dates = await dialog.locator("time").evaluateAll((els) => els.map((el) => el.getAttribute("datetime")!.slice(0, 10)));
+      expect(dates).toEqual([...dates].sort().reverse());
+    }
+    await page.keyboard.press("Escape");
+    await expect(dialog).toHaveCount(0);
+  }
+});
+
+test("article buttons are not repeated: short posts get one set, xconda links get no second start button", async ({ page }) => {
+  const box = page.locator('[role="dialog"]');
+  await page.goto("/qna/why-faces-change-between-cuts/");
+  await expect(box.locator('[data-cta="bottom"]')).toHaveCount(1);
+  await expect(box.locator('[data-cta="top"]')).toHaveCount(0);
+  await page.goto("/post/ai-prompt-editor/");
+  await expect(box.locator('[data-cta="top"]')).toHaveCount(1);
+  await expect(box.locator('[data-cta="bottom"]')).toHaveCount(1);
+  await page.goto("/post/blocking-board-blocking-first/"); // 링크가 xconda.ai 인 글
+  await expect(box.locator('[data-cta="bottom"] a')).toHaveCount(1);
+  await expect(box.locator('[data-cta="bottom"] [data-cta-kind="pricing"]')).toBeVisible();
+});
+
+test("NEW badge lasts exactly one week from the posting date", async ({ page }) => {
+  // 글이 계속 바뀌므로 날짜를 고정하지 않고, 첫 뉴스 글의 날짜를 기준으로 6일째·7일째를 봅니다.
+  const first = page.locator("#news article").first();
+  const posted = (await first.locator("time").getAttribute("datetime"))!.slice(0, 10);
+  const at = (days: number, time: string) => {
+    const d = new Date(`${posted}T00:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + days);
+    return new Date(`${d.toISOString().slice(0, 10)}T${time}`);
+  };
+  for (const [now, on] of [[at(6, "23:59:00"), true], [at(7, "00:01:00"), false]] as const) {
+    await page.clock.setFixedTime(now);
+    await page.reload();
+    await expect(first.locator("time")).toHaveAttribute("datetime", new RegExp(`^${posted}`));
+    expect(/NEW/.test((await first.locator("a").first().textContent()) ?? "")).toBe(on);
+  }
+});
+
+test("sticky tabs do not flicker around the sticking point", async ({ page }) => {
+  for (const width of [1280, 390]) {
+    await page.setViewportSize({ width, height: 900 });
+    const flips = await page.evaluate(async () => {
+      const nav = document.querySelector<HTMLElement>("[data-pill-nav]")!;
+      window.scrollTo({ top: 0, behavior: "instant" });
+      const start = nav.getBoundingClientRect().top - Number.parseFloat(getComputedStyle(nav).top);
+      let worst = 0;
+      for (let y = start - 12; y <= start + 36; y += 4) {
+        window.scrollTo({ top: y, behavior: "instant" });
+        let count = 0;
+        let previous = nav.classList.contains("is-stuck");
+        for (let frame = 0; frame < 16; frame += 1) {
+          await new Promise(requestAnimationFrame);
+          const now = nav.classList.contains("is-stuck");
+          if (now !== previous) count += 1;
+          previous = now;
+        }
+        worst = Math.max(worst, count);
+      }
+      return worst;
+    });
+    expect(flips).toBeLessThanOrEqual(1);
+  }
+});

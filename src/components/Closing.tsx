@@ -1,9 +1,8 @@
-import { STUDIO_SLOGAN } from "../content/cta";
-import { RichText, SyncStatus } from "./common";
-import { STUDIO_URL, TOOLS } from "../content/tools";
+import { SyncStatus } from "./common";
+import { TOOLS } from "../content/tools";
 import { socialChannelsFor } from "../content/channels";
-import { useLang } from "../i18n";
-import { Logo, Reveal, VoltButton } from "./volt";
+import { UiLabel, useLang } from "../i18n";
+import { Logo } from "./volt";
 import { supportEmailFor } from "./Qna";
 
 const socialColors: Record<string, string> = {
@@ -15,35 +14,15 @@ const socialColors: Record<string, string> = {
 };
 
 export default function Closing() {
-  const { t, lang } = useLang();
+  const { t, lang, target } = useLang();
   // 푸터 문의처는 시장을 따릅니다 — 한국어는 cuberry.kr, 그 밖의 언어는 cubeberry.ai(2026-11-27 도메인·메일 분리).
-  const supportEmail = supportEmailFor(lang);
+  const supportEmail = supportEmailFor(target);
   const footerTools = TOOLS.slice(0, 5);
 
   return (
     <>
-      {/* CTA */}
-      <section className="py-14 sm:py-20">
-        <div className="shell">
-          <Reveal className="flex flex-col items-start justify-between gap-8 rounded-xl border border-neutral-200 bg-white p-8 shadow-sm sm:flex-row sm:items-center sm:p-12">
-            <div>
-              <p className="mb-4 text-[11px] font-medium tracking-wider text-neutral-600">{t("home.footerEyebrow")}</p>
-              <h2 className="text-2xl font-bold tracking-[-0.03em] text-neutral-950 sm:text-[30px]">
-                {t("v.cta.line1")} {t("v.cta.line2")}
-              </h2>
-              <p className="mt-3 max-w-lg text-sm leading-relaxed text-neutral-600">
-                {t("v.cta.desc")} <RichText value={STUDIO_SLOGAN} />
-              </p>
-            </div>
-            <VoltButton href={STUDIO_URL} icon className="shrink-0 bg-volt-500 text-neutral-950 hover:bg-volt-200">
-              {t("v.cta.start")}
-            </VoltButton>
-          </Reveal>
-        </div>
-      </section>
-
       {/* footer */}
-      <footer className="border-t border-neutral-200 bg-neutral-50 py-12">
+      <footer className="border-t border-hub-line bg-hub-bg py-12">
         <div className="shell">
           {/* 동기화 배지 — 시안의 뉴스 섹션에는 자리가 없어 푸터로 옮겼습니다(운영자 확인용). */}
           <div aria-label={t("v.news.syncAria")} role="group" className="mb-8 flex justify-end">
@@ -87,11 +66,11 @@ export default function Closing() {
               <p className="text-[13px] font-medium text-neutral-700">{t("v.footer.guide")}</p>
               <ul className="mt-3 space-y-2">
                 {[
-                  { l: t("nav.notices"), h: "#notices" },
-                  { l: t("nav.news"), h: "#news" },
-                  { l: t("nav.blog"), h: "#blog" },
-                  { l: t("nav.tools"), h: "#guides" },
-                  { l: t("nav.qna"), h: "#faq" },
+                  { l: <UiLabel k="nav.notices" />, h: "#notices" },
+                  { l: <UiLabel k="nav.news" />, h: "#news" },
+                  { l: <UiLabel k="nav.blog" />, h: "#blog" },
+                  { l: <UiLabel k="nav.tools" />, h: "#guides" },
+                  { l: <UiLabel k="nav.qna" />, h: "#faq" },
                 ].map((x) => (
                   <li key={x.h}>
                     <a href={x.h} className="text-[13.5px] text-neutral-500 transition-colors hover:text-black">
@@ -125,7 +104,7 @@ export default function Closing() {
             <p>{t("v.footer.rights")}</p>
             {/* 두 법인의 역할 — 개발·운영(한국)과 Stripe 결제 판매·청구(미국)를 구분해 표기합니다. */}
             <p className="sm:order-3 sm:basis-full sm:pt-1">{t("v.footer.entities")}</p>
-            <a href={`mailto:${supportEmail}`} className="transition-colors hover:text-neutral-700">
+            <a href={`mailto:${supportEmail}`} className="notranslate transition-colors hover:text-neutral-700">
               {supportEmail}
             </a>
             <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-1">

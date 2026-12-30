@@ -67,6 +67,9 @@ export type Entry = {
    * (규칙: `src/content/fields.js` — 사이트와 동기화 스크립트가 함께 사용)
    */
   cover?: string;
+  /** 공지 배너 전용 짧은 제목·부제 (노션 `배너 제목`·`배너 부제`, 없으면 원문에서 자동 정리) */
+  bannerTitle?: string;
+  bannerSubtitle?: string;
   /** `cover` 가 열리지 않을 때 이어서 시도할 같은 이미지의 다른 공개 주소 (노션 첨부용) */
   coverFallback?: string;
   /** 작성자 — 노션 `Author`(또는 `작성자`) 속성. 블로그 카드 · 상세 모달에 표시됩니다. */

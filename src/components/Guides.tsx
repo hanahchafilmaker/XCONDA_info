@@ -12,7 +12,7 @@ import {
 } from "../content/driveGuides";
 import { htmlGuideUrl } from "../content/htmlGuides";
 import { getToolVideo } from "../content/toolVideos";
-import { groupLabel, localizeTool, useLang } from "../i18n";
+import { groupLabel, localizeTool, UiLabel, useLang } from "../i18n";
 import { useContent } from "../content/ContentContext";
 import { hubBase } from "../seo";
 import { EntryLink, HubSectionHead } from "./common";
@@ -66,11 +66,11 @@ export default function Guides() {
     >
       <div className="border-b border-hub-line pb-[38px] pt-[30px]">
         <HubSectionHead
-          title={t("hub.tabGuides")}
+          title={<UiLabel k="hub.tabGuides" />}
           count={t("hub.guideCount")}
           sub={t("hub.guideSub")}
           viewAllHref={`${hubBase()}guide/`}
-          viewAllLabel={showTools ? t("hub.guideCollapse") : t("hub.viewAll")}
+          viewAllLabel={showTools ? t("hub.guideCollapse") : <UiLabel k="hub.viewAll" />}
           viewAllExpanded={showTools}
           onViewAll={() => setShowTools((value) => !value)}
         />

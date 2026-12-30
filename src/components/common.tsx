@@ -1,4 +1,4 @@
-import { Fragment, useEffect, useState, type HTMLAttributes, type ReactNode, type SyntheticEvent } from "react";
+import { Fragment, useId, useEffect, useState, type HTMLAttributes, type ReactNode, type SyntheticEvent } from "react";
 import { Check, Copy, ExternalLink, ImageOff, PenLine } from "lucide-react";
 import type { Block, Entry, EntryType, Rich } from "../content/types";
 import { STUDIO_SLOGAN } from "../content/cta";
@@ -209,7 +209,7 @@ export function SmartImage({
   const active = stage === 0 ? src : stage === 1 ? fallbackSrc : undefined;
   if (!active) {
     return (
-      <div role={alt ? "img" : undefined} aria-label={alt || undefined} className={cn("grid place-items-center bg-neutral-100", className)}>
+      <div role={alt ? "img" : undefined} aria-label={alt || undefined} className={cn(className, "grid place-items-center bg-neutral-100")}>
         <ImageOff className="h-6 w-6 text-black/30" aria-hidden />
       </div>
     );
@@ -241,22 +241,23 @@ export function HubSectionHead({
   onViewAll,
   viewAllExpanded,
 }: {
-  title: string;
+  title: ReactNode;
   count?: string;
   sub?: ReactNode;
   viewAllHref?: string;
-  viewAllLabel?: string;
+  viewAllLabel?: ReactNode;
   /** 있으면 페이지를 옮기지 않고 홈에서 전체 목록을 엽니다(새 탭 열기·크롤러는 href 그대로). */
   onViewAll?: () => void;
   /** 제자리에서 펼치는 섹션만 — 펼침 상태 */
   viewAllExpanded?: boolean;
 }) {
+  const headId = useId();
   return (
     <div className="mb-4 flex min-w-0 items-end justify-between gap-3">
       <div className="min-w-0">
         <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-2">
           <span aria-hidden className="ml-0.5 size-2 shrink-0 rounded-full bg-hub-accent shadow-[0_0_0_2px_var(--color-hub-text)]" />
-          <h2 className="text-[20px] font-extrabold leading-tight tracking-[-0.02em] text-hub-text">{title}</h2>
+          <h2 id={headId} className="text-[20px] font-extrabold leading-tight tracking-[-0.02em] text-hub-text">{title}</h2>
           {count ? (
             <span className="rounded-full border border-[#dfdcd4] bg-[#eceae4] px-2 py-0.5 text-xs font-semibold text-[#524f49]">
               {count}
@@ -269,7 +270,8 @@ export function HubSectionHead({
         <a
           href={viewAllHref}
           data-view-all
-          aria-label={`${title} ${viewAllLabel}`}
+          aria-labelledby={`${headId} ${headId}-all`}
+          id={`${headId}-all`}
           aria-expanded={viewAllExpanded}
           role={onViewAll ? "button" : undefined}
           onKeyDown={(event) => {

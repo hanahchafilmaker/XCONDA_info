@@ -2,28 +2,63 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Entry } from "../content/types";
 import { useContent } from "../content/ContentContext";
 import { formatDate, isNew } from "../notion";
-import { categoryLabel, useLang } from "../i18n";
+import { categoryLabel, UiLabel, useLang } from "../i18n";
 import { EntryLink, EntryText, HubSectionHead } from "./common";
+import { bannerCopy } from "../content/bannerCopy";
+import { siteAssetUrl } from "../content/siteAssets";
+import { LogoMark } from "./volt";
 import EntryListDialog from "./EntryListDialog";
 import { hubBase } from "../seo";
 
 /** 시안: 홈에는 상위 3건 캐러셀만 둡니다. 나머지 공지는 「전체 보기」 목록에서 봅니다. */
 const SLIDES = 3;
 
+/** 저장소 안 표지(`assets/…`)는 글 주소(/notice/…)에서 열려도 읽히게 절대 주소로 풉니다. */
+const assetSrc = (src?: string) => (src && /^\.?\/?assets\//.test(src) ? siteAssetUrl(src) : src);
+
 /**
- * 배너 오른쪽 큰 글자 (시안의 500 · 4K · TEAM 자리).
- * 제목에서 해상도 → 크레딧 수 → 버전 → 짧은 영문 이름 순으로 고릅니다. 긴 태그는 184px 칸에서
- * 줄이 갈라지므로 쓰지 않습니다.
+ * 배너 전용 배경 — 표지에서 글자를 빼고 가로로 길게 다시 만든 그림(1896×640, 왼쪽은 문구 자리).
+ * 새 공지는 `assets/img/banners/` 에 그림을 넣고 여기에 슬러그만 더하면 됩니다.
  */
-function bannerBig(entry: Entry): string {
-  const title = entry.title;
-  const hit =
-    /\b\d+K\b/i.exec(title)?.[0] ??
-    /(?:크레딧|credits?)\s*(\d{2,5})\b/i.exec(title)?.[1] ??
-    /\b(\d{2,5})\s*(?:크레딧|(?:welcome\s+)?credits?)/i.exec(title)?.[1] ??
-    /\bV?\d+\.\d+\b/i.exec(title)?.[0] ??
-    /\b(?!AI\b)[A-Z]{2,6}\b/.exec(title)?.[0];
-  return (hit ?? "X").toUpperCase();
+const BANNER_ART = new Set([
+  "seedance-26-4k-pixverse-v7",
+  "welcome-credit-resume",
+  "kocca-ai-webdrama-showcase",
+  "xconda-workspace-beta-open",
+]);
+
+/**
+ * 배너 배경 그림 — 배너 전체에 깔고 문구를 그 위에 올립니다.
+ * 전용 배경이 없는 공지는 표지를 흐리게 전체에 깔고, 오른쪽에 원본을 경계 없이 녹여 얹습니다.
+ * 그림이 없거나 못 불러오면 로고 그래픽입니다.
+ */
+function BannerArt({ entry }: { entry: Entry }) {
+  const art = entry.slug && BANNER_ART.has(entry.slug) ? siteAssetUrl(`assets/img/banners/${entry.slug}.jpg`) : undefined;
+  const sources = [art, assetSrc(entry.cover), assetSrc(entry.coverFallback), entry.ogImage].filter(
+    (src): src is string => Boolean(src),
+  );
+  const [failed, setFailed] = useState<string[]>([]);
+  const src = sources.find((item) => !failed.includes(item));
+  if (!src) {
+    return (
+      <span className="hub-banner-art is-fallback" data-banner-fallback aria-hidden>
+        <LogoMark variant="brand" className="h-24 w-auto" />
+      </span>
+    );
+  }
+  const wide = src === art;
+  return (
+    <span className={`hub-banner-art ${wide ? "is-wide" : "is-cover"}`} aria-hidden>
+      {wide ? null : <img src={src} alt="" className="hub-banner-backdrop" />}
+      <img
+        src={src}
+        alt=""
+        data-banner-image
+        className="hub-banner-image"
+        onError={() => setFailed((prev) => [...prev, src])}
+      />
+    </span>
+  );
 }
 
 export default function Notices() {
@@ -61,7 +96,7 @@ export default function Notices() {
     return (
       <section id="notices" className="hub-shell">
         <div className="border-b border-hub-line pb-[38px] pt-[30px]">
-          <HubSectionHead title={t("hub.tabNotices")} />
+          <HubSectionHead title={<UiLabel k="hub.tabNotices" />} />
           <p className="text-sm text-neutral-500">{t("hub.noticeEmpty")}</p>
         </div>
       </section>
@@ -72,10 +107,10 @@ export default function Notices() {
     <section id="notices" className="hub-shell">
       <div className="border-b border-hub-line pb-[38px] pt-[30px]">
         <HubSectionHead
-          title={t("hub.tabNotices")}
+          title={<UiLabel k="hub.tabNotices" />}
           count={t("hub.noticeCount").replace("{n}", String(notices.length))}
           viewAllHref={`${hubBase()}notice/`}
-          viewAllLabel={t("hub.viewAll")}
+          viewAllLabel={<UiLabel k="hub.viewAll" />}
           onViewAll={() => setListOpen(true)}
         />
 
@@ -94,7 +129,10 @@ export default function Notices() {
                 role="region"
                 aria-label={t("hub.tabNotices")}
               >
-                {slides.map((n, i) => (
+                {slides.map((n, i) => {
+                  // 배너에서만 짧은 문구 — 목록·글 창·검색은 원래 제목 그대로입니다.
+                  const copy = bannerCopy(lang === "ko" ? n : { title: n.title, summary: n.summary });
+                  return (
                   <EntryLink
                     key={n.id}
                     entry={n}
@@ -105,29 +143,25 @@ export default function Notices() {
                     onOpen={() => openEntry(n)}
                     className={`hub-banner-slide s${(i % 3) + 1}`}
                   >
-                    <span className="relative z-[2] flex max-w-[560px] flex-col gap-2 text-left">
+                    <BannerArt entry={n} />
+                    <span className="hub-banner-copy relative z-[2] flex min-w-0 max-w-[560px] flex-1 flex-col gap-2 text-left">
                       <span className="text-[13px] font-bold tracking-[-0.01em] text-hub-accent">
                         {n.pinned ? t("hub.noticePinned") : categoryLabel(n.category, lang)}
                         {isNew(n.date) ? " · NEW" : ""} · {formatDate(n.date)}
                       </span>
-                      <span className="text-[clamp(20px,3vw,28px)] font-extrabold leading-[1.28] tracking-[-0.03em] text-white">
-                        <EntryText entry={n} field="title" />
+                      <span className="text-[clamp(20px,3vw,28px)] font-extrabold leading-[1.28] tracking-[-0.03em] text-white [text-wrap:balance]">
+                        <EntryText entry={{ ...n, title: copy.title }} field="title" />
                       </span>
-                      {n.summary ? (
-                        <span className="line-clamp-2 text-sm leading-relaxed text-white/80"><EntryText entry={n} field="summary" /></span>
+                      {copy.subtitle ? (
+                        <span className="line-clamp-2 text-sm leading-relaxed text-white/80"><EntryText entry={{ ...n, summary: copy.subtitle }} field="summary" /></span>
                       ) : null}
                       <span className="inline-flex items-center gap-1 text-[13.5px] font-bold text-white">
                         {t("hub.noticeReadMore")}
                       </span>
                     </span>
-                    <span className="hub-banner-visual" aria-hidden>
-                      <span className="hub-banner-big" data-long={bannerBig(n).length > 4 || undefined}>{bannerBig(n)}</span>
-                      <span className="hub-banner-big-label">
-                        {(categoryLabel(n.category, lang) || t("hub.tabNotices")).toUpperCase()}
-                      </span>
-                    </span>
                   </EntryLink>
-                ))}
+                  );
+                })}
               </div>
             </div>
             {slides.length > 1 && (
@@ -169,7 +203,7 @@ export default function Notices() {
           </div>
         )}
 
-        <EntryListDialog title={t("hub.bottomNotice")} entries={notices} open={listOpen} onClose={() => setListOpen(false)} />
+        <EntryListDialog title={<UiLabel k="hub.bottomNotice" />} entries={notices} open={listOpen} onClose={() => setListOpen(false)} />
       </div>
     </section>
   );
