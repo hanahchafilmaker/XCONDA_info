@@ -170,6 +170,7 @@ export const REDIRECTS = {
   "post/xconda-open-100-credits/": "notice/welcome-credit-pause/", // 옛 '웰컴 크레딧 100' 글 주소 — 현재는 지급 중단 정책으로 안내
   "post/xconda-production-map/": "post/scenario-to-final-video/", // 2026-11-02 중복 글 통합
   "post/flexboard-storyboard-7-steps/": "guide/flexboard-storyboard-guide/", // 2026-11-02 가이드로 통합 (SNS 배포 글)
+  "qna/korean-ai-video-service/": "qna/korean-language-ai-video-service/", // 2026-12-30 같은 질문의 중복 Q&A 통합
 
   "qna/best-ai-tools-for-short-films/": "en/qna/best-ai-tools-for-short-films/", // 2026-12-12 영문 전용 Q&A 로 이동
   "qna/ai-previsualization-tool-for-directors/": "en/qna/ai-previsualization-tool-for-directors/", // 2026-12-12 영문 전용 Q&A 로 이동
