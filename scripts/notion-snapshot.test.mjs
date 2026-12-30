@@ -7,7 +7,7 @@ import assert from "node:assert/strict";
 import {
   HEARTBEAT_MS,
   checkMassRemoval,
-  reusableBody,
+  editedAtOf, isSameEdit, reusableBody,
   renderMassRemovalSummary,
   renderSyncSummary,
   shouldWriteSnapshot,
@@ -368,4 +368,19 @@ test("applyFactFixes: 웰컴 크레딧 중단 문장만 지급 중 문장으로 
   assert.equal(out.rows.at(-1), other);
   assert.equal(out.pages.x, snapshot.pages.x);
   assert.deepEqual(applyFactFixes(out), out);
+});
+
+test("같은 날 두 번째 수정도 다시 읽는다 — 날짜가 아니라 수정 시각으로 비교", () => {
+  const now = Date.parse("2026-12-30T05:00:00Z");
+  const before = { __modified: "2026-12-30", __editedAt: "2026-12-30T03:45:00.000Z" };
+  const same = { modified: "2026-12-30", editedAt: "2026-12-30T03:45:00.000Z" };
+  assert.equal(isSameEdit(before, same, now), true);
+  assert.equal(isSameEdit(before, { ...same, editedAt: "2026-12-30T04:03:00.000Z" }, now), false);
+  // 시각 기록이 없는 예전 스냅샷: 최근 글은 다시 읽고, 오래된 글은 재사용(레이트리밋 회피)
+  assert.equal(isSameEdit({ __modified: "2026-12-30" }, same, now), false);
+  assert.equal(isSameEdit({ __modified: "2026-11-08" }, { modified: "2026-11-08", editedAt: "2026-11-08T01:00:00.000Z" }, now), true);
+  // 방금(2분 이내) 고친 글은 확정하지 않는다
+  assert.equal(editedAtOf(now - 60_000, now), "");
+  assert.equal(editedAtOf(now - 180_000, now), "2026-12-30T04:57:00.000Z");
+  assert.equal(editedAtOf(undefined, now), "");
 });
