@@ -177,12 +177,12 @@
           "type": "ul",
           "items": [
             "Number of Panels: Sets the number of cuts. The example on screen uses 9 cuts.",
-            "Shot Length: Sets the length of a single cut, adjustable from 4 to 30 seconds."
+            "Shot Length: Sets the total length of all cuts combined, adjustable from 4 to 30 seconds."
           ]
         },
         {
           "type": "p",
-          "text": "For example, 9 cuts × 15 seconds adds up to about 2 minutes 15 seconds. The actual final length may vary depending on later video work."
+          "text": "For example, 9 cuts with a 15-second setting add up to 15 seconds in total. The actual final length may vary depending on later video work."
         },
         {
           "type": "p",
@@ -459,7 +459,7 @@
         },
         {
           "type": "p",
-          "text": "You can set each cut from 4 to 30 seconds."
+          "text": "You can set the total length of all cuts from 4 to 30 seconds."
         },
         {
           "type": "h3",
@@ -3205,8 +3205,8 @@
       "blocks": [
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/396a55b8011b3845f69546b8.png",
-          "caption": "image-4252eb"
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/3e06ca90df097bb95a3acfc4.png",
+          "caption": "image-4422eb"
         },
         {
           "type": "p",
@@ -3385,7 +3385,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/f88d606ca6a60f3cb20024de.png",
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/9d032e8ccdb29c1369267c87.png",
           "caption": "Xconda Turn Preview screen"
         },
         {
@@ -3459,7 +3459,7 @@
         },
         {
           "type": "p",
-          "text": "In Blocking Board, paste in a scene prompt and click Create to build the 3D space and characters, add a camera with Add camera, and send it to Seedance from the Output tab. For details, see the notice \"Getting started with Blocking Board (3D).\""
+          "text": "Blocking Board is available on the Xconda website. Paste in a scene prompt and click Create to build the 3D space and characters, add a camera with Add camera, and send it to Seedance from the Output tab. For details, see the Blocking Board guides on the Xconda Hub."
         },
         {
           "type": "p",
@@ -3467,8 +3467,8 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/1a33c352a40b0096b5307118.png",
-          "caption": "image-4252eb"
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/72160d361f6e4a26044c5f4c.png",
+          "caption": "image-4422eb"
         },
         {
           "type": "callout",
@@ -3507,7 +3507,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/dd18b4dcbfc7cd428004caa1.png",
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/3a548e6d70bf3a55e3cc1e3e.png",
           "caption": "Xconda video generation screen: Seedance 2.5 reference mode"
         },
         {
@@ -3517,12 +3517,12 @@
         },
         {
           "type": "p",
-          "text": "When you're repeating revisions and regenerations, the recently added Draft feature helps. Check results with a 480p draft first, then turn only the drafts you like into a 1080p final. Note that the final is newly generated from the same assets as the draft, so some details may differ, and drafts are valid for only 7 days after creation. For details, see \"Seedance 2.5 Adds Draft Mode: Preview in 480p, Finish in 1080p.\""
+          "text": "When you're repeating revisions and regenerations, the recently added Draft feature helps. Check results with a 480p draft first, then turn only the drafts you like into a 1080p final. Note that the final is newly generated from the same assets as the draft, so some details may differ, and you can turn a draft into a 1080p final for up to 14 days after creation. For details, see \"Seedance 2.5 Adds Draft Mode: Preview in 480p, Finish in 1080p.\""
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/20c37837a13111943418491c.png",
-          "caption": "image-4252eb"
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/0798a72135eae117326420b2.png",
+          "caption": "image-4422eb"
         },
         {
           "type": "h3",
@@ -3543,8 +3543,8 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/6e3ec1fbe3575c7654d518eb.png",
-          "caption": "image-4252eb"
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/f6629728ec6bdf8f3c765aa0.png",
+          "caption": "image-4422eb"
         },
         {
           "type": "h3",
@@ -3565,8 +3565,8 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/cf41983bd49fffc3577f4c42.png",
-          "caption": "image-4252eb"
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/bb61e00b10e5a2e191311fe0.png",
+          "caption": "image-4422eb"
         },
         {
           "type": "h2",
@@ -3748,7 +3748,7 @@
               "EP.04",
               "Storyboard and Blocking Board",
               "Setting key frames, locking blocking with puppet video",
-              "\"7 Steps to Cut-by-Cut Storyboards with FLEXBOARD (EP.03)\", \"Getting started with Blocking Board (3D)\""
+              "\"7 Steps to Cut-by-Cut Storyboards with FLEXBOARD (EP.03)\", Blocking Board guides on the Xconda Hub"
             ],
             [
               "EP.05",
@@ -3922,12 +3922,12 @@
               "Up to 36"
             ],
             [
-              "Length of one cut (Shot Length)",
+              "Total length (Shot Length)",
               "4 to 30 seconds"
             ],
             [
               "Example",
-              "9 cuts × 15 seconds = about 2 min 15 sec in total"
+              "9 cuts with a 15-second setting = 15 seconds in total"
             ],
             [
               "Working modes",
@@ -3980,7 +3980,7 @@
         },
         {
           "type": "p",
-          "text": "Set the number of cuts in Number of Panels and the cut length in Shot Length. Then click **Text Preview Generate** and a text storyboard for each cut appears before any images are made. If the order or characters feel off, fixing it at this stage is fastest."
+          "text": "Set the number of cuts in Number of Panels and the total length of all cuts in Shot Length. Then click **Text Preview Generate** and a text storyboard for each cut appears before any images are made. If the order or characters feel off, fixing it at this stage is fastest."
         },
         {
           "type": "img",
@@ -4208,7 +4208,7 @@
         },
         {
           "type": "p",
-          "text": "You can build up to 36 cuts on one screen, and each cut's length can be set between 4 and 30 seconds."
+          "text": "You can build up to 36 cuts on one screen, and the total length of all cuts can be set between 4 and 30 seconds."
         },
         {
           "type": "h3",
@@ -10716,8 +10716,8 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-web-drama-first-episode-guide/d317ed60a3566637de990313.webp",
-          "caption": "image-4252eb"
+          "src": "https://www.xconda.ai/hub/assets/en/ai-web-drama-first-episode-guide/d41540574d1a161187e05596.png",
+          "caption": "image-4422eb"
         }
       ],
       "seoTitle": "How to Make an AI Web Drama: 7 Steps for Beginners",
@@ -13431,7 +13431,7 @@
             "EL in a Strange Land (이상한나라의 이엘)",
             "DIVISION 0",
             "Cold Sight (콜드사이트)",
-            "Mokgumeong Podocheong (목구멍포도청)"
+            "Mokguryeong Podocheong (목구령 포도청)"
           ]
         },
         {
@@ -16077,14 +16077,14 @@
         {
           "type": "img",
           "src": "https://www.xconda.ai/hub/assets/en/ai-festival-2026-ddp-booth/a1413bf77e982fa17f3b83f8.png",
-          "caption": "A scene from the sci-fi thriller web drama \"Cold Site,\" released on Cubeberry's official website. Photo = Cubeberry\nSource: Korea Media Startup News (http://www.kmedia-news.com)"
+          "caption": "A scene from the sci-fi thriller web drama \"Cold Sight,\" released on Cubeberry's official website. Photo = Cubeberry\nSource: Korea Media Startup News (http://www.kmedia-news.com)"
         },
         {
           "type": "ul",
           "items": [
-            "Cold Site: A sci-fi thriller set at an Antarctic base after a nuclear war (Director Lee Jeong-seop)",
+            "Cold Sight: A sci-fi thriller set at an Antarctic base after a nuclear war (Director Lee Jeong-seop)",
             "Mokguryeong Podocheong: A historical fantasy sitcom about a rookie constable disguised as a man (Director Lee Tae-gon)",
-            "Division Zero: An occult mystery crime drama (Director Kwak Jeong-hwan)",
+            "DIVISION 0: An occult mystery crime drama (Director Kwak Jeong-hwan)",
             "Iel in Wonderland: A fantasy coming-of-age drama (Director Choi Eun-kyung)"
           ]
         },
