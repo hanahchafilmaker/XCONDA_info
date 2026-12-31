@@ -31,7 +31,7 @@ const wait = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** 브라우저 한 개(쿠키 · localStorage 가 리로드를 넘어 유지됨)
  *  `languages` 를 따로 주면 UI 언어(`language`)와 웹 선호 목록을 다르게 재현할 수 있다. */
-function browser({ language, languages, url = PAGES_URL, storage = {}, cookies = [], storageBlocked = false, userAgent, localizedManifest = false }) {
+function browser({ language, languages, url = PAGES_URL, storage = {}, cookies = [], storageBlocked = false, userAgent, localizedManifest = false, country }) {
   const jar = new CookieJar();
   for (const [cookie, cookieUrl] of cookies) jar.setCookieSync(cookie, cookieUrl ?? url);
   let saved = { ...storage };
@@ -91,11 +91,20 @@ function browser({ language, languages, url = PAGES_URL, storage = {}, cookies =
           disconnect() {}
         };
         w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
-        if (localizedManifest) w.fetch = async (input) => ({
+        // country: "KR" 등 = 국가 응답, "FAIL" = 요청 실패, "SLOW" = 응답 없음
+        if (country) w.fetch = async (input) => {
+          if (!String(input).includes("/cdn-cgi/trace")) return { ok: false, text: async () => "", json: async () => ({}) };
+          countryCalls += 1;
+          if (country === "FAIL") throw new Error("blocked");
+          if (country === "SLOW") return new Promise(() => {});
+          return { ok: true, text: async () => `h=hub.xconda.ai\nloc=${country}\ntls=TLSv1.3\n` };
+        };
+        else if (localizedManifest) w.fetch = async (input) => ({
           ok: String(input).includes("i18n-paths.json"),
           json: async () => ({ en: [""], ja: [""], zh: [""] }),
         });
         w.scrollTo = () => {};
+        w.HTMLElement.prototype.scrollTo ??= function scrollTo() {};
         Object.defineProperty(w.HTMLElement.prototype, "scrollIntoView", { value() {}, writable: true });
         // jsdom 은 미디어 재생을 구현하지 않습니다 — `play()` 가 undefined 를 돌려주면
         // `play().catch(...)` 가 TypeError 로 터져 런타임 오류로 잡힙니다(2026-11-30 main 빌드 실패).
@@ -109,7 +118,7 @@ function browser({ language, languages, url = PAGES_URL, storage = {}, cookies =
     const script = doc.createElement("script");
     script.textContent = bundle;
     doc.body.appendChild(script);
-    await wait(700);
+    await wait(country === "SLOW" ? 2400 : 700);
 
     // 화면 표기(한글·日本語…)와 무관하게 언어 코드로 고릅니다.
     const codeOf = (b) => ({ en: "EN", ko: "KO", ja: "JA", "zh-CN": "ZH" })[b?.getAttribute("data-lang-target")] ?? null;
@@ -156,6 +165,8 @@ function browser({ language, languages, url = PAGES_URL, storage = {}, cookies =
 
 const failures = [];
 const logs = [];
+let countryCalls = 0;
+process.env.TZ = "UTC"; // 기기 시간대로 짐작하는 규칙이 실행 환경에 흔들리지 않게
 function expect(name, actual, wanted) {
   const bad = Object.entries(wanted).filter(([k, v]) => actual[k] !== v);
   const ok = bad.length === 0;
@@ -339,6 +350,41 @@ for (const [name, ua] of CRAWLERS) {
     active: "KO", korean: true, cookie: null, widget: false, htmlLang: "ko", saved: null,
   });
   noProblems(name, page);
+  page.close();
+}
+
+// 10-1) 접속 국가로 첫 언어 정하기 (2026-12-31) — 영어 기본, 한국 · 일본 · 중국은 자기 언어
+const HUB = "https://hub.xconda.ai/", EN_HUB = "https://www.xconda.ai/hub/";
+for (const [name, options, active, calls] of [
+  ["한국 접속(영어 브라우저)", { url: HUB, country: "KR", language: "en-US" }, "KO", 1],
+  ["한국 접속 · 영어 허브 첫 화면", { url: EN_HUB, country: "KR", language: "ko-KR" }, "KO", 1],
+  ["일본 접속", { url: HUB, country: "JP", language: "en-US" }, "JA", 1],
+  ["일본 접속 · 영어 허브 첫 화면", { url: EN_HUB, country: "JP", language: "ja-JP" }, "JA", 1],
+  ["중국 접속", { url: HUB, country: "CN", language: "en-US" }, "ZH", 1],
+  ["미국 접속(한국어 브라우저)", { url: HUB, country: "US", language: "ko-KR" }, "EN", 1],
+  ["프랑스 접속", { url: HUB, country: "FR", language: "fr-FR" }, "EN", 1],
+  ["직접 고른 언어가 국가보다 먼저", { url: HUB, country: "KR", language: "ko-KR", storage: { "xconda-lang": "en" } }, "EN", 0],
+  ["?lang= 이 국가보다 먼저", { url: `${HUB}?lang=ja`, country: "KR", language: "ko-KR" }, "JA", 0],
+  ["영어 글 주소는 한국에서도 영어", { url: `${EN_HUB}guide/flexboard/`, country: "KR", language: "ko-KR" }, "EN", 0],
+  ["크롤러는 국가를 보지 않음", { url: HUB, country: "US", language: "en-US", userAgent: "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)" }, "KO", 0],
+  ["국가 확인 실패 → 브라우저 언어", { url: HUB, country: "FAIL", language: "ja-JP" }, "JA", 1],
+  ["국가 확인 실패 · 영어 허브 → 영어", { url: EN_HUB, country: "FAIL", language: "ko-KR" }, "EN", 1],
+  ["국가 응답 없음 → 1.5초 뒤 브라우저 언어", { url: HUB, country: "SLOW", language: "ko-KR" }, "KO", 1],
+  ["국가 확인 실패 · 시간대 서울 → 한국어", { url: EN_HUB, country: "FAIL", language: "en-US", zone: "Asia/Seoul" }, "KO", 1],
+  ["국가 응답 없음 · 시간대 도쿄 → 일본어", { url: EN_HUB, country: "SLOW", language: "en-US", zone: "Asia/Tokyo" }, "JA", 1],
+  ["국가가 시간대보다 먼저", { url: HUB, country: "US", language: "ko-KR", zone: "Asia/Seoul" }, "EN", 1],
+]) {
+  countryCalls = 0;
+  process.env.TZ = options.zone ?? "UTC";
+  const page = await browser(options).open();
+  process.env.TZ = "UTC";
+  expect(name, { active: page.state().active, saved: page.state().saved, calls: countryCalls }, { active, saved: options.storage?.["xconda-lang"] ?? null, calls });
+  page.close();
+}
+{
+  let page = await browser({ url: HUB, country: "KR", language: "ko-KR" }).open();
+  page = (await page.click("EN")).page;
+  expect("한국 접속 · EN 클릭 → 리로드 후에도 EN", page.state(), { active: "EN", saved: "en" });
   page.close();
 }
 

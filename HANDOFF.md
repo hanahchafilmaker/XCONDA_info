@@ -624,7 +624,7 @@ Slack `#all-cuberry-mhw`(2026-11-26~27)에서 **이진서 대표가 도메인·�
 - **분류·필드 규칙은 `.js` 구현 + `.d.ts` 선언** 쌍으로 관리합니다. 이유: 브라우저(TS)와 Node 스크립트(JS)가 **같은 구현**을 import 해야 하기 때문입니다. 규칙을 TS 파일로 옮기면 이 공유가 깨집니다.
 - UI 문구는 **하드코딩하지 말고** `src/i18n/dict.ts`에 `ko`/`en` 동시 추가 후 `t("key")`.
 - **언어 전환은 `LanguageProvider.setTarget` 경유** — `googtrans` 쿠키 갱신 + 리로드가 정석. Google 위젯 상태를 컴포넌트에서 직접 건드리지 말 것(위젯 UI는 숨김).
-- **목표 언어 결정은 `src/i18n/index.tsx`의 `detectInitialTarget` 한 곳뿐** — 우선순위는 직접 고른 언어 → 브라우저 언어. `dev.html` 등에 언어를 정하는 인라인 스크립트를 다시 만들지 마세요. 2026-10에 `<head>` 스크립트와 앱이 서로 다른 규칙을 써서 "영어 브라우저에서 KO를 눌러도 영어로 돌아가는" 장애가 있었습니다(`scripts/smoke-lang.mjs`가 회귀 방지).
+- **목표 언어 결정은 `src/i18n/index.tsx`의 `detectInitialTarget` 한 곳뿐** — 우선순위는 `?lang=` · 언어가 붙은 주소 → 직접 고른 언어 → 접속 국가(KR 한국어 · JP 일본어 · CN 중국어 · 그 밖은 영어, 2026-12-31) → 브라우저 언어(국가를 모를 때). 영어 글 주소(`/hub/post/…` 등)는 국가와 상관없이 영어. `dev.html` 등에 언어를 정하는 인라인 스크립트를 다시 만들지 마세요. 2026-10에 `<head>` 스크립트와 앱이 서로 다른 규칙을 써서 "영어 브라우저에서 KO를 눌러도 영어로 돌아가는" 장애가 있었습니다(`scripts/smoke-lang.mjs`가 회귀 방지).
 - **브랜드/제품명**(Xconda, 툴 이름 등)은 번역 대상에서 제외하기 위해 `<span className="notranslate">`로 감쌈. 신규 브랜드 텍스트도 동일 처리.
 - 디자인 토큰은 `src/index.css`의 `@theme`에 추가하고 Tailwind 클래스로 사용(`bg-ink-950`, `text-volt-400` …).
 - 새 컴포넌트는 `volt.tsx`(프리미티브)와 `common.tsx`(콘텐츠 공용) 중 맞는 쪽에 넣고, 없을 때만 새 파일.
