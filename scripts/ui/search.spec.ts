@@ -277,6 +277,8 @@ test("hero chips fill the prompt and only sending opens the panel", async ({ pag
 });
 
 test("notice banner slides show the original cover image", async ({ page }) => {
+  // 공지는 불러온 뒤에 그려집니다. 첫 배너가 뜬 다음에 셉니다.
+  await expect(page.locator(".hub-banner-slide").first()).toBeVisible();
   const slides = await page.locator(".hub-banner-slide").count();
   await expect(page.locator(".hub-banner-slide [data-banner-image]")).toHaveCount(slides);
   // 그림은 오른쪽 상자가 아니라 배너 전체에 깔립니다.
