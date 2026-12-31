@@ -222,3 +222,32 @@ The list below is the build as of the reference date. A post not listed here may
 - [What is the Xconda Workspace and which guide covers it?](https://www.xconda.ai/hub/qna/workspace-overview/): The Xconda Workspace is a new team area that opened in beta on the afternoon of 11/17. It manages organizations, projects and shared budgets, and guide No.25…
 - [What is the full workflow for making a video with Xconda?](https://www.xconda.ai/hub/qna/xconda-video-workflow-overview/): Cubeberry's production flow has seven steps: 1) write the scenario; 2) secure reference images (character sheet, Turn backgrounds); 3) write the written board…
 - [What makes Xconda different from other AI video tools?](https://www.xconda.ai/hub/qna/xconda-vs-other-ai-video-tools/): Xconda is an AI video and image production platform developed by Cubeberry. With conventional prompt-based AI video tools, keeping a character's face, wardrob…
+
+## Step-by-step guides
+
+- [Turn a script into a cut-by-cut storyboard \[Flex Board\]](https://www.xconda.ai/hub/guide/flexboard/): Put in a script and get a storyboard, cut by cut.
+- [Turn a scene you describe into an image \[Image Generator\]](https://www.xconda.ai/hub/guide/image/): Make the image you want from text and reference photos.
+- [Make video from reference images \[Video Generator\]](https://www.xconda.ai/hub/guide/video/): Make a short video based on images of your characters and places.
+- [Preview cheaply in 480p before going to 1080p \[Draft\]](https://www.xconda.ai/hub/guide/draft/): Check with fewer credits first, then turn only the videos you like into 1080p.
+- [Make small, blurry images big and sharp \[Upscaler\]](https://www.xconda.ai/hub/guide/upscale/): Make small or blurry images bigger and sharper.
+- [Take a finished video up to 4K \[Video Upscaler\]](https://www.xconda.ai/hub/guide/video-upscale/): Make a finished video bigger and sharper, up to 4K.
+- [Turn a written scene into a 3D space \[Blocking Board Part 1\]](https://www.xconda.ai/hub/guide/blocking-board/): Blocking Board lets you set up a scene with 3D figures before you make the video. In Part 1, you write text and get a 3D scene.
+- [Set where people walk and what they do \[Blocking Board Part 2\]](https://www.xconda.ai/hub/guide/blocking-board-move/): Set up a scene with 3D figures before you make the video. In Part 2, you draw where people walk and add their motions.
+- [Place cameras and split into cuts \[Blocking Board Part 3\]](https://www.xconda.ai/hub/guide/blocking-board-camera/): Set up a scene with 3D figures before you make the video. In Part 3, you choose the lens and camera position and split the scene into cuts.
+- [Turn your finished scene into a video \[Blocking Board Part 4\]](https://www.xconda.ai/hub/guide/blocking-board-video/): Set up a scene with 3D figures before you make the video. In Part 4, you send your finished movement and camera straight to the Video Generator.
+- [Turn one photo into a space you can look around in 360° \[Turn\]](https://www.xconda.ai/hub/guide/turn/): Make a 360° space from one photo, then choose any direction and add a person.
+- [Manage projects and credits with your team \[Workspace\]](https://www.xconda.ai/hub/guide/workspace/): Share projects with your team and manage the credit budget together.
+- [Write a story, pick a directing style, get 9 cuts \[Director’s Cut\]](https://www.xconda.ai/hub/guide/directors-cut/): Turn a short story into nine cuts that match a directing style and art style.
+- [9 cuts with a set face, outfit, and background \[Art Director Pro\]](https://www.xconda.ai/hub/guide/art-director-pro/): Set the face, clothes, and background first, then make nine cuts.
+- [One image in, the next 6 scenes out \[Scene Snap\]](https://www.xconda.ai/hub/guide/scene-snap/): Upload one image and get the next six scenes.
+- [9 scenes inspired by a YouTube video \[YouTube Ref\]](https://www.xconda.ai/hub/guide/youtube-ref/): Make a nine-scene storyboard inspired by the mood of a YouTube video.
+- [Continue one image into 8 scenes \[Director’s Sequence\]](https://www.xconda.ai/hub/guide/drct-seq/): Make eight scenes that continue from one image.
+- [Draw a circle and an arrow to move the camera \[SpinAngle\]](https://www.xconda.ai/hub/guide/spin-angle/): Draw the camera's position and direction on an image to see it from another angle.
+- [See what's in the direction your arrow points \[Arrow View\]](https://www.xconda.ai/hub/guide/arw-view/): Draw an arrow on an image to see the view in that direction.
+- [One scene, many camera angles at once \[Auto Angle Generator\]](https://www.xconda.ai/hub/guide/auto-angle/): Choose the camera angles you want and make them all from one image.
+- [Paint over the clothes and swap in a new outfit \[ClothSwap\]](https://www.xconda.ai/hub/guide/cloth-swap/): Paint over the clothes and upload a photo of a new outfit to change what someone wears.
+- [Change only the expression \[Expression Transformer\]](https://www.xconda.ai/hub/guide/expression/): Change only a person's expression by describing it.
+- [Same pose and background, new face \[Face Swap\]](https://www.xconda.ai/hub/guide/face-swap/): Keep the pose, clothes, and background, and change only the face.
+- [Blend a person and background \[Cinematic Image Blender\]](https://www.xconda.ai/hub/guide/background-blend/): Combine a person and a background you made separately into one scene.
+- [Give your photo the colors of another image \[CineGrade AI\]](https://www.xconda.ai/hub/guide/cine-grade/): Apply the colors and mood of a reference image to your photo.
+- [New to AI video? Start here \[First Steps in AI Video\]](https://www.xconda.ai/hub/notice/first-steps/): Choose a story, make images, split it into cuts, and finish a video, all by following this one guide.

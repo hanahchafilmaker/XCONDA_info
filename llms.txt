@@ -288,3 +288,32 @@
 - [유럽이나 영국에서도 환불(철회)할 수 있나요?](https://hub.xconda.ai/qna/eu-uk-withdrawal-refund/): 유럽경제지역(EEA)과 영국의 소비자는 디지털 서비스에 대해 14일의 철회권이 있습니다. 결제 전에 즉시 서비스와 크레딧을 제공받는 데 동의하고, 그 결제로 받은 크레딧을 쓰는 순간 철회권을 잃는다는 점을 확인합니다. 크레딧을 쓰지 않았다면 결제 후 14일 안에…
 - [요금이나 약관이 바뀌면 미리 알려주나요?](https://hub.xconda.ai/qna/terms-change-notice/): 네. 요금 변경은 시행 30일 전에 알려드리고, 이미 결제한 금액에는 바뀌기 전 가격이 적용됩니다. 구독은 안내 기간이 지난 뒤 첫 결제일부터 새 가격이 적용되며, 그 전에 해지할 수 있습니다. 약관 변경은 7일 전(회원에게 불리한 변경은 30일 전)…
 - [크레딧은 어떻게 차감되나요?](https://hub.xconda.ai/qna/how-credits-are-deducted/): 크레딧은 사용하는 기능과 모델에 따라 다르게 차감됩니다. 생성 버튼이나 선택 화면에 1회 생성에 필요한 크레딧이 표시되니 생성 전에 확인해 주세요. 예를 들어 Turn에서는 이미지 엔진마다 1회 생성 크레딧이 다르게 표시되고, Flex Board의 이미지 재생성…
+
+## 툴사용법 글
+
+- [대본을 넣으면 컷별 스토리보드로 \[플렉스 보드\]](https://hub.xconda.ai/guide/flexboard/): 대본을 넣으면 컷별 스토리보드로 바꿔 주는 툴이에요.
+- [글로 적은 장면을 그림 한 장으로 \[이미지 생성기\]](https://hub.xconda.ai/guide/image/): 글과 참고 사진으로 원하는 이미지를 만드는 툴이에요.
+- [참고 이미지로 움직이는 영상 만들기 \[영상 생성기\]](https://hub.xconda.ai/guide/video/): 인물이나 장소 이미지를 참고해서 짧은 영상을 만드는 툴이에요.
+- [1080p로 뽑기 전, 480p로 싸게 미리 보기 \[Draft\]](https://hub.xconda.ai/guide/draft/): 적은 크레딧으로 먼저 확인하고, 마음에 든 영상만 1080p로 만드는 방법이에요.
+- [작고 흐릿한 이미지를 크고 선명하게 \[이미지 업스케일러\]](https://hub.xconda.ai/guide/upscale/): 작거나 흐릿한 이미지를 크고 선명하게 만드는 툴이에요.
+- [완성한 영상을 최대 4K 화질로 \[영상 업스케일러\]](https://hub.xconda.ai/guide/video-upscale/): 완성한 영상을 최대 4K까지 선명하게 키우는 툴이에요.
+- [글로 적은 장면을 3D 공간으로 만들기 \[블로킹 보드 1편\]](https://hub.xconda.ai/guide/blocking-board/): 블로킹 보드는 영상을 뽑기 전에 3D 인형으로 장면을 미리 맞춰 보는 툴이에요. 1편에서는 글을 적어 3D 장면을 만들어요.
+- [인물이 움직일 길과 동작 정하기 \[블로킹 보드 2편\]](https://hub.xconda.ai/guide/blocking-board-move/): 영상을 뽑기 전에 3D 인형으로 장면을 맞춰 보는 툴이에요. 2편에서는 인물이 지나갈 길을 그리고 동작을 넣어요.
+- [카메라 놓고 컷 나누기 \[블로킹 보드 3편\]](https://hub.xconda.ai/guide/blocking-board-camera/): 영상을 뽑기 전에 3D 인형으로 장면을 맞춰 보는 툴이에요. 3편에서는 렌즈와 카메라 위치를 고르고, 장면을 여러 컷으로 나눠요.
+- [완성한 장면을 바로 영상으로 만들기 \[블로킹 보드 4편\]](https://hub.xconda.ai/guide/blocking-board-video/): 영상을 뽑기 전에 3D 인형으로 장면을 맞춰 보는 툴이에요. 4편에서는 완성한 움직임과 카메라를 그대로 영상 생성기로 보내요.
+- [사진 한 장이 360도로 돌려 보는 공간으로 \[Turn\]](https://hub.xconda.ai/guide/turn/): 사진 한 장으로 360도 공간을 만들고, 원하는 방향에서 인물까지 넣는 툴이에요.
+- [팀원과 프로젝트, 크레딧을 함께 관리하는 곳 \[Workspace\]](https://hub.xconda.ai/guide/workspace/): 팀원과 프로젝트를 나누고 크레딧 예산을 함께 관리하는 공간이에요.
+- [이야기를 적고 연출 스타일을 고르면 9컷 완성 \[Director’s Cut\]](https://hub.xconda.ai/guide/directors-cut/): 짧은 이야기를 연출과 그림 스타일에 맞춰 아홉 컷으로 만드는 툴이에요.
+- [얼굴, 옷, 배경을 정해 두고 뽑는 9컷 \[Art Director Pro\]](https://hub.xconda.ai/guide/art-director-pro/): 인물의 얼굴과 옷, 배경을 정해 두고 아홉 컷을 만드는 툴이에요.
+- [이미지 한 장만 올리면 이어지는 6장면 \[Scene Snap\]](https://hub.xconda.ai/guide/scene-snap/): 이미지 한 장만 올리면 이어지는 여섯 장면을 만들어 주는 툴이에요.
+- [유튜브 영상 분위기를 참고한 9장면 스토리보드 \[YouTube Ref\]](https://hub.xconda.ai/guide/youtube-ref/): 유튜브 영상의 분위기를 참고해서 아홉 장면의 스토리보드를 만드는 툴이에요.
+- [이미지 한 장과 줄거리로 이어 가는 8장면 \[Director’s Sequence\]](https://hub.xconda.ai/guide/drct-seq/): 이미지 한 장에서 이어지는 여덟 장면을 만드는 툴이에요.
+- [원과 화살표를 그려 카메라 위치 바꾸기 \[SpinAngle\]](https://hub.xconda.ai/guide/spin-angle/): 이미지 위에 카메라 위치와 방향을 그려서 다른 각도로 바꾸는 툴이에요.
+- [화살표로 가리킨 쪽을 바라본 장면 만들기 \[Arrow View\]](https://hub.xconda.ai/guide/arw-view/): 이미지에 화살표를 그리면 그 방향을 바라본 모습을 만드는 툴이에요.
+- [한 장면을 여러 카메라 앵글로 한 번에 \[Auto Angle Generator\]](https://hub.xconda.ai/guide/auto-angle/): 이미지 한 장으로 원하는 카메라 앵글을 골라 한 번에 만드는 툴이에요.
+- [옷을 칠하면 그 부분만 새 옷으로 교체 \[ClothSwap\]](https://hub.xconda.ai/guide/cloth-swap/): 옷을 칠하고 새 옷 사진을 올리면 의상을 바꿔 주는 툴이에요.
+- [같은 인물의 표정만 글로 바꾸기 \[Expression Transformer\]](https://hub.xconda.ai/guide/expression/): 같은 인물의 표정만 글로 바꾸는 툴이에요.
+- [자세와 배경은 그대로, 얼굴만 교체 \[Face Swap\]](https://hub.xconda.ai/guide/face-swap/): 자세와 옷, 배경은 그대로 두고 얼굴만 바꾸는 툴이에요.
+- [따로 만든 인물과 배경을 한 장면으로 합성 \[Cinematic Image Blender\]](https://hub.xconda.ai/guide/background-blend/): 따로 만든 인물과 배경을 한 장면처럼 합치는 툴이에요.
+- [참고 이미지의 색감을 내 사진에 입히기 \[CineGrade AI\]](https://hub.xconda.ai/guide/cine-grade/): 참고 이미지의 색감과 분위기를 내 사진에 입히는 툴이에요.
+- [AI 영상이 처음이라면 여기부터 \[AI 영상 첫걸음\]](https://hub.xconda.ai/notice/first-steps/): 이야기를 정하고, 이미지를 만들고, 컷을 나누고, 영상이 나올 때까지 이 글 하나로 따라 해요.
