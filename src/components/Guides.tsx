@@ -1,15 +1,32 @@
+import { useRef, useState } from "react";
+import { flushSync } from "react-dom";
 import { cardTitle, stepGuideEntry, stepGuidesFor, stepThumb } from "../content/stepGuides";
 import { UiLabel, useLang } from "../i18n";
 import { useContent } from "../content/ContentContext";
-import { EntryLink, HubSectionHead } from "./common";
+import { sectionPageFromPathname } from "../content/seo";
+import { EntryLink, HubSectionHead, MoreToggle } from "./common";
 
 /**
- * 홈 「툴사용법」 — 실제 화면이 움직이는 글 25개를 언제나 모두 보여 줍니다(src/content/stepGuides.ts).
- * 모두 보여 주므로 「전체 보기」 버튼은 없습니다. 카드를 누르면 글 창이 열립니다.
+ * 홈 「툴사용법」 — 실제 화면이 움직이는 글 25개(src/content/stepGuides.ts). 카드를 누르면 글 창이 열립니다.
+ * 처음에는 16개만 보이고, 카드 아래 줄을 누르면 그 자리에서 나머지가 펼쳐집니다. 다시 누르면 접힙니다.
  */
+const FOLDED = 16;
+
 export default function Guides() {
   const { target } = useLang();
   const { openTool } = useContent();
+  // `/guide/` 주소로 들어온 사람은 전체 가이드를 찾는 중이므로 처음부터 펼칩니다.
+  const [expanded, setExpanded] = useState(() => sectionPageFromPathname(window.location.pathname)?.anchor === "guides");
+  const guides = stepGuidesFor(target);
+  const more = useRef<HTMLButtonElement>(null);
+  /** 접으면 화면이 짧아져 아래 구역으로 튀므로, 누른 줄이 화면의 같은 자리에 남게 맞춥니다. */
+  const toggle = () => {
+    const before = more.current?.getBoundingClientRect().top ?? 0;
+    flushSync(() => setExpanded((value) => !value));
+    const page = document.scrollingElement;
+    const moved = (more.current?.getBoundingClientRect().top ?? 0) - before;
+    if (expanded && page && moved) page.scrollTo?.({ top: page.scrollTop + moved, behavior: "instant" });
+  };
   return (
     <section id="guides" className="hub-shell">
       <div className="border-b border-hub-line pb-[38px] pt-[30px]">
@@ -19,8 +36,8 @@ export default function Guides() {
           sub={<UiLabel k="hub.guideSub" />}
         />
 
-        <div className="grid grid-cols-1 gap-x-4 gap-y-6 min-[561px]:grid-cols-2 min-[761px]:grid-cols-4">
-          {stepGuidesFor(target).map((guide) => {
+        <div id="guide-cards" className="grid grid-cols-1 gap-x-4 gap-y-6 min-[561px]:grid-cols-2 min-[761px]:grid-cols-4">
+          {(expanded ? guides : guides.slice(0, FOLDED)).map((guide) => {
             const entry = stepGuideEntry(guide);
             return (
               <EntryLink
@@ -44,6 +61,10 @@ export default function Guides() {
             );
           })}
         </div>
+
+        <MoreToggle ref={more} data-guides-more aria-expanded={expanded} aria-controls="guide-cards" onClick={toggle} className="mt-6">
+          <UiLabel k={expanded ? "hub.guideCollapse" : "hub.guideMore"} />
+        </MoreToggle>
       </div>
     </section>
   );

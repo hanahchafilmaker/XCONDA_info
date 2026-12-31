@@ -8,7 +8,7 @@
  *   post/{slug}/index.html     뉴스 · 블로그   (<title> · 메타 · canonical · OG · 트위터 카드 + 제목 · 요약 · 본문 HTML)
  *   notice/{slug}/index.html   공지
  *   qna/{slug}/index.html      Q&A
- *   guide/{slug}/index.html    툴 사용법 (노션 가이드)
+ *   guide/{slug}/index.html    툴 사용법 (노션 가이드 + src/content/stepGuides.*.json 의 글 — step-guide-pages.mjs)
  *   sitemap.xml                주소 조건을 통과한 글만 (게시 해제된 글은 다음 생성 때 빠집니다)
  *   robots.txt                 사이트맵 위치 안내 + /reports/ 색인 차단(사고 대응 문서)
  *   index.html                 홈 — 기본 메타 (한국어 문구는 src/content/seo.js 한 곳)
@@ -37,6 +37,7 @@ import {
   normalizeBrandTranslationsMap,
 } from "../src/content/brand.js";
 import { listingLinks, productLinks } from "../src/content/cta.js";
+import { addStepGuidePages } from "./step-guide-pages.mjs";
 import { blocksToHtml, cleanFaqBlocks, firstParagraphText, parseLegacyRecordMap } from "../src/content/body.js";
 import {
   DEFAULT_OG_IMAGE_PATH,
@@ -2300,6 +2301,9 @@ export function renderReportMarkdown(result) {
 
 const cell = (value) => String(value ?? "").replace(/\|/g, "\\|").replace(/\n/g, " ");
 
+/** 툴사용법 페이지(step-guide-pages.mjs)가 쓰는 틀 만드는 함수들 */
+export const STEP_PAGE_TOOLS = { applyHead, applyHtmlLang, headBlock, injectRoot, movedHostScript, staticOnlyTemplate, absoluteAssetRefs };
+
 /* ------------------------------ CLI ------------------------------ */
 
 function parseArgs(argv) {
@@ -2470,8 +2474,11 @@ function main() {
   const siteUrl = (process.env.SITE_URL || "").trim() || DEFAULT_SITE_URL;
 
   const result = renderSeoSite({ rows: snapshot.rows ?? [], pages: snapshot.pages ?? {}, template, siteUrl });
+  // 툴사용법 글(src/content/stepGuides.*.json)의 자기 주소 — 노션 글 페이지와 같은 틀을 씁니다.
+  const stepPages = addStepGuidePages(result, { template: externalizeAssets(template, siteUrl).template, tools: STEP_PAGE_TOOLS });
   const stale = writeSite(result, opts.root);
 
+  console.log(`✔ 툴사용법 글 주소 ${stepPages}개 (네 언어)`);
   console.log(`✔ 글별 주소 ${result.pages.length}개 · 제외 ${result.skipped.length}개 · 사이트맵·robots.txt 갱신 (${result.siteUrl})`);
   if (stale.length) {
     console.log(`  낡은 번역 페이지 ${stale.length}개 → 목록으로 리디렉션 (원문 없음)`);

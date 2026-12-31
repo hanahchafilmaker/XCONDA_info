@@ -76,6 +76,9 @@ const dialogOf = (doc) => doc.querySelector('[role="dialog"][aria-modal="true"]'
 
 expect(tools.length === 25 && guides.length === 26, `expected 25 tool guides and 1 notice guide, got ${tools.length} / ${guides.length}`);
 
+// 공유 주소에는 보고 있는 언어가 담깁니다(페이지는 scripts/step-guide-pages.mjs 가 만듭니다).
+const SHARE_BASE = { ko: "https://hub.xconda.ai/", en: "https://www.xconda.ai/hub/", ja: "https://hub.xconda.ai/ja/", "zh-CN": "https://hub.xconda.ai/zh/" };
+
 for (const target of ["ko", "en", "ja", "zh-CN"]) {
   const base = "https://example.test/XCONDA_info/";
   const text = textOf(guideLang[target]);
@@ -83,10 +86,16 @@ for (const target of ["ko", "en", "ja", "zh-CN"]) {
   const { window, doc, errors, copies, popups } = await openApp(`${base}?notion=off&lang=${target}`);
   const q = (selector) => doc.querySelector(selector);
 
-  // 카드는 접지 않고 언제나 모두 보여 줍니다.
+  // 처음에는 16개만 보이고, 카드 아래 줄로 그 자리에서 펼치고 접습니다.
+  const count = () => doc.querySelectorAll("#guides [data-guide-card]").length;
+  const toggle = q("#guides [data-guides-more]");
+  expect(count() === 16 && toggle?.getAttribute("aria-expanded") === "false", `${target}: guides must start folded (${count()})`);
+  for (const [open, n] of [["true", 25], ["false", 16], ["true", 25]]) {
+    click(window, toggle);
+    await eventually(() => count() === n && toggle.getAttribute("aria-expanded") === open, `${target}: guides did not unfold or fold (${count()})`);
+  }
   const cards = [...doc.querySelectorAll("#guides [data-guide-card]")];
   expect(cards.map((card) => card.getAttribute("data-guide-card")).join() === tools.map((guide) => guide.slug).join(), `${target}: guide cards are missing or out of order (${cards.length})`);
-  expect(!q("#guides [data-view-all]") && !q("#guides-all"), `${target}: guides must not be collapsed`);
   cards.forEach((card, i) => {
     const title = text.find((guide) => guide.slug === tools[i].slug).title;
     expect(flat(card.textContent).includes(flat(title)), `${target}: card title of ${tools[i].slug} is not in the page language: ${flat(card.textContent)}`);
@@ -106,7 +115,7 @@ for (const target of ["ko", "en", "ja", "zh-CN"]) {
     expect(modal.querySelectorAll(".step-guide-item canvas").length === guide.steps.length, `${target}: ${guide.slug} screens are missing`);
     expect([...modal.querySelectorAll("a[href]")].some((a) => a.getAttribute("href") === guide.url), `${target}: ${guide.slug} does not link to the tool`);
     if (target !== "ko") expect(!/[가-힣]/.test(modal.querySelector("article").textContent), `${target}: Korean remains in ${guide.slug}`);
-    expect(window.location.hash === `#post=tool-${guide.slug}`, `${target}: ${guide.slug} is not reloadable`);
+    expect(window.location.pathname === `/XCONDA_info/guide/${guide.slug}/` && !window.location.hash, `${target}: ${guide.slug} has no address of its own: ${window.location.href}`);
     expect(!modal.querySelector("iframe, video"), `${target}: ${guide.slug} still shows the old guide`);
     const next = modal.querySelector(".step-guide-nav-button.is-next");
     if (guide !== tools.at(-1)) click(window, next);
@@ -115,14 +124,14 @@ for (const target of ["ko", "en", "ja", "zh-CN"]) {
   expect(doc.body.style.overflow === "hidden", `${target}: background scrolling not locked`);
   click(window, dialogOf(doc).querySelector("[data-modal-share]"));
   await wait(10);
-  expect(copies.at(-1) === `${base}?lang=${encodeURIComponent(target)}#post=tool-${tools.at(-1).slug}`, `${target}: sharing does not reopen the selected guide and language: ${copies.at(-1)}`);
+  expect(copies.at(-1) === `${SHARE_BASE[target]}guide/${tools.at(-1).slug}/`, `${target}: sharing does not reopen the selected guide and language: ${copies.at(-1)}`);
   click(window, dialogOf(doc).querySelector("[data-modal-close]"));
   await eventually(() => !dialogOf(doc) && doc.body.style.overflow === "", `${target}: dialog did not close or restore background scrolling`);
   expect(popups.length === 0, `${target}: a guide unexpectedly opened a new window`);
   expect(errors.length === 0, `${target}: runtime error: ${errors.join("; ")}`);
   window.close();
 
-  const reopened = await openApp(`${base}?notion=off&lang=${target}#post=tool-first-steps`);
+  const reopened = await openApp(`${base}notice/first-steps/?notion=off&lang=${target}`);
   const first = dialogOf(reopened.doc);
   expect(first?.querySelectorAll(".step-guide-item").length === guides.find((guide) => guide.notice).steps.length, `${target}: shared/reloaded guide does not reopen`);
   expect(first.querySelectorAll(".step-guide-part").length === 4, `${target}: first-steps parts are missing`);
@@ -148,12 +157,13 @@ expect(article.errors.length === 0, `Notion article runtime error: ${article.err
 article.window.close();
 const loaded = await openApp("https://example.test/XCONDA_info/?lang=ko#post=tool-flexboard", snapshot);
 expect(!!loaded.doc.querySelector("[data-step-guide='flexboard']"), "a loaded Notion guide replaced the tool guide");
+expect(loaded.window.location.pathname === "/XCONDA_info/guide/flexboard/" && !loaded.window.location.hash, `an old #post=tool- link must move to the new address: ${loaded.window.location.href}`);
 expect(loaded.errors.length === 0, `tool guide with Notion content runtime error: ${loaded.errors.join("; ")}`);
 loaded.window.close();
 console.log("✔ direct Notion articles remain intact; tool guide links always open the tool guide");
 
 // 제품 사이트 /hub/* 프록시: 화면 데이터와 썸네일은 허브 원래 주소에서 받습니다.
-const proxy = await openApp("https://example.test/hub/?notion=off&lang=ja#post=tool-flexboard");
+const proxy = await openApp("https://example.test/hub/guide/flexboard/?notion=off&lang=ja");
 expect(!!proxy.doc.querySelector("[data-step-guide='flexboard']"), "proxied /hub/ guide did not open");
 expect(proxy.packs.length > 0 && proxy.packs.every((url) => url.startsWith(`${HUB_ASSET_BASE}assets/guides/steps/packs/`)), `proxied /hub/ screens must use the canonical hub asset URL: ${proxy.packs[0]}`);
 expect([...proxy.doc.querySelectorAll("#guides [data-guide-card] img")].every((img) => img.getAttribute("src").startsWith(`${HUB_ASSET_BASE}assets/guides/steps/thumbs/`)), "proxied /hub/ thumbnails must use the canonical hub asset URL");

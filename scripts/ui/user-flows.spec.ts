@@ -55,7 +55,7 @@ for (const device of devices) {
 
       for (const id of targets) {
         await nav.locator(`[data-pill-tab="${id}"]`).click();
-        // 툴사용법은 카드 25개를 모두 보여 줘서 모바일에서 아주 깁니다. 화면에 보이는 비율이 작아도 정상입니다.
+        // 툴사용법은 접어 두어도 카드가 16개라 모바일에서 깁니다. 화면에 보이는 비율이 작아도 정상입니다.
         await expect(page.locator(`#${id}`)).toBeInViewport({ ratio: id === "guides" ? 0.05 : 0.1 });
       }
       await audit(page, "섹션 이동 후");
@@ -80,12 +80,20 @@ for (const device of devices) {
       await audit(page, "글 닫힘 후");
     });
 
-    test("@a11y 툴사용법: 카드 25개 → 화면이 저절로 움직임 → 멈추기 → 다음 글 → 닫기", async ({ page }) => {
+    test("@a11y 툴사용법: 펼치기와 접기 → 화면이 저절로 움직임 → 멈추기 → 다음 글 → 닫기", async ({ page }) => {
       const guides = page.locator("#guides");
       await guides.scrollIntoViewIfNeeded();
-      // 접지 않고 언제나 모두 보여 줍니다.
+      const all = guides.locator("[data-guides-more]");
+      await expect(guides.locator("[data-guide-card]")).toHaveCount(16);
+      await all.click();
       await expect(guides.locator("[data-guide-card]")).toHaveCount(25);
-      await expect(guides.locator("[data-view-all]")).toHaveCount(0);
+      await expect(all).toHaveAttribute("aria-expanded", "true");
+      await all.scrollIntoViewIfNeeded();
+      const top = (await all.boundingBox())!.y;
+      await all.click();
+      await expect(guides.locator("[data-guide-card]")).toHaveCount(16);
+      // 접어도 누른 줄이 같은 자리에 남습니다(아래 구역으로 튀지 않음).
+      expect(Math.abs((await all.boundingBox())!.y - top)).toBeLessThan(40);
       const card = guides.locator("[data-guide-card]").nth(1);
       await card.click();
 

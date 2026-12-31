@@ -4,6 +4,9 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { test } from "node:test";
 import { scopePack } from "../src/content/stepPlayer.ts";
+import { DEFAULT_SITE_URL } from "../src/content/seo.js";
+import { STEP_PAGE_TOOLS } from "./build-seo.mjs";
+import { addStepGuidePages, loadStepGuides, stepGuideImage } from "./step-guide-pages.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const read = (name) => JSON.parse(fs.readFileSync(path.join(ROOT, "src/content", name), "utf8"));
@@ -59,4 +62,36 @@ test("같은 글의 묶음끼리 화면 이름이 겹쳐도 각자 자기 화면
       for (const key of [q.a, q.b, q.g?.[1]]) if (key) assert.ok(key in screens, `${g.slug} ${s.clip}: ${key}`);
     }
   }
+});
+
+test("글마다 네 언어의 자기 주소가 만들어지고, 서로와 사이트맵에 연결된다", () => {
+  const template = '<!doctype html><html lang="ko"><head><script type="module" crossorigin src="https://hub.xconda.ai/assets/app.js"></script></head><body><div id="root"></div></body></html>';
+  const map = "<urlset>\n</urlset>\n";
+  const make = () => new Map([
+    ["sitemap.xml", map], ["en/sitemap.xml", map], ["en/index.html", ""], ["ja/index.html", ""], ["zh/index.html", ""],
+    ["guide/index.html", "<main></main>"], ["assets/i18n-paths.json", '{"en":[""],"ja":[""],"zh":[""]}'],
+  ]);
+  const files = make();
+  assert.equal(addStepGuidePages({ files, siteUrl: DEFAULT_SITE_URL }, { template, tools: STEP_PAGE_TOOLS }), 26 * 4);
+  const pages = loadStepGuides();
+  for (const g of pages) {
+    const route = `${g.type}/${g.slug}/`;
+    const urls = { ko: `https://hub.xconda.ai/${route}`, en: `https://www.xconda.ai/hub/${route}`, ja: `https://hub.xconda.ai/ja/${route}`, zh: `https://hub.xconda.ai/zh/${route}` };
+    for (const [code, url] of Object.entries(urls)) {
+      const html = files.get(`${code === "ko" ? "" : `${code}/`}${route}index.html`);
+      assert.ok(html.includes(`<link rel="canonical" href="${url}" />`), `${code} ${g.slug}: canonical`);
+      for (const other of Object.values(urls)) assert.ok(html.includes(`rel="alternate" hreflang="`) && html.includes(`href="${other}" />`), `${code} ${g.slug}: ${other}`);
+      for (const s of g.text[code].steps) assert.ok(html.includes(s.title.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/'/g, "&#39;")), `${code} ${g.slug}: ${s.title}`);
+      assert.ok(files.get(code === "en" ? "en/sitemap.xml" : "sitemap.xml").includes(`<loc>${url}</loc>`), `${code} ${g.slug}: sitemap`);
+      assert.ok(fs.existsSync(path.join(ROOT, stepGuideImage(g.slug, code))), `${code} ${g.slug}: 공유 그림`);
+      // 한국어와 영어는 앱이 그 자리에서 열리고, 일본어와 중국어는 앱 주소로 보냅니다.
+      assert.equal(html.includes("assets/app.js"), code === "ko" || code === "en", `${code} ${g.slug}: app`);
+      assert.equal(html.includes("data-hub-entry"), code === "ja" || code === "zh", `${code} ${g.slug}: entry`);
+      if (code !== "ko") assert.doesNotMatch(html.replace(/<nav class="seo-langs"[\s\S]*?<\/nav>/, "").replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/, ""), /[가-힣]/, `${code} ${g.slug}: 한글`);
+    }
+    assert.ok(JSON.parse(files.get("assets/i18n-paths.json")).ja.includes(route));
+  }
+  assert.equal(files.get("guide/index.html").match(/<li>/g).length, 25);
+  const taken = make().set("guide/flexboard/index.html", "");
+  assert.throws(() => addStepGuidePages({ files: taken, siteUrl: DEFAULT_SITE_URL }, { template, tools: STEP_PAGE_TOOLS }), /주소가 겹칩니다: flexboard/);
 });

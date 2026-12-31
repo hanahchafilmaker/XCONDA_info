@@ -8,6 +8,7 @@ import raw from "./stepGuides.data.json";
 import en from "./stepGuides.en.json";
 import ja from "./stepGuides.ja.json";
 import zh from "./stepGuides.zh.json";
+import { HUB_MANUALS_BASE_URL, localizedUrl, routePathFor } from "./seo";
 import { siteAssetUrl } from "./siteAssets";
 import type { Entry } from "./types";
 
@@ -80,6 +81,9 @@ const BASE = "assets/guides/steps";
 const TEXT_THUMBS = new Set(["flexboard", "image", "blocking-board", "blocking-board-camera", "workspace", "directors-cut", "drct-seq"]);
 export const stepThumb = (g: StepGuide) =>
   siteAssetUrl(`${BASE}/thumbs/${g.slug}${TEXT_THUMBS.has(g.slug) && g.lang && g.lang !== "ko" ? `-${g.lang}` : ""}.webp`);
+/** 공유할 때 보이는 그림(jpg). 썸네일로 만들고, 파일 이름 규칙도 같습니다. */
+const stepShareImage = (g: StepGuide) =>
+  siteAssetUrl(`${BASE}/og/${g.slug}${TEXT_THUMBS.has(g.slug) && g.lang && g.lang !== "ko" ? `-${g.lang}` : ""}.jpg`);
 export const stepPackUrl = (pack: string) => siteAssetUrl(`${BASE}/packs/${pack}.json`);
 
 /** 대괄호 속 이름이 두 줄로 갈라지지 않게 합니다. */
@@ -91,14 +95,21 @@ export const stepGuidesFor = (target: string): StepGuide[] => guides(target).too
 export const findStepGuide = (slug: string | null | undefined, target: string): StepGuide | undefined =>
   slug ? guides(target).all.find((g) => g.slug === slug) : undefined;
 
+/** 글의 자기 주소(사이트 안 경로). 페이지는 scripts/step-guide-pages.mjs 가 만듭니다. */
+export const stepGuidePath = (g: Pick<StepGuide, "slug" | "notice">) => routePathFor(g.notice ? "notice" : "guide", g.slug)!;
+
+/** 언어까지 담긴 공유 주소. 예: https://hub.xconda.ai/ja/guide/flexboard/ , 영어는 https://www.xconda.ai/hub/guide/flexboard/ */
+export const stepGuideUrl = (g: Pick<StepGuide, "slug" | "notice">, target: string) =>
+  localizedUrl(HUB_MANUALS_BASE_URL, stepLang(target), stepGuidePath(g));
+
 /** 새 글인지 */
 export const isStepEntry = (e: { id: string }) => e.id.startsWith("tool-");
 
 export function stepGuideEntry(g: StepGuide): Entry {
   return {
-    id: `tool-${g.slug}`, type: g.notice ? "notice" : "guide", title: g.title, summary: g.lead, category: g.group,
+    id: `tool-${g.slug}`, slug: g.slug, type: g.notice ? "notice" : "guide", title: g.title, summary: g.lead, category: g.group,
     date: UPDATED, tags: [g.name, g.group],
-    url: g.url, tool: g.name, blocks: [],
+    url: g.url, tool: g.name, blocks: [], ogImage: stepShareImage(g),
     // 화면 언어로 이미 적은 글이라 Google 번역이 다시 바꾸지 않게 합니다(EntryText).
     approvedText: true, textLang: stepHtmlLang(g.lang ?? "ko"),
     /** 통합검색에서만 쓰는 다른 이름 (화면에는 나오지 않음) */
@@ -139,7 +150,7 @@ export function stepGuideNeighbors(g: StepGuide): { side: "prev" | "next"; label
 export const stepGuideNavLabel = (g: StepGuide) => UI[g.lang ?? "ko"].nav;
 
 /** AI 질문(챗봇)이 읽는 글 */
-export function stepGuideDocs(target: string, shareUrl: (slug: string) => string) {
+export function stepGuideDocs(target: string) {
   const ui = UI[stepLang(target)];
   return guides(target).all.map((g) => ({
     id: `tool-${g.slug}`, kind: "tool" as const, slug: `tool:${g.slug}`, toolSlug: g.slug, title: g.title,
@@ -150,6 +161,6 @@ export function stepGuideDocs(target: string, shareUrl: (slug: string) => string
       ...Array(4).fill(`${g.name} ${g.aliases} ${ui.use}`), `${g.steps.length - 1}${ui.steps}`,
       g.title, g.lead, ...g.steps.flatMap((s) => [s.title, s.desc]),
     ].join(" "),
-    docUrl: shareUrl(g.slug),
+    docUrl: stepGuideUrl(g, target),
   }));
 }

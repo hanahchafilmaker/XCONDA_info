@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { useContent } from "../content/ContentContext";
-import type { Entry } from "../content/types";
+import { findStepGuide, stepGuideEntry } from "../content/stepGuides";
 import { useLang } from "../i18n";
 import { EntryLink, HubSectionHead } from "./common";
 
@@ -8,23 +8,23 @@ import { EntryLink, HubSectionHead } from "./common";
  * 영어 홈 전용 「Start here」 — 처음 온 사람이 입문 글 → Flex Board → 첫 영상 순서로 따라가는 길과
  * 실제 제작 사례 한 건 (MHW 2026-12-24 A-16). 한국어 홈은 허브 시안 그대로라 그리지 않습니다.
  *
- * 글이 하나라도 없으면 순서가 끊기므로 구역 전체를 숨깁니다.
+ * 세 단계는 모두 툴사용법 글(src/content/stepGuides.ts)로 이어집니다. 입문 글을 한 곳에만 두기 위해서입니다(A-11).
  */
 const STEPS = [
   {
-    slug: "ai-video-beginner-guide",
+    slug: "first-steps",
     title: "Learn the basics",
     text: "See how a script becomes a video, even if you’re new to AI.",
   },
   {
-    slug: "flexboard-storyboard-guide",
+    slug: "flexboard",
     title: "Plan it in Flex Board",
     text: "Turn your script into a storyboard and fix only the cuts that need it.",
   },
   {
-    slug: "scenario-to-final-video",
+    slug: "video",
     title: "Make your first video",
-    text: "Follow the full workflow from script to finished video.",
+    text: "Add your reference images and turn them into a moving video.",
   },
 ] as const;
 
@@ -32,13 +32,12 @@ const STEPS = [
 const EXAMPLE_SLUG = "ai-video-background-consistency";
 
 export default function StartHere() {
-  const { lang } = useLang();
-  const { entries, openEntry } = useContent();
+  const { lang, target } = useLang();
+  const { entries, openEntry, openTool } = useContent();
   const bySlug = useMemo(() => new Map(entries.map((entry) => [entry.slug, entry])), [entries]);
   if (lang !== "en") return null;
 
-  const steps = STEPS.map((step) => ({ ...step, entry: bySlug.get(step.slug) }));
-  if (steps.some((step) => !step.entry)) return null;
+  const steps = STEPS.map((step) => ({ ...step, entry: stepGuideEntry(findStepGuide(step.slug, target)!) }));
   const example = bySlug.get(EXAMPLE_SLUG);
 
   return (
@@ -49,8 +48,8 @@ export default function StartHere() {
           {steps.map((step, index) => (
             <li key={step.slug} className="min-w-0">
               <EntryLink
-                entry={step.entry as Entry}
-                onOpen={() => openEntry(step.entry as Entry)}
+                entry={step.entry}
+                onOpen={() => openTool(step.slug)}
                 data-start-step={step.slug}
                 className="group flex h-full min-w-0 items-start gap-3 rounded-xl border border-hub-line bg-white p-4 text-left transition duration-200 hover:shadow-[0_10px_24px_-12px_rgb(20_20_19/0.35)]"
               >

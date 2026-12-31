@@ -5,7 +5,7 @@ import { readCache, resolveEndpoint, syncFromNotion } from "../notion";
 import { addressTarget, localizeEntry, useLang } from "../i18n";
 import { loadApprovedCards, withApprovedCard } from "./approvedCards";
 import type { ChatTranslations } from "./chatI18n";
-import { findStepGuide, isStepEntry, stepGuideEntry, withNoticeGuides, withStepGuides, type StepGuide } from "./stepGuides";
+import { findStepGuide, isStepEntry, stepGuideEntry, stepGuidePath, withNoticeGuides, withStepGuides, type StepGuide } from "./stepGuides";
 import { parseRoute, routePathFor, routePrefixFor } from "./seo";
 import { applyArticleMeta, applySiteMeta, hubBase } from "../seo";
 
@@ -130,12 +130,12 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   }, [endpoint, refresh]);
 
   /* ---------------- 모달 & 글 주소 (/post/{slug}/ 등 · 예전 #post=ID) ---------------- */
-  /** 실제 화면이 움직이는 툴사용법 글(stepGuides.ts). 주소는 예전 툴 가이드와 같은 #post=tool-{slug} 입니다. */
+  /** 실제 화면이 움직이는 툴사용법 글(stepGuides.ts). 글마다 자기 주소(/guide/{slug}/)가 있습니다. */
   const openStepGuide = useCallback((guide: StepGuide) => {
     setActive(stepGuideEntry(guide));
     setActiveToolSlug(guide.slug);
     try {
-      history.replaceState(null, "", `${hubBase()}${location.search}#post=${encodeURIComponent(`tool-${guide.slug}`)}`);
+      history.replaceState(null, "", `${hubBase()}${stepGuidePath(guide)}${location.search}`);
     } catch {
       /* noop */
     }
@@ -191,6 +191,11 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     if (active) return;
     const route = parseRoute(location.pathname);
     if (route) {
+      const guide = findStepGuide(route.slug, target);
+      if (guide && stepGuidePath(guide) === `${route.prefix}/${route.slug}/`) {
+        openStepGuide(guide);
+        return;
+      }
       const hit = entries.find((e) => e.slug === route.slug && routePrefixFor(e.type) === route.prefix);
       if (hit) setActive(hit);
       return;
@@ -201,8 +206,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     if (id.startsWith("tool-")) {
       const guide = findStepGuide(id.slice(5), target);
       if (guide) {
-        setActive(stepGuideEntry(guide));
-        setActiveToolSlug(guide.slug);
+        openStepGuide(guide); // 예전 주소(#post=tool-…)로 와도 글이 열리고, 주소는 새 주소로 바뀝니다.
         return;
       }
     }
@@ -212,7 +216,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       return;
     }
     if (hit) setActive(hit);
-  }, [entries, lang, target]);
+  }, [entries, lang, target, openStepGuide]);
 
   /* 페이지 메타 — 글을 열면 글별 값, 홈이면 언어별 사이트 값 (빌드된 HTML 의 기본값과 같은 규칙) */
   // 첫 로딩 동안 서버가 만든 글 JSON-LD는 보존하고, 글을 닫을 때만 정리합니다.

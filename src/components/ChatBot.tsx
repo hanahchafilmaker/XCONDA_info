@@ -27,7 +27,6 @@ import {
   type ChatSourceKind,
 } from "../content/chatAnalytics";
 import { stepGuideDocs } from "../content/stepGuides";
-import { hubAbsolute } from "../seo";
 import { fixedLabel, useLang } from "../i18n";
 import { routePathFor, routePrefixFor } from "../content/seo";
 import { aiLangOf, loadChatTranslations, type ChatTranslations } from "../content/chatI18n";
@@ -700,7 +699,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
 
   // 툴사용법은 화면 언어로 적힌 글(stepGuides.ts)을 읽고 답합니다.
   const toolDocs = useMemo<Doc[]>(
-    () => stepGuideDocs(target, (slug) => `${hubAbsolute("")}?lang=${encodeURIComponent(target)}#post=${encodeURIComponent(`tool-${slug}`)}`),
+    () => stepGuideDocs(target),
     [target],
   );
 

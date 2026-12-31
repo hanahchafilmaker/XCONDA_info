@@ -11,7 +11,7 @@
 
 - [x] `npm run build` 성공 — SEO 번역 경고는 기존 이슈 (빌드 실패 아님)
 - [x] `npm run test:unit` — 579건 통과
-- [x] `npm run test:smoke` — 4종 스모크 전부 PASS (마운트·동기화 배지·언어 유지·글 주소)
+- [x] `npm run test:smoke` — 4종 스모크 전부 PASS (마운트·글 표시·언어 유지·글 주소)
 - [x] CI `ui` (Playwright + axe WCAG 2.1 A/AA) — PR #275에서 통과 후 머지
 
 > 위 항목은 다시 돌릴 필요가 없습니다. 수동 QA 중 회귀가 의심되면 이 순서로 재실행합니다.
@@ -93,12 +93,13 @@
 - [ ] 뉴스 썸네일 4건 + 헤드라인 목록이 표시되고, 썸네일·제목 클릭 시 글 열림
 - [ ] YouTube 글 썸네일 폴백이 깨지지 않음
 - [ ] 뉴스 채널 카드가 채널별 이름·설명과 함께 표시되고 외부 링크가 새 탭으로 열림
-- [ ] 동기화 배지가 "마지막 성공 동기화" 시각을 표시하고, 수동 동기화 버튼이 없음
+- [ ] 푸터에 동기화 문구와 수동 동기화 버튼이 없음
 - [ ] 블로그 카드 6건, 썸네일·제목·요약·날짜·작성자가 표시됨
 
 ### 3-5. 툴사용법
 
-- [ ] 카드 25개가 접히지 않고 모두 보임 (「전체 보기」 버튼 없음)
+- [ ] 처음에는 카드 16개가 보이고, 카드 아래 "펼치기" 줄을 누르면 그 자리에서 25개로 펼쳐짐. 다시 누르면 16개
+- [ ] 글을 열면 주소가 `/guide/{이름}/` 로 바뀌고, 새로고침해도 그 글이 열림
 - [ ] 카드를 누르면 글 창에서 단계마다 화면이 저절로 움직임. 화면 · 멈추기 · 스페이스바로 멈춤
 - [ ] 이전 글 · 다음 글로 25개를 모두 지나갈 수 있음
 - [ ] EN · JA · ZH 에서 카드 제목과 글이 그 언어로 나오고 한글이 남지 않음
@@ -221,9 +222,9 @@ QA에서 나온 결함을 원인을 확인해 수정했습니다. 미확인 항�
 | 챗봇 버튼 | 헤더에서 빼고 화면 오른쪽 플로팅(X 마크 + "AI 질문") |
 | 공지 | 캐러셀만. 나머지 공지는 「전체 보기」 목록 창 |
 | 뉴스 | 썸네일 4 + 헤드라인 8. 채널 카드 제거, 썸네일 제목 밑줄은 호버 시에만 |
-| 툴사용법 | 카드 25개를 언제나 모두 보여 줌(`src/content/stepGuides.ts`). 접기 · 「전체 보기」 없음 (2026-12-30) |
+| 툴사용법 | 카드 25개(`src/content/stepGuides.ts`). 처음에는 16개, 카드 아래 줄(`MoreToggle`)로 제자리에서 펼치고 접음. 오른쪽 위 「전체 보기」는 없음 (2026-12-31) |
 | 뉴스 · 블로그 · Q&A 「전체 보기」 | 목록 창(`src/components/EntryListDialog.tsx`) |
-| 동기화 배지 | 푸터 |
+| 동기화 배지 | 화면에서 뺌 (2026-12-31). 상태는 저장소 Actions 에서 확인 |
 
 계속 다른 것: 언어 순서(EN 먼저, 2026-11-15 대표 결정), Q&A 좋아요·조회·댓글 수(데이터 없음), 동작 없는 `+` 버튼, 실제 AI 패널, 실제 푸터와 하단 CTA.
 
@@ -234,7 +235,7 @@ QA에서 나온 결함을 원인을 확인해 수정했습니다. 미확인 항�
 모든 언어: 공지 · 뉴스 · 블로그 · 툴사용법 · Q&A 카드가 글 주소를 가진 링크입니다(`EntryLink`). 영 · 일 · 중 번역에서 Blocking Board "무료 베타" 문구를 뺐습니다.
 
 영어 홈에만 추가한 것(2026-12-25):
-- 「Start here」 구역(`src/components/StartHere.tsx`): 입문 글 → Flex Board → 첫 영상 세 단계와 제작 사례(재생성 6–7회 → 3–4회, `ai-video-background-consistency` 본문의 자체 집계). 연결 글이 하나라도 없으면 구역을 숨깁니다.
+- 「Start here」 구역(`src/components/StartHere.tsx`): 첫걸음 → Flex Board → Video Generator 툴사용법 글 세 단계와 제작 사례(재생성 6–7회 → 3–4회, `ai-video-background-consistency` 본문의 자체 집계).
 - 가이드 카드로 보이는 글은 블로그 카드에서 뺍니다(글마다 대표 섹션 하나). 「전체 보기」 목록에는 그대로 있습니다.
 
 검수자가 속성 끝에 적은 대안 문구 `(Proposed - …)` 는 동기화가 떼고 저장합니다(`stripReviewNote`).
@@ -262,12 +263,14 @@ QA에서 나온 결함을 원인을 확인해 수정했습니다. 미확인 항�
 
 툴사용법을 실제 화면이 움직이는 글로 바꿨습니다. 네 언어(KO · EN · JA · ZH) 모두 같은 글입니다.
 
-- 글 25개는 툴사용법 카드로, 「AI 영상 첫걸음」 1개는 공지로 나옵니다. 주소는 `#post=tool-{slug}` 입니다(예전 툴 링크와 같음).
+- 글 25개는 툴사용법 카드로, 「AI 영상 첫걸음」 1개는 공지로 나옵니다.
+- 글마다 자기 주소가 있습니다(MHW A-12 · A-13): `/guide/{slug}/`, 첫걸음 글은 `/notice/first-steps/`. 일본어 · 중국어는 앞에 `/ja/` · `/zh/`, 영어는 `https://www.xconda.ai/hub/guide/{slug}/`. 빌드할 때 `scripts/step-guide-pages.mjs` 가 104쪽(26개 × 4언어)을 만들고 사이트맵 · hreflang · llms.txt 에 넣습니다. 예전 주소 `#post=tool-{slug}` 도 열리고 새 주소로 바뀝니다.
+- 노션 글의 Slug 를 툴사용법 글과 같은 이름(예: `flexboard`)의 가이드로 만들면 빌드가 멈추고 겹친 이름을 알려 줍니다.
 - 글: `src/content/stepGuides.data.json`(한국어), `stepGuides.{en,ja,zh}.json`(번역). **한국어를 고치면 번역 파일의 같은 단계도 함께 고칩니다.**
-- 화면: `assets/guides/steps/packs/*.json`(움직이는 화면), `assets/guides/steps/thumbs/*.webp`(카드 그림). 동영상(mp4)과 gif 는 쓰지 않습니다.
+- 화면: `assets/guides/steps/packs/*.json`(움직이는 화면), `assets/guides/steps/thumbs/*.webp`(카드 그림), `assets/guides/steps/og/*.jpg`(공유할 때 보이는 그림). 동영상(mp4)과 gif 는 쓰지 않습니다.
 - 그리는 코드: `src/content/stepPlayer.ts`, 글 창에 넣는 곳: `src/components/StepGuide.tsx`.
 - 화면 이름은 묶음(json 파일)마다 따로 구분합니다. 다른 묶음과 이름이 같아도 됩니다.
 - 그림은 보고 있는 화면 근처(위아래 900px)만 풀어 두고, 멀어지거나 글을 닫으면 메모리에서 비웁니다.
-- 지운 것: 카드 12개 목록(`featuredGuides.ts`), 툴 탐색기와 「전체 보기」, 글 창의 예전 가이드(iframe) · 영상. 예전 파일(`assets/guides/current/`, `toolGuides.ts`, `toolVideos.ts`, `htmlGuides.ts`)은 검색에 올라간 주소가 있어 그대로 두었습니다.
+- 지운 것: 카드 12개 목록(`featuredGuides.ts`), 툴 탐색기, 글 창의 예전 가이드(iframe) · 영상. 예전 파일(`assets/guides/current/`, `toolGuides.ts`, `toolVideos.ts`, `htmlGuides.ts`)은 검색에 올라간 주소가 있어 그대로 두었습니다.
 - 카드가 노션 글이 아니어서, 영어 홈 블로그에서 가이드 카드와 겹치는 글을 빼던 규칙은 없앴습니다.
-- 검사: `scripts/step-guides.test.mjs`(파일 · 단계 수 · 남은 한글), `scripts/smoke-html-guides.mjs`(네 언어로 25개 모두 열기), `scripts/ui/user-flows.spec.ts`(화면이 실제로 그려지고 멈추는지).
+- 검사: `scripts/step-guides.test.mjs`(파일 · 단계 수 · 남은 한글 · 글 주소 페이지), `scripts/smoke-html-guides.mjs`(네 언어로 25개 모두 열기, 펼치기와 접기, 글 주소), `scripts/ui/user-flows.spec.ts`(화면이 실제로 그려지고 멈추는지).

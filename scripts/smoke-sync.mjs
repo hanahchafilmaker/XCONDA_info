@@ -1,15 +1,13 @@
 /**
- * 동기화 배지 정직성 회귀 테스트.
+ * 노션 동기화 회귀 테스트.
  *
- * 배경: 공개 프록시(notion-api.splitbee.io)가 죽어 있으면 앱은 정적 스냅샷
- * (notion-content.json)으로 폴백한다. 예전에는 이때도 배지에 "방금 전"을 표시해서,
- * 몇 시간 전 데이터를 방금 동기화한 것처럼 보였다("동기화했는데 새 글이 왜 안 보이지?").
- * → 스냅샷에서 읽었다면 스냅샷 생성 시각을 표시해야 한다.
+ * 공개 프록시(notion-api.splitbee.io)가 죽어 있으면 앱은 정적 스냅샷(notion-content.json)으로
+ * 폴백한다. 어떤 경우에도 글 목록이 나와야 한다.
  *
- * 2026-10-21 UI 결정으로 수동 "지금 동기화(Sync now)" 버튼은 숨겼다(방문자에게는 배지만
- * 보여주고, 즉시 반영은 Actions 워크플로 수동 실행으로 한다). 그래서 이 테스트는
- *   ① 초기 로드 배지가 출처(스냅샷) 시각을 정직하게 표시하는지,
- *   ② "지금 동기화" 버튼이 다시 나타나지 않는지
+ * 2026-10-21 결정으로 수동 "지금 동기화(Sync now)" 버튼을 숨겼고, 2026-12-31 결정으로 푸터의
+ * "Notion 동기화 · n분 전" 문구도 뺐다. 동기화 상태는 저장소 Actions 에서 확인한다.
+ *   ① 프록시·스냅샷·Actions 상태가 어떻든 글이 나오는지
+ *   ② 동기화 문구와 버튼이 다시 나타나지 않는지
  * 를 검증한다. 실제 앱 번들(IIFE)을 jsdom 에서 실행하고 fetch 를 스텁한다.
  *   node scripts/smoke-sync.mjs [번들 경로]      (기본: ../dist-test/app.js)
  */
@@ -109,7 +107,7 @@ async function runScenario({ name, snapshotAgeMin, proxy, health }) {
   await wait(1200);
 
   const doc = window.document;
-  const badge = () => doc.querySelector('footer [aria-live="polite"]')?.textContent?.trim() ?? "";
+  const badge = () => /[^.·]*(?:Notion|노션)[^.·]*(?:동기화|sync|연동|캐시)[^.]*/i.exec(doc.querySelector("footer")?.textContent ?? "")?.[0]?.trim() ?? "";
   // 공지 섹션은 첫 글을 큰 카드로, 나머지를 목록으로 그리므로 제목이 몇 개 보이는지로 센다.
   const noticeRows = () => {
     const text = doc.querySelector("#notices")?.textContent ?? "";
@@ -126,78 +124,25 @@ async function runScenario({ name, snapshotAgeMin, proxy, health }) {
   return { name, initial, syncButtonCount, problems, liveCalls: calls.filter((u) => u.includes("splitbee")).length };
 }
 
-const JUST_NOW = /방금 전|just now/;
-const HOURS = (n) => new RegExp(`${n}시간 전|${n}h ago`);
-const MINUTES = (n) => new RegExp(`${n}분 전|${n}m ago`);
-
 const scenarios = [
-  {
-    // 실제 최악의 경우: 스냅샷 7시간 경과 + 프록시 사망 → 배지는 "7시간 전"이어야 한다
-    spec: { name: "프록시 사망 + 낡은 스냅샷(7시간)", snapshotAgeMin: 7 * 60, proxy: "dead" },
-    check: (r, fail) => {
-      if (!HOURS(7).test(r.initial.badge)) fail(`초기 배지가 7시간 전이 아님: "${r.initial.badge}"`);
-      if (JUST_NOW.test(r.initial.badge)) fail(`스냅샷으로 폴백했는데 '방금 전' 표시: "${r.initial.badge}"`);
-      if (r.initial.rows !== 3) fail(`행 수가 3이 아님: ${r.initial.rows}`);
-    },
-  },
-  {
-    // 가장 흔한 경우: 스냅샷 90분 경과 + 프록시 사망 → "1시간 전"
-    spec: { name: "프록시 사망 + 신선한 스냅샷(90분)", snapshotAgeMin: 90, proxy: "dead" },
-    check: (r, fail) => {
-      if (!HOURS(1).test(r.initial.badge)) fail(`초기 배지가 1시간 전이 아님: "${r.initial.badge}"`);
-      if (JUST_NOW.test(r.initial.badge)) fail(`스냅샷으로 폴백했는데 '방금 전' 표시: "${r.initial.badge}"`);
-      if (r.initial.rows !== 3) fail(`행 수가 3이 아님: ${r.initial.rows}`);
-    },
-  },
-  {
-    // 동기화가 살아 있으면, 스냅샷이 며칠 전이어도(=그 사이 새 글이 없었을 뿐) 배지는 최근 동기화를 보여 준다.
-    // (2026-11-10: 1시간 하트비트 제거 — 스냅샷은 콘텐츠가 바뀔 때만 커밋된다)
-    spec: {
-      name: "스냅샷은 3일 전 · 마지막 동기화는 2분 전",
-      snapshotAgeMin: 3 * 24 * 60,
-      proxy: "dead",
-      health: { lastRunOk: true, lastRunMinAgo: 2, lastSuccessMinAgo: 2 },
-    },
-    check: (r, fail) => {
-      if (!MINUTES(2).test(r.initial.badge)) fail(`배지가 마지막 동기화(2분 전)를 보여 주지 않음: "${r.initial.badge}"`);
-      if (/지연|delayed/.test(r.initial.badge)) fail(`동기화가 살아 있는데 '지연' 표시: "${r.initial.badge}"`);
-      if (r.initial.rows !== 3) fail(`행 수가 3이 아님: ${r.initial.rows}`);
-    },
-  },
-  {
-    // 마지막 실행이 실패하면 배지가 그것을 말해 준다 (44시간 침묵 사고의 재발 방지).
-    spec: {
-      name: "마지막 동기화 실패 · 마지막 성공은 2일 전",
-      snapshotAgeMin: 60,
-      proxy: "dead",
-      health: { lastRunOk: false, lastRunMinAgo: 5, lastSuccessMinAgo: 2 * 24 * 60 },
-    },
-    check: (r, fail) => {
-      if (!/실패|failed/i.test(r.initial.badge)) fail(`실패를 알리지 않음: "${r.initial.badge}"`);
-      if (!/2일 전|2d ago/.test(r.initial.badge)) fail(`마지막 성공 시각이 없음: "${r.initial.badge}"`);
-    },
-  },
-  {
-    // 프록시가 살아 있어도 초기 표시는 스냅샷 기준(10분 전)이어야 한다.
-    // 실시간 반영은 자동 폴링이 담당하므로, 버튼 클릭 기반 검증은 버튼 숨김 결정과 함께 뺐다.
-    spec: { name: "프록시 정상 + 스냅샷(10분)", snapshotAgeMin: 10, proxy: "live" },
-    check: (r, fail) => {
-      if (!MINUTES(10).test(r.initial.badge)) fail(`초기 배지가 10분 전이 아님: "${r.initial.badge}"`);
-      if (r.initial.rows !== 3) fail(`초기 행 수가 3이 아님: ${r.initial.rows}`);
-    },
-  },
+  { name: "프록시 사망 + 낡은 스냅샷(7시간)", snapshotAgeMin: 7 * 60, proxy: "dead" },
+  { name: "프록시 사망 + 신선한 스냅샷(90분)", snapshotAgeMin: 90, proxy: "dead" },
+  { name: "스냅샷은 3일 전 · 마지막 동기화는 2분 전", snapshotAgeMin: 3 * 24 * 60, proxy: "dead", health: { lastRunOk: true, lastRunMinAgo: 2, lastSuccessMinAgo: 2 } },
+  { name: "마지막 동기화 실패 · 마지막 성공은 2일 전", snapshotAgeMin: 60, proxy: "dead", health: { lastRunOk: false, lastRunMinAgo: 5, lastSuccessMinAgo: 2 * 24 * 60 } },
+  { name: "프록시 정상 + 스냅샷(10분)", snapshotAgeMin: 10, proxy: "live" },
 ];
 
 const failures = [];
-for (const { spec, check } of scenarios) {
+for (const spec of scenarios) {
   const result = await runScenario(spec);
   const fail = (msg) => failures.push(`[${spec.name}] ${msg}`);
   if (result.syncButtonCount > 0) fail(`숨기기로 한 "지금 동기화" 버튼이 보임 (${result.syncButtonCount}개)`);
   if (result.problems.length) fail(`런타임 오류: ${result.problems.slice(0, 3).join(" | ")}`);
-  check(result, fail);
+  if (result.initial.badge) fail(`빼기로 한 동기화 문구가 보임: "${result.initial.badge}"`);
+  if (result.initial.rows !== 3) fail(`공지 수가 3이 아님: ${result.initial.rows}`);
   console.log(
     `${failures.some((f) => f.startsWith(`[${spec.name}]`)) ? "✖" : "✔"} ${spec.name}\n` +
-      `    초기: "${result.initial.badge}" (공지 ${result.initial.rows}행, 동기화 버튼 ${result.syncButtonCount}개)`,
+      `    공지 ${result.initial.rows}개, 동기화 문구 ${result.initial.badge ? "있음" : "없음"}, 동기화 버튼 ${result.syncButtonCount}개`,
   );
 }
 
@@ -205,4 +150,4 @@ if (failures.length) {
   console.error("\nFAIL:\n - " + failures.join("\n - "));
   process.exit(1);
 }
-console.log("\nPASS — 배지가 데이터 출처(스냅샷) 시각을 정직하게 표시하고, 수동 동기화 버튼은 숨겨져 있습니다.");
+console.log("\nPASS — 동기화 상태와 상관없이 글이 나오고, 동기화 문구와 버튼은 보이지 않습니다.");

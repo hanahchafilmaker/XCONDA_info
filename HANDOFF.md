@@ -80,7 +80,7 @@ npm run build      # dist/dev.html 생성 → postbuild 가 루트 index.html �
 ### 2.3 온보딩 체크리스트
 
 - [ ] `npm ci` 성공, `npm run dev`로 `dev.html`이 뜬다
-- [ ] 푸터 배지가 `Notion 동기화 · n분 전`(초록 점)으로 표시된다
+- [ ] 저장소 Actions 의 「Notion 동기화」 마지막 실행이 성공이다 (푸터 배지는 2026-12-31 에 화면에서 뺐습니다)
 - [ ] `npm run test:unit` · `npm run test:smoke` 둘 다 `PASS`
 - [ ] `npm run build` 후 `git status`가 **깨끗하다**(빌드 재현성 확인 — 더러우면 산출물 불일치, 원인 파악 필요)
 - [ ] 노션 [XCONDA_NEWs](https://silicon-mascara-c7d.notion.site/XCONDA_NEWs-3e72ebc017ad8024a3f5ef8fb9f8c6dd) 페이지를 열람할 수 있다
@@ -258,7 +258,7 @@ XCONDA_info/
 | `src/content/toolGuides.ts` (1,499줄) | 툴 상세 매뉴얼 본문(`Block[]`) — `flexboard`, `turn`, `image`, `upscale`, `video`, `expression` | 제품 매뉴얼 원문. 내용 수정은 제품팀 확인 후 |
 | `src/content/sample.ts` / `sample.en.ts` | Notion 미연동(샘플 모드)일 때 보여줄 23개 예시 글 | `?notion=off`로 확인 가능 |
 | `src/components/volt.tsx` | 디자인 시스템 프리미티브(Logo, SectionHeader, Reveal, Tabs, Pill, FilterChip, VoltButton, GhostButton, Modal, 아이콘) | 새 UI는 여기의 컴포넌트 조합으로 만듭니다 |
-| `src/components/common.tsx` | 콘텐츠 공용 컴포넌트(`CategoryBadge`, `TypeLabel`, `Byline`, `NewBadge`, `SyncButton`, `SyncStatus`, `SmartImage`, `RichText`, `Blocks`) | `SyncStatus`가 동기화 배지 |
+| `src/components/common.tsx` | 콘텐츠 공용 컴포넌트(`CategoryBadge`, `TypeLabel`, `Byline`, `NewBadge`, `SyncButton`, `SyncStatus`, `SmartImage`, `RichText`, `Blocks`) | `SyncStatus`가 동기화 배지(2026-12-31 부터 화면에 쓰지 않음) |
 | `scripts/notion-snapshot.mjs` | 스냅샷 생성기 + Actions Summary 리포트 + 변경 판정(`shouldWriteSnapshot`) + 본문 재사용/요동 방지 | Notion 비공개 API(`www.notion.so/api/v3`) 사용 → 노션 변경 시 깨질 수 있는 **유일한 취약 지점** |
 
 ### 7.1 SEO · GEO 출력물 (2026-10-25 정비)
@@ -592,11 +592,11 @@ Slack `#all-cuberry-mhw`(2026-11-26~27)에서 **이진서 대표가 도메인·�
 | `scripts/notion-snapshot.test.mjs` | 하트비트 판정(`shouldWriteSnapshot`), 안정 직렬화(`stableStringify`) |
 | `scripts/smoke-sections.mjs` | **실제 `src/notionPublic.ts`를 import**해 노션 행을 흘려보내고 섹션 배정을 확인. Node 22.18+ 의 TypeScript 타입 제거 기능 사용(미지원 버전은 SKIP) |
 | `scripts/smoke.mjs` | 실제 번들을 jsdom에서 마운트 → 모든 섹션 렌더 + 콘솔 에러 0 + 검색 동작 + 문의 메일(Q&A·푸터)이 한국어 화면 `cubeberry@cuberry.kr` · 영어 화면 `product@cubeberry.ai` |
-| `scripts/smoke-sync.mjs` | **"지금 동기화" 정직성 회귀**: 프록시 사망 시 스냅샷 생성 시각을 표시해야지 "방금 전"을 표시하면 안 됨 |
+| `scripts/smoke-sync.mjs` | 노션 프록시가 죽거나 동기화가 실패해도 글이 나오는지, 뺀 동기화 문구와 버튼이 다시 나타나지 않는지 |
 | `scripts/seo.test.mjs` | 슬러그 검증·경로 규칙, 발행 조건(`SEO 준비됨`·Slug), 제목·설명·이미지 대체 순서, 본문 HTML(H1 → h2, 이미지 alt), `sitemap.xml` 은 발행 글만, `robots.txt` 가 sitemap 을 가리킴, 생성 결과 멱등성, `$` 기호가 든 제목 안전 치환 |
 | `scripts/smoke-seo.mjs` | **실제 번들**을 jsdom 에서 실행: `/post/{slug}/` 직접 열기 → 글 제목·설명·canonical·og:type, 닫으면 홈 주소·홈 제목, 공유 버튼 → 글 주소 복사, 주소 조건 미달 글은 열리지 않음, 예전 `#post=ID` 는 이동 요청 (jsdom 은 실제 이동을 하지 않아 목적지 주소는 `seo.test.mjs` 가 확인) |
 | `scripts/smoke-lang.mjs` | **언어 전환 "리로드 이후" 회귀**: 실제 `dev.html` + 번들을 쿠키·localStorage를 이어 붙여 재로드. 영어·일본어·중국어 브라우저에서 KO를 고르면 리로드 후에도 KO, KO에선 위젯 미로드, 지워지지 않는 상위 도메인 쿠키가 있어도 KO 유지, 위젯 콜백 옵션(EN 자동 감지 / JA·ZH `pageLanguage: ko`), 크롬 UI 언어와 웹 선호 목록이 어긋나는 경우(UI ja + 선호 [ko,ja] → KO) |
-| `scripts/smoke-html-guides.mjs` | 툴사용법 카드 25개와 첫걸음 글이 네 언어로 모두 열리는지 — 제목·단계·이전 글/다음 글·공유 링크·화면 데이터 주소(`/hub/*` 프록시 포함) |
+| `scripts/smoke-html-guides.mjs` | 툴사용법 카드 25개와 첫걸음 글이 네 언어로 모두 열리는지 — 제목·단계·이전 글/다음 글·펼치기/접기·글 주소·공유 링크·화면 데이터 주소(`/hub/*` 프록시 포함) |
 | `scripts/smoke-social.mjs` | 실제 번들을 4개 언어로 마운트해 SNS 링크 구성이 `socialAccounts.js` 와 같은지 |
 | `scripts/script-imports.test.mjs` | **운영 스크립트의 import 회귀** — `scripts/*.mjs` 가 `src/content/*` 에서 가져오는 이름이 실제로 export 되어 있는지 실제 모듈을 불러 확인(2026-11-30 `guideDescription` 이동 사고) |
 
@@ -738,7 +738,7 @@ Slack `#all-cuberry-mhw`(2026-11-26~27)에서 **이진서 대표가 도메인·�
 ### 17.1 일상 (콘텐츠 운영자)
 
 1. 노션에 글 작성 → `Type` 지정 → `Published` 체크
-2. 사이트 푸터 배지 확인(초록 점 + 최근 시각)
+2. 저장소 Actions 의 「Notion 동기화」 마지막 실행 시각 확인
 3. 즉시 반영이 필요하면 Actions → **Notion 동기화** → `Run workflow`
 4. 글을 검색·공유용 주소로 열고 싶으면 노션 **Slug**(영문 소문자·숫자·하이픈, 예: `flexboard-storyboard`)를 입력하고 **SEO 준비됨** 을 체크 (반영 후 `/post/flexboard-storyboard/`)
 5. 허브 도메인 `hub.xconda.ai` 이 연결되면 canonical·sitemap 은 기본값으로 맞습니다. 다른 주소로 바꿀 때만 개발자가 `SITE_URL` 을 등록
