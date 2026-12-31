@@ -26,9 +26,9 @@ import {
   type ChatInputSource,
   type ChatSourceKind,
 } from "../content/chatAnalytics";
-import { TOOLS } from "../content/tools";
-import { localizeTool } from "../i18n/content";
-import { useLang } from "../i18n";
+import { stepGuideDocs } from "../content/stepGuides";
+import { hubAbsolute } from "../seo";
+import { fixedLabel, useLang } from "../i18n";
 import { routePathFor, routePrefixFor } from "../content/seo";
 import { aiLangOf, loadChatTranslations, type ChatTranslations } from "../content/chatI18n";
 import { askQnaAiDetailed, resolveQnaAiEndpoint, type AiDoc, type AiHistoryTurn } from "../content/qnaAi";
@@ -230,7 +230,6 @@ const STARTER_PROMPTS = [
   { key: "chat.ex3" as const, group: "make" as const, Icon: Video },
   { key: "chat.ex4" as const, group: "use" as const, Icon: Coins },
 ];
-const CORE_TOOL_SLUGS = new Set(["flexboard", "blocking-board", "turn", "image", "video", "upscale"]);
 
 type AnswerBlock = { type: "p"; text: string } | { type: "steps"; items: string[] };
 
@@ -525,6 +524,7 @@ function ChatLauncher({
   variant,
   label,
   hint,
+  fixed,
   onClick,
   buttonRef,
   panelId,
@@ -532,6 +532,8 @@ function ChatLauncher({
   variant: LauncherVariant;
   label: string;
   hint: string;
+  /** 화면 언어로 직접 적은 문구라 Google 번역을 막습니다 (JA·ZH) */
+  fixed?: boolean;
   onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
   buttonRef: React.RefObject<HTMLButtonElement | null>;
   panelId: string;
@@ -549,7 +551,8 @@ function ChatLauncher({
       data-launcher={variant}
       data-launcher-place="floating"
       aria-label={iconOnly ? label : undefined}
-      className={`chat-launcher group fixed z-[60] inline-flex items-center text-left transition-all active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#806000] ${LAUNCHER_SKIN[variant]}`}
+      translate={fixed ? "no" : undefined}
+      className={`${fixed ? "notranslate " : ""}chat-launcher group fixed z-[60] inline-flex items-center text-left transition-all active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#806000] ${LAUNCHER_SKIN[variant]}`}
     >
       {/* 6번은 시안의 큰 X, 나머지는 공식 애니메이션 로고(다크 판 + 흰/노랑 두 획) */}
       {variant === 6 ? <LogoMark variant="brand" className="chat-launcher-x" /> : <XcondaAiAvatar size="launcher" />}
@@ -695,26 +698,11 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
 
   const trMap = tr.target === target ? tr.map : null;
 
-  const toolDocs = useMemo<Doc[]>(() => {
-    return TOOLS.filter((tool) => CORE_TOOL_SLUGS.has(tool.slug)).map((tool) => {
-      const loc = localizeTool(tool, lang);
-      const koText = [tool.name, tool.tagline, tool.desc, ...tool.steps, ...(tool.tips ?? [])].join(" ");
-      const locText = [loc.name, loc.tagline, loc.desc, ...loc.steps, ...(loc.tips ?? [])].join(" ");
-      const summary = [loc.desc, ...loc.steps.slice(0, 3).map((s, idx) => `${idx + 1}. ${s}`)].join("\n");
-      const url = siteAssetUrl(currentGuidePath(tool.slug, target));
-      return {
-        id: `tool-${tool.slug}`,
-        kind: "tool",
-        slug: `tool:${tool.slug}`,
-        toolSlug: tool.slug,
-        title: `${loc.name} — ${loc.tagline}`,
-        summary,
-        translated: target === "ko" || (target === "en" && Boolean(tool.translations?.en)),
-        text: `${locText} ${koText}`,
-        docUrl: url,
-      };
-    });
-  }, [lang, target]);
+  // 툴사용법은 화면 언어로 적힌 글(stepGuides.ts)을 읽고 답합니다.
+  const toolDocs = useMemo<Doc[]>(
+    () => stepGuideDocs(target, (slug) => `${hubAbsolute("")}?lang=${encodeURIComponent(target)}#post=${encodeURIComponent(`tool-${slug}`)}`),
+    [target],
+  );
 
   const index = useMemo(() => {
     const m = trMap ?? new Map();
@@ -1393,11 +1381,13 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
     </div>
   );
 
+  const launcherLabel = launcherVariant === 6 ? "hub.floatingAsk" : "chat.open";
   const launcher = (
     <ChatLauncher
       variant={launcherVariant}
-      label={t(launcherVariant === 6 ? "hub.floatingAsk" : "chat.open")}
-      hint={t("chat.launcherHint")}
+      label={fixedLabel(launcherLabel, target) ?? t(launcherLabel)}
+      hint={fixedLabel("chat.launcherHint", target) ?? t("chat.launcherHint")}
+      fixed={Boolean(fixedLabel(launcherLabel, target))}
       onClick={(e) => openPanel({ entryPoint: "floating_button", opener: e.currentTarget })}
       buttonRef={openBtnRef}
       panelId={panelId}

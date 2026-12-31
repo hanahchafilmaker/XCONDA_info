@@ -1,6 +1,6 @@
 import { cn } from "../utils/cn";
 import { IconSearch, Logo } from "./volt";
-import { useLang } from "../i18n";
+import { UiLabel, useLang } from "../i18n";
 
 /**
  * 허브 개편 시안 (2026-12-23) 상단바 — 브랜드 + 통합검색 + 언어 전환, 이 세 가지만 둡니다.
@@ -69,7 +69,7 @@ export default function Nav({ onSearch }: { onSearch: () => void }) {
           className="flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full border border-[#dedad0] bg-white text-[13px] font-semibold text-hub-text shadow-[0_1px_2px_rgb(20_20_19/0.04)] transition hover:border-hub-text hover:bg-[#fffdf5] active:scale-[0.97] min-[761px]:px-[13px]"
         >
           <IconSearch className="h-[15px] w-[15px]" />
-          <span className="hidden min-[761px]:inline">{t("hub.searchLabel")}</span>
+          <span className="hidden min-[761px]:inline"><UiLabel k="hub.searchLabel" /></span>
         </button>
         <LangToggle />
       </div>

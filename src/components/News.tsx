@@ -115,8 +115,8 @@ export default function News() {
       <div className="border-b border-hub-line pb-[38px] pt-[30px]">
         <HubSectionHead
           title={<UiLabel k="hub.tabNews" />}
-          count={t("hub.newsCount")}
-          sub={t("hub.newsSub")}
+          count={<UiLabel k="hub.newsCount" />}
+          sub={<UiLabel k="hub.newsSub" />}
           viewAllHref={`${hubBase()}post/`}
           viewAllLabel={<UiLabel k="hub.viewAll" />}
           onViewAll={() => setListOpen(true)}

@@ -27,7 +27,6 @@ function supportEmailFor(lang?: string): string {
 function QnaItem({ f, onOpen }: { f: Entry; onOpen: () => void }) {
   const [open, setOpen] = useState(false);
   const answerId = useId();
-  const { t } = useLang();
 
   return (
     <div className="border-b border-hub-line">
@@ -70,7 +69,7 @@ function QnaItem({ f, onOpen }: { f: Entry; onOpen: () => void }) {
               onOpen={onOpen}
               className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-medium text-neutral-500 transition-colors hover:text-hub-text"
             >
-              {t("hub.qnaFull")} <IconArrow className="h-4 w-4" />
+              <UiLabel k="hub.qnaFull" /> <IconArrow className="h-4 w-4" />
             </EntryLink>
           </div>
         </div>
@@ -97,10 +96,10 @@ export default function Qna() {
       <div className="border-b border-hub-line pb-[38px] pt-[30px]">
         <HubSectionHead
           title="Q&A"
-          count={t("hub.qnaCount")}
+          count={<UiLabel k="hub.qnaCount" />}
           sub={
             <>
-              {t("hub.qnaSub")}{" "}
+              <UiLabel k="hub.qnaSub" />{" "}
               <a
                 href={`mailto:${supportEmail}`}
                 className="ml-1 inline-flex items-center gap-1 border-b border-hub-text/30 font-bold text-hub-text transition-colors hover:border-hub-text"

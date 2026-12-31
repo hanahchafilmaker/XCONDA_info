@@ -414,17 +414,22 @@ export function useLang() {
   return ctx;
 }
 
+/** JA/ZH 로 직접 적어 둔 문구. 없으면 undefined (placeholder·aria-label 처럼 글자만 필요한 곳에 씁니다) */
+export const fixedLabel = (k: string, target: Target): string | undefined =>
+  target === "ja" || target === "zh-CN" ? FIXED_LABELS[k]?.[target] : undefined;
+
 /**
  * 메뉴·"전체 보기" 같은 고정 라벨. KO/EN 은 사전 글자 그대로이고, JA/ZH 는 직접 적은 번역을
  * `notranslate` 로 감싸 Google 번역 위젯이 한국어로 오인해 다시 바꾸지 않게 합니다.
  */
-export function UiLabel({ k }: { k: string }) {
+export function UiLabel({ k, n }: { k: string; /** 문구 속 {n} 자리에 넣을 숫자 */ n?: number }) {
   const { t, target } = useLang();
-  const fixed = target === "ja" || target === "zh-CN" ? FIXED_LABELS[k]?.[target] : undefined;
-  if (!fixed) return <>{t(k)}</>;
+  const fixed = fixedLabel(k, target);
+  const fill = (text: string) => (n === undefined ? text : text.replace("{n}", String(n)));
+  if (!fixed) return <>{fill(t(k))}</>;
   return (
     <span lang={target} translate="no" className="notranslate">
-      {fixed}
+      {fill(fixed)}
     </span>
   );
 }

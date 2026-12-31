@@ -31,7 +31,7 @@ export default function Closing() {
           <div className="grid gap-10 sm:grid-cols-[2fr_1fr_1fr]">
             <div>
               <Logo />
-              <p className="mt-4 max-w-sm text-[13.5px] leading-relaxed text-neutral-500">{t("v.footer.desc")}</p>
+              <p className="mt-4 max-w-sm text-[13.5px] leading-relaxed text-neutral-500"><UiLabel k="v.footer.desc" /></p>
               <div className="mt-5 flex items-center gap-2.5">
                 <svg aria-hidden="true" width="0" height="0" className="absolute">
                   <defs>
@@ -63,7 +63,7 @@ export default function Closing() {
             </div>
 
             <div>
-              <p className="text-[13px] font-medium text-neutral-700">{t("v.footer.guide")}</p>
+              <p className="text-[13px] font-medium text-neutral-700"><UiLabel k="v.footer.guide" /></p>
               <ul className="mt-3 space-y-2">
                 {[
                   { l: <UiLabel k="nav.notices" />, h: "#notices" },
@@ -82,7 +82,7 @@ export default function Closing() {
             </div>
 
             <div>
-              <p className="text-[13px] font-medium text-neutral-700">{t("v.footer.tools")}</p>
+              <p className="text-[13px] font-medium text-neutral-700"><UiLabel k="v.footer.tools" /></p>
               <ul className="mt-3 space-y-2">
                 {footerTools.map((tool) => (
                   <li key={tool.slug}>
@@ -101,16 +101,16 @@ export default function Closing() {
           </div>
 
           <div className="mt-12 flex flex-col gap-3 border-t border-black/[0.06] pt-6 text-[12.5px] text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
-            <p>{t("v.footer.rights")}</p>
+            <p><UiLabel k="v.footer.rights" /></p>
             {/* 두 법인의 역할 — 개발·운영(한국)과 Stripe 결제 판매·청구(미국)를 구분해 표기합니다. */}
             <p className="sm:order-3 sm:basis-full sm:pt-1">{t("v.footer.entities")}</p>
             <a href={`mailto:${supportEmail}`} className="notranslate transition-colors hover:text-neutral-700">
               {supportEmail}
             </a>
             <nav aria-label="Legal" className="flex flex-wrap gap-x-4 gap-y-1">
-              <a href="https://www.xconda.ai/legal/terms" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-neutral-700">{t("v.footer.terms")}</a>
-              <a href="https://www.xconda.ai/legal/privacy" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-neutral-700">{t("v.footer.privacy")}</a>
-              <a href="https://www.xconda.ai/legal/refund" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-neutral-700">{t("v.footer.refund")}</a>
+              <a href="https://www.xconda.ai/legal/terms" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-neutral-700"><UiLabel k="v.footer.terms" /></a>
+              <a href="https://www.xconda.ai/legal/privacy" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-neutral-700"><UiLabel k="v.footer.privacy" /></a>
+              <a href="https://www.xconda.ai/legal/refund" target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-neutral-700"><UiLabel k="v.footer.refund" /></a>
             </nav>
           </div>
         </div>

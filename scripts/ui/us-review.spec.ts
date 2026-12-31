@@ -35,9 +35,11 @@ test("영어 홈: 제목 · 소개 문구 · 문의 메일 · 날짜 · 배지 �
 test("홈 카드는 글마다 실제 주소를 가진 링크이고, 누르면 같은 주소로 글 창이 열린다", async ({ page }) => {
   await openHome(page, "ko");
   await expect(page.locator("[data-hero-sub]")).toHaveCount(0);
-  for (const card of ["#notices [data-featured-notice]", "#news article a", "#blog article a", "#guides a[data-guide-card]"]) {
+  for (const card of ["#notices [data-featured-notice]", "#news article a", "#blog article a"]) {
     await expect(page.locator(card).first()).toHaveAttribute("href", /\/(post|notice|guide|qna)\/[\w-]+\/$/);
   }
+  // 툴사용법은 노션 글이 아니라 허브 안의 글이라 #post=tool-{slug} 주소를 씁니다.
+  await expect(page.locator("#guides a[data-guide-card]").first()).toHaveAttribute("href", /#post=tool-[\w-]+$/);
   const card = page.locator("#blog article a").first();
   const path = new URL((await card.getAttribute("href"))!, page.url()).pathname;
   await card.click();
@@ -55,7 +57,10 @@ test("글 데이터가 늦게 도착해도 카드로 포커스가 돌아온다",
   await card.click();
   await expect(page.getByRole("dialog")).toBeVisible();
   release();
-  await expect(card).toHaveAttribute("href", /\/guide\/[\w-]+\/$/);
+  await expect(page.locator("#news article a").first()).toBeVisible();
+  // 노션 글이 늦게 와도 카드와 열린 글은 그대로입니다.
+  await expect(card).toHaveAttribute("href", /#post=tool-flexboard$/);
+  await expect(page.locator("[data-step-guide='flexboard']")).toBeVisible();
   await page.locator("[data-modal-close]").first().click();
   await expect(card).toBeFocused();
 });

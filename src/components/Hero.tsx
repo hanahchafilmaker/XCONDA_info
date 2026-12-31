@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { ArrowUp, Plus } from "lucide-react";
-import { useLang } from "../i18n";
+import { fixedLabel, UiLabel, useLang } from "../i18n";
 import { HeroLogo } from "./volt";
 
 export interface HeroAiOpenOptions {
@@ -21,7 +21,9 @@ export default function Hero({
 }: {
   onOpenAi?: (opts: HeroAiOpenOptions) => void;
 }) {
-  const { t } = useLang();
+  const { t: translate, target } = useLang();
+  // 일본어·중국어는 직접 적은 문구를 씁니다(없으면 한국어 원문 + Google 번역).
+  const t = (key: string) => fixedLabel(key, target) ?? translate(key);
   const [value, setValue] = useState("");
   const inputRef = useRef<HTMLTextAreaElement>(null);
   const sendRef = useRef<HTMLButtonElement>(null);
@@ -73,7 +75,7 @@ export default function Hero({
           <HeroLogo />
         </span>
         <h1 className="mx-auto mb-3.5 max-w-full overflow-wrap-anywhere text-center text-[clamp(22px,4.2vw,31px)] font-extrabold leading-tight tracking-[-0.03em] text-white">
-          {t("hub.heroFirst")} <span className="text-hub-accent">{t("hub.heroAccent")}</span>
+          <UiLabel k="hub.heroFirst" />{target === "ja" || target === "zh-CN" ? "" : " "}<span className="text-hub-accent"><UiLabel k="hub.heroAccent" /></span>
         </h1>
         {t("hub.heroSub") && (
           <p data-hero-sub className="mx-auto mb-3.5 max-w-[560px] text-center text-[15px] leading-relaxed text-white/75">
@@ -147,6 +149,7 @@ export default function Hero({
                 key={chip}
                 type="button"
                 data-hero-chip
+                translate={fixedLabel("hub.chip1Label", target) ? "no" : undefined}
                 data-testid={i === 0 ? "hero-ai-example" : undefined}
                 onClick={() => fillPrompt(chip)}
                 className="max-w-full rounded-full border border-white/[0.16] bg-white/[0.07] px-3.5 py-[7px] text-[13px] font-medium text-[#e6e2d8] transition hover:border-hub-accent/55 hover:bg-hub-accent/[0.14] hover:text-white active:scale-[0.97]"

@@ -3,7 +3,7 @@ import { Check, Copy, ExternalLink, ImageOff, PenLine } from "lucide-react";
 import type { Block, Entry, EntryType, Rich } from "../content/types";
 import { STUDIO_SLOGAN } from "../content/cta";
 import { useContent } from "../content/ContentContext";
-import { useLang, typeLabel } from "../i18n";
+import { fixedLabel, UiLabel, useLang, typeLabel } from "../i18n";
 import { formatDate, isPublicEndpoint, timeAgo } from "../notion";
 import { shareUrlFor } from "../seo";
 import { cachedSyncHealth, loadSyncHealth, type SyncHealth } from "../syncHealth";
@@ -34,8 +34,9 @@ export function CategoryBadge({ children, className }: { children: ReactNode; cl
 }
 
 export function TypeLabel({ type }: { type: EntryType }) {
-  const { lang } = useLang();
-  return <CategoryBadge>{typeLabel(type, lang)}</CategoryBadge>;
+  const { lang, target } = useLang();
+  const menu = { notice: "nav.notices", news: "nav.news", guide: "nav.tools", blog: "nav.blog", faq: "nav.qna" }[type];
+  return <CategoryBadge>{fixedLabel(menu, target) ? <UiLabel k={menu} /> : typeLabel(type, lang)}</CategoryBadge>;
 }
 
 /**
@@ -242,7 +243,7 @@ export function HubSectionHead({
   viewAllExpanded,
 }: {
   title: ReactNode;
-  count?: string;
+  count?: ReactNode;
   sub?: ReactNode;
   viewAllHref?: string;
   viewAllLabel?: ReactNode;
@@ -304,7 +305,7 @@ export function EntryText({ entry, field, className }: { entry: Entry; field: "t
     <span
       key={text}
       translate={entry.approvedText ? "no" : undefined}
-      lang={entry.approvedText ? "en" : undefined}
+      lang={entry.approvedText ? entry.textLang ?? "en" : undefined}
       className={cn(entry.approvedText && "notranslate", className) || undefined}
     >
       <RichText value={text} />

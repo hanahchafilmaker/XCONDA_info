@@ -208,12 +208,13 @@ test("hub final home: ask prompt, five pill tabs and tool card work", async ({ p
   await expect(page.getByTestId("chat-user-msg").last()).toContainText("Turn");
   await expect(page.getByTestId("chat-input")).toHaveValue("");
   await page.getByTestId("chat-close").click();
-  await expect(page.locator("[data-guide-card]")).toHaveCount(12);
+  await expect(page.locator("[data-guide-card]")).toHaveCount(25);
   const featured = page.locator('[data-tool-card="flexboard"]');
   await featured.click();
-  // 카드는 시안이 가리키는 노션 글을 엽니다. (글이 없을 때 툴 가이드로 대신 여는 경로는 smoke-html-guides 가 검사)
+  // 카드는 실제 화면이 움직이는 글을 엽니다. (25개 모두의 내용은 smoke-html-guides 가 검사)
   await expect(page.locator('[role="dialog"][aria-modal="true"] #article-title')).not.toHaveText("");
-  await expect(page).toHaveURL(/\/guide\/flexboard-storyboard-guide\//);
+  await expect(page.locator("[data-step-guide='flexboard'] .step-guide-item").first()).toBeVisible();
+  await expect(page).toHaveURL(/#post=tool-flexboard$/);
   await page.locator("[data-modal-close]").click();
   await expect(featured).toBeFocused();
 });
@@ -276,6 +277,8 @@ test("hero chips fill the prompt and only sending opens the panel", async ({ pag
 });
 
 test("notice banner slides show the original cover image", async ({ page }) => {
+  // 공지는 불러온 뒤에 그려집니다. 첫 배너가 뜬 다음에 셉니다.
+  await expect(page.locator(".hub-banner-slide").first()).toBeVisible();
   const slides = await page.locator(".hub-banner-slide").count();
   await expect(page.locator(".hub-banner-slide [data-banner-image]")).toHaveCount(slides);
   // 그림은 오른쪽 상자가 아니라 배너 전체에 깔립니다.

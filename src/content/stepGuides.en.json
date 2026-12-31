@@ -1,0 +1,1364 @@
+[
+ {
+  "slug": "flexboard",
+  "aliases": "storyboard script cuts send to video direction draft shot size camera angle",
+  "title": "Turn a script into a cut-by-cut storyboard [Flex Board]",
+  "group": "Core Studios",
+  "lead": "Put in a script and get a storyboard, cut by cut.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What is Flex Board?",
+    "where": "Before you start",
+    "desc": "Write a story and it splits it into cuts, then draws a picture for each one.\nUse it when you want to see the whole flow in pictures before making a video. Add your character and location images first, and the same people and places appear in every cut. Finished cuts can go straight to the Video Generator."
+   },
+   {
+    "num": "Start",
+    "title": "Open Flex Board in Xconda",
+    "where": "Flex Board in the top menu",
+    "desc": "Click Flex Board in the top menu to see your project list. Then click New Project on the right."
+   },
+   {
+    "title": "Create a project",
+    "where": "The New Project screen",
+    "desc": "In Prompt Intake Mode, choose how your text is used. Auto Refine lets AI polish your wording first, and Instant Apply uses exactly what you typed. If you're new, Auto Refine is the easier choice.\nIn Project Name, type a name you'll recognize."
+   },
+   {
+    "title": "Write your scenario",
+    "where": "The Scenario box just below",
+    "desc": "Write who does what, and where, in order, and end with the art style. Then pick a genre and mood and click Save project. The 2 Scene Settings tab opens, which you'll use next."
+   },
+   {
+    "title": "Add characters and backgrounds",
+    "where": "Reference Assets in the 2 Scene Settings tab",
+    "desc": "There's one empty card for a character and one for a background. Click a card, upload an image in the window that opens, and type a name. When you're done, click × at the top right to close it.\nIf you have more people or places, click Add Reference to add cards. Use Add Cast for people and Add Scene for places."
+   },
+   {
+    "title": "Set the number of cuts and length",
+    "where": "Just below the cards you added",
+    "desc": "Set the number of cuts in Number of Panels and the total length in Shot Length. You can choose from 4 to 30 seconds."
+   },
+   {
+    "title": "Get a direction draft",
+    "where": "Create direction draft, under the number of cuts",
+    "desc": "If your story is short, click Create direction draft. Pick an answer to the question and click Create draft with these answers. AI then sets the time, shot size, angle, and camera movement for each cut. (Free)\nThe green text is what AI added. Read it, and if it looks good, click Proceed with this. If you don't need a draft, you can click the yellow Generate Text Preview button right away. (Free)"
+   },
+   {
+    "title": "Check it as text first",
+    "where": "The 3 Edit Panel tab",
+    "desc": "For each cut you can see the time, the shot size and angle, and what happens. Check the order of the story before you make any images.\nIf something needs fixing, edit the text in the 1 Project settings tab and click Save project. Then click Regenerate in the 2 Scene Settings tab to have the cut descriptions rewritten. (Free)"
+   },
+   {
+    "title": "Make the cut images",
+    "where": "The yellow button at the top right",
+    "desc": "If the order looks right, click Generate images. All the cuts are made at once. (This example: 5 cuts, 38 credits, about 1 minute)\nIn the box just below, you can switch the image model. Each model costs a different number of credits, so check the number on the button first. When the images are ready, click Sheet to see them large and look for cuts that feel off."
+   },
+   {
+    "title": "Fix only the cuts that feel off",
+    "where": "The Edit button in the 3 Edit Panel tab",
+    "desc": "Click Edit on the cut you want to fix and type the change in Edit prompt. It helps to also say what should stay the same. Click Apply edit and only that cut is remade. The old image stays in History. (38 credits)"
+   },
+   {
+    "title": "Change the shot size and angle",
+    "where": "Detailed edit in the Edit window",
+    "desc": "To make a cut look closer or seen from higher up, click Detailed edit. Shot Size is how large people appear on screen, Camera Angle is the height you look from, and Camera Movement is how the camera moves. Make your choices, then click Regenerate at the bottom to remake only this cut. (38 credits)\nRegenerate images at the top right remakes every cut, so don't click it when you only want to fix one. When you're done, you can save all the cut images at once with Download CUT ZIP."
+   },
+   {
+    "title": "Send it straight to the Video Generator",
+    "where": "Make video at the top right",
+    "desc": "When you're happy with the cuts, click Make video. One storyboard sheet with all the cuts, your character and background images, and the description of each cut all go to the Video Generator together. You don't have to upload them one by one. (Sending is free. This example took about 20 seconds.)\nIf you left something unfinished in the Video Generator, it asks whether to replace it. Copy any text you still need, then click OK."
+   },
+   {
+    "title": "Check it and make the video",
+    "where": "The Video Generator screen",
+    "desc": "Your images are in Input Assets, and the cut descriptions are in Prompt in time order. Image 1 is the storyboard sheet with all the cuts, and your people and places start from 2. Read through the text and check that each @Image number points to the right image. If one is wrong, type @ and pick again.\nAll the cuts come out as one video. The first time, click the bottom row and switch to Draft on to check it in 480p, then click Generate. (This example is 15 seconds: 1,380 credits in 720p, 615 credits in Draft)"
+   }
+  ]
+ },
+ {
+  "slug": "image",
+  "aliases": "make images picture",
+  "title": "Turn a scene you describe into an image [Image Generator]",
+  "group": "Generate & Enhance",
+  "lead": "Make the image you want from text and reference photos.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What is Image Generator?",
+    "where": "Before you start",
+    "desc": "Describe the scene you want and it draws it for you. Text alone is enough. If you have a photo you want it to look like, you can add that too.\nIt's the first tool you'll use to prepare the people and places in your video. Use the images you make here in Flex Board and the Video Generator."
+   },
+   {
+    "num": "Start",
+    "title": "Open Image Generator in Xconda",
+    "where": "Image in the top menu",
+    "desc": "Click Image in the top menu to see the model cards. Here, click Seedream 5.5."
+   },
+   {
+    "title": "Choose a model",
+    "where": "Models at the top left",
+    "desc": "Click Models to switch to another model. Each one uses a different number of credits, so always check the number on the Generate button after you switch."
+   },
+   {
+    "title": "Upload reference images",
+    "where": "+ Reference in Input Assets",
+    "desc": "Click + Reference, then Add in the panel that opens, and pick your photo. Wait until the yellow upload message is gone. Convert iPhone photos (HEIC) to JPEG or PNG first. If you don't have a reference photo, skip this step."
+   },
+   {
+    "title": "Write the prompt",
+    "where": "The Prompt box in the middle",
+    "desc": "Write where it is, who is there, and what they're doing. Type @ where you want to use your photo and pick Image 1. The image will be based on how it looks in the photo."
+   },
+   {
+    "title": "Set the ratio, resolution, and number of images",
+    "where": "The bottom row of the Prompt box",
+    "desc": "Click the bottom row to open Options. A higher resolution or more images uses more credits. Start with one image in 1K."
+   },
+   {
+    "title": "Make the image",
+    "where": "The yellow button at the bottom left",
+    "desc": "Click Generate and a window asks you to confirm. Click OK to start. The image appears on the right."
+   },
+   {
+    "title": "View it large and download",
+    "where": "The results area on the right",
+    "desc": "Click the image to see it large. Move your mouse over it and three buttons appear. The arrow on the far left is download. If you don't like the result, change the prompt and make it again."
+   }
+  ]
+ },
+ {
+  "slug": "video",
+  "aliases": "make video image to video I2V reference",
+  "title": "Make video from reference images [Video Generator]",
+  "group": "Generate & Enhance",
+  "lead": "Make a short video based on images of your characters and places.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What is Video Generator?",
+    "where": "Before you start",
+    "desc": "Add images and describe how things move, and it makes a short video with those people and places.\nIt makes one cut at a time. Make several cuts and join them, and you have a finished piece."
+   },
+   {
+    "num": "Start",
+    "title": "Open Video Generator in Xconda",
+    "where": "Video in the top menu",
+    "desc": "Click Video in the top menu, then click Seedance 2.5 in the Image to video tab. To use text only, choose Text to video."
+   },
+   {
+    "title": "Choose a mode",
+    "where": "Mode, just below Models",
+    "desc": "Check that Mode is set to Ref-to-video. It makes a new scene based on the images you upload. To change part of an existing video, choose Video edit. To continue a video, choose Video extend. Use First/last frame only when the first or last image has to be exactly the one you choose."
+   },
+   {
+    "title": "Upload reference images",
+    "where": "+ Reference in Input Assets",
+    "desc": "Click + Reference, then Add in the panel that opens, and pick your character and place images. You can upload several at once."
+   },
+   {
+    "title": "Describe the scene",
+    "where": "The Prompt box in the middle",
+    "desc": "Type @ to pick one of your uploaded images. Write who does what and where, then add what moves around them, the camera, and the sound."
+   },
+   {
+    "title": "Set the length and quality",
+    "where": "The bottom row of the Prompt box",
+    "desc": "Click the bottom row to open Options, then set the length in Duration. (In Draft: 205 credits for 5 seconds, 410 credits for 10 seconds) 1080p uses a lot of credits, so check with Draft first. (1,130 credits for 5 seconds in 1080p)"
+   },
+   {
+    "title": "Make the video",
+    "where": "The yellow button at the bottom left",
+    "desc": "Click Generate, then OK in the window that opens. When you see the message that it has started, click Continue in background. It keeps going even if you leave the page."
+   },
+   {
+    "title": "View it large and download",
+    "where": "The results area on the right",
+    "desc": "Click the video to see it large. Move your mouse over it and two buttons appear in the middle. The left arrow is download."
+   }
+  ]
+ },
+ {
+  "slug": "draft",
+  "aliases": "preview save credits 480p 1080p",
+  "title": "Preview cheaply in 480p before going to 1080p [Draft]",
+  "group": "Generate & Enhance",
+  "lead": "Check with fewer credits first, then turn only the videos you like into 1080p.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What does Draft do?",
+    "where": "Before you start",
+    "desc": "It lets you make a video in 480p first, then turn only the ones you like into 1080p.\nIf you start in 1080p, every change costs a lot of credits. Check the framing and movement in Draft first to save credits. (For 5 seconds: 1,130 credits in 1080p, 205 credits in Draft)"
+   },
+   {
+    "num": "Start",
+    "title": "Open Seedance 2.5",
+    "where": "Video in the top menu",
+    "desc": "Draft works in Seedance 2.5. Click Video, then click Seedance 2.5 in the Image to video tab."
+   },
+   {
+    "title": "Turn on Draft",
+    "where": "The bottom row of the Prompt box",
+    "desc": "After adding your reference images and prompt, click the bottom row to open Options. Click Draft off to change it to Draft on, and the quality becomes 480p. The credits drop a lot too. (For 5 seconds: 1,130 → 205 credits)"
+   },
+   {
+    "title": "Make it in Draft first",
+    "where": "The yellow button at the bottom left",
+    "desc": "Keep fixing it here until you like the framing and movement. Fix it a few times in Draft and use 1080p only at the end to save credits. (Three times in 1080p: 3,390 credits. Three Drafts and one 1080p: 1,745 credits)"
+   },
+   {
+    "title": "Turn only the good ones into 1080p",
+    "where": "To the right of the result",
+    "desc": "Click Generate 1080p final to turn that Draft into 1080p. (1,130 more credits for 5 seconds) The button disappears 14 days after you make the Draft, so check the Expires date."
+   }
+  ]
+ },
+ {
+  "slug": "upscale",
+  "aliases": "upscale enlarge quality",
+  "title": "Make small, blurry images big and sharp [Upscaler]",
+  "group": "Generate & Enhance",
+  "lead": "Make small or blurry images bigger and sharper.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What is Upscaler?",
+    "where": "Before you start",
+    "desc": "It makes an image 2 or 4 times bigger and cleans up the blurry parts.\nUse it when you want to reuse a small photo or show a finished image at a larger size. The screen below compares a close-up of a puppy's face. Look at the fur and collar to see the difference."
+   },
+   {
+    "num": "Start",
+    "title": "Open Upscaler in Xconda",
+    "where": "All tools in the top menu",
+    "desc": "Click All tools, choose Edit on the left, then click Upscaler. For videos, use Video Upscaler next to it."
+   },
+   {
+    "title": "Upload an image",
+    "where": "+ Reference in Input Assets",
+    "desc": "Click + Reference, then Add in the panel that opens, and pick the image you want to enlarge."
+   },
+   {
+    "title": "Choose how much bigger",
+    "where": "Just below the image",
+    "desc": "2X doubles the width and height, and 4X makes them four times bigger. (31 credits for either one in this example) Check the number on the Generate button first."
+   },
+   {
+    "title": "Match the type of image",
+    "where": "Enhance Model and Subject Detection",
+    "desc": "The default is Standard V2, and you can usually leave it. Choose CGI for illustrations and 3D images, Text Refine for images with a lot of text, and Low Resolution V2 for small, low-quality images. Subject Detection sets which part gets sharper: All for the whole image, Foreground for the person or object in front."
+   },
+   {
+    "title": "Make it sharper",
+    "where": "The yellow button at the bottom left",
+    "desc": "Click Generate, then OK in the window that opens. The result appears in Latest Result on the right."
+   },
+   {
+    "title": "Compare and download",
+    "where": "The results area on the right",
+    "desc": "The small preview can look blurry, so click the image to see it large. (This example: 640×360 → 2560×1440) To download, click the arrow at the top right of the result."
+   }
+  ]
+ },
+ {
+  "slug": "video-upscale",
+  "aliases": "upscale 4K quality",
+  "title": "Take a finished video up to 4K [Video Upscaler]",
+  "group": "Generate & Enhance",
+  "lead": "Make a finished video bigger and sharper, up to 4K.",
+  "cta": "Read the article",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What is Video Upscaler?",
+    "where": "Before you start",
+    "desc": "It raises the quality of a video you already have, up to 4K. It doesn't make new scenes. It cleans up the video you have.\nUse it last, when you like the video but want better quality. The screen below compares a close-up of a puppy's face."
+   },
+   {
+    "num": "Start",
+    "title": "Open Video Upscaler in Xconda",
+    "where": "All tools in the top menu",
+    "desc": "Click All tools, choose Edit on the left, then click Video Upscaler. For images, use Upscaler next to it."
+   },
+   {
+    "title": "Upload a video",
+    "where": "+ Reference in Source Video",
+    "desc": "Click + Reference, then Add in the panel that opens, and pick the video you want to enlarge. It has to be an MP4 or MOV file, up to 30 seconds, 40 MB, and 2K."
+   },
+   {
+    "title": "Choose the resolution and scene",
+    "where": "Target Resolution and Scene",
+    "desc": "Choose from 720p to 4K in Target Resolution. If the video was made with AI, set Scene to AI-generated. (For 3.5 seconds: 9 credits in 1080p, 38 credits in 4K)"
+   },
+   {
+    "title": "Compare Standard and Professional",
+    "where": "The two buttons just below the video",
+    "desc": "Standard is enough to start with. Professional lets you save finer color in Color Depth, but it uses a lot more credits. (95 credits for 3.5 seconds in 1080p)"
+   },
+   {
+    "title": "Make it sharper",
+    "where": "The yellow button at the bottom left",
+    "desc": "Click Generate, then OK in the window that opens. The result appears on the right."
+   },
+   {
+    "title": "View it large and download",
+    "where": "The results area on the right",
+    "desc": "Click the video to see it large. Move your mouse over it and click the down arrow to download."
+   }
+  ]
+ },
+ {
+  "slug": "blocking-board",
+  "aliases": "3D space scene props floor plan",
+  "title": "Turn a written scene into a 3D space [Blocking Board Part 1]",
+  "group": "Core Studios",
+  "lead": "Blocking Board lets you set up a scene with 3D figures before you make the video. In Part 1, you write text and get a 3D scene.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What is Blocking Board?",
+    "where": "Before you start",
+    "desc": "You decide in 3D where people walk, where the camera films from, and when the cut changes.\nWhen you make a video from text alone, people often end up in the wrong place or move in ways you didn't want. Send the scene you set up here to the Video Generator, and it makes a video that follows the same movement and camera.\nThe order is: build the scene (Part 1) → paths and motions (Part 2) → camera and cuts (Part 3) → turn it into a video (Part 4). Working in the board is free for now. You only use credits when you make the video."
+   },
+   {
+    "num": "Start",
+    "title": "Open Blocking Board in Xconda",
+    "where": "Blocking Board in the top menu",
+    "desc": "Click Blocking Board in the top menu, then click New Project. Your work is saved in My Projects automatically."
+   },
+   {
+    "title": "Set the space",
+    "where": "The Space setup screen",
+    "desc": "First, set the space where the scene happens. If it's your first time, just click Skip. It reads the text you write next and builds the room and furniture for you.\nIf you already know the shape of the room, draw it yourself with Draw it, or use Add a floor plan image to put a floor plan underneath and trace it."
+   },
+   {
+    "title": "If you want to draw the room yourself",
+    "where": "Draw it in Space setup",
+    "desc": "Click a button such as Door, Window, Desk, or Chair, then click inside the room to place it. Drag to move it, press R to turn it, and press Del to delete it. Drag the yellow dot at the bottom right to change the room size.\nIf you're not sure how to fill an empty room, load the office, cafe, or living room example from Fill with an example and change it. When you're done, click Apply this space."
+   },
+   {
+    "title": "Describe the scene",
+    "where": "The Script box in Scene prompt",
+    "desc": "Write the place, the people, and what they do, in the order it happens. Include these four things to get a more accurate result.\n· Length and number of cuts: 6 seconds, one cut\n· Names and starting positions: Eunji stands waiting by the table near the window\n· Movement and where it stops: Minsu walks in from the door and stops in front of Eunji\n· Camera: eye level, showing both people head to toe from the side\nIt's easier to start with one camera and one cut. You'll split the cuts in Part 3."
+   },
+   {
+    "title": "Build the scene",
+    "where": "The yellow button below the Script box",
+    "desc": "Click Create scene and wait. (30 seconds in this example, free) It can sometimes take a few minutes."
+   },
+   {
+    "title": "Check the result and open it",
+    "where": "The very bottom of the result",
+    "desc": "Yellow text shows what the AI guessed and filled in. Check the number of people, the length, and where the furniture sits on the small floor plan.\nIf it isn't what you wanted, click Back to inputs, change the text, and build it again. If it looks good, click Create with this result. You can move things later, so it doesn't have to be perfect."
+   },
+   {
+    "title": "Look at the finished scene",
+    "where": "The Plan screen",
+    "desc": "This is the view from above. The circles with names are people, and the yellow fan shape shows where the camera is pointing. Anyone inside the fan is in the shot.\nThe small screen on the right shows what the camera sees. Click Stage at the top to see it larger."
+   },
+   {
+    "title": "Add and move props",
+    "where": "The + button in the bottom row",
+    "desc": "Click + to see a list of furniture and props. You can also type a name in the search box. (This example is a Floor lamp)\nTo move a prop, select it, press G, and click where you want it. R turns it, S changes its size, and X deletes it. People move the same way. If you make a mistake, press Ctrl+Z."
+   }
+  ]
+ },
+ {
+  "slug": "blocking-board-move",
+  "aliases": "3D path motion walk speed sit timeline",
+  "title": "Set where people walk and what they do [Blocking Board Part 2]",
+  "group": "Core Studios",
+  "lead": "Set up a scene with 3D figures before you make the video. In Part 2, you draw where people walk and add their motions.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What do you do in Part 2?",
+    "where": "Before you start",
+    "desc": "Draw a path on the view from above, and the person walks along it. You can also set the walking speed, how long they stop, and motions such as waving or sitting down.\nIf people in your videos keep going to the wrong place or stopping at the wrong time, set it here first. You'll keep using the scene from Part 1."
+   },
+   {
+    "num": "Start",
+    "title": "Open the scene you made",
+    "where": "Blocking Board in the top menu",
+    "desc": "Click Blocking Board and choose the scene from Part 1 in My Projects. Click Plan at the top to switch to the view from above."
+   },
+   {
+    "title": "Select a person",
+    "where": "The circles on the Plan screen",
+    "desc": "Click a person and their settings appear on the right. Change the name, body type (male or female), and color here.\nIf the AI already drew a path, you'll see it as a blue line. To draw a new one, click Clear entire path first. If you don't, the new path is added to the end and the scene gets longer."
+   },
+   {
+    "title": "If you can't see the window",
+    "where": "The box-shaped button in the bottom row",
+    "desc": "If the settings window on the right is closed, you can open it right away. Click the box-shaped button in the bottom row (Select object) to see every person, camera, and prop by name. Choose a name and its settings window opens. This also helps when a person is hidden behind furniture and hard to click.\nIf the small camera screen in Plan is gone, click Camera view at the top."
+   },
+   {
+    "title": "Draw the walking path",
+    "where": "Draw path at the top center",
+    "desc": "Move the time bar to the very beginning and click Draw path. Click the places the person walks through, in order, and double-click the last one to finish. You can also press Enter.\nTo go around furniture, click one more point beside it. If you click the wrong place, click Undo last point."
+   },
+   {
+    "title": "Set the walking speed and stops",
+    "where": "Path and Wait on the right",
+    "desc": "Path shows how far the person walks, how long it takes, and how fast they go. A normal walk is about 1 meter per second. If it's too slow or too fast, make the path shorter or longer.\nTo make them stop for a moment, type the seconds in Wait. Number 1 is the first place you clicked. (In this example, they wait 1 second at the first place)"
+   },
+   {
+    "title": "Add a motion",
+    "where": "The motion list that appears when you click a person",
+    "desc": "First move the time bar at the bottom to when the motion should start. Then click the person and choose a motion. (In this example, Minsu waves, Wave, when he arrives at 3.8 seconds)\nThe motion you added shows in Current motion on the right. Click the × next to it to remove it."
+   },
+   {
+    "title": "Find other motions and poses",
+    "where": "The search box in the motion list",
+    "desc": "If a motion isn't in the list, type it in English in the search box. (This example is sit)\nStand, sit, lie down, kneel, and crouch can be changed right away with the buttons on the right. To seat someone on a chair, also choose the chair in Chair to sit on."
+   },
+   {
+    "title": "Open the master timeline",
+    "where": "The ^ button left of the play button",
+    "desc": "Click the ^ just left of the play button to open a window, then click Master timeline at the top. Click the same button again to close it.\nEach row is one person, and the numbers at the top are seconds. The bars show what they do during that time. (In this example, Minsu walks from 0 to 3.8 seconds, and Eunji waves from 3.8 seconds)\nBlocking shows people, Camera shows cameras, and Cut shows cuts. The yellow diamonds on the bars are keyframes. Part 3 explains how to use them."
+   },
+   {
+    "title": "Play it in 3D",
+    "where": "Stage at the top center",
+    "desc": "Click Stage to see the view from the camera. Click play and check that no one bumps into anything and the motions happen at the right time. If something is off, go back to Plan and fix it."
+   }
+  ]
+ },
+ {
+  "slug": "blocking-board-camera",
+  "aliases": "3D camera cut lens angle keyframe",
+  "title": "Place cameras and split into cuts [Blocking Board Part 3]",
+  "group": "Core Studios",
+  "lead": "Set up a scene with 3D figures before you make the video. In Part 3, you choose the lens and camera position and split the scene into cuts.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What do you do in Part 3?",
+    "where": "Before you start",
+    "desc": "The same scene looks different depending on where you put the camera. From far away you see the place. From up close you see faces and hands.\nYou'll use two cameras, so a cut filmed from far away is followed by a cut filmed up close."
+   },
+   {
+    "num": "Start",
+    "title": "Open the scene you made",
+    "where": "Blocking Board in the top menu",
+    "desc": "Click Blocking Board and choose the scene you're working on in My Projects. Click Stage at the top to switch to the camera view."
+   },
+   {
+    "title": "Open the camera settings window",
+    "where": "The box-shaped button in the bottom row",
+    "desc": "You change the lens and angle in the camera settings window on the right. If you can't see it, click the box-shaped button in the bottom row (Select object) and choose the camera's name from the list. (CUT1 · Wide in this example)\nThe screen then changes to a view from outside the camera. Click Camera at the top to go back to what the camera sees. The settings window stays open."
+   },
+   {
+    "title": "Change the lens",
+    "where": "Lens on the right",
+    "desc": "A smaller number shows more of the scene, and a larger number looks closer. Try 24 to show the place, 50 for a natural eye view, and 85 for a close-up of a face. (In this example, 50 changes to 24)"
+   },
+   {
+    "title": "Add another camera and split the cut",
+    "where": "The Cuts · Actions window at the bottom",
+    "desc": "If you can't see the window, click the ^ left of the play button, then click Cuts · Actions. Click + Add camera to get a new camera and a new cut together. With a separate camera for each cut, changing one doesn't affect the other.\nClick Master timeline next to it and drag the edge of a cut in Cut to set its length. To delete a cut, click it and press X. (In this example, the cut changes at 3.8 seconds, when Minsu stops)"
+   },
+   {
+    "title": "Choose a camera framing",
+    "where": "Camera gallery at the top right",
+    "desc": "First, choose who to film in Subject. If you don't choose a person, the framing isn't applied.\nThen choose a framing in Camera gallery and click Apply this camera. Each one says when to use it. There are more than 100, so searching for words like shoulder or close is faster. (This example is Over the shoulder)"
+   },
+   {
+    "title": "Adjust the camera position",
+    "where": "Position · Angle on the right",
+    "desc": "If a person is blocked from view, change the X and Y numbers a little at a time to move the camera. The unit is meters. Look for a spot where you can see both people. (In this example, X is set to 1.2)"
+   },
+   {
+    "title": "Change the camera height and angle",
+    "where": "The yellow camera on the Plan screen",
+    "desc": "Click the camera icon in Plan, and the lens, the person being filmed, the motion, angle, and height all appear in one window.\nIn Angle, choose Eye level, Low angle (looking up), or High angle (looking down). The small screen on the right changes right away."
+   },
+   {
+    "title": "Move the camera",
+    "where": "Motion at the bottom right",
+    "desc": "Choose a movement in Move, and type how far to move in meters in Move amount. (This example is Dolly in, moving 2 meters closer to the person)\nCommon ones are Pull back (moves away), Pan (turns to the side), Tracking (follows a person), and Handheld (shakes a little, as if held by hand). One movement per cut looks more natural."
+   },
+   {
+    "title": "Add keyframes",
+    "where": "Add key in the bottom row",
+    "desc": "A keyframe is a marker that says \"at this time, it looks like this.\" Mark only the start and end, and everything in between is filled in for you. Use it to make movements that aren't in Motion above.\n· Select the camera, set the time to 0 seconds, and click Add key. A yellow diamond appears\n· Click the end time on the timeline. (3.5 seconds in this example)\n· Change the value on the right. (In this example, the lens goes from 24 to 50) The second keyframe is added automatically\nThe camera's position, height, and angle work the same way."
+   },
+   {
+    "title": "Check and delete keyframes",
+    "where": "The yellow diamonds in the bottom row",
+    "desc": "Play it, and the lens slowly changes from 24 to 50, moving closer to the two people. If the diamonds are close together it changes fast. If they're far apart it changes slowly.\nTo delete one, move to the time where the diamond is and click the trash can right next to Add key. The value you changed is removed too."
+   },
+   {
+    "title": "Watch it all together",
+    "where": "The play button at the bottom",
+    "desc": "Play it from the start and check when the cut changes. If it's too early or too late, go back to 03 and adjust the cut length. Also check that faces and hands aren't cut off at the edge of the screen."
+   }
+  ]
+ },
+ {
+  "slug": "blocking-board-video",
+  "aliases": "3D make video export MP4",
+  "title": "Turn your finished scene into a video [Blocking Board Part 4]",
+  "group": "Core Studios",
+  "lead": "Set up a scene with 3D figures before you make the video. In Part 4, you send your finished movement and camera straight to the Video Generator.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What do you do in Part 4?",
+    "where": "Before you start",
+    "desc": "The 3D scene you've built so far is like a rehearsal with figures. Send it to the Video Generator and it makes a real video that follows the same movement and camera.\nBelow, the left side is the 3D scene that was sent, and the right side is the finished video."
+   },
+   {
+    "num": "Start",
+    "title": "Open the scene you made",
+    "where": "Blocking Board in the top menu",
+    "desc": "Click Blocking Board and choose your finished scene in My Projects. The Make video button is at the top right."
+   },
+   {
+    "title": "Click Make video",
+    "where": "The yellow button at the top right",
+    "desc": "Click Make video to see what will be sent. A recording of the 3D scene is sent along with it, and the prompt is written for you. Just wait a moment.\nThe first time, leave the settings as they are. Changing Send as reference to Sketch sheet uses fewer credits, but the cut may change at a slightly different time."
+   },
+   {
+    "title": "Check it and send",
+    "where": "Send at the very bottom of the window",
+    "desc": "Read the prompt and check that the people and events are right, then click Send. Sending is free.\nAnything you had written in the Video Generator is replaced, so copy any text you need first."
+   },
+   {
+    "title": "Make the video",
+    "where": "The yellow button at the bottom of the Video Generator",
+    "desc": "If something in the prompt needs fixing, it shows in Seedance check. Click Fix next to it to fix it right away.\nThen click Generate and OK. Make it in 480p first to check the movement. (288 credits for 6 seconds in 480p)"
+   },
+   {
+    "title": "Compare it with the 3D scene",
+    "where": "Compare with recording, to the right of the result",
+    "desc": "Click Compare with recording to see the 3D scene and the finished video side by side. Compare which way people move and when the cut changes.\nIf the movement is wrong, fix it in the board and send it again. If you don't like the face or clothes, go to 05 below."
+   },
+   {
+    "title": "Set a person's face and clothes",
+    "where": "Details in the person's settings",
+    "desc": "Click a person in the board and open Details at the very bottom right. Upload a photo in Reference image and the video is based on how that person looks. If you don't have a photo, describe the hair and clothes in Description.\nClick Make video again and your photo is in Images to send."
+   },
+   {
+    "title": "Set the mood and save as a file",
+    "where": "Export in the bottom row",
+    "desc": "Click Export and write the mood in Style direction, such as \"warm sunset light\" or \"film look.\" It's included when you send the scene to make a video.\nTo save the 3D video as a file, click Motion video (MP4). Use it to show the scene to your team or as a reference video in another video tool."
+   }
+  ]
+ },
+ {
+  "slug": "turn",
+  "aliases": "360 space background",
+  "title": "Turn one photo into a space you can look around in 360° [Turn]",
+  "group": "Core Studios",
+  "lead": "Make a 360° space from one photo, then choose any direction and add a person.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What is Turn?",
+    "where": "Before you start",
+    "desc": "Add one photo of a place, and it builds a space that includes the sides and back that weren't in the photo. Drag the screen to look around.\nUse it when you want the same place to look as if it was filmed from different directions. Pick the direction you like, and you can add a person too."
+   },
+   {
+    "num": "Start",
+    "title": "Open Turn in Xconda",
+    "where": "Turn in the top menu",
+    "desc": "Click Turn in the top menu. You'll go through 1. Reference, 2. HDRI, and 3. Production in order."
+   },
+   {
+    "title": "Upload photos of the place",
+    "where": "Front in Reference Images",
+    "desc": "Click the Front box and upload a photo from the front. If you have left, right, and back photos, upload them too. If not, leave them empty."
+   },
+   {
+    "title": "Describe the place",
+    "where": "The Description box further down",
+    "desc": "Write the place, the time, the light, and the things in it. You'll add people later, so describe only the place here."
+   },
+   {
+    "title": "Build the 360° space",
+    "where": "Analyze Space at the bottom left",
+    "desc": "Click Analyze Space to analyze the space for free. Check that the description is right, then click Build 6 Outdoor Faces. It takes about 5 minutes. (108 credits in this example)"
+   },
+   {
+    "title": "Look around and choose a direction",
+    "where": "3D Preview on the right",
+    "desc": "Hold down on the screen and drag sideways to turn the space. Use Field of View to see wider or closer."
+   },
+   {
+    "title": "Lock this direction",
+    "where": "The yellow button below Freeze Frame",
+    "desc": "Click Generate to turn the direction you're looking in into a sharp image. The places where walls meet can be a little off, so keep them away from the middle of the screen. (18 credits)"
+   },
+   {
+    "title": "Add a person",
+    "where": "The 3. Production tab",
+    "desc": "Upload a character image in Face ID Source, then write where the person is and what they're doing. Choose the look in Cinema Style."
+   },
+   {
+    "title": "Finish and download",
+    "where": "The yellow button at the bottom left",
+    "desc": "Click Generate to get an image of the person in the same place. (18 credits) Scroll down on the right and click Download Final Still to save it."
+   }
+  ]
+ },
+ {
+  "slug": "workspace",
+  "aliases": "team invite budget",
+  "title": "Manage projects and credits with your team [Workspace]",
+  "group": "Teamwork",
+  "lead": "Share projects with your team and manage the credit budget together.",
+  "cta": "Read the article",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What is Workspace?",
+    "where": "Before you start",
+    "desc": "You need this when several people use Xconda together. It isn't a tool for making images or videos. It's a place to manage your team.\nInvite people, and set who can join each project and how many credits it can use. If you work alone, you don't need to make one."
+   },
+   {
+    "num": "Start",
+    "title": "Open Workspace in Xconda",
+    "where": "Workspace in the top menu",
+    "desc": "Click Workspace in the top menu. If you haven't joined one yet, it's empty."
+   },
+   {
+    "title": "Create a new one",
+    "where": "Create workspace at the top right",
+    "desc": "Click Create workspace, type your team or company name, and click Create. The person who creates it is the first admin. Members can only enter the projects they're assigned to, and project budgets are shared out from the credits you have."
+   },
+   {
+    "title": "Join by invitation",
+    "where": "Just left of Create workspace",
+    "desc": "To enter a workspace someone else made, click Join workspace. You need an invitation from the admin."
+   }
+  ]
+ },
+ {
+  "slug": "directors-cut",
+  "aliases": "9 cuts directing",
+  "title": "Write a story, pick a directing style, get 9 cuts [Director’s Cut]",
+  "group": "Core Studios",
+  "lead": "Turn a short story into nine cuts that match a directing style and art style.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What is Director’s Cut?",
+    "where": "Before you start",
+    "desc": "Write a short story and choose a directing style and an art style. It makes nine cuts at once to match.\nUse it when you have a story but don't know how to film it. If a cut feels off, change the text and remake just that one."
+   },
+   {
+    "num": "Start",
+    "title": "Open Director’s Cut in Xconda",
+    "where": "All tools in the top menu",
+    "desc": "Click All tools and scroll down, then click Director’s Cut under Other ways to storyboard."
+   },
+   {
+    "title": "Write the story",
+    "where": "The Scenario box",
+    "desc": "Write who does what, and where, in order. Put the time and place in Year and Location above. Standard is enough to start with. (15 credits per cut)"
+   },
+   {
+    "title": "Choose the directing and art style",
+    "where": "Director Style and Art Style",
+    "desc": "Director Style is how the shots are framed, and Art Style is how the pictures look. Choose Live Action for a realistic look, or 3D Animation for 3D."
+   },
+   {
+    "title": "Add your main character",
+    "where": "Hero Muse in Product/Model Images",
+    "desc": "Upload a character image in Hero Muse and the same person appears in all nine cuts. If you have a product to show, upload it in Hero Product. You can also leave these empty."
+   },
+   {
+    "title": "Make nine cuts",
+    "where": "The yellow button at the bottom left",
+    "desc": "Click Generate, then OK in the window that opens. (135 credits for nine cuts)"
+   },
+   {
+    "title": "Fix the text of a cut that feels off",
+    "where": "The pencil button at the bottom right of the cut",
+    "desc": "Click the pencil to open the prompt for that cut. If something appears that isn't in your story, rewrite the prompt to say it isn't there. (An umbrella in this example)"
+   },
+   {
+    "title": "Remake just that cut and download",
+    "where": "Regenerate, below the prompt",
+    "desc": "Click Regenerate and OK to remake only that cut. (15 credits per cut) If there are several things to fix, it's better to write one at a time. If it isn't fully fixed, write only what's left and click again. (In this example only the umbrella is gone, so the puppy needs one more try) Click Download All at the top right to get everything at once."
+   }
+  ]
+ },
+ {
+  "slug": "art-director-pro",
+  "aliases": "9 cuts face outfit",
+  "title": "9 cuts with a set face, outfit, and background [Art Director Pro]",
+  "group": "Core Studios",
+  "lead": "Set the face, clothes, and background first, then make nine cuts.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What is Art Director Pro?",
+    "where": "Before you start",
+    "desc": "Add images of the face, clothes, and background, write a story, and it makes nine cuts with that person and place.\nUse it when you already have your person and place and want to see several framings at once. Look at the previews and keep only the cuts you like."
+   },
+   {
+    "num": "Start",
+    "title": "Open Art Director Pro in Xconda",
+    "where": "All tools in the top menu",
+    "desc": "Click All tools and scroll down, then click Art Director Pro under Other ways to storyboard."
+   },
+   {
+    "title": "Choose the type of scene and write the story",
+    "where": "Image Engine Selection and Scenario",
+    "desc": "Choose Dialogue for a lot of talking, Action for big movements, or Atmosphere when the mood matters most. Then write the story in order in Scenario."
+   },
+   {
+    "title": "Add a background image",
+    "where": "Environmental Master",
+    "desc": "Click + Reference, then Add in the panel that opens, and pick a background image. The place and light in every cut follow this image."
+   },
+   {
+    "title": "Add the face and clothes",
+    "where": "Face ID Source and Wardrobe Ref",
+    "desc": "Upload an image with a clear face in Face ID Source, and one with clear clothes in Wardrobe Ref. If one image shows both clearly, you can use it for both."
+   },
+   {
+    "title": "Make three views of the face",
+    "where": "Detect Face, below Role name",
+    "desc": "Click Detect Face to make left, front, and right views of the face. (26 credits) You have to do this before you can click Generate Preview below."
+   },
+   {
+    "title": "Preview nine cuts",
+    "where": "The yellow button at the bottom left",
+    "desc": "You can leave the camera and lens as they are. Click Generate Preview and it starts right away without asking. (79 credits for nine cuts)"
+   },
+   {
+    "title": "Keep only the cuts you like",
+    "where": "The square at the top right of each cut",
+    "desc": "Select the cuts you want and click Apply to Selection. Scroll down and they appear in 2K Result. (No extra credits) Click Download All to save them."
+   }
+  ]
+ },
+ {
+  "slug": "scene-snap",
+  "aliases": "6 scenes",
+  "title": "One image in, the next 6 scenes out [Scene Snap]",
+  "group": "Storyboard",
+  "lead": "Upload one image and get the next six scenes.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What is Scene Snap?",
+    "where": "Before you start",
+    "desc": "Add one image, and the AI thinks up and draws six scenes that could come next. You don't have to write anything.\nUse it when you have a picture but can't think of what happens next. Each scene also comes with camera notes."
+   },
+   {
+    "num": "Start",
+    "title": "Open Scene Snap in Xconda",
+    "where": "All tools in the top menu",
+    "desc": "Click All tools and scroll down, then click SceneSnap under Other ways to storyboard."
+   },
+   {
+    "title": "Upload an image",
+    "where": "+ Reference in Input Assets",
+    "desc": "Click + Reference, then Add in the panel that opens, and pick the image that starts the story. You don't have to write anything. An image that shows both the person and the place clearly works best."
+   },
+   {
+    "title": "Make six scenes",
+    "where": "The yellow button just below",
+    "desc": "Click Generate, then OK in the window that opens. (234 credits for six scenes) Keep this screen open until it's done."
+   },
+   {
+    "title": "Read the scenes",
+    "where": "The results area on the right",
+    "desc": "Each scene lists the shot size, action, camera movement, and lens. It's a handy guide when you write video prompts. The AI decides the story, so the place may change. (The last scene in this example)"
+   },
+   {
+    "title": "View it large and download",
+    "where": "The arrow at the bottom right of a scene",
+    "desc": "Click an image to see it large. To save just one, click the small arrow below the scene. To save them all at once, click Download All at the top right."
+   }
+  ]
+ },
+ {
+  "slug": "youtube-ref",
+  "aliases": "reference 9 scenes",
+  "title": "9 scenes inspired by a YouTube video [YouTube Ref]",
+  "group": "Storyboard",
+  "lead": "Make a nine-scene storyboard inspired by the mood of a YouTube video.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What is YouTube Ref?",
+    "where": "Before you start",
+    "desc": "Add a link to a YouTube video, and it draws nine new scenes inspired by its mood.\nUse it when the feeling you want is hard to put into words but you know a video like it. Add a photo of your own character and they appear in the scenes."
+   },
+   {
+    "num": "Start",
+    "title": "Open YouTube Ref in Xconda",
+    "where": "All tools in the top menu",
+    "desc": "Click All tools and scroll down, then click YouTube Ref under Other ways to storyboard."
+   },
+   {
+    "title": "Add a YouTube link",
+    "where": "The YouTube URL box",
+    "desc": "Paste the link to the video. When a green check and the video title appear, make sure it's the right one."
+   },
+   {
+    "title": "Add your own character",
+    "where": "Character References",
+    "desc": "To put your own character in the scenes, upload a full-body photo in Body / Outfit and a face photo in Face Detail. You can also leave these empty."
+   },
+   {
+    "title": "Make nine scenes",
+    "where": "The yellow button at the bottom left",
+    "desc": "Click Generate, then OK in the window that opens. (234 credits for nine scenes)"
+   },
+   {
+    "title": "Look through them and download",
+    "where": "The results area on the right",
+    "desc": "Each scene comes with an image and a description. Click Download All at the top right to save them all at once."
+   }
+  ]
+ },
+ {
+  "slug": "drct-seq",
+  "aliases": "8 scenes plot",
+  "title": "Continue one image into 8 scenes [Director’s Sequence]",
+  "group": "Storyboard",
+  "lead": "Make eight scenes that continue from one image.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What is Director’s Sequence?",
+    "where": "Before you start",
+    "desc": "Add one image and a plot, and it draws eight scenes that continue with the same person and mood.\nIn Scene Snap the AI decides the story. This tool follows the plot you write. Use it when you have a story you want to tell."
+   },
+   {
+    "num": "Start",
+    "title": "Open Director’s Sequence in Xconda",
+    "where": "All tools in the top menu",
+    "desc": "Click All tools and scroll down, then click Director’s Sequence under Other ways to storyboard."
+   },
+   {
+    "title": "Upload the starting image",
+    "where": "+ Reference at the very top",
+    "desc": "Click + Reference, then Add in the panel that opens, and pick the image where the story starts. The person and mood in it carry on into the next scenes."
+   },
+   {
+    "title": "Write the story and mood",
+    "where": "Synopsis and Director’s Note",
+    "desc": "Write the plot in Synopsis and the mood in Director’s Note. Director’s Note already has a sentence asking for tension, so change it to the mood you want."
+   },
+   {
+    "title": "Make eight scenes",
+    "where": "The yellow button at the bottom left",
+    "desc": "Click Generate, then OK in the window that opens. (208 credits for eight scenes) The scenes fill in one by one."
+   },
+   {
+    "title": "Download",
+    "where": "The results area on the right",
+    "desc": "There's a small arrow below each scene. To save them all at once, click Download All at the top right."
+   }
+  ]
+ },
+ {
+  "slug": "spin-angle",
+  "aliases": "camera position angle",
+  "title": "Draw a circle and an arrow to move the camera [SpinAngle]",
+  "group": "Camera & Angle",
+  "lead": "Draw the camera's position and direction on an image to see it from another angle.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What is SpinAngle?",
+    "where": "Before you start",
+    "desc": "Draw a circle and an arrow on an image, and the angle changes as if it was taken from there. The circle is where the camera goes, and the arrow is where it looks.\nUse it when you like the image but need to see it from a little higher or from the side."
+   },
+   {
+    "num": "Start",
+    "title": "Open SpinAngle in Xconda",
+    "where": "All tools in the top menu",
+    "desc": "Click All tools, choose Angle on the left, then click SpinAngle."
+   },
+   {
+    "title": "Upload an image",
+    "where": "+ Reference at the very top",
+    "desc": "Click + Reference, then Add in the panel that opens, and pick the image whose angle you want to change."
+   },
+   {
+    "title": "Draw a circle where the camera goes",
+    "where": "Circle, below the image",
+    "desc": "Click Circle, then drag to draw a circle where you want the camera. (Above the puppy in this example) When Circle = Camera turns green, you're set."
+   },
+   {
+    "title": "Draw an arrow where it looks",
+    "where": "Arrow, next to Circle",
+    "desc": "Click Arrow and drag from the circle toward where you want to look. If you make a mistake, click Clear."
+   },
+   {
+    "title": "Make the new angle",
+    "where": "The yellow button at the bottom left",
+    "desc": "Click Generate, then OK in the window that opens. (26 credits in this example)"
+   },
+   {
+    "title": "View it large and download",
+    "where": "The results area on the right",
+    "desc": "Click the image to see it large. Move your mouse over it and click the down arrow to download. The AI fills in parts you couldn't see before, so compare it with the original. If it looks off, click Clear and draw again."
+   }
+  ]
+ },
+ {
+  "slug": "arw-view",
+  "aliases": "arrow direction",
+  "title": "See what's in the direction your arrow points [Arrow View]",
+  "group": "Camera & Angle",
+  "lead": "Draw an arrow on an image to see the view in that direction.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What is Arrow View?",
+    "where": "Before you start",
+    "desc": "Draw one arrow on an image, and it makes a new scene of what you'd see looking that way.\nUse it when you want to show another part of the same place. In the example below, the arrow points to the left side of the alley, and the door on that wall comes into view."
+   },
+   {
+    "num": "Start",
+    "title": "Open Arrow View in Xconda",
+    "where": "All tools in the top menu",
+    "desc": "Click All tools, choose Angle on the left, then click Arrow View."
+   },
+   {
+    "title": "Upload an image",
+    "where": "+ Reference at the very top",
+    "desc": "Click + Reference, then Add in the panel that opens, and pick the image to start from."
+   },
+   {
+    "title": "Draw an arrow toward what you want to see",
+    "where": "On the image you uploaded",
+    "desc": "Drag from where you're standing to where you want to look. (The door on the left of the alley in this example) To draw again, click Clear Arrow."
+   },
+   {
+    "title": "Generate it",
+    "where": "The yellow button at the bottom left",
+    "desc": "Click Generate, then OK in the window that opens. (26 credits in this example)"
+   },
+   {
+    "title": "View it large and download",
+    "where": "The results area on the right",
+    "desc": "Click the image to see it large. Move your mouse over it and click the down arrow to download."
+   }
+  ]
+ },
+ {
+  "slug": "auto-angle",
+  "aliases": "camera angles",
+  "title": "One scene, many camera angles at once [Auto Angle Generator]",
+  "group": "Camera & Angle",
+  "lead": "Choose the camera angles you want and make them all from one image.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What is Auto Angle Generator?",
+    "where": "Before you start",
+    "desc": "Add one image, choose angles from the list, and it makes all of them at once.\nUse it when you need the same person from the side, from above, and up close. In SpinAngle you draw the camera position yourself. Here you just pick the angle by name."
+   },
+   {
+    "num": "Start",
+    "title": "Open Auto Angle Generator in Xconda",
+    "where": "All tools in the top menu",
+    "desc": "Click All tools, choose Angle on the left, then click Auto Angle Generator."
+   },
+   {
+    "title": "Upload an image",
+    "where": "+ Reference in Input Assets",
+    "desc": "Click + Reference, then Add in the panel that opens, and pick the image whose angle you want to change."
+   },
+   {
+    "title": "Choose the angles",
+    "where": "Camera Angles",
+    "desc": "Click only the ones you need out of 34. High Angle Shot looks down from above, and Side Profile Shot is a side view."
+   },
+   {
+    "title": "Make the angles you chose",
+    "where": "The yellow button further down",
+    "desc": "Click Generate, then OK in the window that opens. The more angles you choose, the more credits it uses. (118 credits for two in this example)"
+   },
+   {
+    "title": "Compare and download",
+    "where": "The results area on the right",
+    "desc": "The angle name appears below each image. Move your mouse over the one you like and click the down arrow to download."
+   }
+  ]
+ },
+ {
+  "slug": "cloth-swap",
+  "aliases": "clothes outfit change",
+  "title": "Paint over the clothes and swap in a new outfit [ClothSwap]",
+  "group": "Image Editing",
+  "lead": "Paint over the clothes and upload a photo of a new outfit to change what someone wears.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What is ClothSwap?",
+    "where": "Before you start",
+    "desc": "Add a person image and a photo of clothes, and it changes only the clothes. The person stays the same.\nUse it when you want to try different clothes on the same person. You paint over the clothes to show what to change."
+   },
+   {
+    "num": "Start",
+    "title": "Open ClothSwap in Xconda",
+    "where": "All tools in the top menu",
+    "desc": "Click All tools, choose Character on the left, then click ClothSwap."
+   },
+   {
+    "title": "Upload a person image",
+    "where": "+ Reference in Source Image",
+    "desc": "Click + Reference, then Add in the panel that opens, and pick the person whose clothes you want to change."
+   },
+   {
+    "title": "Upload the new clothes",
+    "where": "Reference Clothing, below",
+    "desc": "Upload a photo of the new clothes the same way. A clean photo that shows only the clothes works best."
+   },
+   {
+    "title": "Paint over the clothes to change",
+    "where": "On the person image you uploaded",
+    "desc": "Paint over all of the clothes you want to change. For narrow parts like sleeves, a smaller Brush Size makes it easier."
+   },
+   {
+    "title": "Change the clothes",
+    "where": "The yellow button at the bottom left",
+    "desc": "Click Generate, then OK in the window that opens. (26 credits in this example)"
+   },
+   {
+    "title": "View it large and download",
+    "where": "The results area on the right",
+    "desc": "Click the image to see it large. Move your mouse over it and click the down arrow to download. Check that the wrists and neck look natural. If they don't, make it again."
+   }
+  ]
+ },
+ {
+  "slug": "expression",
+  "aliases": "expression face",
+  "title": "Change only the expression [Expression Transformer]",
+  "group": "Image Editing",
+  "lead": "Change only a person's expression by describing it.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What is Expression Transformer?",
+    "where": "Before you start",
+    "desc": "Add a person image and describe an expression, and it changes the expression on the same person.\nUse it when you need images where only the expression is different, such as smiling in one scene and surprised in the next."
+   },
+   {
+    "num": "Start",
+    "title": "Open Expression Transformer in Xconda",
+    "where": "All tools in the top menu",
+    "desc": "Click All tools, choose Character on the left, then click Expression Transformer."
+   },
+   {
+    "title": "Upload a person image",
+    "where": "+ Reference in Original image",
+    "desc": "Click + Reference, then Add in the panel that opens, and pick an image with a clear face."
+   },
+   {
+    "title": "Describe the new expression",
+    "where": "The Prompt box just below",
+    "desc": "Instead of \"surprised,\" write what the eyes, mouth, and eyebrows do, such as \"eyes wide open, mouth open.\" Also write what should stay the same."
+   },
+   {
+    "title": "Choose the camera",
+    "where": "1, 2, and 3 further down",
+    "desc": "You can also choose the camera's position, distance, and height, but you don't have to. If the distance or height doesn't come out as you chose, describe what you want in the box where you wrote the expression, such as \"only the face, filling the screen,\" and make it again."
+   },
+   {
+    "title": "Change the expression",
+    "where": "The yellow button at the bottom left",
+    "desc": "Click Generate, then OK in the window that opens. (59 credits in this example)"
+   },
+   {
+    "title": "View it large and download",
+    "where": "The results area on the right",
+    "desc": "Click the image to see it large. Move your mouse over it and click the down arrow to download."
+   }
+  ]
+ },
+ {
+  "slug": "face-swap",
+  "aliases": "swap face",
+  "title": "Same pose and background, new face [Face Swap]",
+  "group": "Image Editing",
+  "lead": "Keep the pose, clothes, and background, and change only the face.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What is Face Swap?",
+    "where": "Before you start",
+    "desc": "It replaces the face you paint over with the face from a new photo.\nUse it when you like the pose and clothes and only want to change the person. If you paint over the hair too, the hairstyle also changes, as in the example below."
+   },
+   {
+    "num": "Start",
+    "title": "Open Face Swap in Xconda",
+    "where": "All tools in the top menu",
+    "desc": "Click All tools, choose Character on the left, then click Face Swap."
+   },
+   {
+    "title": "Upload the original image",
+    "where": "+ Reference in Original image",
+    "desc": "Click + Reference, then Add in the panel that opens, and pick the image whose face you want to change."
+   },
+   {
+    "title": "Upload the new face",
+    "where": "Swap to image, below",
+    "desc": "Upload a photo of the new face the same way."
+   },
+   {
+    "title": "Paint over the face to change",
+    "where": "On the image you uploaded",
+    "desc": "Paint over the face you want to change, including the hair. Use Brush Size to change the brush."
+   },
+   {
+    "title": "Change the face",
+    "where": "The yellow button further down",
+    "desc": "Click Generate, then OK in the window that opens. (40 credits in this example)"
+   },
+   {
+    "title": "View it large and download",
+    "where": "The results area on the right",
+    "desc": "Click the image to see it large. Move your mouse over it and click the down arrow to download."
+   }
+  ]
+ },
+ {
+  "slug": "background-blend",
+  "aliases": "blend composite person background",
+  "title": "Blend a person and background [Cinematic Image Blender]",
+  "group": "Image Editing",
+  "lead": "Combine a person and a background you made separately into one scene.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What is Image Blender?",
+    "where": "Before you start",
+    "desc": "It combines a person image and a background image into one scene. As in the example below, the person's colors also change to match the light in the background.\nUse it when you made the person and the place separately. The result works well as the first image of a video."
+   },
+   {
+    "num": "Start",
+    "title": "Open Image Blender in Xconda",
+    "where": "All tools in the top menu",
+    "desc": "Click All tools, choose Edit on the left, then click Cinematic Image Blender."
+   },
+   {
+    "title": "Upload a person image",
+    "where": "Upload person Image on the left",
+    "desc": "Click + Reference, then Add in the panel that opens, and pick a person image."
+   },
+   {
+    "title": "Upload a background image",
+    "where": "Upload Background Image on the right",
+    "desc": "Upload a background image the same way. If you put them in the wrong boxes, click the arrows in the middle to swap them."
+   },
+   {
+    "title": "Describe how to combine them",
+    "where": "The Prompt box just below",
+    "desc": "Write where the person stands, how the light falls on them, and how much of the body shows."
+   },
+   {
+    "title": "Combine them",
+    "where": "The yellow button at the bottom left",
+    "desc": "Click Generate, then OK in the window that opens. (40 credits in this example)"
+   },
+   {
+    "title": "View it large and download",
+    "where": "The results area on the right",
+    "desc": "Click the image to see it large. Move your mouse over it and click the down arrow to download."
+   }
+  ]
+ },
+ {
+  "slug": "cine-grade",
+  "aliases": "color grading",
+  "title": "Give your photo the colors of another image [CineGrade AI]",
+  "group": "Generate & Enhance",
+  "lead": "Apply the colors and mood of a reference image to your photo.",
+  "steps": [
+   {
+    "num": "Intro",
+    "title": "What is CineGrade AI?",
+    "where": "Before you start",
+    "desc": "Add an image with colors you like, and your photo changes to match. As in the example below, you can even give a daytime photo an evening mood.\nIt's also useful when you want images you made separately to have similar colors."
+   },
+   {
+    "num": "Start",
+    "title": "Open CineGrade AI in Xconda",
+    "where": "All tools in the top menu",
+    "desc": "Click All tools, choose Edit on the left, then click CineGrade AI."
+   },
+   {
+    "title": "Upload the photo to change",
+    "where": "Upload the photo to edit on the left",
+    "desc": "Click + Reference, then Add in the panel that opens, and pick the photo whose colors you want to change."
+   },
+   {
+    "title": "Upload the reference colors",
+    "where": "Upload the style reference on the right",
+    "desc": "Upload an image with the colors you want the same way. (An evening alley in this example)"
+   },
+   {
+    "title": "Apply the colors",
+    "where": "The yellow button on the left",
+    "desc": "Click Generate, then OK in the window that opens. (94 credits in this example)"
+   },
+   {
+    "title": "View it large and download",
+    "where": "The results area on the right",
+    "desc": "Click the image to see it large. Move your mouse over it and click the down arrow to download. Check that no shapes changed along with the colors. If any did, make it again."
+   }
+  ]
+ },
+ {
+  "slug": "first-steps",
+  "aliases": "beginner start new",
+  "title": "New to AI video? Start here [First Steps in AI Video]",
+  "group": "Getting started",
+  "lead": "Choose a story, make images, split it into cuts, and finish a video, all by following this one guide.",
+  "cta": "View the original article",
+  "bannerTitle": "New to AI video? Start here",
+  "bannerSubtitle": "From choosing a story to your first video, all in this one guide",
+  "steps": [
+   {
+    "title": "Think about what to make",
+    "where": "Before you open Xconda",
+    "desc": "Decide just three things: who is in it, where it is, and what happens. Write them down on paper or in a note, and you can use them later as they are.\nFor your first one, a short story of about 10 seconds with one or two people and one place works well.",
+    "part": "1. Choose a story",
+    "partDesc": "This guide uses a story about a grandmother and a puppy. Swap in your own story and follow along."
+   },
+   {
+    "title": "Open Image Generator in Xconda",
+    "where": "Image in the top menu",
+    "desc": "Click Image in the top menu to see the model cards. This is where you choose the AI that draws your images, such as Seedream or GPT Image. Here, click Seedream 5.5.",
+    "part": "2. Make images",
+    "partDesc": "Now that you have a story, it's time to make images. Make one image for each person and place in the video, and they'll look the same from cut to cut."
+   },
+   {
+    "title": "Choose a model",
+    "where": "Models at the top left",
+    "desc": "You can click Models to switch at any time. The same text gives a different picture in each model, so if you don't like the result, try another one such as GPT Image. The credits are different too, so check the number on the Generate button after you switch."
+   },
+   {
+    "title": "Describe the person you want",
+    "where": "The Prompt box",
+    "desc": "You don't need a photo. Click the Prompt box and describe the person you want. Write their age, hair, expression, clothes, and how much of the body shows, then end with the art style.\nExample: Korean grandmother in her late 60s. Short silver permed hair, round face with a gentle smile, gray knit sweater. Upper body, facing forward. Plain light background. 3D animation style.\nIf you leave the background plain, it's easier to put the person in other places later."
+   },
+   {
+    "title": "Set the ratio, resolution, and number of images",
+    "where": "The bottom row of the Prompt box",
+    "desc": "Click the bottom row to open Options. Choose 16:9 for wide videos like YouTube, or 9:16 for tall videos like Shorts. Use the same ratio for every image.\nA higher resolution or more images uses more credits. Start with one image in 1K. (2K: 14 credits, 1K: 8 credits)"
+   },
+   {
+    "title": "Make your first image",
+    "where": "The Generate button at the very bottom",
+    "desc": "Click Generate and a window asks you to confirm. Click OK and wait about 30 seconds. The image appears on the right.\nIf it isn't what you had in mind, change only the part that's different and make it again. If the hair came out long, be more specific, such as \"short hair that shows her ears.\""
+   },
+   {
+    "title": "Make the place the same way",
+    "where": "The Prompt box again",
+    "desc": "Delete the text about the person and describe the place this time. Write where it is, the time and weather, and anything that has to be there. You made the person separately, so say there are no people.\nExample: Yard of a Korean country house on a late summer afternoon. A wooden platform under a persimmon tree, with a tile-roofed house and a low stone wall behind it. Warm sunlight. No people. 3D animation style.\nWrite the art style exactly as you did for the person. That way they look like they belong in the same video."
+   },
+   {
+    "title": "View it large and download",
+    "where": "The image on the right",
+    "desc": "Click the image to see it large. Click the arrow beside it to go to the next one. Check that the face and hands look right.\nMove your mouse over the image and buttons appear. The arrow on the far left is download. Make and save every person and place in your story this way. Rename the files, such as \"grandmother\" and \"yard,\" so they're easy to find in the next step."
+   },
+   {
+    "title": "Open Flex Board in Xconda",
+    "where": "Flex Board in the top menu",
+    "desc": "Click Flex Board in the top menu to see your project list. Then click New Project on the right.",
+    "part": "3. Make cuts in Flex Board",
+    "partDesc": "Your people and places are ready. Now put them in Flex Board to split the story into cuts and make a picture for each one. This is where you check the whole flow in pictures before making the video."
+   },
+   {
+    "title": "Create a project",
+    "where": "The New Project screen",
+    "desc": "In Prompt Intake Mode, choose how your text is used. Auto Refine lets AI polish your wording first, and Instant Apply uses exactly what you typed. If you're new, Auto Refine is the easier choice.\nIn Project Name, type a name you'll recognize."
+   },
+   {
+    "title": "Write your scenario",
+    "where": "The Scenario box just below",
+    "desc": "Write the story from step 1 in the order it happens, and end with the art style. Instead of \"The grandmother is happy,\" write something you can see, such as \"The grandmother smiles and pets the puppy.\" That makes it easier to split into cuts.\nChoose a genre and mood and click Save project to open the 2 Scene Settings tab, which you'll use next."
+   },
+   {
+    "title": "Add characters and backgrounds",
+    "where": "Reference Assets in the 2 Scene Settings tab",
+    "desc": "Add the images from step 2 here. Click the empty character card, upload the person image in the window that opens, and type a name. Click × to close it, then add the place image to the background card next to it the same way. If you have more characters, click Add Reference, then Add Cast.\nUse exactly the same names as in your story so it knows who is who."
+   },
+   {
+    "title": "Set the number of cuts and length",
+    "where": "Just below the cards you added",
+    "desc": "Set the number of cuts in Number of Panels and the total length in Shot Length. You can choose from 4 to 30 seconds. Several short cuts go wrong less often than one long one."
+   },
+   {
+    "title": "Get a direction draft",
+    "where": "Create direction draft, under the number of cuts",
+    "desc": "If your story is short, click Create direction draft. Pick an answer to the question and click Create draft with these answers. AI then sets the time, shot size, angle, and camera movement for each cut. (Free)\nThe green text is what AI added. Read it, and if it looks good, click Proceed with this. If you don't need a draft, you can click the yellow Generate Text Preview button right away. (Free)"
+   },
+   {
+    "title": "Check it as text first",
+    "where": "The 3 Edit Panel tab",
+    "desc": "For each cut you can see the time, the shot size and angle, and what happens. Check the order of the story before you make any images.\nIf something needs fixing, edit the text in the 1 Project settings tab and click Save project. Then click Regenerate in the 2 Scene Settings tab to have the cut descriptions rewritten. (Free)"
+   },
+   {
+    "title": "Make the cut images",
+    "where": "The yellow button at the top right",
+    "desc": "If the order looks right, click Generate images. All the cuts are made at once. (This example: 5 cuts, 38 credits, about 1 minute)\nIn the box just below, you can switch the image model. Each model costs a different number of credits, so check the number on the button first. When the images are ready, click Sheet to see them large and look for cuts that feel off."
+   },
+   {
+    "title": "Fix only the cuts that feel off",
+    "where": "The Edit button in the 3 Edit Panel tab",
+    "desc": "Click Edit on the cut you want to fix and type the change in Edit prompt. It helps to also say what should stay the same. Click Apply edit and only that cut is remade. The old image stays in History. (38 credits)"
+   },
+   {
+    "title": "Change the shot size and angle",
+    "where": "Detailed edit in the Edit window",
+    "desc": "To make a cut look closer or seen from higher up, click Detailed edit. Shot Size is how large people appear on screen, Camera Angle is the height you look from, and Camera Movement is how the camera moves. Make your choices, then click Regenerate at the bottom to remake only this cut. (38 credits)\nRegenerate images at the top right remakes every cut, so don't click it when you only want to fix one. When you're done, you can save all the cut images at once with Download CUT ZIP.\nIf you'd rather make one video than go cut by cut, click Make video to send everything straight to the Video Generator. See 10 in the Flex Board guide."
+   },
+   {
+    "title": "Open Video Generator in Xconda",
+    "where": "Video in the top menu",
+    "desc": "Click Video in the top menu, then click Seedance 2.5 in the Image to video tab. You make the video one cut at a time.",
+    "part": "4. Make the video",
+    "partDesc": "You have an image for each cut. Now turn them into moving video, one at a time. Start with Draft, which is cheap and fast, and make only the ones you like in 1080p."
+   },
+   {
+    "title": "Choose a mode",
+    "where": "Mode, just below Models",
+    "desc": "Check that Mode is set to Ref-to-video. It makes a new scene based on the images you upload. To change part of an existing video, choose Video edit. To continue a video, choose Video extend. Use First/last frame only when the first or last image has to be exactly the one you choose."
+   },
+   {
+    "title": "Upload reference images",
+    "where": "+ Reference in Input Assets",
+    "desc": "Click + Reference, then Add in the panel that opens, and pick the person and place images for this cut. Add the picture of this cut from Flex Board too, and you can show the framing you want."
+   },
+   {
+    "title": "Describe the scene",
+    "where": "The Prompt box in the middle",
+    "desc": "Type @ to pick one of your uploaded images. Write who does what and where, such as \"@Image1 the grandmother sits on the wooden platform in @Image2 the yard and pets the puppy.\"\nThen add one sentence each for what moves around them, the camera, and the sound. Keep it to one or two big actions per cut."
+   },
+   {
+    "title": "Set the length and quality",
+    "where": "The bottom row of the Prompt box",
+    "desc": "Click the bottom row to open Options, then set the length in Duration. (In Draft: 205 credits for 5 seconds, 410 credits for 10 seconds) 1080p uses a lot of credits, so check with Draft first. (1,130 credits for 5 seconds in 1080p)"
+   },
+   {
+    "title": "Make the video",
+    "where": "The yellow button at the bottom left",
+    "desc": "Click Generate, then OK in the window that opens. When you see the message that it has started, click Continue in background. It keeps going even if you leave the page."
+   },
+   {
+    "title": "Make it in 1080p if you like it",
+    "where": "To the right of the result",
+    "desc": "Watch the video first. If the face changed or the movement looks off, change the text and make it again in Draft.\nIf you like it, click Generate 1080p final to get a sharp version. (1,130 more credits for 5 seconds) The button disappears 14 days after you make the Draft, so check the Expires date."
+   },
+   {
+    "title": "Download and join the cuts",
+    "where": "The results area on the right",
+    "desc": "Click the video to see it large. Move your mouse over it, and the left arrow is download.\nMake the other cuts the same way, one at a time. When you have them all, join them in order in an editing app such as CapCut and add music and subtitles. Your first video is done."
+   }
+  ]
+ }
+]
