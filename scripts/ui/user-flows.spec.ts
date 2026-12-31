@@ -55,7 +55,8 @@ for (const device of devices) {
 
       for (const id of targets) {
         await nav.locator(`[data-pill-tab="${id}"]`).click();
-        await expect(page.locator(`#${id}`)).toBeInViewport({ ratio: 0.1 });
+        // 툴사용법은 카드 25개를 모두 보여 줘서 모바일에서 아주 깁니다. 화면에 보이는 비율이 작아도 정상입니다.
+        await expect(page.locator(`#${id}`)).toBeInViewport({ ratio: id === "guides" ? 0.05 : 0.1 });
       }
       await audit(page, "섹션 이동 후");
 
@@ -79,23 +80,41 @@ for (const device of devices) {
       await audit(page, "글 닫힘 후");
     });
 
-    test("@a11y 툴 가이드 섹션: 도구 전환 → 선택 상태 반영", async ({ page }) => {
+    test("@a11y 툴사용법: 카드 25개 → 화면이 저절로 움직임 → 멈추기 → 다음 글 → 닫기", async ({ page }) => {
       const guides = page.locator("#guides");
       await guides.scrollIntoViewIfNeeded();
-      // 툴 탐색기는 홈에서 접혀 있고 「전체 보기」로 펼칩니다.
-      await expect(guides.locator("#guides-all")).toHaveCount(0);
-      const all = guides.locator("[data-view-all]");
-      await all.click();
-      await expect(all).toHaveAttribute("aria-expanded", "true");
-      // 데스크톱은 왼쪽 목록(nav), 모바일은 가로 스위처. 보이는 쪽만 고릅니다.
-      const tools = guides.locator("nav button:visible, div.lg\\:hidden button:visible");
-      await expect(tools.first()).toBeVisible();
-      expect(await tools.count()).toBeGreaterThan(1);
+      // 접지 않고 언제나 모두 보여 줍니다.
+      await expect(guides.locator("[data-guide-card]")).toHaveCount(25);
+      await expect(guides.locator("[data-view-all]")).toHaveCount(0);
+      const card = guides.locator("[data-guide-card]").nth(1);
+      await card.click();
 
-      const second = tools.nth(1);
-      await second.click();
-      await expect(second).toHaveAttribute("aria-current", "true");
-      await audit(page, "도구 전환 후");
+      const dialog = page.getByRole("dialog");
+      const screen = dialog.locator(".step-play").first();
+      const bar = screen.locator("input[type=range]");
+      await expect(screen).toBeVisible();
+      await expect(screen.locator(".step-play-fail")).toHaveCount(0);
+      // 화면이 실제로 그려지고 저절로 움직입니다.
+      await expect.poll(async () => Number(await bar.inputValue())).toBeGreaterThan(1);
+      const drawn = await screen.locator("canvas").evaluate((cv: HTMLCanvasElement) => {
+        const { data } = cv.getContext("2d")!.getImageData(0, 0, cv.width, cv.height);
+        const seen = new Set<number>();
+        for (let i = 0; i < data.length; i += 4 * 997) seen.add((data[i] << 16) | (data[i + 1] << 8) | data[i + 2]);
+        return seen.size;
+      });
+      expect(drawn).toBeGreaterThan(8);
+      // 멈추기 버튼으로 멈춥니다.
+      await dialog.locator(".step-guide-buttons button").first().click();
+      const stopped = await bar.inputValue();
+      await page.waitForTimeout(400);
+      expect(await bar.inputValue()).toBe(stopped);
+      await audit(page, "툴사용법 글");
+
+      const title = await dialog.locator("#article-title").innerText();
+      await dialog.locator(".step-guide-nav-button.is-next").click();
+      await expect(dialog.locator("#article-title")).not.toHaveText(title);
+      await dialog.locator("[data-modal-close]").click();
+      await expect(dialog).toHaveCount(0);
     });
 
     test("@a11y 전체 보기 → 목록에서 글 열기 → 닫으면 원래 버튼으로 복귀", async ({ page }) => {

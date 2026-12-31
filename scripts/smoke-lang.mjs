@@ -212,7 +212,8 @@ const KO_LOCKED = { active: "KO", korean: true, cookie: null, widget: false, loc
   r = await page.click("JA");
   page = r.page;
   expect("KO → JA → 리로드 후 JA (googtrans=/ko/ja · 위젯 로드)", page.state(), {
-    active: "JA", korean: true, cookie: "/ko/ja", widget: true, lock: false, htmlLang: "ja", saved: "ja",
+    // 첫 화면 제목은 일본어로 직접 적어 둡니다(dict.ts FIXED_LABELS). 나머지 글은 Google 번역이 바꿉니다.
+    active: "JA", korean: false, cookie: "/ko/ja", widget: true, lock: false, htmlLang: "ja", saved: "ja",
   });
   expect("…JA 위젯 콜백 → pageLanguage ko 고정", widgetInit(page), { ...WIDGET_OK, pageLanguage: "ko" });
   r = await page.click("EN");

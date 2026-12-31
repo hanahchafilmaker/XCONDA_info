@@ -1,7 +1,6 @@
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import type { Entry } from "../content/types";
 import { useContent } from "../content/ContentContext";
-import { FEATURED_GUIDES } from "../content/featuredGuides";
 import { formatDate, isNew } from "../notion";
 import { categoryLabel, UiLabel, useLang } from "../i18n";
 import { Byline, EntryLink, EntryText, HubSectionHead, SmartImage } from "./common";
@@ -10,7 +9,6 @@ import { hubBase } from "../seo";
 
 /** 시안: 가로 카드(썸네일 196px + 본문) 2열 그리드, 상위 6건. */
 const PAGE = 6;
-const GUIDE_SLUGS = new Set(FEATURED_GUIDES.map((guide) => guide.slug));
 
 function BlogCard({ item, onOpen }: { item: Entry; onOpen: () => void }) {
   const { lang } = useLang();
@@ -59,23 +57,18 @@ function BlogCard({ item, onOpen }: { item: Entry; onOpen: () => void }) {
 }
 
 export default function Blog() {
-  const { t, lang } = useLang();
+  const { t } = useLang();
   const { blogs, openEntry } = useContent();
   const [listOpen, setListOpen] = useState(false);
-  // 영어 홈은 글마다 한 섹션에만 둡니다 — 가이드 카드로 이미 보이는 글은 블로그 카드에서 뺍니다(MHW 2026-12-24 A-11).
-  // 「전체 보기」 목록에는 그대로 있습니다. 한국어 홈은 허브 시안의 구성을 따릅니다.
-  const visible = useMemo(
-    () => (lang === "en" ? blogs.filter((item) => !GUIDE_SLUGS.has(item.slug ?? "")) : blogs).slice(0, PAGE),
-    [blogs, lang],
-  );
+  const visible = blogs.slice(0, PAGE);
 
   return (
     <section id="blog" className="hub-shell">
       <div className="border-b border-hub-line pb-[38px] pt-[30px]">
         <HubSectionHead
           title={<UiLabel k="hub.tabBlog" />}
-          count={t("hub.blogCount")}
-          sub={t("hub.blogSub")}
+          count={<UiLabel k="hub.blogCount" />}
+          sub={<UiLabel k="hub.blogSub" />}
           viewAllHref={`${hubBase()}post/`}
           viewAllLabel={<UiLabel k="hub.viewAll" />}
           onViewAll={() => setListOpen(true)}

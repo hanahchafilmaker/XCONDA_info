@@ -208,12 +208,13 @@ test("hub final home: ask prompt, five pill tabs and tool card work", async ({ p
   await expect(page.getByTestId("chat-user-msg").last()).toContainText("Turn");
   await expect(page.getByTestId("chat-input")).toHaveValue("");
   await page.getByTestId("chat-close").click();
-  await expect(page.locator("[data-guide-card]")).toHaveCount(12);
+  await expect(page.locator("[data-guide-card]")).toHaveCount(25);
   const featured = page.locator('[data-tool-card="flexboard"]');
   await featured.click();
-  // 카드는 시안이 가리키는 노션 글을 엽니다. (글이 없을 때 툴 가이드로 대신 여는 경로는 smoke-html-guides 가 검사)
+  // 카드는 실제 화면이 움직이는 글을 엽니다. (25개 모두의 내용은 smoke-html-guides 가 검사)
   await expect(page.locator('[role="dialog"][aria-modal="true"] #article-title')).not.toHaveText("");
-  await expect(page).toHaveURL(/\/guide\/flexboard-storyboard-guide\//);
+  await expect(page.locator("[data-step-guide='flexboard'] .step-guide-item").first()).toBeVisible();
+  await expect(page).toHaveURL(/#post=tool-flexboard$/);
   await page.locator("[data-modal-close]").click();
   await expect(featured).toBeFocused();
 });

@@ -94,11 +94,11 @@ if (JSON.stringify(pillTabs.map((el) => el.getAttribute('data-pill-tab'))) !== J
 if (qa('#top [data-hero-chip]').length !== 4) throw new Error('Hero quick chips missing');
 click(qa('#top [data-hero-chip]').find((button) => /Flex ?Board|플렉스보드/.test(button.textContent ?? '')));
 await new Promise((resolve) => setTimeout(resolve, 300));
-if (!/Flex ?Board in 7 steps|플렉스보드 7단계 사용법/.test(q('#top textarea')?.value ?? '')) throw new Error('Hero quick chip did not fill the prompt');
+if (!/How to use Flex Board|플렉스보드 사용법/.test(q('#top textarea')?.value ?? '')) throw new Error('Hero quick chip did not fill the prompt');
 if (q('[data-testid="chat-user-msg"]')) throw new Error('Hero quick chip should not send by itself');
 click(q('[data-testid="hero-ai-open"]'));
 await new Promise((resolve) => setTimeout(resolve, 300));
-if (!/Flex ?Board in 7 steps|플렉스보드 7단계 사용법/.test(q('[data-testid="chat-user-msg"]')?.textContent ?? '')) throw new Error('Hero send button did not send the filled question');
+if (!/How to use Flex Board|플렉스보드 사용법/.test(q('[data-testid="chat-user-msg"]')?.textContent ?? '')) throw new Error('Hero send button did not send the filled question');
 if (q('#top textarea')?.value) throw new Error('Hero prompt should be empty after sending');
 click(q('[data-testid="chat-close"]'));
 await new Promise((resolve) => setTimeout(resolve, 150));
@@ -180,9 +180,7 @@ const interactions = {
 };
 
 const EXPECTED_ORDER = ["top", "notices", "news", "blog", "guides", "faq"];
-// 툴 탐색기는 접혀 있으므로 「전체 보기」로 펼친 뒤 셉니다.
-click(q("#guides [data-view-all]"));
-await new Promise((r) => setTimeout(r, 200));
+// 툴사용법은 접지 않고 카드 25개를 모두 보여 줍니다(글 내용은 smoke-html-guides 가 검사).
 
 const sections = EXPECTED_ORDER.map((id) => ({
   id,
@@ -202,7 +200,7 @@ const result = {
   renderedOrder,
   orderOk,
   counts: {
-    guideToolButtons: qa("#guides ul li button").length,
+    guideCards: qa("#guides [data-guide-card]").length,
     noticeSlides: qa("#notices .hub-banner-slide").length,
     newsItems: qa("#news article").length,
     newsThumbnails: qa("#news article img").length,
@@ -234,7 +232,7 @@ const fail = [];
 if (!result.mounted) fail.push("app did not mount");
 if (!result.orderOk) fail.push(`section order wrong: ${result.renderedOrder.join(" → ")}`);
 for (const s of sections) if (!s.present) fail.push(`missing section #${s.id}`);
-if (result.counts.guideToolButtons < 10) fail.push(`guides tool list short: ${result.counts.guideToolButtons}`);
+if (result.counts.guideCards !== 25) fail.push(`guide cards: ${result.counts.guideCards} (expected 25)`);
 if (result.counts.newsItems < 3) fail.push(`news items missing: ${result.counts.newsItems}`);
 // 뉴스 강화: 썸네일(이미지) · 이미지 없는 행의 채널 타일이 모두 나와야 합니다
 if (!result.counts.newsThumbnails) fail.push("news cards render no thumbnail <img>");

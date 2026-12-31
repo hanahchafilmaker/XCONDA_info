@@ -1,0 +1,2006 @@
+[
+ {
+  "slug": "flexboard",
+  "title": "대본을 넣으면 컷별 스토리보드로 [플렉스 보드]",
+  "name": "플렉스 보드",
+  "group": "핵심 스튜디오",
+  "aliases": "FlexBoard Flex Board FLEXBOARD 플렉스보드 스토리보드 콘티 영상으로 보내기 Make video 메이크 비디오 연출 초안 direction draft 샷 크기 shot size 카메라 각도 camera angle Detailed edit Sheet 플렉스보드 3.0",
+  "lead": "대본을 넣으면 컷별 스토리보드로 바꿔 주는 툴이에요.",
+  "url": "https://www.xconda.ai/studio/flexboard-v2",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "플렉스 보드는 어떤 툴인가요?",
+    "where": "시작하기 전에",
+    "desc": "이야기를 적으면 컷으로 나누고, 컷마다 장면 그림까지 그려 줘요.\n영상을 만들기 전에 전체 흐름을 그림으로 미리 보고 싶을 때 써요. 인물과 장소 그림을 넣어 두면 여러 컷에 같은 인물과 장소가 나와요. 다 고른 컷은 영상 생성기로 바로 보낼 수 있어요.",
+    "clip": "in_flexboard",
+    "pack": "in-flexboard"
+   },
+   {
+    "num": "시작",
+    "title": "엑스콘다에서 플렉스보드 열기",
+    "where": "맨 위 메뉴의 Flex Board",
+    "desc": "맨 위 메뉴에서 Flex Board를 누르면 내 프로젝트 목록이 나와요. 오른쪽의 New Project를 눌러요.",
+    "clip": "fb_0",
+    "pack": "flex3-a"
+   },
+   {
+    "num": "01",
+    "title": "프로젝트 만들기",
+    "where": "New Project 화면",
+    "desc": "Prompt Intake Mode에서 내가 적은 글을 어떻게 쓸지 골라요. Auto Refine은 AI가 문장을 다듬어서 쓰고, Instant Apply는 적은 그대로 써요. 처음이라면 Auto Refine이 편해요.\nProject Name에는 알아보기 쉬운 이름을 적어요.",
+    "clip": "fb_1",
+    "pack": "flex3-a"
+   },
+   {
+    "num": "02",
+    "title": "시나리오 적기",
+    "where": "바로 아래 Scenario 칸",
+    "desc": "누가, 어디서, 무엇을 하는지 순서대로 적고, 끝에 그림 스타일도 적어요. 장르와 분위기를 고르고 Save project를 누르면 다음에 쓸 2 Scene Settings 탭이 열려요.",
+    "clip": "fb_2",
+    "pack": "flex3-a"
+   },
+   {
+    "num": "03",
+    "title": "인물과 배경 등록하기",
+    "where": "2 Scene Settings 탭의 Reference Assets",
+    "desc": "빈 인물 카드와 배경 카드가 하나씩 있어요. 카드를 누르고, 열린 창에 이미지를 올린 다음 이름을 적어요. 다 적었으면 오른쪽 위 ×를 눌러 닫아요.\n인물이나 장소가 더 있으면 Add Reference를 눌러 카드를 늘려요. 인물은 Add Cast, 장소는 Add Scene이에요.",
+    "clip": "fb_3",
+    "pack": "flex3-b"
+   },
+   {
+    "num": "04",
+    "title": "컷 수와 길이 정하기",
+    "where": "등록한 카드 바로 아래",
+    "desc": "Number of Panels에서 컷 수를, Shot Length에서 전체 길이를 정해요. 길이는 4초부터 30초까지예요.",
+    "clip": "fb_4",
+    "pack": "flex3-b"
+   },
+   {
+    "num": "05",
+    "title": "연출 초안 받기",
+    "where": "컷 수 아래 Create direction draft",
+    "desc": "이야기를 짧게 적었다면 Create direction draft를 눌러요. 질문에 맞는 답을 고르고 Create draft with these answers를 누르면, AI가 컷마다 시간, 화면 크기, 각도, 카메라 움직임을 정해 줘요. (무료)\n초록 글씨가 AI가 보탠 내용이에요. 읽어 보고 괜찮으면 Proceed with this를 눌러요. 초안이 필요 없으면 노란 버튼 Generate Text Preview를 바로 눌러도 돼요. (무료)",
+    "clip": "fb_5",
+    "pack": "flex3-b"
+   },
+   {
+    "num": "06",
+    "title": "글로 먼저 확인하기",
+    "where": "3 Edit Panel 탭",
+    "desc": "컷마다 시간, 화면 크기와 각도, 무슨 일이 일어나는지 나와요. 이미지를 만들기 전에 이야기 순서부터 확인해요.\n고칠 곳이 있으면 1 Project settings 탭에서 글을 고치고 Save project를 눌러요. 그다음 2 Scene Settings 탭에서 Regenerate를 누르면 컷 설명을 다시 써 줘요. (무료)",
+    "clip": "fb_6",
+    "pack": "flex3-c"
+   },
+   {
+    "num": "07",
+    "title": "컷 이미지 만들기",
+    "where": "화면 오른쪽 위 노란 버튼",
+    "desc": "순서가 괜찮으면 Generate images를 눌러요. 모든 컷이 한 번에 만들어져요. (이 예시는 컷 5개, 38크레딧, 1분쯤 걸림)\n바로 아래 칸에서는 그림을 만드는 모델을 바꿀 수 있어요. 모델마다 드는 크레딧이 다르니 버튼의 숫자를 보고 눌러요. 다 나오면 Sheet를 눌러 크게 보면서 어색한 컷을 찾아요.",
+    "clip": "fb_7",
+    "pack": "flex3-c"
+   },
+   {
+    "num": "08",
+    "title": "어색한 컷만 고치기",
+    "where": "3 Edit Panel 탭의 Edit 버튼",
+    "desc": "고칠 컷의 Edit을 누르고, Edit prompt에 바꿀 내용을 적어요. 그대로 둘 것도 함께 적으면 좋아요. Apply edit을 누르면 그 컷만 새로 나오고, 전 이미지는 History에 남아요. (38크레딧)",
+    "clip": "fb_8",
+    "pack": "flex3-d"
+   },
+   {
+    "num": "09",
+    "title": "컷의 크기와 각도 바꾸기",
+    "where": "Edit 창의 Detailed edit",
+    "desc": "더 가까이, 더 위에서 본 것처럼 바꾸고 싶으면 Detailed edit을 눌러요. Shot Size는 인물이 화면에 나오는 크기, Camera Angle은 보는 높이, Camera Movement는 카메라의 움직임이에요. 고르고 나서 맨 아래 Regenerate를 누르면 이 컷만 다시 만들어져요. (38크레딧)\n화면 오른쪽 위의 Regenerate images는 모든 컷을 다시 만드는 버튼이니, 한 컷만 고칠 때는 누르지 않아요. 다 고쳤으면 Download CUT ZIP으로 컷 이미지를 한꺼번에 받을 수 있어요.",
+    "clip": "fb_9",
+    "pack": "flex3-d"
+   },
+   {
+    "num": "10",
+    "title": "영상 생성기로 바로 보내기",
+    "where": "화면 오른쪽 위 Make video",
+    "desc": "컷이 마음에 들면 Make video를 눌러요. 컷을 모은 스토리보드 한 장, 인물과 배경 그림, 컷마다 적힌 설명이 영상 생성기로 한꺼번에 넘어가요. 하나씩 다시 올리지 않아도 돼요. (보내기는 무료, 이 예시는 20초쯤 걸림)\n영상 생성기에서 쓰던 내용이 있으면 바꿀지 묻는 창이 떠요. 필요한 글은 먼저 복사해 두고 OK를 눌러요.",
+    "clip": "fb_10",
+    "pack": "flex3-e"
+   },
+   {
+    "num": "11",
+    "title": "확인하고 영상 만들기",
+    "where": "영상 생성기 화면",
+    "desc": "Input Assets에는 그림이, Prompt에는 컷 설명이 시간 순서대로 들어와 있어요. 1번 그림은 컷을 모은 스토리보드이고, 2번부터 인물과 장소예요. 글에 적힌 @Image 번호가 맞는 그림을 가리키는지 읽어 보고, 다르면 @를 쳐서 다시 골라요.\n모든 컷이 한 영상으로 이어져서 나와요. 처음에는 아랫줄을 눌러 Draft on으로 바꾸고 480p로 확인한 다음 Generate를 눌러요. (이 예시는 15초, 720p 1,380크레딧, Draft 615크레딧)",
+    "clip": "fb_11",
+    "pack": "flex3-e"
+   }
+  ]
+ },
+ {
+  "slug": "image",
+  "title": "글로 적은 장면을 그림 한 장으로 [이미지 생성기]",
+  "name": "이미지 생성기",
+  "group": "생성 · 보정",
+  "aliases": "Image Generator 이미지 만들기",
+  "lead": "글과 참고 사진으로 원하는 이미지를 만드는 툴이에요.",
+  "url": "https://www.xconda.ai/studio/image",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "이미지 생성기는 어떤 툴인가요?",
+    "where": "시작하기 전에",
+    "desc": "만들고 싶은 장면을 글로 적으면 이미지로 만들어 줘요. 사진이 없어도 글만으로 만들 수 있고, 비슷하게 만들고 싶은 사진이 있으면 함께 넣어도 돼요.\n영상에 나올 인물과 장소를 준비할 때 가장 먼저 써요. 여기서 만든 이미지를 플렉스 보드나 영상 생성기에 넣으면 돼요.",
+    "clip": "in_image",
+    "pack": "in-image"
+   },
+   {
+    "num": "시작",
+    "title": "엑스콘다에서 이미지 생성기 열기",
+    "where": "맨 위 메뉴의 Image",
+    "desc": "맨 위 메뉴에서 Image를 누르면 모델 카드가 나와요. 여기서는 Seedream 5.5를 눌러요.",
+    "clip": "i0",
+    "pack": "i0"
+   },
+   {
+    "num": "01",
+    "title": "모델 고르기",
+    "where": "왼쪽 위 Models 칸",
+    "desc": "Models를 누르면 다른 모델로 바꿀 수 있어요. 모델마다 드는 크레딧이 달라서, 바꾼 다음에는 Generate 버튼의 숫자를 꼭 확인해요.",
+    "clip": "i1",
+    "pack": "i1"
+   },
+   {
+    "num": "02",
+    "title": "참고 이미지 올리기",
+    "where": "Input Assets 칸의 + Reference",
+    "desc": "+ Reference를 누르고, 옆에 열린 창의 Add에서 내 사진을 골라요. 노란색 업로드 안내가 사라질 때까지 기다려요. 아이폰 사진(HEIC)은 JPEG나 PNG로 바꿔서 올리고, 참고할 사진이 없으면 이 단계는 건너뛰어요.",
+    "clip": "i2",
+    "pack": "i2"
+   },
+   {
+    "num": "03",
+    "title": "프롬프트 적기",
+    "where": "가운데 Prompt 칸",
+    "desc": "어디서, 누가, 무엇을 하는지 적어요. 올린 사진을 쓸 자리에서 @를 치고 Image 1을 고르면, 사진 속 모습을 참고해서 그려요.",
+    "clip": "i3",
+    "pack": "i3"
+   },
+   {
+    "num": "04",
+    "title": "비율, 해상도, 장수 정하기",
+    "where": "Prompt 칸의 맨 아랫줄",
+    "desc": "아랫줄을 누르면 Options 창이 열려요. 해상도를 높이거나 장수를 늘리면 크레딧도 늘어요. 처음에는 1K 한 장으로 가볍게 확인해요.",
+    "clip": "i4",
+    "pack": "i4"
+   },
+   {
+    "num": "05",
+    "title": "이미지 만들기",
+    "where": "왼쪽 맨 아래 노란 버튼",
+    "desc": "Generate를 누르면 정말 만들지 묻는 창이 떠요. OK를 눌러야 시작되고, 이미지는 오른쪽에 나와요.",
+    "clip": "i5",
+    "pack": "i5"
+   },
+   {
+    "num": "06",
+    "title": "크게 보고 내려받기",
+    "where": "오른쪽 결과 칸",
+    "desc": "이미지를 누르면 크게 볼 수 있어요. 이미지에 마우스를 올리면 버튼 세 개가 나오는데, 맨 왼쪽 화살표가 내려받기예요. 마음에 들지 않으면 프롬프트를 고쳐서 다시 만들어요.",
+    "clip": "i6",
+    "pack": "i6"
+   }
+  ]
+ },
+ {
+  "slug": "video",
+  "title": "참고 이미지로 움직이는 영상 만들기 [영상 생성기]",
+  "name": "영상 생성기",
+  "group": "생성 · 보정",
+  "aliases": "Video Generator 영상 만들기 I2V Ref-to-video 레퍼런스 참고 이미지",
+  "lead": "인물이나 장소 이미지를 참고해서 짧은 영상을 만드는 툴이에요.",
+  "url": "https://www.xconda.ai/studio/video",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "영상 생성기는 어떤 툴인가요?",
+    "where": "시작하기 전에",
+    "desc": "이미지를 넣고 어떻게 움직일지 글로 적으면, 그 인물과 장소가 나오는 짧은 영상을 만들어 줘요.\n한 번에 컷 하나를 만들어요. 여러 컷을 만들어 이어 붙이면 한 편이 돼요.",
+    "clip": "in_video",
+    "pack": "in-video"
+   },
+   {
+    "num": "시작",
+    "title": "엑스콘다에서 영상 생성기 열기",
+    "where": "맨 위 메뉴의 Video",
+    "desc": "맨 위 메뉴에서 Video를 누르고, Image to video 탭에서 Seedance 2.5를 눌러요. 글만으로 만들 때는 Text to video를 골라요.",
+    "clip": "v0",
+    "pack": "v0"
+   },
+   {
+    "num": "01",
+    "title": "모드 고르기",
+    "where": "Models 바로 아래 Mode",
+    "desc": "Mode가 Ref-to-video인지 확인해요. 올린 이미지를 참고해서 새 장면을 만드는 방식이에요. 이미 있는 영상의 일부를 고칠 때는 Video edit, 영상 뒤를 이어서 만들 때는 Video extend를 골라요. First/last frame은 시작 장면이나 끝 장면을 꼭 정해야 할 때만 써요.",
+    "clip": "vg_1",
+    "pack": "video-ref"
+   },
+   {
+    "num": "02",
+    "title": "참고 이미지 올리기",
+    "where": "Input Assets 칸의 + Reference",
+    "desc": "+ Reference를 누르고, 옆에 열린 창의 Add에서 인물과 장소 이미지를 골라요. 여러 장을 함께 올릴 수 있어요.",
+    "clip": "vg_2",
+    "pack": "video-ref"
+   },
+   {
+    "num": "03",
+    "title": "장면 적기",
+    "where": "가운데 Prompt 칸",
+    "desc": "@를 치면 올린 이미지를 고를 수 있어요. 누가 어디서 무엇을 하는지 적고, 주변의 움직임, 카메라, 소리도 이어서 적어요.",
+    "clip": "vg_3",
+    "pack": "video-ref"
+   },
+   {
+    "num": "04",
+    "title": "길이와 화질 정하기",
+    "where": "Prompt 칸의 맨 아랫줄",
+    "desc": "아랫줄을 눌러 Options 창을 열고 Duration으로 길이를 정해요. (Draft 기준 5초 205크레딧, 10초 410크레딧) 1080p는 크레딧이 많이 드니 처음에는 Draft로 확인해요. (1080p 5초 1,130크레딧)",
+    "clip": "vg_4",
+    "pack": "video-ref"
+   },
+   {
+    "num": "05",
+    "title": "영상 만들기",
+    "where": "왼쪽 맨 아래 노란 버튼",
+    "desc": "Generate를 누르고 확인 창에서 OK를 눌러요. 시작 안내가 나오면 Continue in background를 눌러요. 페이지를 나가도 계속 만들어져요.",
+    "clip": "vg_5",
+    "pack": "video-ref"
+   },
+   {
+    "num": "06",
+    "title": "크게 보고 내려받기",
+    "where": "오른쪽 결과 칸",
+    "desc": "영상을 누르면 크게 볼 수 있어요. 영상에 마우스를 올리면 가운데에 버튼 두 개가 나오는데, 왼쪽 화살표가 내려받기예요.",
+    "clip": "vg_6",
+    "pack": "video-ref"
+   }
+  ]
+ },
+ {
+  "slug": "draft",
+  "title": "1080p로 뽑기 전, 480p로 싸게 미리 보기 [Draft]",
+  "name": "Draft",
+  "group": "생성 · 보정",
+  "aliases": "드래프트 초안 480p 1080p Seedance 2.5 크레딧 절약",
+  "lead": "적은 크레딧으로 먼저 확인하고, 마음에 든 영상만 1080p로 만드는 방법이에요.",
+  "url": "https://www.xconda.ai/studio/video",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "Draft는 어떤 기능인가요?",
+    "where": "시작하기 전에",
+    "desc": "영상을 480p로 먼저 뽑아 보고, 마음에 든 것만 1080p로 만드는 기능이에요.\n처음부터 1080p로 만들면 고칠 때마다 크레딧이 많이 들어요. 구도와 움직임을 Draft로 먼저 확인하면 크레딧을 아낄 수 있어요. (5초 기준 1080p 1,130크레딧, Draft 205크레딧)",
+    "clip": "in_draft",
+    "pack": "in-draft"
+   },
+   {
+    "num": "시작",
+    "title": "Seedance 2.5 열기",
+    "where": "맨 위 메뉴의 Video",
+    "desc": "Draft는 Seedance 2.5에서 써요. Video를 누르고, Image to video 탭에서 Seedance 2.5를 눌러요.",
+    "clip": "v0",
+    "pack": "v0"
+   },
+   {
+    "num": "01",
+    "title": "Draft 켜기",
+    "where": "Prompt 칸의 맨 아랫줄",
+    "desc": "참고 이미지와 프롬프트를 넣은 다음, 아랫줄을 눌러 Options 창을 열어요. Draft off를 누르면 Draft on으로 바뀌고 화질이 480p로 정해져요. 크레딧도 훨씬 적게 들어요. (5초 기준 1,130 → 205크레딧)",
+    "clip": "dr_1",
+    "pack": "video-ref"
+   },
+   {
+    "num": "02",
+    "title": "Draft로 먼저 만들어 보기",
+    "where": "왼쪽 맨 아래 노란 버튼",
+    "desc": "구도와 움직임이 마음에 들 때까지 여기서 고쳐요. Draft로 여러 번 고치고 마지막에만 1080p로 만들면 크레딧을 아낄 수 있어요. (1080p 세 번 3,390크레딧, Draft 세 번과 1080p 한 번 1,745크레딧)",
+    "clip": "dr_2",
+    "pack": "video-ref"
+   },
+   {
+    "num": "03",
+    "title": "마음에 든 것만 1080p로 만들기",
+    "where": "결과 오른쪽 칸",
+    "desc": "Generate 1080p final을 누르면 그 Draft를 1080p로 만들어요. (5초 기준 1,130크레딧 추가) Draft를 만들고 14일이 지나면 이 버튼이 없어지니 Expires 날짜를 확인해요.",
+    "clip": "dr_3",
+    "pack": "video-ref"
+   }
+  ]
+ },
+ {
+  "slug": "upscale",
+  "title": "작고 흐릿한 이미지를 크고 선명하게 [이미지 업스케일러]",
+  "name": "이미지 업스케일러",
+  "group": "생성 · 보정",
+  "aliases": "Upscaler Image Upscaler 업스케일 화질",
+  "lead": "작거나 흐릿한 이미지를 크고 선명하게 만드는 툴이에요.",
+  "url": "https://www.xconda.ai/studio/upscale",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "이미지 업스케일러는 어떤 툴인가요?",
+    "where": "시작하기 전에",
+    "desc": "이미지를 두 배나 네 배로 키우면서 흐릿한 부분을 선명하게 다듬어 줘요.\n작은 사진을 다시 쓰거나, 완성한 이미지를 크게 쓰고 싶을 때 써요. 아래 화면은 강아지 얼굴을 크게 확대해서 비교한 모습이에요. 털과 목줄을 보면 차이가 보여요.",
+    "clip": "in_upscale",
+    "pack": "in-upscale"
+   },
+   {
+    "num": "시작",
+    "title": "엑스콘다에서 업스케일러 열기",
+    "where": "맨 위 메뉴의 All tools",
+    "desc": "All tools를 누르고, 왼쪽에서 Edit를 고른 다음 Upscaler를 눌러요. 영상은 옆에 있는 Video Upscaler를 써요.",
+    "clip": "u0",
+    "pack": "u0"
+   },
+   {
+    "num": "01",
+    "title": "이미지 올리기",
+    "where": "Input Assets 칸의 + Reference",
+    "desc": "+ Reference를 누르고, 옆에 열린 창의 Add에서 키울 이미지를 골라요.",
+    "clip": "u1",
+    "pack": "u1"
+   },
+   {
+    "num": "02",
+    "title": "배율 고르기",
+    "where": "이미지 바로 아래",
+    "desc": "2X는 가로세로를 두 배로, 4X는 네 배로 키워요. (이 예시는 둘 다 31크레딧) 만들기 전에 Generate 버튼의 숫자를 확인해요.",
+    "clip": "u2",
+    "pack": "u2"
+   },
+   {
+    "num": "03",
+    "title": "이미지 종류에 맞추기",
+    "where": "Enhance Model과 Subject Detection",
+    "desc": "기본은 Standard V2라서 보통은 그대로 두면 돼요. 그림이나 3D 이미지는 CGI, 글자가 많으면 Text Refine, 작고 화질이 낮으면 Low Resolution V2로 바꿔요. Subject Detection은 선명하게 만들 곳이에요. 이미지 전체는 All, 앞에 있는 인물이나 물건은 Foreground예요.",
+    "clip": "u3",
+    "pack": "u3"
+   },
+   {
+    "num": "04",
+    "title": "선명하게 만들기",
+    "where": "왼쪽 맨 아래 노란 버튼",
+    "desc": "Generate를 누르고 확인 창에서 OK를 눌러요. 결과는 오른쪽 Latest Result에 나와요.",
+    "clip": "u4",
+    "pack": "u4"
+   },
+   {
+    "num": "05",
+    "title": "비교하고 내려받기",
+    "where": "오른쪽 결과 칸",
+    "desc": "작은 미리보기는 흐려 보일 수 있으니 이미지를 눌러 크게 봐요. (이 예시는 640×360 → 2560×1440) 내려받기는 결과 칸 오른쪽 위 화살표예요.",
+    "clip": "u5",
+    "pack": "u5"
+   }
+  ]
+ },
+ {
+  "slug": "video-upscale",
+  "title": "완성한 영상을 최대 4K 화질로 [영상 업스케일러]",
+  "name": "영상 업스케일러",
+  "group": "생성 · 보정",
+  "aliases": "Video Upscaler 영상 업스케일 4K 화질",
+  "lead": "완성한 영상을 최대 4K까지 선명하게 키우는 툴이에요.",
+  "url": "https://www.xconda.ai/hub/notice/video-upscaler/",
+  "cta": "안내 글 보기",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "영상 업스케일러는 어떤 툴인가요?",
+    "where": "시작하기 전에",
+    "desc": "이미 만든 영상의 화질을 최대 4K까지 높여 줘요. 새 장면을 만드는 툴이 아니라, 있는 영상을 선명하게 다듬는 툴이에요.\n영상은 마음에 드는데 화질이 아쉬울 때 마지막에 써요. 아래 화면은 강아지 얼굴을 크게 확대해서 비교한 모습이에요.",
+    "clip": "in_video-upscale",
+    "pack": "in-video-upscale"
+   },
+   {
+    "num": "시작",
+    "title": "엑스콘다에서 영상 업스케일러 열기",
+    "where": "맨 위 메뉴의 All tools",
+    "desc": "All tools를 누르고, 왼쪽에서 Edit를 고른 다음 Video Upscaler를 눌러요. 이미지는 옆에 있는 Upscaler를 써요.",
+    "clip": "vu_0",
+    "pack": "video-upscale"
+   },
+   {
+    "num": "01",
+    "title": "영상 올리기",
+    "where": "Source Video 칸의 + Reference",
+    "desc": "+ Reference를 누르고, 옆에 열린 창의 Add에서 키울 영상을 골라요. MP4나 MOV 파일이고 30초, 40MB, 2K 이하여야 해요.",
+    "clip": "vu_1",
+    "pack": "video-upscale"
+   },
+   {
+    "num": "02",
+    "title": "해상도와 장면 고르기",
+    "where": "Target Resolution과 Scene",
+    "desc": "Target Resolution에서 720p부터 4K까지 골라요. AI로 만든 영상이면 Scene은 AI-generated를 골라요. (3.5초 기준 1080p 9크레딧, 4K 38크레딧)",
+    "clip": "vu_2",
+    "pack": "video-upscale"
+   },
+   {
+    "num": "03",
+    "title": "Standard와 Professional 비교하기",
+    "where": "영상 바로 아래 버튼 두 개",
+    "desc": "처음에는 Standard로 충분해요. Professional은 Color Depth로 색을 더 세밀하게 저장할 수 있지만 크레딧이 훨씬 많이 들어요. (3.5초 1080p 기준 95크레딧)",
+    "clip": "vu_3",
+    "pack": "video-upscale"
+   },
+   {
+    "num": "04",
+    "title": "선명하게 만들기",
+    "where": "왼쪽 맨 아래 노란 버튼",
+    "desc": "Generate를 누르고 확인 창에서 OK를 눌러요. 결과는 오른쪽에 나와요.",
+    "clip": "vu_4",
+    "pack": "video-upscale"
+   },
+   {
+    "num": "05",
+    "title": "크게 보고 내려받기",
+    "where": "오른쪽 결과 칸",
+    "desc": "영상을 누르면 크게 볼 수 있어요. 영상에 마우스를 올리면 나오는 아래 화살표가 내려받기예요.",
+    "clip": "vu_5",
+    "pack": "video-upscale"
+   }
+  ]
+ },
+ {
+  "slug": "blocking-board",
+  "title": "글로 적은 장면을 3D 공간으로 만들기 [블로킹 보드 1편]",
+  "name": "블로킹 보드 1편",
+  "group": "핵심 스튜디오",
+  "aliases": "Blocking Board 블로킹보드 블로킹 보드 3D 공간 장면 만들기 소품 평면도",
+  "lead": "블로킹 보드는 영상을 뽑기 전에 3D 인형으로 장면을 미리 맞춰 보는 툴이에요. 1편에서는 글을 적어 3D 장면을 만들어요.",
+  "url": "https://www.xconda.ai/studio/blocking-board",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "블로킹 보드는 어떤 툴인가요?",
+    "where": "시작하기 전에",
+    "desc": "인물이 어디서 어디로 걷는지, 카메라가 어디서 찍는지, 컷이 언제 바뀌는지를 3D로 먼저 정하는 툴이에요.\n글만 적어서 영상을 만들면 인물의 위치나 움직임이 생각과 다르게 나올 때가 많아요. 여기서 맞춘 장면을 영상 생성기로 보내면, 그 움직임과 카메라를 따라 영상을 만들어요.\n순서는 장면 만들기(1편) → 동선과 동작(2편) → 카메라와 컷(3편) → 영상으로 만들기(4편)예요. 보드에서 하는 작업은 지금 무료이고, 크레딧은 영상을 만들 때만 들어요.",
+    "clip": "b1_in",
+    "pack": "blocking-board"
+   },
+   {
+    "num": "시작",
+    "title": "엑스콘다에서 블로킹보드 열기",
+    "where": "맨 위 메뉴의 Blocking Board",
+    "desc": "맨 위 메뉴에서 Blocking Board를 누르고, New Project를 눌러요. 만들던 장면은 My Projects에 저절로 저장돼요.",
+    "clip": "b1_0",
+    "pack": "blocking-board"
+   },
+   {
+    "num": "01",
+    "title": "공간 정하기",
+    "where": "Space setup 화면",
+    "desc": "장면이 벌어질 공간을 먼저 정해요. 처음이라면 Skip을 누르면 돼요. 다음에 적을 글을 보고 방과 가구까지 알아서 만들어 줘요.\n방 구조가 정해져 있다면 Draw it으로 직접 그리거나, Add a floor plan image로 평면도를 밑에 깔고 따라 그려요.",
+    "clip": "b1_1",
+    "pack": "blocking-board"
+   },
+   {
+    "num": "02",
+    "title": "방을 직접 그리고 싶다면",
+    "where": "Space setup의 Draw it",
+    "desc": "Door, Window, Desk, Chair 같은 버튼을 누르고 방 안을 누르면 그 자리에 놓여요. 놓은 것은 끌어서 옮기고, R 키로 돌리고, Del 키로 지워요. 방 크기는 오른쪽 아래 노란 점을 끌어서 바꿔요.\n빈 방이 막막하면 Fill with an example에서 사무실, 카페, 거실 예시를 불러와 고쳐요. 다 됐으면 Apply this space를 눌러요.",
+    "clip": "b1_d",
+    "pack": "blocking-board"
+   },
+   {
+    "num": "03",
+    "title": "장면 적기",
+    "where": "Scene prompt의 Script 칸",
+    "desc": "장소, 인물, 움직임을 일어나는 순서대로 적어요. 아래 네 가지가 들어가면 결과가 정확해져요.\n· 길이와 컷 수: 6초, 컷 1개\n· 인물 이름과 처음 서 있는 곳: 은지가 창가 테이블 옆에 서서 기다린다\n· 움직임과 멈추는 곳: 민수가 입구에서 걸어와 은지 앞에 멈춘다\n· 카메라: 눈높이에서 두 사람의 전신을 옆에서 담는다\n처음에는 카메라 1대, 컷 1개로 시작하는 게 쉬워요. 컷은 3편에서 나눠요.",
+    "clip": "b1_2",
+    "pack": "blocking-board"
+   },
+   {
+    "num": "04",
+    "title": "장면 만들기",
+    "where": "Script 칸 아래 노란 버튼",
+    "desc": "Create scene을 누르고 기다려요. (이 예시는 30초, 무료) 길면 몇 분 걸릴 수 있어요.",
+    "clip": "b1_3",
+    "pack": "blocking-board"
+   },
+   {
+    "num": "05",
+    "title": "결과 확인하고 열기",
+    "where": "만들어진 결과의 맨 아래",
+    "desc": "노란 글씨는 AI가 짐작해서 채운 내용이에요. 인물 수와 길이가 맞는지, 작은 평면도의 가구 위치가 괜찮은지 봐요.\n생각과 다르면 Back to inputs로 돌아가 글을 고쳐서 다시 만들고, 괜찮으면 Create with this result를 눌러요. 위치는 나중에 옮길 수 있으니 조금 달라도 괜찮아요.",
+    "clip": "b1_4",
+    "pack": "blocking-board"
+   },
+   {
+    "num": "06",
+    "title": "만들어진 장면 보기",
+    "where": "Plan 화면",
+    "desc": "위에서 내려다본 화면이에요. 이름이 적힌 동그라미가 인물이고, 노란 부채꼴이 카메라가 보는 방향이에요. 부채꼴 안에 있어야 화면에 나와요.\n오른쪽 작은 창에는 카메라에 담기는 모습이 나와요. 위쪽 Stage를 누르면 이 모습을 크게 볼 수 있어요.",
+    "clip": "b1_5",
+    "pack": "blocking-board"
+   },
+   {
+    "num": "07",
+    "title": "소품 더하고 옮기기",
+    "where": "아래쪽 줄의 + 버튼",
+    "desc": "+를 누르면 가구와 소품 목록이 나와요. 검색 칸에 이름을 적어 찾을 수도 있어요. (이 예시는 스탠드 조명 Floor lamp)\n옮길 때는 소품을 고르고 G 키를 누른 다음, 놓을 자리를 눌러요. R은 돌리기, S는 크기 바꾸기, X는 지우기예요. 인물도 똑같이 옮길 수 있어요. 잘못했으면 Ctrl+Z로 되돌려요.",
+    "clip": "b1_p",
+    "pack": "blocking-board"
+   }
+  ]
+ },
+ {
+  "slug": "blocking-board-move",
+  "title": "인물이 움직일 길과 동작 정하기 [블로킹 보드 2편]",
+  "name": "블로킹 보드 2편",
+  "group": "핵심 스튜디오",
+  "aliases": "Blocking Board 블로킹보드 블로킹 보드 3D 동선 동작 움직임 속도 자세 앉기 타임라인 마스터 타임라인 창 켜기",
+  "lead": "영상을 뽑기 전에 3D 인형으로 장면을 맞춰 보는 툴이에요. 2편에서는 인물이 지나갈 길을 그리고 동작을 넣어요.",
+  "url": "https://www.xconda.ai/studio/blocking-board",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "2편에서는 무엇을 하나요?",
+    "where": "시작하기 전에",
+    "desc": "위에서 내려다본 화면에 길을 그리면 인물이 그 길을 따라 걸어요. 걷는 속도, 멈추는 시간, 손 흔들기나 앉기 같은 동작도 정할 수 있어요.\n영상에서 인물이 엉뚱한 곳으로 가거나 아무 데서나 멈출 때, 여기서 미리 정해 두면 좋아요. 1편에서 만든 장면으로 이어서 따라 해요.",
+    "clip": "in_blocking-board-move",
+    "pack": "in-blocking-board-move"
+   },
+   {
+    "num": "시작",
+    "title": "만들어 둔 장면 열기",
+    "where": "맨 위 메뉴의 Blocking Board",
+    "desc": "Blocking Board를 누르고, My Projects에서 1편에서 만든 장면을 골라요. 위쪽에서 Plan을 눌러 내려다본 화면으로 바꿔요.",
+    "clip": "b2_0",
+    "pack": "blocking-board-move"
+   },
+   {
+    "num": "01",
+    "title": "인물 고르기",
+    "where": "Plan 화면의 동그라미",
+    "desc": "인물을 누르면 오른쪽에 설정이 나와요. 이름, 몸 모양(남자, 여자), 색을 여기서 바꿔요.\nAI가 그려 둔 길이 이미 있으면 파란 선으로 보여요. 새로 그리고 싶으면 Clear entire path로 먼저 지워요. 지우지 않고 그리면 뒤에 이어져서 장면이 길어져요.",
+    "clip": "b2_1",
+    "pack": "blocking-board-move"
+   },
+   {
+    "num": "02",
+    "title": "창이 안 보일 때 켜기",
+    "where": "아래쪽 줄의 상자 모양 버튼",
+    "desc": "오른쪽 설정 창은 닫혀 있어도 바로 켤 수 있어요. 아래쪽 줄에서 상자 모양 버튼(Select object)을 누르면 인물, 카메라, 소품 이름이 모두 나와요. 이름을 고르면 그 설정 창이 열려요. 인물이 가구에 가려서 누르기 어려울 때도 이렇게 골라요.\nPlan에서 카메라 화면을 보여 주던 작은 창이 없어졌다면, 위쪽 Camera view를 눌러요.",
+    "clip": "b2_o",
+    "pack": "blocking-board-move"
+   },
+   {
+    "num": "03",
+    "title": "지나갈 길 그리기",
+    "where": "위쪽 가운데 Draw path",
+    "desc": "시간 막대를 맨 앞에 두고 Draw path를 눌러요. 인물이 지나갈 곳을 차례로 누르고, 마지막 자리에서 두 번 누르면 끝나요. Enter를 눌러도 돼요.\n가구를 피해 가야 하면 그 옆을 한 번 더 눌러서 돌아가게 해요. 잘못 눌렀으면 Undo last point를 눌러요.",
+    "clip": "b2_2",
+    "pack": "blocking-board-move"
+   },
+   {
+    "num": "04",
+    "title": "걷는 속도와 멈춤 맞추기",
+    "where": "오른쪽 Path 칸과 Wait 칸",
+    "desc": "Path 칸에서 걷는 거리와 시간, 속도를 볼 수 있어요. 보통 걸음은 1초에 1미터 안팎이에요. 너무 느리거나 빠르면 길을 줄이거나 늘려요.\n중간에 잠깐 멈추게 하려면 Wait에 초를 적어요. 1번 칸이 첫 번째로 누른 곳이에요. (이 예시는 첫 번째 자리에서 1초 멈춤)",
+    "clip": "b2_w",
+    "pack": "blocking-board-move"
+   },
+   {
+    "num": "05",
+    "title": "동작 넣기",
+    "where": "인물을 누르면 나오는 동작 목록",
+    "desc": "먼저 아래 시간 막대를 동작이 시작될 때로 옮겨요. 그다음 인물을 누르고 동작을 골라요. (이 예시는 민수가 도착한 3.8초에 손 흔들기 Wave)\n넣은 동작은 오른쪽 Current motion에 나와요. 옆의 ×를 누르면 빠져요.",
+    "clip": "b2_3",
+    "pack": "blocking-board-move"
+   },
+   {
+    "num": "06",
+    "title": "다른 동작과 자세 찾기",
+    "where": "동작 목록의 검색 칸",
+    "desc": "목록에 없는 동작은 검색 칸에 영어로 적어서 찾아요. (이 예시는 앉기 sit)\n서기, 앉기, 눕기, 무릎 꿇기, 웅크리기는 오른쪽 버튼으로 바로 바꿀 수 있어요. 의자에 앉힐 때는 Chair to sit on에서 앉을 의자도 골라요.",
+    "clip": "b2_s",
+    "pack": "blocking-board-move"
+   },
+   {
+    "num": "07",
+    "title": "마스터 타임라인 켜고 보기",
+    "where": "재생 버튼 왼쪽의 ^ 버튼",
+    "desc": "재생 버튼 바로 왼쪽의 ^를 누르면 창이 열려요. 위쪽에서 Master timeline을 눌러요. 닫을 때는 같은 버튼을 한 번 더 눌러요.\n한 줄이 한 사람이고, 위의 숫자는 초예요. 막대는 그 시간에 하는 동작이에요. (이 예시는 민수가 0초부터 3.8초까지 걷고, 은지가 3.8초부터 손을 흔듦)\nBlocking은 인물, Camera는 카메라, Cut은 컷을 보여 줘요. 막대 위의 노란 마름모는 키프레임이에요. 쓰는 법은 3편에서 설명해요.",
+    "clip": "b2_t",
+    "pack": "blocking-board-move"
+   },
+   {
+    "num": "08",
+    "title": "3D로 움직여 보기",
+    "where": "위쪽 가운데 Stage",
+    "desc": "Stage를 누르면 카메라로 보는 화면이 나와요. 재생 버튼을 눌러서 부딪히는 곳은 없는지, 동작이 제때 나오는지 봐요. 어색하면 Plan으로 돌아가 고쳐요.",
+    "clip": "b2_4",
+    "pack": "blocking-board-move"
+   }
+  ]
+ },
+ {
+  "slug": "blocking-board-camera",
+  "title": "카메라 놓고 컷 나누기 [블로킹 보드 3편]",
+  "name": "블로킹 보드 3편",
+  "group": "핵심 스튜디오",
+  "aliases": "Blocking Board 블로킹보드 블로킹 보드 3D 카메라 컷 렌즈 앵글 구도 카메라 무빙 돌리인 키프레임 keyframe 줌",
+  "lead": "영상을 뽑기 전에 3D 인형으로 장면을 맞춰 보는 툴이에요. 3편에서는 렌즈와 카메라 위치를 고르고, 장면을 여러 컷으로 나눠요.",
+  "url": "https://www.xconda.ai/studio/blocking-board",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "3편에서는 무엇을 하나요?",
+    "where": "시작하기 전에",
+    "desc": "같은 장면도 카메라를 어디에 두느냐에 따라 달라 보여요. 멀리서 찍으면 장소가 보이고, 가까이에서 찍으면 표정과 손짓이 보여요.\n카메라를 두 대 놓고, 멀리서 찍은 컷 다음에 가까이에서 찍은 컷이 이어지게 만들어요.",
+    "clip": "in_blocking-board-camera",
+    "pack": "in-blocking-board-camera"
+   },
+   {
+    "num": "시작",
+    "title": "만들어 둔 장면 열기",
+    "where": "맨 위 메뉴의 Blocking Board",
+    "desc": "Blocking Board를 누르고, My Projects에서 작업하던 장면을 골라요. 위쪽에서 Stage를 눌러 카메라 화면으로 바꿔요.",
+    "clip": "b3_0",
+    "pack": "blocking-board-camera"
+   },
+   {
+    "num": "01",
+    "title": "카메라 설정 창 켜기",
+    "where": "아래쪽 줄의 상자 모양 버튼",
+    "desc": "렌즈와 각도는 오른쪽 카메라 설정 창에서 바꿔요. 창이 보이지 않으면 아래쪽 줄에서 상자 모양 버튼(Select object)을 누르고, 목록에서 카메라 이름을 골라요. (이 예시는 CUT1 · Wide)\n이때 화면이 카메라 밖에서 보는 모습으로 바뀌어요. 위쪽 Camera를 누르면 카메라로 보는 화면으로 돌아오고, 설정 창은 그대로 열려 있어요.",
+    "clip": "b3_o",
+    "pack": "blocking-board-camera"
+   },
+   {
+    "num": "02",
+    "title": "렌즈 바꾸기",
+    "where": "오른쪽 Lens 칸",
+    "desc": "숫자가 작을수록 넓게, 클수록 가깝게 보여요. 장소를 보여 줄 때는 24, 사람 눈으로 보는 느낌은 50, 얼굴을 크게 잡을 때는 85가 무난해요. (이 예시는 50에서 24로)",
+    "clip": "b3_1",
+    "pack": "blocking-board-camera"
+   },
+   {
+    "num": "03",
+    "title": "카메라 하나 더 놓고 컷 나누기",
+    "where": "아래쪽 Cuts · Actions 창",
+    "desc": "창이 안 보이면 재생 버튼 왼쪽의 ^를 누르고 Cuts · Actions를 눌러요. + Add camera를 누르면 새 카메라와 컷이 함께 생겨요. 컷마다 카메라를 따로 두면, 한쪽을 바꿔도 다른 컷은 그대로예요.\n옆의 Master timeline을 누르고, Cut에서 컷의 끝을 끌어 길이를 맞춰요. 필요 없는 컷은 누르고 X 키로 지워요. (이 예시는 민수가 멈춘 3.8초에서 컷이 바뀜)",
+    "clip": "b3_2",
+    "pack": "blocking-board-camera"
+   },
+   {
+    "num": "04",
+    "title": "카메라 구도 고르기",
+    "where": "오른쪽 위 Camera gallery",
+    "desc": "먼저 Subject에서 찍을 인물을 골라요. 인물을 고르지 않으면 구도가 적용되지 않아요.\n그다음 Camera gallery에서 구도를 고르고 Apply this camera를 눌러요. 구도마다 언제 쓰면 좋은지 설명도 나와요. 100가지가 넘으니 shoulder, close처럼 검색해서 찾는 게 빨라요. (이 예시는 어깨 너머로 보는 Over the shoulder)",
+    "clip": "b3_3",
+    "pack": "blocking-board-camera"
+   },
+   {
+    "num": "05",
+    "title": "카메라 위치 다듬기",
+    "where": "오른쪽 Position · Angle 칸",
+    "desc": "인물이 가려지면 X와 Y 숫자를 조금씩 바꿔 카메라를 옮겨요. 단위는 미터예요. 두 인물이 모두 보이는 자리를 찾아요. (이 예시는 X를 1.2로)",
+    "clip": "b3_4",
+    "pack": "blocking-board-camera"
+   },
+   {
+    "num": "06",
+    "title": "카메라 높이와 각도 바꾸기",
+    "where": "Plan 화면의 노란 카메라",
+    "desc": "Plan에서 카메라 표시를 누르면 렌즈, 찍을 인물, 움직임, 각도, 높이가 한 창에 나와요.\nAngle에서 눈높이(Eye level), 아래에서 위로(Low angle), 위에서 아래로(High angle) 중에 골라요. 오른쪽 작은 창에 바뀐 화면이 바로 나와요.",
+    "clip": "b3_a",
+    "pack": "blocking-board-camera"
+   },
+   {
+    "num": "07",
+    "title": "카메라 움직이기",
+    "where": "오른쪽 아래 Motion 칸",
+    "desc": "Move에서 움직임을 고르고, Move amount에 얼마나 움직일지 미터로 적어요. (이 예시는 인물에게 2미터 다가가는 Dolly in)\n자주 쓰는 건 멀어지기 Pull back, 옆으로 돌아보기 Pan, 인물 따라가기 Tracking, 손으로 든 듯한 Handheld예요. 한 컷에는 움직임을 하나만 넣는 게 자연스러워요.",
+    "clip": "b3_m",
+    "pack": "blocking-board-camera"
+   },
+   {
+    "num": "08",
+    "title": "키프레임 넣기",
+    "where": "아래쪽 줄의 Add key",
+    "desc": "키프레임은 ‘이 시간에는 이 모습’이라고 찍어 두는 표시예요. 시작과 끝만 찍어 두면, 그 사이는 저절로 이어져요. 위의 Motion에 없는 움직임을 직접 만들 때 써요.\n· 카메라를 고르고 시간을 0초에 둔 다음 Add key를 눌러요. 노란 마름모가 생겨요\n· 타임라인에서 끝날 시간을 눌러요. (이 예시는 3.5초)\n· 오른쪽에서 값을 바꿔요. (이 예시는 렌즈 24에서 50) 두 번째 키프레임은 저절로 찍혀요\n카메라 위치와 높이, 각도도 같은 방법으로 해요.",
+    "clip": "b3_k",
+    "pack": "blocking-board-camera"
+   },
+   {
+    "num": "09",
+    "title": "키프레임 확인하고 지우기",
+    "where": "아래쪽 줄의 노란 마름모",
+    "desc": "재생하면 렌즈가 24에서 50까지 천천히 바뀌면서 두 사람에게 다가가요. 두 마름모가 가까우면 빠르게, 멀면 천천히 바뀌어요.\n지우고 싶으면 그 마름모가 있는 시간으로 가서, Add key 바로 옆의 휴지통을 눌러요. 바꾼 값도 함께 없어져요.",
+    "clip": "b3_kp",
+    "pack": "blocking-board-camera"
+   },
+   {
+    "num": "10",
+    "title": "이어서 보기",
+    "where": "아래쪽 재생 버튼",
+    "desc": "처음부터 재생해서 컷이 바뀌는 때를 확인해요. 너무 빠르거나 늦으면 03으로 돌아가 컷 길이를 고쳐요. 인물의 얼굴과 손이 화면 밖으로 잘리지 않는지도 봐요.",
+    "clip": "b3_5",
+    "pack": "blocking-board-camera"
+   }
+  ]
+ },
+ {
+  "slug": "blocking-board-video",
+  "title": "완성한 장면을 바로 영상으로 만들기 [블로킹 보드 4편]",
+  "name": "블로킹 보드 4편",
+  "group": "핵심 스튜디오",
+  "aliases": "Blocking Board 블로킹보드 블로킹 보드 3D 영상 만들기 Make video 보내기 내보내기 MP4 Export",
+  "lead": "영상을 뽑기 전에 3D 인형으로 장면을 맞춰 보는 툴이에요. 4편에서는 완성한 움직임과 카메라를 그대로 영상 생성기로 보내요.",
+  "url": "https://www.xconda.ai/studio/blocking-board",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "4편에서는 무엇을 하나요?",
+    "where": "시작하기 전에",
+    "desc": "지금까지 만든 3D 장면은 인형으로 맞춰 본 연습이에요. 이걸 영상 생성기로 보내면, 인물의 움직임과 카메라를 따라서 실제 영상으로 만들어 줘요.\n아래 왼쪽이 보낸 3D 장면이고, 오른쪽이 나온 영상이에요.",
+    "clip": "in_blocking-board-video",
+    "pack": "in-blocking-board-video"
+   },
+   {
+    "num": "시작",
+    "title": "만들어 둔 장면 열기",
+    "where": "맨 위 메뉴의 Blocking Board",
+    "desc": "Blocking Board를 누르고, My Projects에서 완성한 장면을 골라요. 오른쪽 위에 Make video 버튼이 있어요.",
+    "clip": "b4_0",
+    "pack": "blocking-board-video"
+   },
+   {
+    "num": "01",
+    "title": "Make video 누르기",
+    "where": "오른쪽 위 노란 버튼",
+    "desc": "Make video를 누르면 보낼 내용이 나와요. 3D 장면을 녹화한 영상이 함께 가고, 프롬프트도 자동으로 적혀요. 잠깐 기다리면 돼요.\n처음에는 켜져 있는 그대로 두면 돼요. Send as reference를 Sketch sheet로 바꾸면 크레딧은 덜 들지만, 컷이 바뀌는 때가 조금 어긋날 수 있어요.",
+    "clip": "b4_1",
+    "pack": "blocking-board-video"
+   },
+   {
+    "num": "02",
+    "title": "확인하고 보내기",
+    "where": "창의 맨 아래 Send",
+    "desc": "프롬프트에 인물과 일어나는 일이 맞게 적혔는지 읽어 보고 Send를 눌러요. 보내는 건 무료예요.\n영상 생성기에서 쓰던 내용은 새 내용으로 바뀌니, 필요한 글은 먼저 복사해 둬요.",
+    "clip": "b4_2",
+    "pack": "blocking-board-video"
+   },
+   {
+    "num": "03",
+    "title": "영상 만들기",
+    "where": "영상 생성기 맨 아래 노란 버튼",
+    "desc": "프롬프트에 고칠 곳이 있으면 Seedance check에 나와요. 옆의 Fix를 누르면 바로 고쳐져요.\n그다음 Generate를 누르고 OK를 눌러요. 처음에는 480p로 만들어 움직임부터 확인해요. (6초 480p, 288크레딧)",
+    "clip": "b4_3",
+    "pack": "blocking-board-video"
+   },
+   {
+    "num": "04",
+    "title": "3D 장면과 비교하기",
+    "where": "결과 오른쪽 Compare with recording",
+    "desc": "Compare with recording을 누르면 3D 장면과 만든 영상이 나란히 나와요. 인물이 움직이는 방향과 컷이 바뀌는 때를 비교해요.\n움직임이 다르면 보드에서 고친 뒤 다시 보내고, 얼굴이나 옷이 마음에 안 들면 다음 05를 따라 해요.",
+    "clip": "b4_4",
+    "pack": "blocking-board-video"
+   },
+   {
+    "num": "05",
+    "title": "인물의 얼굴과 옷 정하기",
+    "where": "인물 설정의 Details",
+    "desc": "보드에서 인물을 누르고, 오른쪽 맨 아래 Details를 열어요. Reference image에 인물 사진을 올리면 그 모습을 참고해서 만들어요. 사진이 없으면 Description에 머리 모양과 옷을 글로 적어요.\n다시 Make video를 누르면 Images to send에 올린 사진이 들어가 있어요.",
+    "clip": "b4_r",
+    "pack": "blocking-board-video"
+   },
+   {
+    "num": "06",
+    "title": "분위기 정하고 파일로 받기",
+    "where": "아래쪽 줄의 Export",
+    "desc": "Export를 누르고 Style direction에 ‘따뜻한 노을빛’, ‘필름 느낌’처럼 분위기를 적으면, 영상으로 보낼 때 함께 들어가요.\n3D 영상을 파일로 받고 싶으면 Motion video (MP4)를 눌러요. 팀원에게 장면을 보여 주거나, 다른 영상 툴에 참고 영상으로 넣을 때 써요.",
+    "clip": "b4_x",
+    "pack": "blocking-board-video"
+   }
+  ]
+ },
+ {
+  "slug": "turn",
+  "title": "사진 한 장이 360도로 돌려 보는 공간으로 [Turn]",
+  "name": "Turn",
+  "group": "핵심 스튜디오",
+  "aliases": "턴 360도 공간 배경",
+  "lead": "사진 한 장으로 360도 공간을 만들고, 원하는 방향에서 인물까지 넣는 툴이에요.",
+  "url": "https://www.xconda.ai/studio/turn",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "Turn은 어떤 툴인가요?",
+    "where": "시작하기 전에",
+    "desc": "장소 사진 한 장을 넣으면, 사진에 없던 옆과 뒤까지 이어지는 공간을 만들어 줘요. 화면을 끌어서 둘러볼 수 있어요.\n같은 장소를 여러 방향에서 찍은 것처럼 만들고 싶을 때 써요. 마음에 드는 방향을 고르고 인물까지 넣을 수 있어요.",
+    "clip": "in_turn",
+    "pack": "in-turn"
+   },
+   {
+    "num": "시작",
+    "title": "엑스콘다에서 Turn 열기",
+    "where": "맨 위 메뉴의 Turn",
+    "desc": "맨 위 메뉴에서 Turn을 눌러요. 1. Reference, 2. HDRI, 3. Production 순서로 진행해요.",
+    "clip": "tu_0",
+    "pack": "turn"
+   },
+   {
+    "num": "01",
+    "title": "장소 사진 올리기",
+    "where": "Reference Images 칸의 Front",
+    "desc": "Front 칸을 눌러 정면 사진을 올려요. 왼쪽, 오른쪽, 뒤쪽 사진이 있으면 함께 올리고, 없으면 비워 둬도 돼요.",
+    "clip": "tu_1",
+    "pack": "turn"
+   },
+   {
+    "num": "02",
+    "title": "어떤 장소인지 적기",
+    "where": "아래로 내리면 나오는 Description 칸",
+    "desc": "장소, 시간, 빛, 놓인 물건을 적어요. 사람은 나중에 넣으니 여기서는 장소만 적어요.",
+    "clip": "tu_2",
+    "pack": "turn"
+   },
+   {
+    "num": "03",
+    "title": "360도 공간 만들기",
+    "where": "왼쪽 맨 아래 Analyze Space",
+    "desc": "Analyze Space를 누르면 무료로 공간을 분석해요. 설명이 맞는지 읽어 보고 Build 6 Outdoor Faces를 눌러요. 5분 정도 걸려요. (이 예시는 108크레딧)",
+    "clip": "tu_3",
+    "pack": "turn"
+   },
+   {
+    "num": "04",
+    "title": "돌려 보며 방향 정하기",
+    "where": "오른쪽 3D Preview",
+    "desc": "화면을 누른 채 옆으로 끌면 공간이 돌아가요. Field of View로 더 넓게, 더 가깝게 볼 수 있어요.",
+    "clip": "tu_4",
+    "pack": "turn"
+   },
+   {
+    "num": "05",
+    "title": "이 방향으로 고정하기",
+    "where": "Freeze Frame 아래 노란 버튼",
+    "desc": "Generate를 누르면 지금 보이는 방향이 선명한 이미지로 나와요. 벽과 벽이 이어지는 경계는 어긋날 수 있으니, 화면 가운데에 오지 않게 맞춰요. (18크레딧)",
+    "clip": "tu_5",
+    "pack": "turn"
+   },
+   {
+    "num": "06",
+    "title": "인물 넣기",
+    "where": "3. Production 탭",
+    "desc": "Face ID Source에 인물 이미지를 올리고, 인물이 어디서 무엇을 하는지 적어요. 화면 느낌은 Cinema Style에서 골라요.",
+    "clip": "tu_6",
+    "pack": "turn"
+   },
+   {
+    "num": "07",
+    "title": "완성하고 내려받기",
+    "where": "왼쪽 맨 아래 노란 버튼",
+    "desc": "Generate를 누르면 같은 장소에 인물이 들어간 이미지가 나와요. (18크레딧) 오른쪽을 아래로 내려 Download Final Still을 누르면 받을 수 있어요.",
+    "clip": "tu_7",
+    "pack": "turn"
+   }
+  ]
+ },
+ {
+  "slug": "workspace",
+  "title": "팀원과 프로젝트, 크레딧을 함께 관리하는 곳 [Workspace]",
+  "name": "Workspace",
+  "group": "팀 작업",
+  "aliases": "워크스페이스 팀 협업 초대 예산",
+  "lead": "팀원과 프로젝트를 나누고 크레딧 예산을 함께 관리하는 공간이에요.",
+  "url": "https://www.xconda.ai/hub/notice/xconda-workspace-beta-open/",
+  "cta": "안내 글 보기",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "Workspace는 어떤 곳인가요?",
+    "where": "시작하기 전에",
+    "desc": "여러 명이 엑스콘다를 함께 쓸 때 필요한 곳이에요. 그림이나 영상을 만드는 툴이 아니라 팀을 관리하는 공간이에요.\n팀원을 초대하고, 프로젝트마다 누가 들어올지와 크레딧을 얼마나 쓸지 정해요. 혼자 쓴다면 만들지 않아도 돼요.",
+    "clip": "in_workspace",
+    "pack": "in-workspace"
+   },
+   {
+    "num": "시작",
+    "title": "엑스콘다에서 Workspace 열기",
+    "where": "맨 위 메뉴의 Workspace",
+    "desc": "맨 위 메뉴에서 Workspace를 눌러요. 아직 속한 곳이 없으면 비어 있어요.",
+    "clip": "ws_0",
+    "pack": "workspace"
+   },
+   {
+    "num": "01",
+    "title": "새로 만들기",
+    "where": "오른쪽 위 Create workspace",
+    "desc": "Create workspace를 누르고 팀이나 회사 이름을 적은 뒤 Create를 눌러요. 만든 사람이 첫 관리자가 돼요. 팀원은 맡은 프로젝트에만 들어갈 수 있고, 프로젝트 예산은 가진 크레딧을 나눠 쓰는 방식이에요.",
+    "clip": "ws_1",
+    "pack": "workspace"
+   },
+   {
+    "num": "02",
+    "title": "초대받아 들어가기",
+    "where": "Create workspace 바로 왼쪽",
+    "desc": "다른 사람이 만든 곳에 들어갈 때는 Join workspace를 눌러요. 관리자의 초대가 있어야 해요.",
+    "clip": "ws_2",
+    "pack": "workspace"
+   }
+  ]
+ },
+ {
+  "slug": "directors-cut",
+  "title": "이야기를 적고 연출 스타일을 고르면 9컷 완성 [Director’s Cut]",
+  "name": "Director’s Cut",
+  "group": "핵심 스튜디오",
+  "aliases": "Director's Cut 디렉터스컷 9컷",
+  "lead": "짧은 이야기를 연출과 그림 스타일에 맞춰 아홉 컷으로 만드는 툴이에요.",
+  "url": "https://www.xconda.ai/studio/directors-cut",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "Director’s Cut은 어떤 툴인가요?",
+    "where": "시작하기 전에",
+    "desc": "짧은 이야기를 적고 연출과 그림 스타일을 고르면, 그 느낌에 맞춰 아홉 컷을 한 번에 만들어 줘요.\n이야기는 있는데 어떻게 찍을지 막막할 때 써요. 어색한 컷은 문장을 고쳐서 그 컷만 다시 만들 수 있어요.",
+    "clip": "in_directors-cut",
+    "pack": "in-directors-cut"
+   },
+   {
+    "num": "시작",
+    "title": "엑스콘다에서 Director’s Cut 열기",
+    "where": "맨 위 메뉴의 All tools",
+    "desc": "All tools를 누르고 아래로 내려, Other ways to storyboard에서 Director’s Cut을 눌러요.",
+    "clip": "dc_0",
+    "pack": "directors-cut"
+   },
+   {
+    "num": "01",
+    "title": "이야기 적기",
+    "where": "Scenario 칸",
+    "desc": "누가 어디서 무엇을 하는지 순서대로 적어요. 위쪽 Year와 Location에는 시대와 장소를 적어요. 처음에는 Standard로 충분해요. (한 컷 15크레딧)",
+    "clip": "dc_1",
+    "pack": "directors-cut"
+   },
+   {
+    "num": "02",
+    "title": "연출과 그림 스타일 고르기",
+    "where": "Director Style과 Art Style",
+    "desc": "Director Style은 화면을 잡는 방식, Art Style은 그림의 모습이에요. 실사처럼 만들려면 Live Action, 3D 애니메이션이면 3D Animation을 골라요.",
+    "clip": "dc_2",
+    "pack": "directors-cut"
+   },
+   {
+    "num": "03",
+    "title": "주인공 이미지 넣기",
+    "where": "Product/Model Images의 Hero Muse",
+    "desc": "Hero Muse에 인물 이미지를 올리면 아홉 컷에 같은 인물이 나와요. 보여 줄 제품이 있으면 Hero Product에 올려요. 넣지 않아도 만들 수 있어요.",
+    "clip": "dc_3",
+    "pack": "directors-cut"
+   },
+   {
+    "num": "04",
+    "title": "아홉 컷 만들기",
+    "where": "왼쪽 맨 아래 노란 버튼",
+    "desc": "Generate를 누르고 확인 창에서 OK를 눌러요. (아홉 컷 135크레딧)",
+    "clip": "dc_4",
+    "pack": "directors-cut"
+   },
+   {
+    "num": "05",
+    "title": "어색한 컷 문장 고치기",
+    "where": "컷 오른쪽 아래 연필 버튼",
+    "desc": "연필을 누르면 그 컷의 프롬프트가 열려요. 이야기에 없는 물건이 나왔으면 없다고 고쳐 적어요. (이 예시는 우산)",
+    "clip": "dc_5",
+    "pack": "directors-cut"
+   },
+   {
+    "num": "06",
+    "title": "그 컷만 다시 만들고 내려받기",
+    "where": "프롬프트 아래 Regenerate",
+    "desc": "Regenerate를 누르고 OK를 누르면 그 컷만 새로 나와요. (한 컷 15크레딧) 고칠 곳이 여러 군데면 한 번에 하나씩 적는 게 좋아요. 덜 고쳐졌으면 남은 것만 적어서 다시 눌러요. (이 예시는 우산만 사라졌으니 강아지는 한 번 더) 오른쪽 위 Download All로 한 번에 받아요.",
+    "clip": "dc_6",
+    "pack": "directors-cut"
+   }
+  ]
+ },
+ {
+  "slug": "art-director-pro",
+  "title": "얼굴, 옷, 배경을 정해 두고 뽑는 9컷 [Art Director Pro]",
+  "name": "Art Director Pro",
+  "group": "핵심 스튜디오",
+  "aliases": "아트디렉터 9컷 캐릭터",
+  "lead": "인물의 얼굴과 옷, 배경을 정해 두고 아홉 컷을 만드는 툴이에요.",
+  "url": "https://www.xconda.ai/studio/art-director",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "Art Director Pro는 어떤 툴인가요?",
+    "where": "시작하기 전에",
+    "desc": "얼굴, 옷, 배경 이미지를 먼저 넣고 이야기를 적으면, 그 인물과 장소로 아홉 컷을 만들어 줘요.\n인물과 장소는 이미 정했고, 여러 구도를 한꺼번에 보고 싶을 때 써요. 미리보기를 보고 마음에 든 컷만 골라 받아요.",
+    "clip": "in_art-director-pro",
+    "pack": "in-art-director-pro"
+   },
+   {
+    "num": "시작",
+    "title": "엑스콘다에서 Art Director Pro 열기",
+    "where": "맨 위 메뉴의 All tools",
+    "desc": "All tools를 누르고 아래로 내려, Other ways to storyboard에서 Art Director Pro를 눌러요.",
+    "clip": "ad_0",
+    "pack": "art-director-pro"
+   },
+   {
+    "num": "01",
+    "title": "장면 성격 고르고 이야기 적기",
+    "where": "Image Engine Selection과 Scenario",
+    "desc": "대화가 많으면 Dialogue, 움직임이 크면 Action, 분위기가 중요하면 Atmosphere를 골라요. 그다음 Scenario에 이야기를 순서대로 적어요.",
+    "clip": "ad_1",
+    "pack": "art-director-pro"
+   },
+   {
+    "num": "02",
+    "title": "배경 이미지 넣기",
+    "where": "Environmental Master 칸",
+    "desc": "+ Reference를 누르고, 옆에 열린 창의 Add에서 배경 이미지를 골라요. 모든 컷의 장소와 빛이 이 이미지를 따라가요.",
+    "clip": "ad_2",
+    "pack": "art-director-pro"
+   },
+   {
+    "num": "03",
+    "title": "얼굴과 옷 넣기",
+    "where": "Face ID Source와 Wardrobe Ref",
+    "desc": "Face ID Source에는 얼굴이 잘 보이는 이미지를, Wardrobe Ref에는 옷이 잘 보이는 이미지를 올려요. 한 장에 둘 다 잘 보이면 같은 이미지를 써도 돼요.",
+    "clip": "ad_3",
+    "pack": "art-director-pro"
+   },
+   {
+    "num": "04",
+    "title": "얼굴 세 방향 만들기",
+    "where": "Role name 아래 Detect Face",
+    "desc": "Detect Face를 누르면 왼쪽, 정면, 오른쪽 얼굴이 만들어져요. (26크레딧) 이걸 해야 아래 Generate Preview를 누를 수 있어요.",
+    "clip": "ad_4",
+    "pack": "art-director-pro"
+   },
+   {
+    "num": "05",
+    "title": "아홉 컷 미리보기",
+    "where": "왼쪽 맨 아래 노란 버튼",
+    "desc": "카메라와 렌즈는 처음 그대로 두어도 돼요. Generate Preview를 누르면 확인 창 없이 바로 시작돼요. (아홉 컷 79크레딧)",
+    "clip": "ad_5",
+    "pack": "art-director-pro"
+   },
+   {
+    "num": "06",
+    "title": "마음에 든 컷만 골라 받기",
+    "where": "컷 오른쪽 위 네모 칸",
+    "desc": "쓸 컷을 고르고 Apply to Selection을 눌러요. 아래로 내리면 2K Result에 고른 컷이 나와요. (추가 크레딧 없음) Download All로 받아요.",
+    "clip": "ad_6",
+    "pack": "art-director-pro"
+   }
+  ]
+ },
+ {
+  "slug": "scene-snap",
+  "title": "이미지 한 장만 올리면 이어지는 6장면 [Scene Snap]",
+  "name": "Scene Snap",
+  "group": "스토리보드",
+  "aliases": "씬스냅 6장면",
+  "lead": "이미지 한 장만 올리면 이어지는 여섯 장면을 만들어 주는 툴이에요.",
+  "url": "https://www.xconda.ai/studio/scene-snap",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "Scene Snap은 어떤 툴인가요?",
+    "where": "시작하기 전에",
+    "desc": "이미지 한 장을 넣으면, 이어질 장면 여섯 개를 AI가 생각해서 그려 줘요. 글은 적지 않아도 돼요.\n그림은 있는데 다음 이야기가 떠오르지 않을 때 써요. 장면마다 카메라 설명도 함께 나와요.",
+    "clip": "in_scene-snap",
+    "pack": "in-scene-snap"
+   },
+   {
+    "num": "시작",
+    "title": "엑스콘다에서 Scene Snap 열기",
+    "where": "맨 위 메뉴의 All tools",
+    "desc": "All tools를 누르고 아래로 내려, Other ways to storyboard에서 SceneSnap을 눌러요.",
+    "clip": "ss_0",
+    "pack": "scene-snap"
+   },
+   {
+    "num": "01",
+    "title": "이미지 올리기",
+    "where": "Input Assets 칸의 + Reference",
+    "desc": "+ Reference를 누르고, 옆에 열린 창의 Add에서 이야기의 시작이 될 이미지를 골라요. 글은 적지 않아도 돼요. 인물과 장소가 함께 잘 보이는 이미지가 좋아요.",
+    "clip": "ss_1",
+    "pack": "scene-snap"
+   },
+   {
+    "num": "02",
+    "title": "여섯 장면 만들기",
+    "where": "바로 아래 노란 버튼",
+    "desc": "Generate를 누르고 확인 창에서 OK를 눌러요. (여섯 장면 234크레딧) 끝날 때까지 이 화면을 그대로 두세요.",
+    "clip": "ss_2",
+    "pack": "scene-snap"
+   },
+   {
+    "num": "03",
+    "title": "장면 읽어 보기",
+    "where": "오른쪽 결과 칸",
+    "desc": "장면마다 화면 크기, 동작, 카메라 움직임, 렌즈가 적혀 있어요. 영상 프롬프트를 쓸 때 참고하면 좋아요. 이야기는 AI가 정해서 장소가 바뀌기도 해요. (이 예시는 마지막 장면)",
+    "clip": "ss_3",
+    "pack": "scene-snap"
+   },
+   {
+    "num": "04",
+    "title": "크게 보고 내려받기",
+    "where": "장면 오른쪽 아래 화살표",
+    "desc": "이미지를 누르면 크게 볼 수 있어요. 한 장만 받으려면 장면 아래 작은 화살표를, 한 번에 받으려면 오른쪽 위 Download All을 눌러요.",
+    "clip": "ss_4",
+    "pack": "scene-snap"
+   }
+  ]
+ },
+ {
+  "slug": "youtube-ref",
+  "title": "유튜브 영상 분위기를 참고한 9장면 스토리보드 [YouTube Ref]",
+  "name": "YouTube Ref",
+  "group": "스토리보드",
+  "aliases": "유튜브 레퍼런스 9장면",
+  "lead": "유튜브 영상의 분위기를 참고해서 아홉 장면의 스토리보드를 만드는 툴이에요.",
+  "url": "https://www.xconda.ai/studio/youtube-ref",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "YouTube Ref는 어떤 툴인가요?",
+    "where": "시작하기 전에",
+    "desc": "유튜브 영상 링크를 넣으면, 그 영상의 분위기를 참고해서 새로운 장면 아홉 개를 그려 줘요.\n원하는 느낌을 말로 설명하기 어렵고, 비슷한 영상이 있을 때 써요. 내 인물 사진을 함께 넣으면 그 인물이 장면에 나와요.",
+    "clip": "in_youtube-ref",
+    "pack": "in-youtube-ref"
+   },
+   {
+    "num": "시작",
+    "title": "엑스콘다에서 YouTube Ref 열기",
+    "where": "맨 위 메뉴의 All tools",
+    "desc": "All tools를 누르고 아래로 내려, Other ways to storyboard에서 YouTube Ref를 눌러요.",
+    "clip": "yt_0",
+    "pack": "youtube-ref"
+   },
+   {
+    "num": "01",
+    "title": "유튜브 링크 넣기",
+    "where": "YouTube URL 칸",
+    "desc": "참고할 영상의 링크를 붙여 넣어요. 초록색 체크와 함께 영상 제목이 나오면 맞는 영상인지 확인해요.",
+    "clip": "yt_1",
+    "pack": "youtube-ref"
+   },
+   {
+    "num": "02",
+    "title": "내 인물 넣기",
+    "where": "Character References 칸",
+    "desc": "장면에 내 인물을 넣고 싶으면 Body / Outfit에 전신 사진을, Face Detail에 얼굴 사진을 올려요. 넣지 않아도 만들 수 있어요.",
+    "clip": "yt_2",
+    "pack": "youtube-ref"
+   },
+   {
+    "num": "03",
+    "title": "아홉 장면 만들기",
+    "where": "왼쪽 맨 아래 노란 버튼",
+    "desc": "Generate를 누르고 확인 창에서 OK를 눌러요. (아홉 장면 234크레딧)",
+    "clip": "yt_3",
+    "pack": "youtube-ref"
+   },
+   {
+    "num": "04",
+    "title": "살펴보고 내려받기",
+    "where": "오른쪽 결과 칸",
+    "desc": "장면마다 이미지와 설명이 함께 나와요. 오른쪽 위 Download All을 누르면 한 번에 받아요.",
+    "clip": "yt_4",
+    "pack": "youtube-ref"
+   }
+  ]
+ },
+ {
+  "slug": "drct-seq",
+  "title": "이미지 한 장과 줄거리로 이어 가는 8장면 [Director’s Sequence]",
+  "name": "Director’s Sequence",
+  "group": "스토리보드",
+  "aliases": "Director's Sequence 디렉터스시퀀스 8장면",
+  "lead": "이미지 한 장에서 이어지는 여덟 장면을 만드는 툴이에요.",
+  "url": "https://www.xconda.ai/studio/drct-seq",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "Director’s Sequence는 어떤 툴인가요?",
+    "where": "시작하기 전에",
+    "desc": "이미지 한 장과 줄거리를 넣으면, 그 인물과 분위기로 이어지는 여덟 장면을 그려 줘요.\nScene Snap은 이야기를 AI가 정하고, 이 툴은 내가 적은 줄거리를 따라가요. 하고 싶은 이야기가 있으면 이 툴을 써요.",
+    "clip": "in_drct-seq",
+    "pack": "in-drct-seq"
+   },
+   {
+    "num": "시작",
+    "title": "엑스콘다에서 Director’s Sequence 열기",
+    "where": "맨 위 메뉴의 All tools",
+    "desc": "All tools를 누르고 아래로 내려, Other ways to storyboard에서 Director’s Sequence를 눌러요.",
+    "clip": "ds_0",
+    "pack": "drct-seq"
+   },
+   {
+    "num": "01",
+    "title": "기준 이미지 올리기",
+    "where": "맨 위 + Reference",
+    "desc": "+ Reference를 누르고, 옆에 열린 창의 Add에서 이야기가 시작될 이미지를 골라요. 이 이미지의 인물과 분위기가 다음 장면으로 이어져요.",
+    "clip": "ds_1",
+    "pack": "drct-seq"
+   },
+   {
+    "num": "02",
+    "title": "이야기와 분위기 적기",
+    "where": "Synopsis와 Director’s Note",
+    "desc": "Synopsis에는 줄거리를, Director’s Note에는 분위기를 적어요. Director’s Note에는 긴장감 있게 만들라는 영어 문장이 미리 들어 있으니, 원하는 분위기로 바꿔요.",
+    "clip": "ds_2",
+    "pack": "drct-seq"
+   },
+   {
+    "num": "03",
+    "title": "여덟 장면 만들기",
+    "where": "왼쪽 맨 아래 노란 버튼",
+    "desc": "Generate를 누르고 확인 창에서 OK를 눌러요. (여덟 장면 208크레딧) 장면이 차례로 채워져요.",
+    "clip": "ds_3",
+    "pack": "drct-seq"
+   },
+   {
+    "num": "04",
+    "title": "내려받기",
+    "where": "오른쪽 결과 칸",
+    "desc": "장면마다 아래에 작은 화살표가 있어요. 한 번에 받으려면 오른쪽 위 Download All을 눌러요.",
+    "clip": "ds_4",
+    "pack": "drct-seq"
+   }
+  ]
+ },
+ {
+  "slug": "spin-angle",
+  "title": "원과 화살표를 그려 카메라 위치 바꾸기 [SpinAngle]",
+  "name": "SpinAngle",
+  "group": "카메라 · 앵글",
+  "aliases": "스핀앵글 카메라 위치 각도",
+  "lead": "이미지 위에 카메라 위치와 방향을 그려서 다른 각도로 바꾸는 툴이에요.",
+  "url": "https://www.xconda.ai/studio/spin-angle",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "SpinAngle은 어떤 툴인가요?",
+    "where": "시작하기 전에",
+    "desc": "이미지 위에 원과 화살표를 그리면, 그 자리에서 찍은 것처럼 각도를 바꿔 줘요. 원은 카메라를 놓을 자리, 화살표는 카메라가 볼 방향이에요.\n이미지는 마음에 드는데 조금 위나 옆에서 본 모습이 필요할 때 써요.",
+    "clip": "in_spin-angle",
+    "pack": "in-spin-angle"
+   },
+   {
+    "num": "시작",
+    "title": "엑스콘다에서 SpinAngle 열기",
+    "where": "맨 위 메뉴의 All tools",
+    "desc": "All tools를 누르고, 왼쪽에서 Angle를 고른 다음 SpinAngle를 눌러요.",
+    "clip": "sa_0",
+    "pack": "spin-angle"
+   },
+   {
+    "num": "01",
+    "title": "이미지 올리기",
+    "where": "맨 위 + Reference",
+    "desc": "+ Reference를 누르고, 옆에 열린 창의 Add에서 각도를 바꿀 이미지를 골라요.",
+    "clip": "sa_1",
+    "pack": "spin-angle"
+   },
+   {
+    "num": "02",
+    "title": "카메라 위치에 원 그리기",
+    "where": "이미지 아래 Circle",
+    "desc": "Circle을 누르고, 카메라를 놓고 싶은 자리에서 끌어 원을 그려요. (이 예시는 강아지 위쪽) Circle = Camera가 초록색이 되면 된 거예요.",
+    "clip": "sa_2",
+    "pack": "spin-angle"
+   },
+   {
+    "num": "03",
+    "title": "볼 방향으로 화살표 그리기",
+    "where": "Circle 옆 Arrow",
+    "desc": "Arrow를 누르고, 원에서 보고 싶은 쪽으로 끌어요. 잘못 그렸으면 Clear를 눌러 지워요.",
+    "clip": "sa_3",
+    "pack": "spin-angle"
+   },
+   {
+    "num": "04",
+    "title": "새 각도로 만들기",
+    "where": "왼쪽 맨 아래 노란 버튼",
+    "desc": "Generate를 누르고 확인 창에서 OK를 눌러요. (이 예시는 26크레딧)",
+    "clip": "sa_4",
+    "pack": "spin-angle"
+   },
+   {
+    "num": "05",
+    "title": "크게 보고 내려받기",
+    "where": "오른쪽 결과 칸",
+    "desc": "이미지를 누르면 크게 볼 수 있어요. 이미지에 마우스를 올리면 나오는 아래 화살표가 내려받기예요. 보이지 않던 곳은 AI가 채우니 원본과 비교해 보고, 어색하면 Clear로 지우고 다시 그려요.",
+    "clip": "sa_5",
+    "pack": "spin-angle"
+   }
+  ]
+ },
+ {
+  "slug": "arw-view",
+  "title": "화살표로 가리킨 쪽을 바라본 장면 만들기 [Arrow View]",
+  "name": "Arrow View",
+  "group": "카메라 · 앵글",
+  "aliases": "애로우뷰 화살표 시점",
+  "lead": "이미지에 화살표를 그리면 그 방향을 바라본 모습을 만드는 툴이에요.",
+  "url": "https://www.xconda.ai/studio/arw-view",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "Arrow View는 어떤 툴인가요?",
+    "where": "시작하기 전에",
+    "desc": "이미지에 화살표를 하나 그리면, 그쪽을 바라봤을 때의 장면을 새로 만들어 줘요.\n같은 장소의 다른 곳을 보여 주고 싶을 때 써요. 아래 예시는 골목 왼쪽을 가리켰더니, 그쪽 벽에 있는 문이 나왔어요.",
+    "clip": "in_arw-view",
+    "pack": "in-arw-view"
+   },
+   {
+    "num": "시작",
+    "title": "엑스콘다에서 Arrow View 열기",
+    "where": "맨 위 메뉴의 All tools",
+    "desc": "All tools를 누르고, 왼쪽에서 Angle를 고른 다음 Arrow View를 눌러요.",
+    "clip": "av_0",
+    "pack": "arw-view"
+   },
+   {
+    "num": "01",
+    "title": "이미지 올리기",
+    "where": "맨 위 + Reference",
+    "desc": "+ Reference를 누르고, 옆에 열린 창의 Add에서 기준이 될 이미지를 골라요.",
+    "clip": "av_1",
+    "pack": "arw-view"
+   },
+   {
+    "num": "02",
+    "title": "보고 싶은 쪽으로 화살표 그리기",
+    "where": "올린 이미지 위",
+    "desc": "서 있는 자리에서 보고 싶은 곳까지 끌어요. (이 예시는 골목 왼쪽 문) 다시 그리려면 Clear Arrow를 눌러요.",
+    "clip": "av_2",
+    "pack": "arw-view"
+   },
+   {
+    "num": "03",
+    "title": "만들기",
+    "where": "왼쪽 맨 아래 노란 버튼",
+    "desc": "Generate를 누르고 확인 창에서 OK를 눌러요. (이 예시는 26크레딧)",
+    "clip": "av_3",
+    "pack": "arw-view"
+   },
+   {
+    "num": "04",
+    "title": "크게 보고 내려받기",
+    "where": "오른쪽 결과 칸",
+    "desc": "이미지를 누르면 크게 볼 수 있어요. 이미지에 마우스를 올리면 나오는 아래 화살표가 내려받기예요.",
+    "clip": "av_4",
+    "pack": "arw-view"
+   }
+  ]
+ },
+ {
+  "slug": "auto-angle",
+  "title": "한 장면을 여러 카메라 앵글로 한 번에 [Auto Angle Generator]",
+  "name": "Auto Angle Generator",
+  "group": "카메라 · 앵글",
+  "aliases": "오토앵글 카메라 앵글 각도",
+  "lead": "이미지 한 장으로 원하는 카메라 앵글을 골라 한 번에 만드는 툴이에요.",
+  "url": "https://www.xconda.ai/studio/auto-angle",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "Auto Angle Generator는 어떤 툴인가요?",
+    "where": "시작하기 전에",
+    "desc": "이미지 한 장을 넣고 목록에서 앵글을 고르면, 고른 앵글을 한 번에 만들어 줘요.\n같은 인물을 옆에서, 위에서, 가까이에서 본 그림이 한꺼번에 필요할 때 써요. SpinAngle은 카메라 자리를 직접 그리고, 이 툴은 앵글 이름만 고르면 돼요.",
+    "clip": "in_auto-angle",
+    "pack": "in-auto-angle"
+   },
+   {
+    "num": "시작",
+    "title": "엑스콘다에서 Auto Angle Generator 열기",
+    "where": "맨 위 메뉴의 All tools",
+    "desc": "All tools를 누르고, 왼쪽에서 Angle를 고른 다음 Auto Angle Generator를 눌러요.",
+    "clip": "aa_0",
+    "pack": "auto-angle"
+   },
+   {
+    "num": "01",
+    "title": "이미지 올리기",
+    "where": "Input Assets 칸의 + Reference",
+    "desc": "+ Reference를 누르고, 옆에 열린 창의 Add에서 앵글을 바꿀 이미지를 골라요.",
+    "clip": "aa_1",
+    "pack": "auto-angle"
+   },
+   {
+    "num": "02",
+    "title": "앵글 고르기",
+    "where": "Camera Angles",
+    "desc": "34가지 중에서 필요한 것만 눌러요. High Angle Shot은 위에서 내려다본 모습, Side Profile Shot은 옆모습이에요.",
+    "clip": "aa_2",
+    "pack": "auto-angle"
+   },
+   {
+    "num": "03",
+    "title": "고른 앵글 만들기",
+    "where": "아래로 내려 노란 버튼",
+    "desc": "Generate를 누르고 확인 창에서 OK를 눌러요. 앵글을 많이 고를수록 크레딧도 늘어요. (이 예시는 두 가지 118크레딧)",
+    "clip": "aa_3",
+    "pack": "auto-angle"
+   },
+   {
+    "num": "04",
+    "title": "비교하고 내려받기",
+    "where": "오른쪽 결과 칸",
+    "desc": "앵글 이름이 이미지 아래에 나와요. 마음에 드는 이미지에 마우스를 올리면 나오는 아래 화살표가 내려받기예요.",
+    "clip": "aa_4",
+    "pack": "auto-angle"
+   }
+  ]
+ },
+ {
+  "slug": "cloth-swap",
+  "title": "옷을 칠하면 그 부분만 새 옷으로 교체 [ClothSwap]",
+  "name": "ClothSwap",
+  "group": "이미지 편집",
+  "aliases": "Cloth Swap 클로스스왑 의상 옷 교체",
+  "lead": "옷을 칠하고 새 옷 사진을 올리면 의상을 바꿔 주는 툴이에요.",
+  "url": "https://www.xconda.ai/studio/cloth-swap",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "ClothSwap은 어떤 툴인가요?",
+    "where": "시작하기 전에",
+    "desc": "인물 이미지와 옷 사진을 넣으면, 인물은 그대로 두고 옷만 갈아입혀 줘요.\n같은 인물에게 다른 옷을 입혀 보고 싶을 때 써요. 바꿀 옷은 붓으로 칠해서 알려 줘요.",
+    "clip": "in_cloth-swap",
+    "pack": "in-cloth-swap"
+   },
+   {
+    "num": "시작",
+    "title": "엑스콘다에서 ClothSwap 열기",
+    "where": "맨 위 메뉴의 All tools",
+    "desc": "All tools를 누르고, 왼쪽에서 Character를 고른 다음 ClothSwap를 눌러요.",
+    "clip": "cs_0",
+    "pack": "cloth-swap"
+   },
+   {
+    "num": "01",
+    "title": "인물 이미지 올리기",
+    "where": "Source Image 칸의 + Reference",
+    "desc": "+ Reference를 누르고, 옆에 열린 창의 Add에서 옷을 바꿀 인물 이미지를 골라요.",
+    "clip": "cs_1",
+    "pack": "cloth-swap"
+   },
+   {
+    "num": "02",
+    "title": "새 옷 올리기",
+    "where": "아래 Reference Clothing 칸",
+    "desc": "같은 방법으로 입힐 옷 사진을 올려요. 옷만 깔끔하게 나온 사진이 좋아요.",
+    "clip": "cs_2",
+    "pack": "cloth-swap"
+   },
+   {
+    "num": "03",
+    "title": "바꿀 옷 칠하기",
+    "where": "올린 인물 이미지 위",
+    "desc": "바꿀 옷을 빠짐없이 칠해요. 소매처럼 좁은 곳은 Brush Size를 줄여서 칠하면 편해요.",
+    "clip": "cs_3",
+    "pack": "cloth-swap"
+   },
+   {
+    "num": "04",
+    "title": "옷 바꾸기",
+    "where": "왼쪽 맨 아래 노란 버튼",
+    "desc": "Generate를 누르고 확인 창에서 OK를 눌러요. (이 예시는 26크레딧)",
+    "clip": "cs_4",
+    "pack": "cloth-swap"
+   },
+   {
+    "num": "05",
+    "title": "크게 보고 내려받기",
+    "where": "오른쪽 결과 칸",
+    "desc": "이미지를 누르면 크게 볼 수 있어요. 이미지에 마우스를 올리면 나오는 아래 화살표가 내려받기예요. 손목과 목 주변이 자연스러운지 보고, 어색하면 다시 만들어요.",
+    "clip": "cs_5",
+    "pack": "cloth-swap"
+   }
+  ]
+ },
+ {
+  "slug": "expression",
+  "title": "같은 인물의 표정만 글로 바꾸기 [Expression Transformer]",
+  "name": "Expression Transformer",
+  "group": "이미지 편집",
+  "aliases": "표정 바꾸기",
+  "lead": "같은 인물의 표정만 글로 바꾸는 툴이에요.",
+  "url": "https://www.xconda.ai/studio/expression",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "Expression Transformer는 어떤 툴인가요?",
+    "where": "시작하기 전에",
+    "desc": "인물 이미지를 넣고 표정을 글로 적으면, 같은 인물의 표정을 바꿔 줘요.\n앞 장면에서는 웃고 다음 장면에서는 놀라는 것처럼, 표정만 다른 이미지가 필요할 때 써요.",
+    "clip": "in_expression",
+    "pack": "in-expression"
+   },
+   {
+    "num": "시작",
+    "title": "엑스콘다에서 Expression Transformer 열기",
+    "where": "맨 위 메뉴의 All tools",
+    "desc": "All tools를 누르고, 왼쪽에서 Character를 고른 다음 Expression Transformer를 눌러요.",
+    "clip": "ex_0",
+    "pack": "expression"
+   },
+   {
+    "num": "01",
+    "title": "인물 이미지 올리기",
+    "where": "Original image 칸의 + Reference",
+    "desc": "+ Reference를 누르고, 옆에 열린 창의 Add에서 얼굴이 잘 보이는 이미지를 골라요.",
+    "clip": "ex_1",
+    "pack": "expression"
+   },
+   {
+    "num": "02",
+    "title": "바꿀 표정 적기",
+    "where": "바로 아래 Prompt 칸",
+    "desc": "‘놀란 표정’보다 ‘눈을 크게 뜨고 입을 벌린다’처럼 눈, 입, 눈썹이 어떻게 되는지 적어요. 그대로 둘 것도 함께 적어요.",
+    "clip": "ex_2",
+    "pack": "expression"
+   },
+   {
+    "num": "03",
+    "title": "카메라 고르기",
+    "where": "아래로 내리면 나오는 1, 2, 3번",
+    "desc": "카메라 위치, 거리, 높이도 고를 수 있어요. 고르지 않아도 만들 수 있어요. 거리나 높이가 고른 대로 안 나오면, 표정을 적은 칸에 ‘얼굴만 화면에 꽉 차게’처럼 원하는 모습을 글로도 적어서 다시 만들어요.",
+    "clip": "ex_3",
+    "pack": "expression"
+   },
+   {
+    "num": "04",
+    "title": "표정 바꾸기",
+    "where": "왼쪽 맨 아래 노란 버튼",
+    "desc": "Generate를 누르고 확인 창에서 OK를 눌러요. (이 예시는 59크레딧)",
+    "clip": "ex_4",
+    "pack": "expression"
+   },
+   {
+    "num": "05",
+    "title": "크게 보고 내려받기",
+    "where": "오른쪽 결과 칸",
+    "desc": "이미지를 누르면 크게 볼 수 있어요. 이미지에 마우스를 올리면 나오는 아래 화살표가 내려받기예요.",
+    "clip": "ex_5",
+    "pack": "expression"
+   }
+  ]
+ },
+ {
+  "slug": "face-swap",
+  "title": "자세와 배경은 그대로, 얼굴만 교체 [Face Swap]",
+  "name": "Face Swap",
+  "group": "이미지 편집",
+  "aliases": "페이스스왑 얼굴 교체",
+  "lead": "자세와 옷, 배경은 그대로 두고 얼굴만 바꾸는 툴이에요.",
+  "url": "https://www.xconda.ai/studio/face-swap",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "Face Swap은 어떤 툴인가요?",
+    "where": "시작하기 전에",
+    "desc": "이미지에서 칠한 얼굴을, 새로 올린 사진의 얼굴로 바꿔 줘요.\n자세와 옷은 마음에 드는데 인물만 바꾸고 싶을 때 써요. 머리카락까지 칠하면 아래 예시처럼 머리 모양도 함께 바뀌어요.",
+    "clip": "in_face-swap",
+    "pack": "in-face-swap"
+   },
+   {
+    "num": "시작",
+    "title": "엑스콘다에서 Face Swap 열기",
+    "where": "맨 위 메뉴의 All tools",
+    "desc": "All tools를 누르고, 왼쪽에서 Character를 고른 다음 Face Swap를 눌러요.",
+    "clip": "fs_0",
+    "pack": "face-swap"
+   },
+   {
+    "num": "01",
+    "title": "원래 이미지 올리기",
+    "where": "Original image 칸의 + Reference",
+    "desc": "+ Reference를 누르고, 옆에 열린 창의 Add에서 얼굴을 바꿀 이미지를 골라요.",
+    "clip": "fs_1",
+    "pack": "face-swap"
+   },
+   {
+    "num": "02",
+    "title": "새 얼굴 올리기",
+    "where": "아래 Swap to image 칸",
+    "desc": "같은 방법으로 넣을 얼굴 사진을 올려요.",
+    "clip": "fs_2",
+    "pack": "face-swap"
+   },
+   {
+    "num": "03",
+    "title": "바꿀 얼굴 칠하기",
+    "where": "올린 이미지 위",
+    "desc": "바꿀 얼굴을 머리카락까지 칠해요. Brush Size로 붓 크기를 바꿀 수 있어요.",
+    "clip": "fs_3",
+    "pack": "face-swap"
+   },
+   {
+    "num": "04",
+    "title": "얼굴 바꾸기",
+    "where": "아래로 내려 노란 버튼",
+    "desc": "Generate를 누르고 확인 창에서 OK를 눌러요. (이 예시는 40크레딧)",
+    "clip": "fs_4",
+    "pack": "face-swap"
+   },
+   {
+    "num": "05",
+    "title": "크게 보고 내려받기",
+    "where": "오른쪽 결과 칸",
+    "desc": "이미지를 누르면 크게 볼 수 있어요. 이미지에 마우스를 올리면 나오는 아래 화살표가 내려받기예요.",
+    "clip": "fs_5",
+    "pack": "face-swap"
+   }
+  ]
+ },
+ {
+  "slug": "background-blend",
+  "title": "따로 만든 인물과 배경을 한 장면으로 합성 [Cinematic Image Blender]",
+  "name": "Cinematic Image Blender",
+  "group": "이미지 편집",
+  "aliases": "이미지 블렌더 합성 인물 배경",
+  "lead": "따로 만든 인물과 배경을 한 장면처럼 합치는 툴이에요.",
+  "url": "https://www.xconda.ai/studio/background-blend",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "Image Blender는 어떤 툴인가요?",
+    "where": "시작하기 전에",
+    "desc": "인물 이미지와 배경 이미지를 한 장면으로 합쳐 줘요. 아래 예시처럼 배경의 빛에 맞춰 인물의 색도 바뀌어요.\n인물과 장소를 따로 만들어 두었을 때 써요. 합친 이미지는 영상의 첫 장면으로 쓰기 좋아요.",
+    "clip": "in_background-blend",
+    "pack": "in-background-blend"
+   },
+   {
+    "num": "시작",
+    "title": "엑스콘다에서 Image Blender 열기",
+    "where": "맨 위 메뉴의 All tools",
+    "desc": "All tools를 누르고, 왼쪽에서 Edit를 고른 다음 Cinematic Image Blender를 눌러요.",
+    "clip": "bb_0",
+    "pack": "background-blend"
+   },
+   {
+    "num": "01",
+    "title": "인물 이미지 올리기",
+    "where": "왼쪽 Upload person Image 칸",
+    "desc": "+ Reference를 누르고, 옆에 열린 창의 Add에서 인물 이미지를 골라요.",
+    "clip": "bb_1",
+    "pack": "background-blend"
+   },
+   {
+    "num": "02",
+    "title": "배경 이미지 올리기",
+    "where": "오른쪽 Upload Background Image 칸",
+    "desc": "같은 방법으로 배경 이미지를 올려요. 두 칸을 바꿔 넣었으면 가운데 화살표를 눌러 서로 바꿔요.",
+    "clip": "bb_2",
+    "pack": "background-blend"
+   },
+   {
+    "num": "03",
+    "title": "어떻게 합칠지 적기",
+    "where": "바로 아래 Prompt 칸",
+    "desc": "인물이 어디에 서 있는지, 빛이 어떻게 닿는지, 몸이 어디까지 보이는지 적어요.",
+    "clip": "bb_3",
+    "pack": "background-blend"
+   },
+   {
+    "num": "04",
+    "title": "합치기",
+    "where": "왼쪽 맨 아래 노란 버튼",
+    "desc": "Generate를 누르고 확인 창에서 OK를 눌러요. (이 예시는 40크레딧)",
+    "clip": "bb_4",
+    "pack": "background-blend"
+   },
+   {
+    "num": "05",
+    "title": "크게 보고 내려받기",
+    "where": "오른쪽 결과 칸",
+    "desc": "이미지를 누르면 크게 볼 수 있어요. 이미지에 마우스를 올리면 나오는 아래 화살표가 내려받기예요.",
+    "clip": "bb_5",
+    "pack": "background-blend"
+   }
+  ]
+ },
+ {
+  "slug": "cine-grade",
+  "title": "참고 이미지의 색감을 내 사진에 입히기 [CineGrade AI]",
+  "name": "CineGrade AI",
+  "group": "생성 · 보정",
+  "aliases": "시네그레이드 색감 보정",
+  "lead": "참고 이미지의 색감과 분위기를 내 사진에 입히는 툴이에요.",
+  "url": "https://www.xconda.ai/studio/cine-grade",
+  "steps": [
+   {
+    "num": "소개",
+    "title": "CineGrade AI는 어떤 툴인가요?",
+    "where": "시작하기 전에",
+    "desc": "색감이 마음에 드는 이미지를 함께 넣으면, 내 사진을 그 색감으로 바꿔 줘요. 아래 예시처럼 낮 사진을 저녁 분위기로 바꿀 수도 있어요.\n따로 만든 이미지들의 색을 비슷하게 맞추고 싶을 때도 써요.",
+    "clip": "in_cine-grade",
+    "pack": "in-cine-grade"
+   },
+   {
+    "num": "시작",
+    "title": "엑스콘다에서 CineGrade AI 열기",
+    "where": "맨 위 메뉴의 All tools",
+    "desc": "All tools를 누르고, 왼쪽에서 Edit를 고른 다음 CineGrade AI를 눌러요.",
+    "clip": "cg_0",
+    "pack": "cine-grade"
+   },
+   {
+    "num": "01",
+    "title": "바꿀 사진 올리기",
+    "where": "왼쪽 Upload the photo to edit 칸",
+    "desc": "+ Reference를 누르고, 옆에 열린 창의 Add에서 색감을 바꿀 사진을 골라요.",
+    "clip": "cg_1",
+    "pack": "cine-grade"
+   },
+   {
+    "num": "02",
+    "title": "참고할 색감 올리기",
+    "where": "오른쪽 Upload the style reference 칸",
+    "desc": "같은 방법으로 닮고 싶은 색감의 이미지를 올려요. (이 예시는 저녁 골목 이미지)",
+    "clip": "cg_2",
+    "pack": "cine-grade"
+   },
+   {
+    "num": "03",
+    "title": "색감 입히기",
+    "where": "왼쪽 노란 버튼",
+    "desc": "Generate를 누르고 확인 창에서 OK를 눌러요. (이 예시는 94크레딧)",
+    "clip": "cg_3",
+    "pack": "cine-grade"
+   },
+   {
+    "num": "04",
+    "title": "크게 보고 내려받기",
+    "where": "오른쪽 결과 칸",
+    "desc": "이미지를 누르면 크게 볼 수 있어요. 이미지에 마우스를 올리면 나오는 아래 화살표가 내려받기예요. 색이 바뀌면서 모양이 달라진 곳은 없는지 보고, 달라졌으면 다시 만들어요.",
+    "clip": "cg_4",
+    "pack": "cine-grade"
+   }
+  ]
+ },
+ {
+  "slug": "first-steps",
+  "title": "AI 영상이 처음이라면 여기부터 [AI 영상 첫걸음]",
+  "name": "AI 영상 첫걸음",
+  "group": "시작 가이드",
+  "aliases": "처음 시작 입문 초보 순서 아이디어",
+  "lead": "이야기를 정하고, 이미지를 만들고, 컷을 나누고, 영상이 나올 때까지 이 글 하나로 따라 해요.",
+  "url": "https://www.xconda.ai/hub/post/ai-video-beginner-guide/",
+  "cta": "원문 글 보기",
+  "steps": [
+   {
+    "num": "01",
+    "title": "무엇을 만들지 생각하기",
+    "where": "엑스콘다를 열기 전에",
+    "desc": "누가 나오는지, 어디에서인지, 무슨 일이 생기는지 세 가지만 정해요. 종이나 메모장에 적어 두면 뒤에서 그대로 써요.\n처음에는 인물 한두 명, 장소 한 곳, 10초 안팎의 짧은 이야기가 좋아요.",
+    "clip": "id_0",
+    "pack": "first-steps",
+    "part": "1. 이야기 정하기",
+    "partDesc": "이 글에서는 할머니와 강아지 이야기를 예로 들어요. 내 이야기로 바꿔서 따라 하면 돼요."
+   },
+   {
+    "num": "02",
+    "title": "엑스콘다에서 이미지 생성기 열기",
+    "where": "맨 위 메뉴의 Image",
+    "desc": "맨 위 메뉴에서 Image를 누르면 모델 카드가 나와요. Seedream이나 GPT Image처럼 그림을 만드는 AI를 고르는 곳이에요. 여기서는 Seedream 5.5를 눌러요.",
+    "clip": "i0",
+    "pack": "i0",
+    "part": "2. 이미지 만들기",
+    "partDesc": "무슨 이야기를 영상으로 만들지 정했다면, 이제 이미지를 만들어 볼 거예요. 영상에 나올 인물과 장소를 한 장씩 만들어 두면, 컷이 바뀌어도 같은 얼굴과 같은 장소로 나와요."
+   },
+   {
+    "num": "03",
+    "title": "모델 고르기",
+    "where": "왼쪽 위 Models 칸",
+    "desc": "Models를 누르면 언제든 다른 모델로 바꿀 수 있어요. 같은 글을 넣어도 모델마다 그림이 다르니, 마음에 안 들면 GPT Image 같은 다른 모델로도 만들어 봐요. 드는 크레딧도 달라서, 바꾼 다음에는 Generate 버튼의 숫자를 확인해요.",
+    "clip": "i1",
+    "pack": "i1"
+   },
+   {
+    "num": "04",
+    "title": "만들 인물을 글로 적기",
+    "where": "Prompt 칸",
+    "desc": "사진이 없어도 돼요. Prompt 칸을 누르고 만들고 싶은 인물을 글로 적어요. 나이, 머리 모양, 표정, 옷, 어디까지 보이는지를 적고, 마지막에 그림 스타일을 적어요.\n예: 60대 후반 한국인 할머니. 짧은 은색 파마머리, 둥근 얼굴에 잔잔한 미소, 회색 니트. 정면을 보는 상반신. 무늬 없는 밝은 배경. 3D 애니메이션 스타일.\n인물 그림은 배경을 비워 두면 나중에 다른 장소에 넣기 편해요.",
+    "clip": "st_1",
+    "pack": "first-image"
+   },
+   {
+    "num": "05",
+    "title": "비율, 해상도, 장수 정하기",
+    "where": "Prompt 칸 맨 아랫줄",
+    "desc": "아랫줄을 누르면 Options 창이 열려요. 유튜브처럼 가로 영상이면 16:9, 쇼츠처럼 세로 영상이면 9:16을 골라요. 모든 그림을 같은 비율로 만들어요.\n해상도와 장수를 높이면 크레딧도 늘어요. 처음에는 1K 한 장으로 가볍게 만들어 봐요. (2K 14크레딧, 1K 8크레딧)",
+    "clip": "st_2",
+    "pack": "first-image"
+   },
+   {
+    "num": "06",
+    "title": "첫 그림 만들기",
+    "where": "맨 아래 Generate 버튼",
+    "desc": "Generate를 누르면 정말 만들지 묻는 창이 떠요. OK를 누르고 30초쯤 기다리면 오른쪽에 그림이 나와요.\n생각과 다르면 다른 부분만 글로 고쳐서 다시 만들어요. 머리가 길게 나왔으면 ‘귀가 보이는 짧은 머리’처럼 더 자세히 적으면 돼요.",
+    "clip": "st_3",
+    "pack": "first-image"
+   },
+   {
+    "num": "07",
+    "title": "같은 방법으로 장소 만들기",
+    "where": "다시 Prompt 칸",
+    "desc": "인물 글을 지우고 이번에는 장소를 적어요. 어디인지, 시간과 날씨, 꼭 있어야 할 물건을 적어요. 인물은 따로 만들었으니 사람은 없다고 적어요.\n예: 늦여름 오후의 한국 시골집 마당. 감나무 아래 나무 평상 하나, 뒤에 기와집과 낮은 돌담. 따뜻한 햇살. 사람은 없음. 3D 애니메이션 스타일.\n그림 스타일은 인물과 똑같이 적어요. 그래야 한 영상처럼 어울려요.",
+    "clip": "st_4",
+    "pack": "first-image"
+   },
+   {
+    "num": "08",
+    "title": "크게 보고 내려받기",
+    "where": "오른쪽에 나온 그림",
+    "desc": "그림을 누르면 크게 볼 수 있어요. 옆의 화살표를 누르면 다음 그림으로 넘어가요. 얼굴과 손이 이상하지 않은지 봐요.\n그림에 마우스를 올리면 나오는 버튼 중 맨 왼쪽 화살표가 내려받기예요. 이야기에 나오는 인물과 장소를 모두 이렇게 만들어서 받아요. 파일 이름을 ‘할머니’, ‘마당’처럼 바꿔 두면 다음 단계에서 찾기 쉬워요.",
+    "clip": "st_5",
+    "pack": "first-image"
+   },
+   {
+    "num": "09",
+    "title": "엑스콘다에서 플렉스보드 열기",
+    "where": "맨 위 메뉴의 Flex Board",
+    "desc": "맨 위 메뉴에서 Flex Board를 누르면 내 프로젝트 목록이 나와요. 오른쪽의 New Project를 눌러요.",
+    "clip": "fb_0",
+    "pack": "flex3-a",
+    "part": "3. 플렉스보드로 컷 만들기",
+    "partDesc": "인물과 장소 그림이 준비됐어요. 이제 플렉스보드에 넣어서 이야기를 컷으로 나누고, 컷마다 장면 그림을 뽑아요. 영상을 만들기 전에 전체 흐름을 그림으로 먼저 확인하는 단계예요."
+   },
+   {
+    "num": "10",
+    "title": "프로젝트 만들기",
+    "where": "New Project 화면",
+    "desc": "Prompt Intake Mode에서 내가 적은 글을 어떻게 쓸지 골라요. Auto Refine은 AI가 문장을 다듬어서 쓰고, Instant Apply는 적은 그대로 써요. 처음이라면 Auto Refine이 편해요.\nProject Name에는 알아보기 쉬운 이름을 적어요.",
+    "clip": "fb_1",
+    "pack": "flex3-a"
+   },
+   {
+    "num": "11",
+    "title": "시나리오 적기",
+    "where": "바로 아래 Scenario 칸",
+    "desc": "1번에서 정한 이야기를 일어나는 순서대로 적고, 끝에 그림 스타일도 적어요. ‘할머니가 기뻐한다’보다 ‘할머니가 웃으며 강아지를 쓰다듬는다’처럼 눈에 보이는 행동으로 적으면 컷으로 나누기 쉬워요.\n장르와 분위기를 고르고 Save project를 누르면, 다음에 쓸 2 Scene Settings 탭이 열려요.",
+    "clip": "fb_2",
+    "pack": "flex3-a"
+   },
+   {
+    "num": "12",
+    "title": "인물과 배경 등록하기",
+    "where": "2 Scene Settings 탭의 Reference Assets",
+    "desc": "2번에서 만든 그림을 여기에 넣어요. 빈 인물 카드를 누르고, 열린 창에 인물 그림을 올린 다음 이름을 적어요. ×를 눌러 닫고, 장소 그림은 옆의 배경 카드에 똑같이 넣어요. 인물이 더 있으면 Add Reference에서 Add Cast를 눌러 카드를 늘려요.\n이름은 이야기에 적은 이름과 똑같이 적어요. 그래야 어느 인물인지 알아들어요.",
+    "clip": "fb_3",
+    "pack": "flex3-b"
+   },
+   {
+    "num": "13",
+    "title": "컷 수와 길이 정하기",
+    "where": "등록한 카드 바로 아래",
+    "desc": "Number of Panels에서 컷 수를, Shot Length에서 전체 길이를 정해요. 길이는 4초부터 30초까지예요. 긴 컷 하나보다 짧은 컷 여러 개가 실수가 적어요.",
+    "clip": "fb_4",
+    "pack": "flex3-b"
+   },
+   {
+    "num": "14",
+    "title": "연출 초안 받기",
+    "where": "컷 수 아래 Create direction draft",
+    "desc": "이야기를 짧게 적었다면 Create direction draft를 눌러요. 질문에 맞는 답을 고르고 Create draft with these answers를 누르면, AI가 컷마다 시간, 화면 크기, 각도, 카메라 움직임을 정해 줘요. (무료)\n초록 글씨가 AI가 보탠 내용이에요. 읽어 보고 괜찮으면 Proceed with this를 눌러요. 초안이 필요 없으면 노란 버튼 Generate Text Preview를 바로 눌러도 돼요. (무료)",
+    "clip": "fb_5",
+    "pack": "flex3-b"
+   },
+   {
+    "num": "15",
+    "title": "글로 먼저 확인하기",
+    "where": "3 Edit Panel 탭",
+    "desc": "컷마다 시간, 화면 크기와 각도, 무슨 일이 일어나는지 나와요. 이미지를 만들기 전에 이야기 순서부터 확인해요.\n고칠 곳이 있으면 1 Project settings 탭에서 글을 고치고 Save project를 눌러요. 그다음 2 Scene Settings 탭에서 Regenerate를 누르면 컷 설명을 다시 써 줘요. (무료)",
+    "clip": "fb_6",
+    "pack": "flex3-c"
+   },
+   {
+    "num": "16",
+    "title": "컷 이미지 만들기",
+    "where": "화면 오른쪽 위 노란 버튼",
+    "desc": "순서가 괜찮으면 Generate images를 눌러요. 모든 컷이 한 번에 만들어져요. (이 예시는 컷 5개, 38크레딧, 1분쯤 걸림)\n바로 아래 칸에서는 그림을 만드는 모델을 바꿀 수 있어요. 모델마다 드는 크레딧이 다르니 버튼의 숫자를 보고 눌러요. 다 나오면 Sheet를 눌러 크게 보면서 어색한 컷을 찾아요.",
+    "clip": "fb_7",
+    "pack": "flex3-c"
+   },
+   {
+    "num": "17",
+    "title": "어색한 컷만 고치기",
+    "where": "3 Edit Panel 탭의 Edit 버튼",
+    "desc": "고칠 컷의 Edit을 누르고, Edit prompt에 바꿀 내용을 적어요. 그대로 둘 것도 함께 적으면 좋아요. Apply edit을 누르면 그 컷만 새로 나오고, 전 이미지는 History에 남아요. (38크레딧)",
+    "clip": "fb_8",
+    "pack": "flex3-d"
+   },
+   {
+    "num": "18",
+    "title": "컷의 크기와 각도 바꾸기",
+    "where": "Edit 창의 Detailed edit",
+    "desc": "더 가까이, 더 위에서 본 것처럼 바꾸고 싶으면 Detailed edit을 눌러요. Shot Size는 인물이 화면에 나오는 크기, Camera Angle은 보는 높이, Camera Movement는 카메라의 움직임이에요. 고르고 나서 맨 아래 Regenerate를 누르면 이 컷만 다시 만들어져요. (38크레딧)\n화면 오른쪽 위의 Regenerate images는 모든 컷을 다시 만드는 버튼이니, 한 컷만 고칠 때는 누르지 않아요. 다 고쳤으면 Download CUT ZIP으로 컷 이미지를 한꺼번에 받을 수 있어요.\n컷을 하나씩 만들지 않고 한 영상으로 뽑고 싶으면, Make video를 눌러 영상 생성기로 바로 보낼 수도 있어요. 방법은 플렉스 보드 글 10번에 있어요.",
+    "clip": "fb_9",
+    "pack": "flex3-d"
+   },
+   {
+    "num": "19",
+    "title": "엑스콘다에서 영상 생성기 열기",
+    "where": "맨 위 메뉴의 Video",
+    "desc": "맨 위 메뉴에서 Video를 누르고, Image to video 탭에서 Seedance 2.5를 눌러요. 영상은 컷 하나씩 만들어요.",
+    "clip": "v0",
+    "pack": "v0",
+    "part": "4. 영상 만들기",
+    "partDesc": "컷 그림까지 나왔으니, 이제 컷을 하나씩 움직이는 영상으로 만들어요. 처음에는 싸고 빠른 Draft로 확인하고, 마음에 든 것만 1080p로 만들어요."
+   },
+   {
+    "num": "20",
+    "title": "모드 고르기",
+    "where": "Models 바로 아래 Mode",
+    "desc": "Mode가 Ref-to-video인지 확인해요. 올린 이미지를 참고해서 새 장면을 만드는 방식이에요. 이미 있는 영상의 일부를 고칠 때는 Video edit, 영상 뒤를 이어서 만들 때는 Video extend를 골라요. First/last frame은 시작 장면이나 끝 장면을 꼭 정해야 할 때만 써요.",
+    "clip": "vg_1",
+    "pack": "video-ref"
+   },
+   {
+    "num": "21",
+    "title": "참고 이미지 올리기",
+    "where": "Input Assets 칸의 + Reference",
+    "desc": "+ Reference를 누르고, 옆에 열린 창의 Add에서 이 컷에 나오는 인물과 장소 그림을 골라요. 플렉스보드에서 받은 이 컷의 그림도 함께 올리면, 어떤 구도로 만들고 싶은지 보여 줄 수 있어요.",
+    "clip": "vg_2",
+    "pack": "video-ref"
+   },
+   {
+    "num": "22",
+    "title": "장면 적기",
+    "where": "가운데 Prompt 칸",
+    "desc": "@를 치면 올린 이미지를 고를 수 있어요. ‘@Image1 할머니가 @Image2 마당의 평상에 앉아 강아지를 쓰다듬는다’처럼, 누가 어디서 무엇을 하는지 적어요.\n이어서 주변의 움직임, 카메라, 소리를 한 문장씩 적어요. 한 컷에는 큰 동작을 하나나 둘만 넣어요.",
+    "clip": "vg_3",
+    "pack": "video-ref"
+   },
+   {
+    "num": "23",
+    "title": "길이와 화질 정하기",
+    "where": "Prompt 칸의 맨 아랫줄",
+    "desc": "아랫줄을 눌러 Options 창을 열고 Duration으로 길이를 정해요. (Draft 기준 5초 205크레딧, 10초 410크레딧) 1080p는 크레딧이 많이 드니 처음에는 Draft로 확인해요. (1080p 5초 1,130크레딧)",
+    "clip": "vg_4",
+    "pack": "video-ref"
+   },
+   {
+    "num": "24",
+    "title": "영상 만들기",
+    "where": "왼쪽 맨 아래 노란 버튼",
+    "desc": "Generate를 누르고 확인 창에서 OK를 눌러요. 시작 안내가 나오면 Continue in background를 눌러요. 페이지를 나가도 계속 만들어져요.",
+    "clip": "vg_5",
+    "pack": "video-ref"
+   },
+   {
+    "num": "25",
+    "title": "마음에 들면 1080p로 만들기",
+    "where": "결과 오른쪽 칸",
+    "desc": "만든 영상을 먼저 봐요. 얼굴이 달라졌거나 움직임이 어색하면 글을 고쳐서 Draft로 다시 만들어요.\n마음에 들면 Generate 1080p final을 눌러 선명한 영상으로 만들어요. (5초 기준 1,130크레딧 추가) Draft를 만들고 14일이 지나면 이 버튼이 없어지니 Expires 날짜를 확인해요.",
+    "clip": "dr_3",
+    "pack": "video-ref"
+   },
+   {
+    "num": "26",
+    "title": "내려받고 이어 붙이기",
+    "where": "오른쪽 결과 칸",
+    "desc": "영상을 누르면 크게 볼 수 있어요. 영상에 마우스를 올리면 나오는 왼쪽 화살표가 내려받기예요.\n나머지 컷도 같은 방법으로 하나씩 만들어요. 다 모이면 캡컷 같은 편집 프로그램에서 순서대로 이어 붙이고, 음악과 자막을 넣으면 첫 영상이 완성돼요.",
+    "clip": "vg_6",
+    "pack": "video-ref"
+   }
+  ],
+  "notice": true,
+  "bannerTitle": "AI 영상, 처음이라면 여기부터",
+  "bannerSubtitle": "이야기 정하기부터 첫 영상까지 이 글 하나로 따라 해 보세요"
+ }
+]

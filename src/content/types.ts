@@ -96,6 +96,12 @@ export type Entry = {
   blocks?: Block[];
   /** 제목 · 요약이 검수된 번역이라 Google 번역을 거치면 안 되는지 (approvedCards.ts) */
   approvedText?: boolean;
+  /** `approvedText` 글자의 언어 (없으면 en) */
+  textLang?: string;
+  /** 통합검색에서만 쓰는 다른 이름 — 화면에는 나오지 않습니다 (stepGuides.ts) */
+  keywords?: string;
+  /** 공지 배너 배경 그림을 직접 정할 때 (`assets/…`) */
+  bannerArt?: string;
   /** 본문을 Notion에서 지연 로딩해야 하는지 */
   remote?: boolean;
   /** 정적 콘텐츠 또는 Notion의 언어별 보조 필드 */

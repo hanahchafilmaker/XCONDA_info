@@ -670,3 +670,70 @@ html:lang(ja) body, html:lang(zh-CN) body { word-break: normal; }
 .hub-list-thumb:not(.hub-guide-cover) { background: var(--color-hub-text); }
 .hub-list-thumb img { width: 100%; height: 100%; object-fit: cover; }
 @media (max-width: 560px) { .hub-list-thumb.hub-list-thumb { width: 84px; } }
+
+/* ── 툴사용법 글: 카드 그림, 움직이는 단계별 화면, 이전·다음 글, 공지 배너 글자 ── */
+/* 툴사용법 썸네일 */
+.hub-guide-cover.has-pic { padding: 0; background: var(--color-hub-line); }
+.hub-guide-cover.has-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* 글 창 안의 단계별 움직이는 화면 */
+.step-guide { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.step-guide-item { min-width: 0; padding: 18px; border: 1px solid var(--color-hub-line); border-radius: 14px; background: var(--color-hub-card); }
+.step-guide-head { display: flex; align-items: baseline; gap: 10px; }
+.step-guide-num { flex-shrink: 0; padding: 3px 9px; border-radius: 999px; background: var(--color-hub-text); color: var(--color-hub-accent); font-size: 12px; font-weight: 800; line-height: 1.4; }
+.step-guide-title { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: var(--color-hub-text); word-break: keep-all; }
+.step-guide-desc { margin: 8px 0 12px; font-size: 14.5px; line-height: 1.65; color: var(--color-hub-text); word-break: keep-all; overflow-wrap: anywhere; }
+.step-guide-desc { white-space: pre-line; }
+.step-guide-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.step-guide-toc .step-guide-again { height: 36px; padding: 0 14px; font-size: 13.5px; font-weight: 700; }
+.step-guide-part { min-width: 0; margin-top: 26px; padding-left: 14px; border-left: 4px solid var(--color-hub-accent); }
+.step-guide-part:first-child { margin-top: 4px; }
+.step-guide-part-title { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: var(--color-hub-text); word-break: keep-all; }
+.step-guide-part-desc { margin: 6px 0 0; font-size: 15px; line-height: 1.65; color: var(--color-hub-text); word-break: keep-all; overflow-wrap: anywhere; }
+.step-guide-where { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-size: 12.5px; font-weight: 700; color: var(--color-hub-muted); word-break: keep-all; }
+.step-guide-buttons { display: flex; flex-shrink: 0; gap: 6px; }
+.step-guide-again { flex-shrink: 0; height: 32px; padding: 0 12px; border: 1px solid var(--color-hub-line); border-radius: 999px; background: var(--color-hub-card); color: var(--color-hub-text); font: inherit; cursor: pointer; }
+.step-guide-again:hover { background: var(--color-hub-bg); }
+.step-play { position: relative; overflow: hidden; border-radius: 10px; background: var(--color-hub-text); }
+.step-play canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; cursor: pointer; }
+.step-play-fail { position: absolute; inset: 0 0 26px; padding: 16px; border: 0; background: none; color: var(--color-hub-card); font: inherit; font-size: 14px; cursor: pointer; }
+.step-play input { position: absolute; left: 0; bottom: 0; width: 100%; height: 26px; margin: 0; -webkit-appearance: none; appearance: none; background: linear-gradient(to right, var(--color-hub-accent) var(--p, 0%), var(--color-hub-muted) var(--p, 0%)) bottom / 100% 6px no-repeat; cursor: pointer; touch-action: none; }
+.step-play input:hover, .step-play input:focus-visible { background-size: 100% 10px; outline: none; }
+.step-play input::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: 13px; border-radius: 999px; border: 2px solid var(--color-hub-card); background: var(--color-hub-accent); }
+.step-play input::-moz-range-thumb { width: 12px; height: 12px; border-radius: 999px; border: 2px solid var(--color-hub-card); background: var(--color-hub-accent); transform: translateY(9px); }
+@media (max-width: 560px) {
+  .step-guide-item { padding: 14px; }
+  .step-guide-title { font-size: 16px; }
+  .step-guide-where { flex-wrap: wrap; }
+}
+
+/* 글 맨 아래의 이전 글, 다음 글 */
+.step-guide-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--color-hub-line); }
+.step-guide-nav-button { display: grid; align-content: start; gap: 6px; min-width: 0; padding: 16px 18px; border: 1px solid var(--color-hub-line); border-radius: 14px; background: var(--color-hub-card); color: var(--color-hub-text); font: inherit; text-align: left; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.step-guide-nav-button:hover { border-color: var(--color-hub-text); background: var(--color-hub-bg); }
+.step-guide-nav-button.is-next { grid-column: 2; text-align: right; }
+.step-guide-nav-label { font-size: 13px; font-weight: 700; color: var(--color-hub-muted); }
+.step-guide-nav-title { font-size: 15.5px; font-weight: 700; line-height: 1.45; letter-spacing: -0.015em; word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .step-guide-nav { gap: 8px; }
+  .step-guide-nav-button { padding: 13px 14px; }
+  .step-guide-nav-title { font-size: 14px; }
+}
+
+/* 공지 배너 글자 크기 */
+.hub-banner-label { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--color-hub-accent); }
+.hub-banner-title { font-size: clamp(25px, 3.4vw, 36px); font-weight: 800; line-height: 1.26; letter-spacing: -0.03em; color: var(--color-hub-card); text-wrap: balance; word-break: keep-all; }
+.hub-banner-sub { font-size: 16.5px; line-height: 1.55; color: rgb(255 255 255 / 0.84); text-wrap: balance; word-break: keep-all; }
+.hub-banner-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 15px; font-weight: 700; color: var(--color-hub-card); }
+@media (min-width: 561px) and (max-width: 960px) { .hub-banner-sub { max-width: 44vw; } }
+@media (max-width: 560px) {
+  .hub-banner-label, .hub-banner-more { font-size: 14px; }
+  .hub-banner-sub { font-size: 15px; }
+}
+
+/* 휴대폰에서 질문 칸 안내 글이 두 줄이 되면 아랫줄이 잘려서, 칸을 내용 높이에 맞춥니다. */
+.hub-prompt-input { field-sizing: content; max-height: 6em; }
+@media (max-width: 640px) { .hub-prompt-input { min-height: 3em; } }
+/* 일본어, 중국어는 띄어쓰기가 없어서 글자 단위로 줄을 바꿉니다. */
+:is(.step-guide, .step-guide-part, .step-guide-nav, .hub-banner-copy, [data-tool-card], #article-title, article):is(:lang(ja), :lang(zh)) :is(h2, h3, p, span, button),
+:is(#article-title, .hub-banner-title, .hub-banner-sub):is(:lang(ja), :lang(zh)) { word-break: normal; line-break: strict; letter-spacing: normal; }

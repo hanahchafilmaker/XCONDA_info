@@ -1,0 +1,1364 @@
+[
+ {
+  "slug": "flexboard",
+  "aliases": "分镜 故事板 剧本 镜头 发送视频 导演草稿 景别 镜头角度",
+  "title": "输入剧本，变成分镜故事板 [Flex Board]",
+  "group": "核心工作室",
+  "lead": "输入剧本，就能变成一格一格分镜故事板的工具。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "Flex Board 是什么工具？",
+    "where": "开始之前",
+    "desc": "写下故事，它会分成镜头，并为每个镜头画出画面。\n想在做视频之前先用图片看整体流程时使用。先放入人物和场景的图片，每个镜头都会出现同样的人物和地点。做好的镜头可以直接发送到 Video Generator。"
+   },
+   {
+    "num": "开始",
+    "title": "在 Xconda 打开 Flex Board",
+    "where": "顶部菜单的 Flex Board",
+    "desc": "在顶部菜单点击 Flex Board，会出现自己的项目列表。再点击右侧的 New Project。"
+   },
+   {
+    "title": "新建项目",
+    "where": "New Project 画面",
+    "desc": "在 Prompt Intake Mode 选择怎样使用你写的文字。Auto Refine 会先让 AI 润色再使用，Instant Apply 会原样使用。第一次用的话，选 Auto Refine 比较轻松。\n在 Project Name 写一个容易认出来的名字。"
+   },
+   {
+    "title": "写故事",
+    "where": "正下方的 Scenario 栏",
+    "desc": "按顺序写下谁、在哪里、做什么，最后再写上画风。选好类型和氛围，点击 Save project，就会打开下一步要用的 2 Scene Settings 标签。"
+   },
+   {
+    "title": "添加人物和背景",
+    "where": "2 Scene Settings 标签的 Reference Assets",
+    "desc": "这里有一张空的人物卡片和一张空的背景卡片。点击卡片，在打开的窗口里上传图片，再写上名字。写好后点击右上角的 × 关闭。\n如果还有别的人物或场景，点击 Add Reference 增加卡片。人物用 Add Cast，场景用 Add Scene。"
+   },
+   {
+    "title": "设置镜头数和时长",
+    "where": "添加好的卡片正下方",
+    "desc": "在 Number of Panels 设置镜头数，在 Shot Length 设置总时长。时长可以选 4 秒到 30 秒。"
+   },
+   {
+    "title": "获取导演草稿",
+    "where": "镜头数下方的 Create direction draft",
+    "desc": "如果故事写得比较短，就点击 Create direction draft。选好问题的答案，再点击 Create draft with these answers，AI 会为每个镜头定好时间、景别、角度和镜头运动。（免费）\n绿色的字是 AI 补充的内容。读一遍，没问题就点击 Proceed with this。不需要草稿的话，直接点击黄色按钮 Generate Text Preview 也可以。（免费）"
+   },
+   {
+    "title": "先用文字确认",
+    "where": "3 Edit Panel 标签",
+    "desc": "每个镜头都会显示时间、景别和角度，以及发生了什么。生成图片之前，先确认故事的顺序。\n如果有要改的地方，在 1 Project settings 标签修改文字，点击 Save project。然后在 2 Scene Settings 标签点击 Regenerate，就会重新写镜头说明。（免费）"
+   },
+   {
+    "title": "生成镜头图片",
+    "where": "画面右上角的黄色按钮",
+    "desc": "顺序没问题就点击 Generate images，所有镜头会一次生成。（本例 5 个镜头，38 积分，约 1 分钟）\n正下方的栏里可以换生成图片的模型。每个模型用的积分不同，先看按钮上的数字再点击。生成完后点击 Sheet，放大查看，找出不自然的镜头。"
+   },
+   {
+    "title": "只改不自然的镜头",
+    "where": "3 Edit Panel 标签的 Edit 按钮",
+    "desc": "点击要改的镜头的 Edit，在 Edit prompt 里写下要改的内容。最好把要保持不变的部分也写上。点击 Apply edit 后，只有那个镜头会重新生成，之前的图片保留在 History 里。（38 积分）"
+   },
+   {
+    "title": "改变镜头的景别和角度",
+    "where": "Edit 窗口的 Detailed edit",
+    "desc": "想让画面更近，或者像从更高的地方看，就点击 Detailed edit。Shot Size 是人物在画面里的大小，Camera Angle 是观看的高度，Camera Movement 是镜头的运动。选好后点击最下面的 Regenerate，只会重新生成这个镜头。（38 积分）\n画面右上角的 Regenerate images 会重新生成所有镜头，只改一个镜头时不要点它。都改好后，可以用 Download CUT ZIP 一次下载所有镜头图片。"
+   },
+   {
+    "title": "直接发送到 Video Generator",
+    "where": "画面右上角的 Make video",
+    "desc": "镜头满意后，点击 Make video。一张汇总所有镜头的故事板、人物和背景图片、每个镜头的说明会一起发送到 Video Generator，不用再一张张上传。（发送免费，本例约 20 秒）\n如果 Video Generator 里有没写完的内容，会问你要不要替换。需要的文字先复制好，再点击 OK。"
+   },
+   {
+    "title": "确认后生成视频",
+    "where": "Video Generator 画面",
+    "desc": "图片会放进 Input Assets，镜头说明会按时间顺序放进 Prompt。第 1 张图片是汇总所有镜头的故事板，从第 2 张开始是人物和场景。读一遍，看文字里的 @Image 编号是否对应正确的图片，不对就输入 @ 重新选择。\n所有镜头会连成一条视频。第一次先点击最下面一行，改成 Draft on，用 480p 看过效果，再点击 Generate。（本例 15 秒，720p 1,380 积分，Draft 615 积分）"
+   }
+  ]
+ },
+ {
+  "slug": "image",
+  "aliases": "图片生成 生图 画图",
+  "title": "用文字写出场景，变成一张图片 [Image Generator]",
+  "group": "生成 · 修饰",
+  "lead": "用文字和参考照片生成图片的工具。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "Image Generator 是什么工具？",
+    "where": "开始之前",
+    "desc": "用文字写下想要的场景，它就会画成图片。没有照片，只写文字也可以。有想参考的照片，也可以一起放进去。\n准备视频里的人物和地点时，最先用到它。在这里做好的图片，可以放进 Flex Board 和 Video Generator 使用。"
+   },
+   {
+    "num": "开始",
+    "title": "在 Xconda 打开 Image Generator",
+    "where": "顶部菜单的 Image",
+    "desc": "在顶部菜单点击 Image，会出现模型卡片。这里点击 Seedream 5.5。"
+   },
+   {
+    "title": "选择模型",
+    "where": "左上方的 Models 栏",
+    "desc": "点击 Models 可以换成其他模型。每个模型用的积分不同，换完之后一定要看 Generate 按钮上的数字。"
+   },
+   {
+    "title": "上传参考图片",
+    "where": "Input Assets 栏的 + Reference",
+    "desc": "点击 + Reference，在旁边打开的窗口里点 Add，选择自己的照片。等黄色的上传提示消失。iPhone 照片（HEIC）要先转成 JPEG 或 PNG 再上传。没有参考照片，可以跳过这一步。"
+   },
+   {
+    "title": "写提示词",
+    "where": "中间的 Prompt 栏",
+    "desc": "写下在哪里、谁、做什么。在想用上传照片的地方输入 @，选择 Image 1，就会参考照片里的样子来画。"
+   },
+   {
+    "title": "设置比例、分辨率和张数",
+    "where": "Prompt 栏最下面一行",
+    "desc": "点击最下面一行，会打开 Options。提高分辨率或增加张数，积分也会增加。第一次先用 1K 生成一张看看。"
+   },
+   {
+    "title": "生成图片",
+    "where": "左侧最下面的黄色按钮",
+    "desc": "点击 Generate，会出现确认是否生成的窗口。点击 OK 就开始，图片会出现在右侧。"
+   },
+   {
+    "title": "放大查看并下载",
+    "where": "右侧结果栏",
+    "desc": "点击图片可以放大看。把鼠标放在图片上，会出现三个按钮，最左边的箭头是下载。不满意就改提示词，再生成一次。"
+   }
+  ]
+ },
+ {
+  "slug": "video",
+  "aliases": "视频生成 图生视频 参考图",
+  "title": "用参考图片生成会动的视频 [Video Generator]",
+  "group": "生成 · 修饰",
+  "lead": "参考人物和场景图片，生成短视频的工具。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "Video Generator 是什么工具？",
+    "where": "开始之前",
+    "desc": "放入图片，用文字写下怎么动，它就会用那些人物和地点做成短视频。\n一次生成一个镜头。做好几个镜头再连起来，就是一部作品。"
+   },
+   {
+    "num": "开始",
+    "title": "在 Xconda 打开 Video Generator",
+    "where": "顶部菜单的 Video",
+    "desc": "在顶部菜单点击 Video，在 Image to video 标签里点击 Seedance 2.5。只用文字生成时，选择 Text to video。"
+   },
+   {
+    "title": "选择模式",
+    "where": "Models 正下方的 Mode",
+    "desc": "确认 Mode 是 Ref-to-video。这是参考上传的图片来生成新场景的方式。要改已有视频的一部分，选 Video edit；要接着视频往下做，选 Video extend。First/last frame 只在必须指定第一个或最后一个画面时使用。"
+   },
+   {
+    "title": "上传参考图片",
+    "where": "Input Assets 栏的 + Reference",
+    "desc": "点击 + Reference，在旁边打开的窗口里点 Add，选择人物和场景图片。可以一次上传多张。"
+   },
+   {
+    "title": "写场景",
+    "where": "中间的 Prompt 栏",
+    "desc": "输入 @，可以选择上传的图片。写下谁在哪里做什么，再接着写周围的动静、镜头和声音。"
+   },
+   {
+    "title": "设置时长和画质",
+    "where": "Prompt 栏最下面一行",
+    "desc": "点击最下面一行打开 Options，在 Duration 设置时长。（Draft：5 秒 205 积分，10 秒 410 积分）1080p 用的积分多，第一次先用 Draft 确认。（1080p 5 秒 1,130 积分）"
+   },
+   {
+    "title": "生成视频",
+    "where": "左侧最下面的黄色按钮",
+    "desc": "点击 Generate，在确认窗口点击 OK。出现已开始的提示后，点击 Continue in background。离开页面也会继续生成。"
+   },
+   {
+    "title": "放大查看并下载",
+    "where": "右侧结果栏",
+    "desc": "点击视频可以放大看。把鼠标放在视频上，中间会出现两个按钮，左边的箭头是下载。"
+   }
+  ]
+ },
+ {
+  "slug": "draft",
+  "aliases": "草稿 试看 省积分",
+  "title": "出 1080p 之前，先用 480p 低价试看 [Draft]",
+  "group": "生成 · 修饰",
+  "lead": "先用少量积分确认，只把满意的视频做成 1080p 的方法。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "Draft 是什么功能？",
+    "where": "开始之前",
+    "desc": "先用 480p 做出视频看看，只把满意的做成 1080p 的功能。\n一开始就用 1080p，每改一次都要花很多积分。先用 Draft 确认构图和动作，可以省积分。（以 5 秒为例，1080p 1,130 积分，Draft 205 积分）"
+   },
+   {
+    "num": "开始",
+    "title": "打开 Seedance 2.5",
+    "where": "顶部菜单的 Video",
+    "desc": "Draft 在 Seedance 2.5 里使用。点击 Video，在 Image to video 标签里点击 Seedance 2.5。"
+   },
+   {
+    "title": "打开 Draft",
+    "where": "Prompt 栏最下面一行",
+    "desc": "放好参考图片和提示词后，点击最下面一行打开 Options。点击 Draft off，会变成 Draft on，画质变为 480p，积分也会少很多。（以 5 秒为例，1,130 → 205 积分）"
+   },
+   {
+    "title": "先用 Draft 生成",
+    "where": "左侧最下面的黄色按钮",
+    "desc": "在这里一直改到构图和动作满意为止。用 Draft 改几次，最后只做一次 1080p，可以省积分。（1080p 三次 3,390 积分；Draft 三次加 1080p 一次 1,745 积分）"
+   },
+   {
+    "title": "只把满意的做成 1080p",
+    "where": "结果右侧",
+    "desc": "点击 Generate 1080p final，会把那个 Draft 做成 1080p。（以 5 秒为例，另加 1,130 积分）Draft 生成超过 14 天，这个按钮会消失，请看好 Expires 日期。"
+   }
+  ]
+ },
+ {
+  "slug": "upscale",
+  "aliases": "放大 高清 画质",
+  "title": "把又小又模糊的图片变大变清晰 [Upscaler]",
+  "group": "生成 · 修饰",
+  "lead": "把小图或模糊的图片变大、变清晰的工具。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "Upscaler 是什么工具？",
+    "where": "开始之前",
+    "desc": "把图片放大 2 倍或 4 倍，同时把模糊的地方处理清晰。\n想再次使用小照片，或者想把做好的图片放大使用时用它。下面的画面是把小狗的脸放大后做的对比，看毛发和项圈就能看出差别。"
+   },
+   {
+    "num": "开始",
+    "title": "在 Xconda 打开 Upscaler",
+    "where": "顶部菜单的 All tools",
+    "desc": "点击 All tools，在左侧选择 Edit，再点击 Upscaler。视频请用旁边的 Video Upscaler。"
+   },
+   {
+    "title": "上传图片",
+    "where": "Input Assets 栏的 + Reference",
+    "desc": "点击 + Reference，在旁边打开的窗口里点 Add，选择要放大的图片。"
+   },
+   {
+    "title": "选择倍数",
+    "where": "图片正下方",
+    "desc": "2X 是宽高各放大 2 倍，4X 是 4 倍。（本例两种都是 31 积分）生成前先看 Generate 按钮上的数字。"
+   },
+   {
+    "title": "按图片类型设置",
+    "where": "Enhance Model 和 Subject Detection",
+    "desc": "默认是 Standard V2，一般不用改。插画和 3D 图片选 CGI，文字多选 Text Refine，又小又糊选 Low Resolution V2。Subject Detection 是要变清晰的部分：整张图选 All，前面的人物或物品选 Foreground。"
+   },
+   {
+    "title": "变清晰",
+    "where": "左侧最下面的黄色按钮",
+    "desc": "点击 Generate，在确认窗口点击 OK。结果会出现在右侧的 Latest Result。"
+   },
+   {
+    "title": "对比并下载",
+    "where": "右侧结果栏",
+    "desc": "小预览图看起来可能有点糊，请点击图片放大看。（本例 640×360 → 2560×1440）下载是结果栏右上角的箭头。"
+   }
+  ]
+ },
+ {
+  "slug": "video-upscale",
+  "aliases": "视频放大 4K 画质",
+  "title": "把做好的视频提升到最高 4K [Video Upscaler]",
+  "group": "生成 · 修饰",
+  "lead": "把做好的视频变大变清晰，最高 4K 的工具。",
+  "cta": "查看介绍文章",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "Video Upscaler 是什么工具？",
+    "where": "开始之前",
+    "desc": "把已有视频的画质最高提升到 4K。它不生成新场景，只把现有的视频处理清晰。\n视频内容满意、画质不够时，最后用它。下面的画面是把小狗的脸放大后做的对比。"
+   },
+   {
+    "num": "开始",
+    "title": "在 Xconda 打开 Video Upscaler",
+    "where": "顶部菜单的 All tools",
+    "desc": "点击 All tools，在左侧选择 Edit，再点击 Video Upscaler。图片请用旁边的 Upscaler。"
+   },
+   {
+    "title": "上传视频",
+    "where": "Source Video 栏的 + Reference",
+    "desc": "点击 + Reference，在旁边打开的窗口里点 Add，选择要放大的视频。需要是 MP4 或 MOV 文件，不超过 30 秒、40MB、2K。"
+   },
+   {
+    "title": "选择分辨率和场景",
+    "where": "Target Resolution 和 Scene",
+    "desc": "在 Target Resolution 选择 720p 到 4K。AI 生成的视频，Scene 选 AI-generated。（以 3.5 秒为例，1080p 9 积分，4K 38 积分）"
+   },
+   {
+    "title": "比较 Standard 和 Professional",
+    "where": "视频正下方的两个按钮",
+    "desc": "第一次用 Standard 就够了。Professional 可以在 Color Depth 里把颜色保存得更细，但积分会多很多。（3.5 秒 1080p 为 95 积分）"
+   },
+   {
+    "title": "变清晰",
+    "where": "左侧最下面的黄色按钮",
+    "desc": "点击 Generate，在确认窗口点击 OK。结果会出现在右侧。"
+   },
+   {
+    "title": "放大查看并下载",
+    "where": "右侧结果栏",
+    "desc": "点击视频可以放大看。把鼠标放在视频上出现的向下箭头是下载。"
+   }
+  ]
+ },
+ {
+  "slug": "blocking-board",
+  "aliases": "3D 空间 场景 道具 平面图",
+  "title": "把文字写的场景变成 3D 空间 [Blocking Board 第1篇]",
+  "group": "核心工作室",
+  "lead": "Blocking Board 是做视频之前，先用 3D 人偶搭出场景的工具。第1篇用文字做出 3D 场景。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "Blocking Board 是什么工具？",
+    "where": "开始之前",
+    "desc": "人物从哪里走到哪里、镜头从哪里拍、镜头什么时候切换，都可以先在 3D 里定好。\n只用文字做视频，人物的位置和动作常常和想的不一样。把在这里搭好的场景发送到 Video Generator，它会照着这些动作和镜头生成视频。\n顺序是：做场景（第1篇）→ 路线和动作（第2篇）→ 相机和镜头（第3篇）→ 变成视频（第4篇）。在 Board 里操作目前免费，只有生成视频时才用积分。"
+   },
+   {
+    "num": "开始",
+    "title": "在 Xconda 打开 Blocking Board",
+    "where": "顶部菜单的 Blocking Board",
+    "desc": "在顶部菜单点击 Blocking Board，再点击 New Project。正在做的场景会自动保存在 My Projects。"
+   },
+   {
+    "title": "确定空间",
+    "where": "Space setup 画面",
+    "desc": "先定好故事发生的空间。第一次用，点击 Skip 就行，它会看你接下来写的文字，自动做好房间和家具。\n如果房间形状已经定好，可以用 Draw it 自己画，或者用 Add a floor plan image 把平面图垫在下面照着画。"
+   },
+   {
+    "title": "想自己画房间时",
+    "where": "Space setup 的 Draw it",
+    "desc": "先点击 Door、Window、Desk、Chair 这些按钮，再点击房间里面，就会放在那里。放好的东西拖动可以移动，R 键旋转，Del 键删除。房间大小用右下角的黄色圆点拖动调整。\n面对空房间不知道怎么做时，可以在 Fill with an example 里调出办公室、咖啡馆、客厅的例子来改。做好后点击 Apply this space。"
+   },
+   {
+    "title": "写场景",
+    "where": "Scene prompt 的 Script 栏",
+    "desc": "按发生的顺序写下地点、人物和动作。写上下面四项，结果会更准确。\n· 时长和镜头数：6 秒，1 个镜头\n· 人物名字和一开始站的位置：恩智站在窗边的桌子旁等着\n· 动作和停下的位置：民洙从门口走过来，停在恩智面前\n· 镜头：平视高度，从侧面拍两人全身\n第一次先从 1 台相机、1 个镜头开始比较容易。分镜头在第3篇讲。"
+   },
+   {
+    "title": "生成场景",
+    "where": "Script 栏下面的黄色按钮",
+    "desc": "点击 Create scene，然后等待。（本例 30 秒，免费）慢的时候可能要几分钟。"
+   },
+   {
+    "title": "确认结果并打开",
+    "where": "生成结果的最下面",
+    "desc": "黄色文字是 AI 推测后补上的内容。看看人数和时长对不对，小平面图里家具的位置合不合适。\n和想的不一样，就点击 Back to inputs 回去改文字再生成；没问题就点击 Create with this result。位置之后还能移动，差一点也没关系。"
+   },
+   {
+    "title": "查看做好的场景",
+    "where": "Plan 画面",
+    "desc": "这是从上往下看的画面。写着名字的圆圈是人物，黄色扇形是相机的方向。在扇形里面，就会被拍到。\n右侧的小画面显示相机拍到的样子。点击上面的 Stage，可以放大看。"
+   },
+   {
+    "title": "添加和移动道具",
+    "where": "下面一排的 + 按钮",
+    "desc": "点击 + 会出现家具和道具的列表。也可以在搜索栏输入名字来找。（本例是落地灯 Floor lamp）\n要移动时，选中道具，按 G 键，再点击想放的位置。R 是旋转，S 是调整大小，X 是删除。人物也用同样的方法移动。弄错了就按 Ctrl+Z 撤销。"
+   }
+  ]
+ },
+ {
+  "slug": "blocking-board-move",
+  "aliases": "3D 路线 动作 走路 速度 坐 时间线",
+  "title": "设置人物的走路路线和动作 [Blocking Board 第2篇]",
+  "group": "核心工作室",
+  "lead": "做视频之前，先用 3D 人偶搭出场景的工具。第2篇画出人物走的路线，并加上动作。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "第2篇做什么？",
+    "where": "开始之前",
+    "desc": "在俯视画面里画出路线，人物就会沿着路线走。走路速度、停留时间、挥手或坐下这样的动作也能设置。\n视频里的人物总是走错地方、停得不对时，先在这里定好就行。接着使用第1篇做好的场景。"
+   },
+   {
+    "num": "开始",
+    "title": "打开做好的场景",
+    "where": "顶部菜单的 Blocking Board",
+    "desc": "点击 Blocking Board，在 My Projects 里选择第1篇做好的场景。点击上面的 Plan，切换到俯视画面。"
+   },
+   {
+    "title": "选择人物",
+    "where": "Plan 画面里的圆圈",
+    "desc": "点击人物，右侧会出现设置。名字、体型（男、女）和颜色都在这里改。\n如果已经有 AI 画的路线，会显示成蓝线。想重新画，先用 Clear entire path 清除。不清除就画，会接在后面，场景会变长。"
+   },
+   {
+    "title": "窗口不见了怎么打开",
+    "where": "下面一排的方块按钮",
+    "desc": "右侧的设置窗口关掉了，也能马上打开。点击下面一排的方块按钮（Select object），会列出人物、相机、道具的所有名字。选择名字，就会打开它的设置窗口。人物被家具挡住、不好点的时候，也可以这样选。\n如果 Plan 里显示相机画面的小窗口不见了，点击上面的 Camera view。"
+   },
+   {
+    "title": "画走路路线",
+    "where": "上方中间的 Draw path",
+    "desc": "把时间条拖到最前面，点击 Draw path。依次点击人物要经过的地方，在最后一个位置双击就结束。按 Enter 也可以。\n要避开家具，就在旁边多点一下绕过去。点错了就点击 Undo last point。"
+   },
+   {
+    "title": "调整走路速度和停留时间",
+    "where": "右侧的 Path 栏和 Wait 栏",
+    "desc": "在 Path 栏可以看到走的距离、时间和速度。平常走路大约每秒 1 米。太慢或太快，就把路线缩短或拉长。\n想在中途停一下，就在 Wait 里填秒数。1 号格是最先点击的位置。（本例在第一个位置停 1 秒）"
+   },
+   {
+    "title": "加上动作",
+    "where": "点击人物后出现的动作列表",
+    "desc": "先把下面的时间条拖到动作开始的时间，再点击人物选择动作。（本例在民洙到达的 3.8 秒挥手 Wave）\n加上的动作会显示在右侧的 Current motion。点击旁边的 × 可以去掉。"
+   },
+   {
+    "title": "找其他动作和姿势",
+    "where": "动作列表的搜索栏",
+    "desc": "列表里没有的动作，在搜索栏用英文输入来找。（本例是坐下 sit）\n站、坐、躺、跪、蹲，可以用右侧的按钮直接切换。要让人物坐在椅子上，还要在 Chair to sit on 里选好椅子。"
+   },
+   {
+    "title": "打开主时间线查看",
+    "where": "播放按钮左边的 ^ 按钮",
+    "desc": "点击播放按钮左边的 ^，会打开一个窗口，再点击上面的 Master timeline。关闭时再点一次同样的按钮。\n一行是一个人，上面的数字是秒。长条是那段时间里做的动作。（本例民洙从 0 秒走到 3.8 秒，恩智从 3.8 秒开始挥手）\nBlocking 显示人物，Camera 显示相机，Cut 显示镜头。长条上的黄色菱形是关键帧，用法在第3篇讲。"
+   },
+   {
+    "title": "在 3D 里播放看看",
+    "where": "上方中间的 Stage",
+    "desc": "点击 Stage，会出现相机看到的画面。点击播放按钮，看有没有撞到东西，动作的时间对不对。不自然就回到 Plan 修改。"
+   }
+  ]
+ },
+ {
+  "slug": "blocking-board-camera",
+  "aliases": "3D 相机 镜头 焦距 角度 关键帧",
+  "title": "放置相机，分出镜头 [Blocking Board 第3篇]",
+  "group": "核心工作室",
+  "lead": "做视频之前，先用 3D 人偶搭出场景的工具。第3篇选择镜头焦距和相机位置，并把场景分成几个镜头。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "第3篇做什么？",
+    "where": "开始之前",
+    "desc": "同一个场景，相机放在哪里，看起来就不一样。从远处拍能看清地点，从近处拍能看清表情和手的动作。\n这里放两台相机，先是远处拍的镜头，再接近处拍的镜头。"
+   },
+   {
+    "num": "开始",
+    "title": "打开做好的场景",
+    "where": "顶部菜单的 Blocking Board",
+    "desc": "点击 Blocking Board，在 My Projects 里选择正在做的场景。点击上面的 Stage，切换到相机画面。"
+   },
+   {
+    "title": "打开相机设置窗口",
+    "where": "下面一排的方块按钮",
+    "desc": "焦距和角度在右侧的相机设置窗口里改。看不到窗口时，点击下面一排的方块按钮（Select object），在列表里选择相机名字。（本例是 CUT1 · Wide）\n这时画面会变成从相机外面看的样子。点击上面的 Camera，会回到相机看到的画面，设置窗口仍然开着。"
+   },
+   {
+    "title": "更换焦距",
+    "where": "右侧的 Lens 栏",
+    "desc": "数字越小看得越宽，数字越大看得越近。要展示地点用 24，接近人眼的感觉用 50，拍脸部特写用 85，比较稳妥。（本例从 50 改成 24）"
+   },
+   {
+    "title": "再加一台相机，分出镜头",
+    "where": "下面的 Cuts · Actions 窗口",
+    "desc": "看不到窗口时，点击播放按钮左边的 ^，再点击 Cuts · Actions。点击 + Add camera，会同时出现新相机和新镜头。每个镜头用不同的相机，改了一个，另一个不会变。\n点击旁边的 Master timeline，在 Cut 里拖动镜头的边缘来调整时长。不要的镜头，选中后按 X 键删除。（本例在民洙停下的 3.8 秒切换镜头）"
+   },
+   {
+    "title": "选择相机构图",
+    "where": "右上角的 Camera gallery",
+    "desc": "先在 Subject 里选择要拍的人物。不选人物，构图就不会生效。\n然后在 Camera gallery 里选择构图，点击 Apply this camera。每种构图都有适合什么时候用的说明。一共有 100 多种，用 shoulder、close 这样的词搜索，找起来更快。（本例是越过肩膀看过去的 Over the shoulder）"
+   },
+   {
+    "title": "调整相机位置",
+    "where": "右侧的 Position · Angle 栏",
+    "desc": "人物被挡住时，一点点改 X 和 Y 的数字来移动相机。单位是米。找到两个人都能看到的位置。（本例把 X 改成 1.2）"
+   },
+   {
+    "title": "改变相机的高度和角度",
+    "where": "Plan 画面里的黄色相机",
+    "desc": "在 Plan 里点击相机图标，焦距、拍摄的人物、运动、角度和高度会出现在一个窗口里。\n在 Angle 里选择平视（Eye level）、从下往上（Low angle）或从上往下（High angle）。右侧的小画面会马上显示变化。"
+   },
+   {
+    "title": "让相机动起来",
+    "where": "右下角的 Motion 栏",
+    "desc": "在 Move 里选择运动方式，在 Move amount 里写移动多少米。（本例是向人物靠近 2 米的 Dolly in）\n常用的有后退的 Pull back、左右转动的 Pan、跟着人物走的 Tracking、像手持拍摄一样晃动的 Handheld。一个镜头里只放一种运动会更自然。"
+   },
+   {
+    "title": "添加关键帧",
+    "where": "下面一排的 Add key",
+    "desc": "关键帧是“到这个时间，就是这个状态”的标记。只标好开始和结束，中间会自动连起来。上面的 Motion 里没有的运动，可以用它自己做。\n· 选择相机，把时间放到 0 秒，点击 Add key，会出现黄色菱形\n· 在时间线上点击结束的时间。（本例是 3.5 秒）\n· 在右侧改数值。（本例焦距从 24 改成 50）第二个关键帧会自动加上\n相机的位置、高度、角度也用同样的方法。"
+   },
+   {
+    "title": "确认和删除关键帧",
+    "where": "下面一排的黄色菱形",
+    "desc": "播放时，焦距从 24 慢慢变到 50，画面会靠近两个人。两个菱形离得近就变得快，离得远就变得慢。\n想删除，就移到那个菱形所在的时间，点击 Add key 旁边的垃圾桶。改过的数值也会一起消失。"
+   },
+   {
+    "title": "连起来看",
+    "where": "下面的播放按钮",
+    "desc": "从头播放，看镜头切换的时间对不对。太早或太晚，就回到 03 调整镜头时长。也看看人物的脸和手有没有被切到画面外。"
+   }
+  ]
+ },
+ {
+  "slug": "blocking-board-video",
+  "aliases": "3D 生成视频 导出 MP4",
+  "title": "把做好的场景直接变成视频 [Blocking Board 第4篇]",
+  "group": "核心工作室",
+  "lead": "做视频之前，先用 3D 人偶搭出场景的工具。第4篇把做好的动作和相机直接发送到 Video Generator。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "第4篇做什么？",
+    "where": "开始之前",
+    "desc": "到现在为止做的 3D 场景，就像用人偶做的排练。把它发送到 Video Generator，会照着人物的动作和相机生成真正的视频。\n下面左边是发送的 3D 场景，右边是生成的视频。"
+   },
+   {
+    "num": "开始",
+    "title": "打开做好的场景",
+    "where": "顶部菜单的 Blocking Board",
+    "desc": "点击 Blocking Board，在 My Projects 里选择做好的场景。右上角有 Make video 按钮。"
+   },
+   {
+    "title": "点击 Make video",
+    "where": "右上角的黄色按钮",
+    "desc": "点击 Make video，会显示要发送的内容。录下 3D 场景的视频会一起发送，提示词也会自动写好，稍等一下就行。\n第一次用默认打开的设置就可以。把 Send as reference 换成 Sketch sheet 可以省积分，但镜头切换的时间可能会差一点。"
+   },
+   {
+    "title": "确认后发送",
+    "where": "窗口最下面的 Send",
+    "desc": "读一下提示词，看人物和发生的事写得对不对，再点击 Send。发送免费。\nVideo Generator 里原来写的内容会被替换，需要的文字请先复制好。"
+   },
+   {
+    "title": "生成视频",
+    "where": "Video Generator 最下面的黄色按钮",
+    "desc": "提示词有要改的地方，会显示在 Seedance check 里。点击旁边的 Fix，马上就改好。\n然后点击 Generate，再点击 OK。第一次先用 480p 生成，确认动作。（6 秒 480p，288 积分）"
+   },
+   {
+    "title": "和 3D 场景对比",
+    "where": "结果右侧的 Compare with recording",
+    "desc": "点击 Compare with recording，3D 场景和生成的视频会并排显示。对比人物移动的方向和镜头切换的时间。\n动作不对，就回到 Board 修改后再发送；脸或衣服不满意，就看下面的 05。"
+   },
+   {
+    "title": "确定人物的脸和衣服",
+    "where": "人物设置里的 Details",
+    "desc": "在 Board 里点击人物，打开右侧最下面的 Details。在 Reference image 上传人物照片，就会参考那个样子来生成。没有照片，就在 Description 里用文字写发型和衣服。\n再点击 Make video，Images to send 里就有上传的照片了。"
+   },
+   {
+    "title": "设定氛围，存成文件",
+    "where": "下面一排的 Export",
+    "desc": "点击 Export，在 Style direction 里写“温暖的夕阳光”“像胶片一样的质感”这样的氛围，发送视频时会一起带上。\n想把 3D 视频存成文件，就点击 Motion video (MP4)。可以给团队看场景，也可以放进其他视频工具当参考视频。"
+   }
+  ]
+ },
+ {
+  "slug": "turn",
+  "aliases": "360度 空间 背景",
+  "title": "一张照片变成可以 360 度环顾的空间 [Turn]",
+  "group": "核心工作室",
+  "lead": "用一张照片做出 360 度空间，选好方向，还能放入人物的工具。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "Turn 是什么工具？",
+    "where": "开始之前",
+    "desc": "放入一张地点照片，它会把照片里没有的两边和后面也补出来，做成一个空间。拖动画面就能环顾四周。\n想让同一个地点看起来是从不同方向拍的时候使用。选好满意的方向，还可以放入人物。"
+   },
+   {
+    "num": "开始",
+    "title": "在 Xconda 打开 Turn",
+    "where": "顶部菜单的 Turn",
+    "desc": "在顶部菜单点击 Turn。按 1. Reference、2. HDRI、3. Production 的顺序进行。"
+   },
+   {
+    "title": "上传地点照片",
+    "where": "Reference Images 栏的 Front",
+    "desc": "点击 Front 格，上传正面照片。有左边、右边、后面的照片就一起上传，没有就空着。"
+   },
+   {
+    "title": "写下是什么地方",
+    "where": "往下滚动出现的 Description 栏",
+    "desc": "写下地点、时间、光线和摆放的东西。人物后面再放，这里只写地点。"
+   },
+   {
+    "title": "生成 360 度空间",
+    "where": "左侧最下面的 Analyze Space",
+    "desc": "点击 Analyze Space，会免费分析空间。读一下说明对不对，再点击 Build 6 Outdoor Faces。大约需要 5 分钟。（本例 108 积分）"
+   },
+   {
+    "title": "环顾四周，选好方向",
+    "where": "右侧的 3D Preview",
+    "desc": "按住画面往旁边拖，空间就会转动。用 Field of View 可以看得更宽或更近。"
+   },
+   {
+    "title": "固定这个方向",
+    "where": "Freeze Frame 下面的黄色按钮",
+    "desc": "点击 Generate，现在看到的方向会变成清晰的图片。墙和墙相接的地方可能会错位，尽量不要让它出现在画面中间。（18 积分）"
+   },
+   {
+    "title": "放入人物",
+    "where": "3. Production 标签",
+    "desc": "在 Face ID Source 上传人物图片，写下人物在哪里做什么。画面感觉在 Cinema Style 里选择。"
+   },
+   {
+    "title": "完成并下载",
+    "where": "左侧最下面的黄色按钮",
+    "desc": "点击 Generate，会得到同一个地点里有人物的图片。（18 积分）把右侧往下滚动，点击 Download Final Still 就能下载。"
+   }
+  ]
+ },
+ {
+  "slug": "workspace",
+  "aliases": "工作区 团队 邀请 预算",
+  "title": "和团队一起管理项目与积分 [Workspace]",
+  "group": "团队协作",
+  "lead": "和团队成员分配项目，一起管理积分预算的空间。",
+  "cta": "查看介绍文章",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "Workspace 是什么地方？",
+    "where": "开始之前",
+    "desc": "几个人一起用 Xconda 时需要的地方。它不是做图片或视频的工具，而是管理团队的空间。\n可以邀请成员，设置每个项目谁能进、能用多少积分。一个人用的话，不建也没关系。"
+   },
+   {
+    "num": "开始",
+    "title": "在 Xconda 打开 Workspace",
+    "where": "顶部菜单的 Workspace",
+    "desc": "在顶部菜单点击 Workspace。还没有加入任何地方时是空的。"
+   },
+   {
+    "title": "新建",
+    "where": "右上角的 Create workspace",
+    "desc": "点击 Create workspace，写下团队或公司名称，再点击 Create。创建的人是第一位管理员。成员只能进入自己负责的项目，项目预算是把现有的积分分着用。"
+   },
+   {
+    "title": "受邀加入",
+    "where": "Create workspace 左边",
+    "desc": "要加入别人建的地方，点击 Join workspace。需要管理员的邀请。"
+   }
+  ]
+ },
+ {
+  "slug": "directors-cut",
+  "aliases": "9个镜头 导演",
+  "title": "写下故事、选好导演风格，完成 9 个镜头 [Director’s Cut]",
+  "group": "核心工作室",
+  "lead": "按导演风格和画风，把短故事做成九个镜头的工具。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "Director’s Cut 是什么工具？",
+    "where": "开始之前",
+    "desc": "写下短故事，选好导演风格和画风，它会按那种感觉一次做出九个镜头。\n有故事但不知道怎么拍时使用。不自然的镜头，改一下文字就能只重做那一个。"
+   },
+   {
+    "num": "开始",
+    "title": "在 Xconda 打开 Director’s Cut",
+    "where": "顶部菜单的 All tools",
+    "desc": "点击 All tools 往下滚动，在 Other ways to storyboard 里点击 Director’s Cut。"
+   },
+   {
+    "title": "写故事",
+    "where": "Scenario 栏",
+    "desc": "按顺序写下谁在哪里做什么。上面的 Year 和 Location 写年代和地点。第一次用 Standard 就够了。（每个镜头 15 积分）"
+   },
+   {
+    "title": "选择导演风格和画风",
+    "where": "Director Style 和 Art Style",
+    "desc": "Director Style 是取景的方式，Art Style 是画面的样子。想要真人实拍的感觉选 Live Action，3D 动画选 3D Animation。"
+   },
+   {
+    "title": "放入主角图片",
+    "where": "Product/Model Images 的 Hero Muse",
+    "desc": "在 Hero Muse 上传人物图片，九个镜头里都会出现同一个人物。有要展示的产品，就上传到 Hero Product。不放也能生成。"
+   },
+   {
+    "title": "生成九个镜头",
+    "where": "左侧最下面的黄色按钮",
+    "desc": "点击 Generate，在确认窗口点击 OK。（九个镜头 135 积分）"
+   },
+   {
+    "title": "修改不自然镜头的文字",
+    "where": "镜头右下角的铅笔按钮",
+    "desc": "点击铅笔，会打开那个镜头的提示词。出现了故事里没有的东西，就改写成没有。（本例是雨伞）"
+   },
+   {
+    "title": "只重做那个镜头并下载",
+    "where": "提示词下面的 Regenerate",
+    "desc": "点击 Regenerate，再点击 OK，只有那个镜头会重新生成。（每个镜头 15 积分）要改的地方多，最好一次写一处。没改干净，就只写剩下的再点一次。（本例只有雨伞消失了，小狗还要再改一次）点击右上角的 Download All 可以一次下载。"
+   }
+  ]
+ },
+ {
+  "slug": "art-director-pro",
+  "aliases": "9个镜头 脸 衣服",
+  "title": "先定好脸、衣服和背景的 9 个镜头 [Art Director Pro]",
+  "group": "核心工作室",
+  "lead": "先定好人物的脸、衣服和背景，再做九个镜头的工具。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "Art Director Pro 是什么工具？",
+    "where": "开始之前",
+    "desc": "先放入脸、衣服和背景图片，再写故事，就会用那个人物和地点做出九个镜头。\n人物和地点已经定好，想一次看多种构图时使用。看过预览，只挑满意的镜头下载。"
+   },
+   {
+    "num": "开始",
+    "title": "在 Xconda 打开 Art Director Pro",
+    "where": "顶部菜单的 All tools",
+    "desc": "点击 All tools 往下滚动，在 Other ways to storyboard 里点击 Art Director Pro。"
+   },
+   {
+    "title": "选择场景类型，写故事",
+    "where": "Image Engine Selection 和 Scenario",
+    "desc": "对话多选 Dialogue，动作大选 Action，重视氛围选 Atmosphere。然后在 Scenario 里按顺序写故事。"
+   },
+   {
+    "title": "放入背景图片",
+    "where": "Environmental Master 栏",
+    "desc": "点击 + Reference，在旁边打开的窗口里点 Add，选择背景图片。所有镜头的地点和光线都会照着这张图片。"
+   },
+   {
+    "title": "放入脸和衣服",
+    "where": "Face ID Source 和 Wardrobe Ref",
+    "desc": "Face ID Source 上传脸部清楚的图片，Wardrobe Ref 上传衣服清楚的图片。一张图里两样都清楚，用同一张也可以。"
+   },
+   {
+    "title": "生成三个方向的脸",
+    "where": "Role name 下面的 Detect Face",
+    "desc": "点击 Detect Face，会生成左侧、正面、右侧的脸。（26 积分）做完这一步，才能点击下面的 Generate Preview。"
+   },
+   {
+    "title": "预览九个镜头",
+    "where": "左侧最下面的黄色按钮",
+    "desc": "相机和镜头焦距保持默认就行。点击 Generate Preview，不会出现确认窗口，马上开始。（九个镜头 79 积分）"
+   },
+   {
+    "title": "只下载满意的镜头",
+    "where": "镜头右上角的方框",
+    "desc": "选择要用的镜头，点击 Apply to Selection。往下滚动，选好的镜头会出现在 2K Result。（不另收积分）用 Download All 下载。"
+   }
+  ]
+ },
+ {
+  "slug": "scene-snap",
+  "aliases": "6个场景",
+  "title": "只传一张图片，生成接下来的 6 个场景 [Scene Snap]",
+  "group": "故事板",
+  "lead": "只要上传一张图片，就会做出接下来六个场景的工具。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "Scene Snap 是什么工具？",
+    "where": "开始之前",
+    "desc": "放入一张图片，AI 会想出接下来的六个场景并画出来。不用写文字。\n有图片但想不出下面的故事时使用。每个场景还会附上镜头说明。"
+   },
+   {
+    "num": "开始",
+    "title": "在 Xconda 打开 Scene Snap",
+    "where": "顶部菜单的 All tools",
+    "desc": "点击 All tools 往下滚动，在 Other ways to storyboard 里点击 SceneSnap。"
+   },
+   {
+    "title": "上传图片",
+    "where": "Input Assets 栏的 + Reference",
+    "desc": "点击 + Reference，在旁边打开的窗口里点 Add，选择作为故事开头的图片。不用写文字。人物和地点都清楚的图片比较合适。"
+   },
+   {
+    "title": "生成六个场景",
+    "where": "正下方的黄色按钮",
+    "desc": "点击 Generate，在确认窗口点击 OK。（六个场景 234 积分）完成之前请保持这个画面打开。"
+   },
+   {
+    "title": "读一读场景",
+    "where": "右侧结果栏",
+    "desc": "每个场景都写着景别、动作、镜头运动和焦距。写视频提示词时可以参考。故事由 AI 决定，地点有时会变。（本例是最后一个场景）"
+   },
+   {
+    "title": "放大查看并下载",
+    "where": "场景右下角的箭头",
+    "desc": "点击图片可以放大看。只下载一张，点击场景下面的小箭头；一次全部下载，点击右上角的 Download All。"
+   }
+  ]
+ },
+ {
+  "slug": "youtube-ref",
+  "aliases": "油管 参考 9个场景",
+  "title": "参考 YouTube 视频氛围的 9 个场景故事板 [YouTube Ref]",
+  "group": "故事板",
+  "lead": "参考 YouTube 视频的氛围，做出九个场景故事板的工具。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "YouTube Ref 是什么工具？",
+    "where": "开始之前",
+    "desc": "放入 YouTube 视频链接，它会参考那条视频的氛围，画出九个新场景。\n想要的感觉很难用文字说清楚、又有相似视频时使用。一起放入自己的人物照片，那个人物就会出现在场景里。"
+   },
+   {
+    "num": "开始",
+    "title": "在 Xconda 打开 YouTube Ref",
+    "where": "顶部菜单的 All tools",
+    "desc": "点击 All tools 往下滚动，在 Other ways to storyboard 里点击 YouTube Ref。"
+   },
+   {
+    "title": "放入 YouTube 链接",
+    "where": "YouTube URL 栏",
+    "desc": "粘贴要参考的视频链接。出现绿色对勾和视频标题后，确认是不是那条视频。"
+   },
+   {
+    "title": "放入自己的人物",
+    "where": "Character References 栏",
+    "desc": "想让自己的人物出现在场景里，就在 Body / Outfit 上传全身照，在 Face Detail 上传脸部照片。不放也能生成。"
+   },
+   {
+    "title": "生成九个场景",
+    "where": "左侧最下面的黄色按钮",
+    "desc": "点击 Generate，在确认窗口点击 OK。（九个场景 234 积分）"
+   },
+   {
+    "title": "查看并下载",
+    "where": "右侧结果栏",
+    "desc": "每个场景都有图片和说明。点击右上角的 Download All，可以一次下载。"
+   }
+  ]
+ },
+ {
+  "slug": "drct-seq",
+  "aliases": "8个场景 梗概",
+  "title": "用一张图片和故事梗概，接着做 8 个场景 [Director’s Sequence]",
+  "group": "故事板",
+  "lead": "从一张图片接着做出八个场景的工具。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "Director’s Sequence 是什么工具？",
+    "where": "开始之前",
+    "desc": "放入一张图片和故事梗概，它会用那个人物和氛围画出接下来的八个场景。\nScene Snap 的故事由 AI 决定，这个工具按你写的梗概来做。有想讲的故事时，就用这个。"
+   },
+   {
+    "num": "开始",
+    "title": "在 Xconda 打开 Director’s Sequence",
+    "where": "顶部菜单的 All tools",
+    "desc": "点击 All tools 往下滚动，在 Other ways to storyboard 里点击 Director’s Sequence。"
+   },
+   {
+    "title": "上传基准图片",
+    "where": "最上面的 + Reference",
+    "desc": "点击 + Reference，在旁边打开的窗口里点 Add，选择故事开头的图片。这张图片里的人物和氛围会延续到后面的场景。"
+   },
+   {
+    "title": "写故事和氛围",
+    "where": "Synopsis 和 Director’s Note",
+    "desc": "在 Synopsis 写故事梗概，在 Director’s Note 写氛围。Director’s Note 里一开始就有一句要求紧张感的英文，请改成你想要的氛围。"
+   },
+   {
+    "title": "生成八个场景",
+    "where": "左侧最下面的黄色按钮",
+    "desc": "点击 Generate，在确认窗口点击 OK。（八个场景 208 积分）场景会一个个填满。"
+   },
+   {
+    "title": "下载",
+    "where": "右侧结果栏",
+    "desc": "每个场景下面都有一个小箭头。想一次全部下载，点击右上角的 Download All。"
+   }
+  ]
+ },
+ {
+  "slug": "spin-angle",
+  "aliases": "相机 位置 角度",
+  "title": "画圆圈和箭头，改变相机位置 [SpinAngle]",
+  "group": "相机 · 角度",
+  "lead": "在图片上画出相机的位置和方向，换成另一个角度的工具。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "SpinAngle 是什么工具？",
+    "where": "开始之前",
+    "desc": "在图片上画圆圈和箭头，它就会换成从那里拍的角度。圆圈是放相机的位置，箭头是相机看的方向。\n图片很满意，但想要稍微从上面或旁边看的样子时使用。"
+   },
+   {
+    "num": "开始",
+    "title": "在 Xconda 打开 SpinAngle",
+    "where": "顶部菜单的 All tools",
+    "desc": "点击 All tools，在左侧选择 Angle，再点击 SpinAngle。"
+   },
+   {
+    "title": "上传图片",
+    "where": "最上面的 + Reference",
+    "desc": "点击 + Reference，在旁边打开的窗口里点 Add，选择要换角度的图片。"
+   },
+   {
+    "title": "在相机位置画圆圈",
+    "where": "图片下面的 Circle",
+    "desc": "点击 Circle，在想放相机的地方拖动画出圆圈。（本例在小狗上方）Circle = Camera 变成绿色就可以了。"
+   },
+   {
+    "title": "往要看的方向画箭头",
+    "where": "Circle 旁边的 Arrow",
+    "desc": "点击 Arrow，从圆圈往想看的方向拖动。画错了就点击 Clear 清除。"
+   },
+   {
+    "title": "生成新角度",
+    "where": "左侧最下面的黄色按钮",
+    "desc": "点击 Generate，在确认窗口点击 OK。（本例 26 积分）"
+   },
+   {
+    "title": "放大查看并下载",
+    "where": "右侧结果栏",
+    "desc": "点击图片可以放大看。把鼠标放在图片上出现的向下箭头是下载。原来看不到的部分由 AI 补上，请和原图对比，不自然就用 Clear 清除后重新画。"
+   }
+  ]
+ },
+ {
+  "slug": "arw-view",
+  "aliases": "箭头 视角",
+  "title": "生成朝箭头方向看过去的场景 [Arrow View]",
+  "group": "相机 · 角度",
+  "lead": "在图片上画箭头，生成朝那个方向看过去的样子的工具。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "Arrow View 是什么工具？",
+    "where": "开始之前",
+    "desc": "在图片上画一个箭头，它会重新做出朝那边看时的场景。\n想展示同一个地点的其他地方时使用。下面的例子指向小巷左边，就出现了那边墙上的门。"
+   },
+   {
+    "num": "开始",
+    "title": "在 Xconda 打开 Arrow View",
+    "where": "顶部菜单的 All tools",
+    "desc": "点击 All tools，在左侧选择 Angle，再点击 Arrow View。"
+   },
+   {
+    "title": "上传图片",
+    "where": "最上面的 + Reference",
+    "desc": "点击 + Reference，在旁边打开的窗口里点 Add，选择作为基准的图片。"
+   },
+   {
+    "title": "往想看的方向画箭头",
+    "where": "上传的图片上",
+    "desc": "从站着的位置拖到想看的地方。（本例是小巷左边的门）想重画就点击 Clear Arrow。"
+   },
+   {
+    "title": "生成",
+    "where": "左侧最下面的黄色按钮",
+    "desc": "点击 Generate，在确认窗口点击 OK。（本例 26 积分）"
+   },
+   {
+    "title": "放大查看并下载",
+    "where": "右侧结果栏",
+    "desc": "点击图片可以放大看。把鼠标放在图片上出现的向下箭头是下载。"
+   }
+  ]
+ },
+ {
+  "slug": "auto-angle",
+  "aliases": "相机角度 多角度",
+  "title": "一个场景，一次生成多个相机角度 [Auto Angle Generator]",
+  "group": "相机 · 角度",
+  "lead": "用一张图片，选择想要的相机角度，一次生成的工具。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "Auto Angle Generator 是什么工具？",
+    "where": "开始之前",
+    "desc": "放入一张图片，在列表里选择角度，选中的角度会一次生成。\n需要同一个人物从旁边、上面、近处看的图片时使用。SpinAngle 要自己画相机的位置，这个工具只要选角度的名字。"
+   },
+   {
+    "num": "开始",
+    "title": "在 Xconda 打开 Auto Angle Generator",
+    "where": "顶部菜单的 All tools",
+    "desc": "点击 All tools，在左侧选择 Angle，再点击 Auto Angle Generator。"
+   },
+   {
+    "title": "上传图片",
+    "where": "Input Assets 栏的 + Reference",
+    "desc": "点击 + Reference，在旁边打开的窗口里点 Add，选择要换角度的图片。"
+   },
+   {
+    "title": "选择角度",
+    "where": "Camera Angles",
+    "desc": "在 34 种里只点需要的。High Angle Shot 是从上往下看，Side Profile Shot 是侧面。"
+   },
+   {
+    "title": "生成选好的角度",
+    "where": "往下滚动后的黄色按钮",
+    "desc": "点击 Generate，在确认窗口点击 OK。选的角度越多，积分也越多。（本例两种 118 积分）"
+   },
+   {
+    "title": "对比并下载",
+    "where": "右侧结果栏",
+    "desc": "角度名字会显示在图片下面。把鼠标放在满意的图片上，出现的向下箭头是下载。"
+   }
+  ]
+ },
+ {
+  "slug": "cloth-swap",
+  "aliases": "换衣服 换装",
+  "title": "涂抹衣服，只把那部分换成新衣服 [ClothSwap]",
+  "group": "图片编辑",
+  "lead": "涂抹衣服、上传新衣服照片，就能换装的工具。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "ClothSwap 是什么工具？",
+    "where": "开始之前",
+    "desc": "放入人物图片和衣服照片，人物保持不变，只换衣服。\n想让同一个人物试穿别的衣服时使用。要换的衣服用画笔涂出来。"
+   },
+   {
+    "num": "开始",
+    "title": "在 Xconda 打开 ClothSwap",
+    "where": "顶部菜单的 All tools",
+    "desc": "点击 All tools，在左侧选择 Character，再点击 ClothSwap。"
+   },
+   {
+    "title": "上传人物图片",
+    "where": "Source Image 栏的 + Reference",
+    "desc": "点击 + Reference，在旁边打开的窗口里点 Add，选择要换衣服的人物图片。"
+   },
+   {
+    "title": "上传新衣服",
+    "where": "下面的 Reference Clothing 栏",
+    "desc": "用同样的方法上传要穿的衣服照片。只有衣服、画面干净的照片比较合适。"
+   },
+   {
+    "title": "涂抹要换的衣服",
+    "where": "上传的人物图片上",
+    "desc": "把要换的衣服全部涂满。袖子这样窄的地方，把 Brush Size 调小会更好涂。"
+   },
+   {
+    "title": "换衣服",
+    "where": "左侧最下面的黄色按钮",
+    "desc": "点击 Generate，在确认窗口点击 OK。（本例 26 积分）"
+   },
+   {
+    "title": "放大查看并下载",
+    "where": "右侧结果栏",
+    "desc": "点击图片可以放大看。把鼠标放在图片上出现的向下箭头是下载。看看手腕和脖子周围自不自然，不自然就再生成一次。"
+   }
+  ]
+ },
+ {
+  "slug": "expression",
+  "aliases": "表情 改变",
+  "title": "用文字只改同一个人物的表情 [Expression Transformer]",
+  "group": "图片编辑",
+  "lead": "用文字只改同一个人物表情的工具。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "Expression Transformer 是什么工具？",
+    "where": "开始之前",
+    "desc": "放入人物图片，用文字写下表情，就能改变同一个人物的表情。\n比如前一个场景在笑、后一个场景很惊讶，需要只有表情不同的图片时使用。"
+   },
+   {
+    "num": "开始",
+    "title": "在 Xconda 打开 Expression Transformer",
+    "where": "顶部菜单的 All tools",
+    "desc": "点击 All tools，在左侧选择 Character，再点击 Expression Transformer。"
+   },
+   {
+    "title": "上传人物图片",
+    "where": "Original image 栏的 + Reference",
+    "desc": "点击 + Reference，在旁边打开的窗口里点 Add，选择脸部清楚的图片。"
+   },
+   {
+    "title": "写下要改的表情",
+    "where": "正下方的 Prompt 栏",
+    "desc": "与其写“惊讶的表情”，不如写“睁大眼睛，张开嘴”，说清楚眼睛、嘴、眉毛怎么变。想保持不变的部分也一起写上。"
+   },
+   {
+    "title": "选择相机",
+    "where": "往下滚动出现的 1、2、3",
+    "desc": "也可以选择相机的位置、距离和高度。不选也能生成。如果距离或高度没有按选的出来，就在写表情的那一栏里，把想要的样子也用文字写上，比如“只有脸，占满画面”，再生成一次。"
+   },
+   {
+    "title": "改变表情",
+    "where": "左侧最下面的黄色按钮",
+    "desc": "点击 Generate，在确认窗口点击 OK。（本例 59 积分）"
+   },
+   {
+    "title": "放大查看并下载",
+    "where": "右侧结果栏",
+    "desc": "点击图片可以放大看。把鼠标放在图片上出现的向下箭头是下载。"
+   }
+  ]
+ },
+ {
+  "slug": "face-swap",
+  "aliases": "换脸",
+  "title": "姿势和背景不变，只换脸 [Face Swap]",
+  "group": "图片编辑",
+  "lead": "姿势、衣服和背景不变，只换脸的工具。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "Face Swap 是什么工具？",
+    "where": "开始之前",
+    "desc": "把图片里涂抹的脸，换成新上传照片里的脸。\n姿势和衣服都满意，只想换人物时使用。连头发一起涂，发型也会像下面的例子一样一起换。"
+   },
+   {
+    "num": "开始",
+    "title": "在 Xconda 打开 Face Swap",
+    "where": "顶部菜单的 All tools",
+    "desc": "点击 All tools，在左侧选择 Character，再点击 Face Swap。"
+   },
+   {
+    "title": "上传原图",
+    "where": "Original image 栏的 + Reference",
+    "desc": "点击 + Reference，在旁边打开的窗口里点 Add，选择要换脸的图片。"
+   },
+   {
+    "title": "上传新的脸",
+    "where": "下面的 Swap to image 栏",
+    "desc": "用同样的方法上传要换上的脸部照片。"
+   },
+   {
+    "title": "涂抹要换的脸",
+    "where": "上传的图片上",
+    "desc": "把要换的脸连同头发一起涂满。用 Brush Size 可以改画笔大小。"
+   },
+   {
+    "title": "换脸",
+    "where": "往下滚动后的黄色按钮",
+    "desc": "点击 Generate，在确认窗口点击 OK。（本例 40 积分）"
+   },
+   {
+    "title": "放大查看并下载",
+    "where": "右侧结果栏",
+    "desc": "点击图片可以放大看。把鼠标放在图片上出现的向下箭头是下载。"
+   }
+  ]
+ },
+ {
+  "slug": "background-blend",
+  "aliases": "合成 人物 背景",
+  "title": "把分开做的人物和背景合成一个场景 [Cinematic Image Blender]",
+  "group": "图片编辑",
+  "lead": "把分开做的人物和背景，合成一个场景的工具。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "Image Blender 是什么工具？",
+    "where": "开始之前",
+    "desc": "把人物图片和背景图片合成一个场景。像下面的例子一样，人物的颜色也会配合背景的光线改变。\n人物和地点分开做好时使用。合成的图片很适合当视频的第一个画面。"
+   },
+   {
+    "num": "开始",
+    "title": "在 Xconda 打开 Image Blender",
+    "where": "顶部菜单的 All tools",
+    "desc": "点击 All tools，在左侧选择 Edit，再点击 Cinematic Image Blender。"
+   },
+   {
+    "title": "上传人物图片",
+    "where": "左侧的 Upload person Image 栏",
+    "desc": "点击 + Reference，在旁边打开的窗口里点 Add，选择人物图片。"
+   },
+   {
+    "title": "上传背景图片",
+    "where": "右侧的 Upload Background Image 栏",
+    "desc": "用同样的方法上传背景图片。两边放反了，就点击中间的箭头互换。"
+   },
+   {
+    "title": "写下怎么合成",
+    "where": "正下方的 Prompt 栏",
+    "desc": "写下人物站在哪里，光线怎么照过来，身体露出到哪里。"
+   },
+   {
+    "title": "合成",
+    "where": "左侧最下面的黄色按钮",
+    "desc": "点击 Generate，在确认窗口点击 OK。（本例 40 积分）"
+   },
+   {
+    "title": "放大查看并下载",
+    "where": "右侧结果栏",
+    "desc": "点击图片可以放大看。把鼠标放在图片上出现的向下箭头是下载。"
+   }
+  ]
+ },
+ {
+  "slug": "cine-grade",
+  "aliases": "调色 色调",
+  "title": "把参考图片的色调用到自己的照片上 [CineGrade AI]",
+  "group": "生成 · 修饰",
+  "lead": "把参考图片的色调和氛围用到自己照片上的工具。",
+  "steps": [
+   {
+    "num": "介绍",
+    "title": "CineGrade AI 是什么工具？",
+    "where": "开始之前",
+    "desc": "一起放入一张色调喜欢的图片，就会把自己的照片换成那种色调。像下面的例子，白天的照片也能变成傍晚的氛围。\n想让分开做的图片颜色接近时也可以用。"
+   },
+   {
+    "num": "开始",
+    "title": "在 Xconda 打开 CineGrade AI",
+    "where": "顶部菜单的 All tools",
+    "desc": "点击 All tools，在左侧选择 Edit，再点击 CineGrade AI。"
+   },
+   {
+    "title": "上传要改的照片",
+    "where": "左侧的 Upload the photo to edit 栏",
+    "desc": "点击 + Reference，在旁边打开的窗口里点 Add，选择要换色调的照片。"
+   },
+   {
+    "title": "上传参考色调",
+    "where": "右侧的 Upload the style reference 栏",
+    "desc": "用同样的方法上传想要的色调的图片。（本例是傍晚的小巷图片）"
+   },
+   {
+    "title": "换上色调",
+    "where": "左侧的黄色按钮",
+    "desc": "点击 Generate，在确认窗口点击 OK。（本例 94 积分）"
+   },
+   {
+    "title": "放大查看并下载",
+    "where": "右侧结果栏",
+    "desc": "点击图片可以放大看。把鼠标放在图片上出现的向下箭头是下载。看看换颜色时有没有哪里的形状也变了，变了就再生成一次。"
+   }
+  ]
+ },
+ {
+  "slug": "first-steps",
+  "aliases": "新手 入门 第一次",
+  "title": "第一次做 AI 视频，从这里开始 [AI 视频第一步]",
+  "group": "入门指南",
+  "lead": "定故事、做图片、分镜头，一直到做出视频，跟着这一篇就行。",
+  "cta": "查看原文",
+  "bannerTitle": "第一次做 AI 视频，从这里开始",
+  "bannerSubtitle": "从定故事到第一条视频，跟着这一篇做就行",
+  "steps": [
+   {
+    "title": "想好要做什么",
+    "where": "打开 Xconda 之前",
+    "desc": "只定三件事：谁出场，在哪里，发生什么。写在纸上或备忘录里，后面可以直接用。\n第一次做，适合一两个人物、一个地点、10 秒左右的短故事。",
+    "part": "1. 定故事",
+    "partDesc": "这一篇用奶奶和小狗的故事做例子。换成自己的故事，照着做就行。"
+   },
+   {
+    "title": "在 Xconda 打开 Image Generator",
+    "where": "顶部菜单的 Image",
+    "desc": "在顶部菜单点击 Image，会出现模型卡片。这里是选择画图 AI 的地方，比如 Seedream、GPT Image。这里点击 Seedream 5.5。",
+    "part": "2. 做图片",
+    "partDesc": "定好要做什么故事后，现在来做图片。把视频里的人物和地点各做一张，镜头换了，脸和地点也会保持一样。"
+   },
+   {
+    "title": "选择模型",
+    "where": "左上方的 Models 栏",
+    "desc": "点击 Models，随时可以换成其他模型。同样的文字，每个模型画出来都不同，不满意就用 GPT Image 这样的其他模型再试试。用的积分也不同，换完之后看一下 Generate 按钮上的数字。"
+   },
+   {
+    "title": "用文字写出人物",
+    "where": "Prompt 栏",
+    "desc": "没有照片也没关系。点击 Prompt 栏，用文字写下想做的人物。写上年龄、发型、表情、衣服、露出到哪里，最后写画风。\n例：60 多岁的韩国奶奶。银色短卷发，圆脸，带着温和的微笑，灰色毛衣。面向正前方的上半身。没有花纹的浅色背景。3D 动画风格。\n人物图片的背景留空，之后放进其他地点会更方便。"
+   },
+   {
+    "title": "设置比例、分辨率和张数",
+    "where": "Prompt 栏最下面一行",
+    "desc": "点击最下面一行，会打开 Options。像 YouTube 那样的横屏视频选 16:9，像短视频那样的竖屏选 9:16。所有图片都用同样的比例。\n提高分辨率和张数，积分也会增加。第一次先用 1K 生成一张。（2K 14 积分，1K 8 积分）"
+   },
+   {
+    "title": "生成第一张图片",
+    "where": "最下面的 Generate 按钮",
+    "desc": "点击 Generate，会出现询问是否生成的窗口。点击 OK，等 30 秒左右，图片会出现在右侧。\n和想的不一样，就只改不同的部分，再生成一次。头发画长了，就写得更具体，比如“露出耳朵的短发”。"
+   },
+   {
+    "title": "用同样的方法做地点",
+    "where": "还是 Prompt 栏",
+    "desc": "删掉人物的文字，这次写地点。写上是哪里、时间和天气、一定要有的东西。人物已经单独做好，所以写上没有人。\n例：夏末下午，韩国乡下房子的院子。柿子树下有一张木平台，后面是瓦房和矮石墙。温暖的阳光。没有人。3D 动画风格。\n画风要和人物写得一模一样，这样才像同一条视频。"
+   },
+   {
+    "title": "放大查看并下载",
+    "where": "右侧生成的图片",
+    "desc": "点击图片可以放大看。点击旁边的箭头可以看下一张。看看脸和手有没有奇怪的地方。\n把鼠标放在图片上，出现的按钮里最左边的箭头是下载。故事里的人物和地点都这样做好并下载。把文件名改成“奶奶”“院子”这样，下一步会更好找。"
+   },
+   {
+    "title": "在 Xconda 打开 Flex Board",
+    "where": "顶部菜单的 Flex Board",
+    "desc": "在顶部菜单点击 Flex Board，会出现自己的项目列表。再点击右侧的 New Project。",
+    "part": "3. 用 Flex Board 做镜头",
+    "partDesc": "人物和地点的图片都准备好了。现在放进 Flex Board，把故事分成镜头，给每个镜头做出画面。这是做视频之前，先用图片确认整体流程的一步。"
+   },
+   {
+    "title": "新建项目",
+    "where": "New Project 画面",
+    "desc": "在 Prompt Intake Mode 选择怎样使用你写的文字。Auto Refine 会先让 AI 润色再使用，Instant Apply 会原样使用。第一次用的话，选 Auto Refine 比较轻松。\n在 Project Name 写一个容易认出来的名字。"
+   },
+   {
+    "title": "写故事",
+    "where": "正下方的 Scenario 栏",
+    "desc": "把第 1 步定好的故事按发生的顺序写下来，最后再写上画风。与其写“奶奶很高兴”，不如写“奶奶笑着抚摸小狗”，写看得见的动作，更容易分镜头。\n选好类型和氛围，点击 Save project，会打开下一步要用的 2 Scene Settings 标签。"
+   },
+   {
+    "title": "添加人物和背景",
+    "where": "2 Scene Settings 标签的 Reference Assets",
+    "desc": "把第 2 步做好的图片放在这里。点击空的人物卡片，在打开的窗口里上传人物图片，再写上名字。点击 × 关闭后，把地点图片用同样的方法放进旁边的背景卡片。如果还有别的人物，就在 Add Reference 里点击 Add Cast 增加卡片。\n名字要和故事里写的一模一样，这样它才知道是哪个人物。"
+   },
+   {
+    "title": "设置镜头数和时长",
+    "where": "添加好的卡片正下方",
+    "desc": "在 Number of Panels 设置镜头数，在 Shot Length 设置总时长。时长可以选 4 秒到 30 秒。比起一个长镜头，几个短镜头更不容易出错。"
+   },
+   {
+    "title": "获取导演草稿",
+    "where": "镜头数下方的 Create direction draft",
+    "desc": "如果故事写得比较短，就点击 Create direction draft。选好问题的答案，再点击 Create draft with these answers，AI 会为每个镜头定好时间、景别、角度和镜头运动。（免费）\n绿色的字是 AI 补充的内容。读一遍，没问题就点击 Proceed with this。不需要草稿的话，直接点击黄色按钮 Generate Text Preview 也可以。（免费）"
+   },
+   {
+    "title": "先用文字确认",
+    "where": "3 Edit Panel 标签",
+    "desc": "每个镜头都会显示时间、景别和角度，以及发生了什么。生成图片之前，先确认故事的顺序。\n如果有要改的地方，在 1 Project settings 标签修改文字，点击 Save project。然后在 2 Scene Settings 标签点击 Regenerate，就会重新写镜头说明。（免费）"
+   },
+   {
+    "title": "生成镜头图片",
+    "where": "画面右上角的黄色按钮",
+    "desc": "顺序没问题就点击 Generate images，所有镜头会一次生成。（本例 5 个镜头，38 积分，约 1 分钟）\n正下方的栏里可以换生成图片的模型。每个模型用的积分不同，先看按钮上的数字再点击。生成完后点击 Sheet，放大查看，找出不自然的镜头。"
+   },
+   {
+    "title": "只改不自然的镜头",
+    "where": "3 Edit Panel 标签的 Edit 按钮",
+    "desc": "点击要改的镜头的 Edit，在 Edit prompt 里写下要改的内容。最好把要保持不变的部分也写上。点击 Apply edit 后，只有那个镜头会重新生成，之前的图片保留在 History 里。（38 积分）"
+   },
+   {
+    "title": "改变镜头的景别和角度",
+    "where": "Edit 窗口的 Detailed edit",
+    "desc": "想让画面更近，或者像从更高的地方看，就点击 Detailed edit。Shot Size 是人物在画面里的大小，Camera Angle 是观看的高度，Camera Movement 是镜头的运动。选好后点击最下面的 Regenerate，只会重新生成这个镜头。（38 积分）\n画面右上角的 Regenerate images 会重新生成所有镜头，只改一个镜头时不要点它。都改好后，可以用 Download CUT ZIP 一次下载所有镜头图片。\n不想一个个做镜头，想直接做成一条视频，也可以点击 Make video 发送到 Video Generator。方法在 Flex Board 那篇的 10。"
+   },
+   {
+    "title": "在 Xconda 打开 Video Generator",
+    "where": "顶部菜单的 Video",
+    "desc": "在顶部菜单点击 Video，在 Image to video 标签里点击 Seedance 2.5。视频一个镜头一个镜头地做。",
+    "part": "4. 做视频",
+    "partDesc": "镜头图片也有了，现在把镜头一个个做成会动的视频。先用便宜又快的 Draft 确认，满意的再做成 1080p。"
+   },
+   {
+    "title": "选择模式",
+    "where": "Models 正下方的 Mode",
+    "desc": "确认 Mode 是 Ref-to-video。这是参考上传的图片来生成新场景的方式。要改已有视频的一部分，选 Video edit；要接着视频往下做，选 Video extend。First/last frame 只在必须指定第一个或最后一个画面时使用。"
+   },
+   {
+    "title": "上传参考图片",
+    "where": "Input Assets 栏的 + Reference",
+    "desc": "点击 + Reference，在旁边打开的窗口里点 Add，选择这个镜头里出现的人物和地点图片。把从 Flex Board 下载的这个镜头的图片也一起上传，就能说明想要什么构图。"
+   },
+   {
+    "title": "写场景",
+    "where": "中间的 Prompt 栏",
+    "desc": "输入 @，可以选择上传的图片。像“@Image1 奶奶坐在 @Image2 院子的木平台上抚摸小狗”这样，写下谁在哪里做什么。\n接着把周围的动静、镜头、声音各写一句。一个镜头里只放一两个大动作。"
+   },
+   {
+    "title": "设置时长和画质",
+    "where": "Prompt 栏最下面一行",
+    "desc": "点击最下面一行打开 Options，在 Duration 设置时长。（Draft：5 秒 205 积分，10 秒 410 积分）1080p 用的积分多，第一次先用 Draft 确认。（1080p 5 秒 1,130 积分）"
+   },
+   {
+    "title": "生成视频",
+    "where": "左侧最下面的黄色按钮",
+    "desc": "点击 Generate，在确认窗口点击 OK。出现已开始的提示后，点击 Continue in background。离开页面也会继续生成。"
+   },
+   {
+    "title": "满意了就做成 1080p",
+    "where": "结果右侧",
+    "desc": "先看做好的视频。脸变了或动作不自然，就改文字，再用 Draft 生成一次。\n满意了，就点击 Generate 1080p final，做成清晰的视频。（以 5 秒为例，另加 1,130 积分）Draft 生成超过 14 天，这个按钮会消失，请看好 Expires 日期。"
+   },
+   {
+    "title": "下载并连起来",
+    "where": "右侧结果栏",
+    "desc": "点击视频可以放大看。把鼠标放在视频上，出现的左边箭头是下载。\n其余镜头也用同样的方法一个个做。都做好后，用剪映这样的剪辑软件按顺序连起来，加上音乐和字幕，第一条视频就完成了。"
+   }
+  ]
+ }
+]
