@@ -220,7 +220,7 @@ const result = {
   // 언어 코드(KO/EN/JA/ZH)는 Google 번역기 오역(WHO/IN/AND) 대상이므로
   // notranslate 스팬으로 보호된 상태여야 합니다.
   langCodeTexts: qa("header button[aria-pressed] > span.notranslate").map((s) => s.textContent?.trim()),
-  syncStatus: !!q('footer [aria-live="polite"]'),
+  syncStatus: !!q('footer [aria-live="polite"]'), // 동기화 문구는 12/31 부터 화면에서 뺐습니다(없어야 정상)
   // 문의 메일 — 한국어 화면은 한국(cuberry.kr), 영어(글로벌) 화면은 cubeberry.ai 창구
   contactEmails: qa('#faq a[href^="mailto:"], footer a[href^="mailto:"]').map((a) => a.getAttribute("href")),
   contactEmailsEn,
@@ -232,7 +232,7 @@ const fail = [];
 if (!result.mounted) fail.push("app did not mount");
 if (!result.orderOk) fail.push(`section order wrong: ${result.renderedOrder.join(" → ")}`);
 for (const s of sections) if (!s.present) fail.push(`missing section #${s.id}`);
-if (result.counts.guideCards !== 25) fail.push(`guide cards: ${result.counts.guideCards} (expected 25)`);
+if (result.counts.guideCards !== 16) fail.push(`guide cards: ${result.counts.guideCards} (expected 16 while folded)`);
 if (result.counts.newsItems < 3) fail.push(`news items missing: ${result.counts.newsItems}`);
 // 뉴스 강화: 썸네일(이미지) · 이미지 없는 행의 채널 타일이 모두 나와야 합니다
 if (!result.counts.newsThumbnails) fail.push("news cards render no thumbnail <img>");
@@ -249,6 +249,7 @@ if (!result.closingProductLink) fail.push("footer did not link to Xconda");
 if (!result.voltPaletteActive) fail.push("volt palette not applied");
 if (result.legacyPaletteLeft > 0) fail.push("legacy palette classes still present");
 if (!result.footer) fail.push("footer missing");
+if (result.syncStatus) fail.push("the removed Notion sync status is back in the footer");
 if (!interactions.searchOpened) fail.push("search overlay did not open");
 if (!interactions.hitsIdle) fail.push("search overlay returned no results");
 if (interactions.hitsFiltered > interactions.hitsIdle) fail.push("search filter did not narrow results");

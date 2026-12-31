@@ -52,7 +52,7 @@ export const DICT: Dict = {
   "a11y.skip": { ko: "본문으로 건너뛰기", en: "Skip to content" },
   "meta.title": {
     ko: "Xconda허브 — 공지사항 · 뉴스 · 툴 사용법 · 블로그 · Q&A",
-    en: "Xconda Hub — Notices, News, Tool Guides, Blog & Q&A",
+    en: "Xconda Hub — Notices, News, Guides, Blog & Q&A",
   },
   "meta.description": {
     ko: "Xconda허브에서 공지사항, 타 SNS 뉴스, 툴 사용법, 블로그, Q&A를 한곳에서 확인하세요.",
@@ -550,7 +550,8 @@ export const DICT: Dict = {
   "hub.blogEmpty": { ko: "등록된 글이 없습니다.", en: "No posts yet." },
   "hub.guideCount": { ko: "핵심 가이드", en: "Core guides" },
   "hub.guideSub": { ko: "플렉스보드·블로킹보드·생성기 옵션까지 단계별로 정리한 실전 가이드예요.", en: "Step-by-step practical guides for Flex Board, Blocking Board and generator options." },
-  "hub.guideCollapse": { ko: "접기 ↑", en: "Collapse ↑" },
+  "hub.guideMore": { ko: "펼치기 ↓", en: "Show more ↓" },
+  "hub.guideCollapse": { ko: "접기 ↑", en: "Show less ↑" },
   "hub.guideEmpty": { ko: "가이드가 준비 중입니다.", en: "Guides are coming soon." },
   "hub.qnaCount": { ko: "주간 인기글", en: "Weekly popular" },
   "hub.qnaSub": { ko: "원하는 답이 없다면 메일로 문의해 주세요. 영업일 기준 1일 내 답변드려요.", en: "Can’t find an answer? Email us — we reply within one business day." },
@@ -601,6 +602,8 @@ export const FIXED_LABELS: Record<string, { ja: string; "zh-CN": string }> = {
   "hub.chip2Label": { ja: "Flex Boardの使い方", "zh-CN": "Flex Board 使用方法" },
   "hub.chip3Label": { ja: "商用利用できますか？", "zh-CN": "可以商用吗？" },
   "hub.chip4Label": { ja: "クレジットの返金・有効期限", "zh-CN": "积分退款 · 有效期" },
+  "hub.guideMore": { ja: "もっと見る ↓", "zh-CN": "展开 ↓" },
+  "hub.guideCollapse": { ja: "たたむ ↑", "zh-CN": "收起 ↑" },
   "hub.guideCount": { ja: "基本ガイド", "zh-CN": "核心指南" },
   "hub.guideSub": { ja: "Flex Board、Blocking Boardから生成ツールのオプションまで、手順ごとにまとめた実践ガイドです。", "zh-CN": "从 Flex Board、Blocking Board 到生成工具的选项，按步骤整理的实用指南。" },
   // 섹션 머리글, 버튼, 푸터
@@ -655,7 +658,7 @@ export function translate(key: string, lang: Lang): string {
 export const TYPE_LABELS: Record<string, Entry> = {
   notice: { ko: "공지", en: "Notice" },
   news: { ko: "뉴스", en: "News" },
-  guide: { ko: "툴 사용법", en: "Tool Guide" },
+  guide: { ko: "툴 사용법", en: "Guides" },
   blog: { ko: "블로그", en: "Blog" },
   faq: { ko: "Q&A", en: "Q&A" },
 };

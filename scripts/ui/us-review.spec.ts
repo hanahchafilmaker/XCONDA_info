@@ -38,8 +38,7 @@ test("홈 카드는 글마다 실제 주소를 가진 링크이고, 누르면 �
   for (const card of ["#notices [data-featured-notice]", "#news article a", "#blog article a"]) {
     await expect(page.locator(card).first()).toHaveAttribute("href", /\/(post|notice|guide|qna)\/[\w-]+\/$/);
   }
-  // 툴사용법은 노션 글이 아니라 허브 안의 글이라 #post=tool-{slug} 주소를 씁니다.
-  await expect(page.locator("#guides a[data-guide-card]").first()).toHaveAttribute("href", /#post=tool-[\w-]+$/);
+  await expect(page.locator("#guides a[data-guide-card]").first()).toHaveAttribute("href", /\/guide\/[\w-]+\/$/);
   const card = page.locator("#blog article a").first();
   const path = new URL((await card.getAttribute("href"))!, page.url()).pathname;
   await card.click();
@@ -53,13 +52,13 @@ test("글 데이터가 늦게 도착해도 카드로 포커스가 돌아온다",
   await page.route("**/notion-content.json*", async (route) => { await arrived; await route.continue(); });
   await openHome(page, "ko");
   const card = page.locator('[data-tool-card="flexboard"]');
-  await expect(card).toHaveAttribute("href", /#post=tool-flexboard$/);
+  await expect(card).toHaveAttribute("href", /\/guide\/flexboard\/$/);
   await card.click();
   await expect(page.getByRole("dialog")).toBeVisible();
   release();
   await expect(page.locator("#news article a").first()).toBeVisible();
   // 노션 글이 늦게 와도 카드와 열린 글은 그대로입니다.
-  await expect(card).toHaveAttribute("href", /#post=tool-flexboard$/);
+  await expect(card).toHaveAttribute("href", /\/guide\/flexboard\/$/);
   await expect(page.locator("[data-step-guide='flexboard']")).toBeVisible();
   await page.locator("[data-modal-close]").first().click();
   await expect(card).toBeFocused();
@@ -70,7 +69,7 @@ test("영어 홈: Start here 세 단계와 제작 사례가 글로 연결되고,
   const steps = page.locator("[data-start-step]");
   await expect(steps).toHaveCount(3);
   for (const step of await steps.all()) {
-    await expect(step).toHaveAttribute("href", /\/(post|guide)\/[\w-]+\/$/);
+    await expect(step).toHaveAttribute("href", /\/(notice\/first-steps|guide\/flexboard|guide\/video)\/$/);
   }
   await expect(page.locator("[data-start-example]")).toContainText("6–7 to 3–4");
 
@@ -81,7 +80,9 @@ test("영어 홈: Start here 세 단계와 제작 사례가 글로 연결되고,
   expect(blog.filter((href) => guides.has(href))).toEqual([]);
 
   await steps.nth(1).click();
-  await expect(page.getByRole("dialog")).toBeVisible();
+  await expect(page.locator("[data-step-guide='flexboard']")).toBeVisible();
+  // 글 위의 이름표도 탭과 같은 "Guides" 입니다(A-10).
+  await expect(page.getByRole("dialog")).not.toContainText("Tool Guide");
 });
 
 test("한국어 홈에는 Start here 가 없다 (허브 시안 구성 유지)", async ({ page }) => {

@@ -1,8 +1,9 @@
-import { Fragment, useId, useEffect, useState, type HTMLAttributes, type ReactNode, type SyntheticEvent } from "react";
+import { Fragment, useId, useEffect, useState, type ComponentProps, type HTMLAttributes, type ReactNode, type SyntheticEvent } from "react";
 import { Check, Copy, ExternalLink, ImageOff, PenLine } from "lucide-react";
 import type { Block, Entry, EntryType, Rich } from "../content/types";
 import { STUDIO_SLOGAN } from "../content/cta";
 import { useContent } from "../content/ContentContext";
+import { siteAssetUrl } from "../content/siteAssets";
 import { fixedLabel, UiLabel, useLang, typeLabel } from "../i18n";
 import { formatDate, isPublicEndpoint, timeAgo } from "../notion";
 import { shareUrlFor } from "../seo";
@@ -82,7 +83,7 @@ export function NewBadge() {
 
 /**
  * (수동 "지금 동기화" 버튼은 10/21 UI 결정으로 숨김 — 방문자에게는 아래 배지로
- *  동기화 상태만 보여주고, 즉시 반영은 저장소 Actions 의 Notion 동기화 수동 실행으로 합니다.)
+ *  동기화 상태만 보여주고(배지도 12/31 부터 화면에서 뺐습니다. 상태는 Actions 에서 봅니다), 즉시 반영은 저장소 Actions 의 Notion 동기화 수동 실행으로 합니다.)
  */
 
 /**
@@ -207,7 +208,9 @@ export function SmartImage({
   const [failure, setFailure] = useState<{ key: string; stage: number }>({ key: "", stage: 0 });
   const key = `${src ?? ""}\n${fallbackSrc ?? ""}`;
   const stage = failure.key === key ? failure.stage : 0;
-  const active = stage === 0 ? src : stage === 1 ? fallbackSrc : undefined;
+  const wanted = stage === 0 ? src : stage === 1 ? fallbackSrc : undefined;
+  // 글 주소(/guide/…/, /post/…/)로 바로 들어와도 그림을 찾도록 사이트 기준 주소로 바꿉니다.
+  const active = wanted && /^\.?\/?assets\//.test(wanted) ? siteAssetUrl(wanted) : wanted;
   if (!active) {
     return (
       <div role={alt ? "img" : undefined} aria-label={alt || undefined} className={cn(className, "grid place-items-center bg-neutral-100")}>
@@ -228,6 +231,22 @@ export function SmartImage({
 }
 
 /* --------------------- 허브 개편 시안 섹션 헤드 --------------------- */
+
+/** 카드 아래에서 나머지를 펼치고 접는 줄 버튼. */
+export function MoreToggle({ children, className, ...props }: ComponentProps<"button">) {
+  return (
+    <button
+      type="button"
+      {...props}
+      className={cn(
+        "flex w-full items-center justify-center gap-2 rounded-xl border border-hub-line py-3 text-[13px] font-semibold text-hub-muted transition hover:border-[#cfc9bd] hover:bg-white hover:text-hub-text",
+        className,
+      )}
+    >
+      {children}
+    </button>
+  );
+}
 
 /**
  * 시안 .sec-head — 제목 + 개수 pill + 부제(왼쪽) · 전체 보기(오른쪽).

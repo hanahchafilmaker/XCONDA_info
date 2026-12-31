@@ -11,11 +11,11 @@ import { isNew } from "../notion";
 import { cn } from "../utils/cn";
 import { toast } from "sonner";
 import { Button } from "./ui/button";
-import { hubAbsolute, shareUrlFor } from "../seo";
+import { shareUrlFor } from "../seo";
 import { siteAssetUrl } from "../content/siteAssets";
 import { productLinks } from "../content/cta";
 import { isEndedTitle } from "../content/seo";
-import { findStepGuide, stepGuideNavLabel, stepGuideNeighbors, stepHtmlLang } from "../content/stepGuides";
+import { findStepGuide, stepGuideNavLabel, stepGuideNeighbors, stepGuideUrl, stepHtmlLang } from "../content/stepGuides";
 import { StepGuide } from "./StepGuide";
 
 /**
@@ -174,11 +174,8 @@ export default function ArticleModal() {
     .slice(0, 3);
 
   const share = async () => {
-    // Tool-dialog links reopen the same current guide and selected language;
-    // ordinary article links continue to use their canonical article URL.
-    const url = stepGuide && activeToolSlug
-      ? `${hubAbsolute("")}?lang=${encodeURIComponent(target)}#post=${encodeURIComponent(`tool-${activeToolSlug}`)}`
-      : shareUrlFor(active);
+    // 툴사용법 글은 보고 있는 언어까지 담긴 자기 주소를, 다른 글은 원래대로 글 주소를 복사합니다.
+    const url = stepGuide ? stepGuideUrl(stepGuide, target) : shareUrlFor(active);
     setSharing(true);
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");

@@ -1,4 +1,3 @@
-import { SyncStatus } from "./common";
 import { TOOLS } from "../content/tools";
 import { socialChannelsFor } from "../content/channels";
 import { UiLabel, useLang } from "../i18n";
@@ -24,10 +23,6 @@ export default function Closing() {
       {/* footer */}
       <footer className="border-t border-hub-line bg-hub-bg py-12">
         <div className="shell">
-          {/* 동기화 배지 — 시안의 뉴스 섹션에는 자리가 없어 푸터로 옮겼습니다(운영자 확인용). */}
-          <div aria-label={t("v.news.syncAria")} role="group" className="mb-8 flex justify-end">
-            <SyncStatus />
-          </div>
           <div className="grid gap-10 sm:grid-cols-[2fr_1fr_1fr]">
             <div>
               <Logo />
