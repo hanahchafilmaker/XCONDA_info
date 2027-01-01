@@ -552,6 +552,7 @@ export const DICT: Dict = {
   "hub.guideSub": { ko: "플렉스보드·블로킹보드·생성기 옵션까지 단계별로 정리한 실전 가이드예요.", en: "Step-by-step practical guides for Flex Board, Blocking Board and generator options." },
   "hub.guideMore": { ko: "펼치기 ↓", en: "Show more ↓" },
   "hub.guideCollapse": { ko: "접기 ↑", en: "Show less ↑" },
+  "hub.fullGuide": { ko: "전체 사용자 가이드 →", en: "Full user guide →" },
   "hub.guideEmpty": { ko: "가이드가 준비 중입니다.", en: "Guides are coming soon." },
   "hub.qnaCount": { ko: "주간 인기글", en: "Weekly popular" },
   "hub.qnaSub": { ko: "원하는 답이 없다면 메일로 문의해 주세요. 영업일 기준 1일 내 답변드려요.", en: "Can’t find an answer? Email us — we reply within one business day." },
@@ -604,6 +605,7 @@ export const FIXED_LABELS: Record<string, { ja: string; "zh-CN": string }> = {
   "hub.chip4Label": { ja: "クレジットの返金・有効期限", "zh-CN": "积分退款 · 有效期" },
   "hub.guideMore": { ja: "もっと見る ↓", "zh-CN": "展开 ↓" },
   "hub.guideCollapse": { ja: "たたむ ↑", "zh-CN": "收起 ↑" },
+  "hub.fullGuide": { ja: "ユーザーガイド全体 →", "zh-CN": "完整用户指南 →" },
   "hub.guideCount": { ja: "基本ガイド", "zh-CN": "核心指南" },
   "hub.guideSub": { ja: "Flex Board、Blocking Boardから生成ツールのオプションまで、手順ごとにまとめた実践ガイドです。", "zh-CN": "从 Flex Board、Blocking Board 到生成工具的选项，按步骤整理的实用指南。" },
   // 섹션 머리글, 버튼, 푸터
