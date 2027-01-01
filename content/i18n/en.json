@@ -7,7 +7,7 @@
     "summary 는 그 글의 답변 전문입니다(Q&A 는 Summary 가 곧 답변). 블로그·가이드는 본문 번역(bodies)이 아직 없어 영어 주소를 만들지 않습니다."
   ],
   "lang": "en",
-  "updated": "2026-12-28",
+  "updated": "2026-12-31",
   "site": {
     "title": "Xconda Hub — Q&A, Guides and Notices",
     "description": "Xconda is an AI video and image production platform developed by Cubeberry. English answers about pricing and refunds, privacy and payments, and FLEXBOARD, Turn and Blocking Board."
@@ -177,12 +177,12 @@
           "type": "ul",
           "items": [
             "Number of Panels: Sets the number of cuts. The example on screen uses 9 cuts.",
-            "Shot Length: Sets the length of a single cut, adjustable from 4 to 30 seconds."
+            "Shot Length: Sets the total length of all cuts combined, adjustable from 4 to 30 seconds."
           ]
         },
         {
           "type": "p",
-          "text": "For example, 9 cuts × 15 seconds adds up to about 2 minutes 15 seconds. The actual final length may vary depending on later video work."
+          "text": "For example, 9 cuts with a 15-second setting add up to 15 seconds in total. The actual final length may vary depending on later video work."
         },
         {
           "type": "p",
@@ -459,7 +459,7 @@
         },
         {
           "type": "p",
-          "text": "You can set each cut from 4 to 30 seconds."
+          "text": "You can set the total length of all cuts from 4 to 30 seconds."
         },
         {
           "type": "h3",
@@ -3205,8 +3205,8 @@
       "blocks": [
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/396a55b8011b3845f69546b8.png",
-          "caption": "image-4252eb"
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/3e06ca90df097bb95a3acfc4.png",
+          "caption": "image-4422eb"
         },
         {
           "type": "p",
@@ -3385,7 +3385,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/f88d606ca6a60f3cb20024de.png",
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/9d032e8ccdb29c1369267c87.png",
           "caption": "Xconda Turn Preview screen"
         },
         {
@@ -3459,7 +3459,7 @@
         },
         {
           "type": "p",
-          "text": "In Blocking Board, paste in a scene prompt and click Create to build the 3D space and characters, add a camera with Add camera, and send it to Seedance from the Output tab. For details, see the notice \"Getting started with Blocking Board (3D).\""
+          "text": "Blocking Board is available on the Xconda website. Paste in a scene prompt and click Create to build the 3D space and characters, add a camera with Add camera, and send it to Seedance from the Output tab. For details, see the Blocking Board guides on the Xconda Hub."
         },
         {
           "type": "p",
@@ -3467,8 +3467,8 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/1a33c352a40b0096b5307118.png",
-          "caption": "image-4252eb"
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/72160d361f6e4a26044c5f4c.png",
+          "caption": "image-4422eb"
         },
         {
           "type": "callout",
@@ -3507,7 +3507,7 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/dd18b4dcbfc7cd428004caa1.png",
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/3a548e6d70bf3a55e3cc1e3e.png",
           "caption": "Xconda video generation screen: Seedance 2.5 reference mode"
         },
         {
@@ -3517,12 +3517,12 @@
         },
         {
           "type": "p",
-          "text": "When you're repeating revisions and regenerations, the recently added Draft feature helps. Check results with a 480p draft first, then turn only the drafts you like into a 1080p final. Note that the final is newly generated from the same assets as the draft, so some details may differ, and drafts are valid for only 7 days after creation. For details, see \"Seedance 2.5 Adds Draft Mode: Preview in 480p, Finish in 1080p.\""
+          "text": "When you're repeating revisions and regenerations, the recently added Draft feature helps. Check results with a 480p draft first, then turn only the drafts you like into a 1080p final. Note that the final is newly generated from the same assets as the draft, so some details may differ, and you can turn a draft into a 1080p final for up to 14 days after creation. For details, see \"Seedance 2.5 Adds Draft Mode: Preview in 480p, Finish in 1080p.\""
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/20c37837a13111943418491c.png",
-          "caption": "image-4252eb"
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/0798a72135eae117326420b2.png",
+          "caption": "image-4422eb"
         },
         {
           "type": "h3",
@@ -3543,8 +3543,8 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/6e3ec1fbe3575c7654d518eb.png",
-          "caption": "image-4252eb"
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/f6629728ec6bdf8f3c765aa0.png",
+          "caption": "image-4422eb"
         },
         {
           "type": "h3",
@@ -3565,8 +3565,8 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/cf41983bd49fffc3577f4c42.png",
-          "caption": "image-4252eb"
+          "src": "https://www.xconda.ai/hub/assets/en/scenario-to-final-video/bb61e00b10e5a2e191311fe0.png",
+          "caption": "image-4422eb"
         },
         {
           "type": "h2",
@@ -3748,7 +3748,7 @@
               "EP.04",
               "Storyboard and Blocking Board",
               "Setting key frames, locking blocking with puppet video",
-              "\"7 Steps to Cut-by-Cut Storyboards with FLEXBOARD (EP.03)\", \"Getting started with Blocking Board (3D)\""
+              "\"7 Steps to Cut-by-Cut Storyboards with FLEXBOARD (EP.03)\", Blocking Board guides on the Xconda Hub"
             ],
             [
               "EP.05",
@@ -3922,12 +3922,12 @@
               "Up to 36"
             ],
             [
-              "Length of one cut (Shot Length)",
+              "Total length (Shot Length)",
               "4 to 30 seconds"
             ],
             [
               "Example",
-              "9 cuts × 15 seconds = about 2 min 15 sec in total"
+              "9 cuts with a 15-second setting = 15 seconds in total"
             ],
             [
               "Working modes",
@@ -3980,7 +3980,7 @@
         },
         {
           "type": "p",
-          "text": "Set the number of cuts in Number of Panels and the cut length in Shot Length. Then click **Text Preview Generate** and a text storyboard for each cut appears before any images are made. If the order or characters feel off, fixing it at this stage is fastest."
+          "text": "Set the number of cuts in Number of Panels and the total length of all cuts in Shot Length. Then click **Text Preview Generate** and a text storyboard for each cut appears before any images are made. If the order or characters feel off, fixing it at this stage is fastest."
         },
         {
           "type": "img",
@@ -4208,7 +4208,7 @@
         },
         {
           "type": "p",
-          "text": "You can build up to 36 cuts on one screen, and each cut's length can be set between 4 and 30 seconds."
+          "text": "You can build up to 36 cuts on one screen, and the total length of all cuts can be set between 4 and 30 seconds."
         },
         {
           "type": "h3",
@@ -10716,8 +10716,8 @@
         },
         {
           "type": "img",
-          "src": "https://www.xconda.ai/hub/assets/en/ai-web-drama-first-episode-guide/d317ed60a3566637de990313.webp",
-          "caption": "image-4252eb"
+          "src": "https://www.xconda.ai/hub/assets/en/ai-web-drama-first-episode-guide/d41540574d1a161187e05596.png",
+          "caption": "image-4422eb"
         }
       ],
       "seoTitle": "How to Make an AI Web Drama: 7 Steps for Beginners",
@@ -13431,7 +13431,7 @@
             "EL in a Strange Land (이상한나라의 이엘)",
             "DIVISION 0",
             "Cold Sight (콜드사이트)",
-            "Mokgumeong Podocheong (목구멍포도청)"
+            "Mokguryeong Podocheong (목구령 포도청)"
           ]
         },
         {
@@ -16077,14 +16077,14 @@
         {
           "type": "img",
           "src": "https://www.xconda.ai/hub/assets/en/ai-festival-2026-ddp-booth/a1413bf77e982fa17f3b83f8.png",
-          "caption": "A scene from the sci-fi thriller web drama \"Cold Site,\" released on Cubeberry's official website. Photo = Cubeberry\nSource: Korea Media Startup News (http://www.kmedia-news.com)"
+          "caption": "A scene from the sci-fi thriller web drama \"Cold Sight,\" released on Cubeberry's official website. Photo = Cubeberry\nSource: Korea Media Startup News (http://www.kmedia-news.com)"
         },
         {
           "type": "ul",
           "items": [
-            "Cold Site: A sci-fi thriller set at an Antarctic base after a nuclear war (Director Lee Jeong-seop)",
+            "Cold Sight: A sci-fi thriller set at an Antarctic base after a nuclear war (Director Lee Jeong-seop)",
             "Mokguryeong Podocheong: A historical fantasy sitcom about a rookie constable disguised as a man (Director Lee Tae-gon)",
-            "Division Zero: An occult mystery crime drama (Director Kwak Jeong-hwan)",
+            "DIVISION 0: An occult mystery crime drama (Director Kwak Jeong-hwan)",
             "Iel in Wonderland: A fantasy coming-of-age drama (Director Choi Eun-kyung)"
           ]
         },
@@ -16317,6 +16317,111 @@
       ],
       "seoTitle": "XCONDA Hub Chatbot: Get Answers from the Question Widget",
       "seoDescription": "The XCONDA Hub now has a Q&A chatbot. Ask about how-to guides, credits and features anytime with the question widget and get an answer right away.",
+      "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
+    },
+    "notice/flexboard-3-0-update": {
+      "title": "FlexBoard 3.0 Update — Direct First, Then Generate",
+      "summary": "FlexBoard 3.0 is live. Add a script, register characters and locations, review cuts, fix only the cuts you need, then press Make video.",
+      "blocks": [
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/flexboard-3-0-update/513dd494bf8f65645398680c.png",
+          "caption": "image-4442eb"
+        },
+        {
+          "type": "p",
+          "text": "Hello, this is XCONDA."
+        },
+        {
+          "type": "p",
+          "text": "FlexBoard has been updated to 3.0, and the update is now live.\nHere is the five-step flow for turning one scene of a script into a cut-by-cut storyboard."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/flexboard-3-0-update/2d4e757751119305bc3a0865.png",
+          "caption": "image-4452eb"
+        },
+        {
+          "type": "p",
+          "text": "FlexBoard 3.0 — five steps to a cut-by-cut storyboard"
+        },
+        {
+          "type": "h3",
+          "text": "1. Add your script"
+        },
+        {
+          "type": "p",
+          "text": "You can bring in a rough idea with automatic prompt refinement, or drop in a finished script with Apply Now. In the scenario field, write who is doing what, and where."
+        },
+        {
+          "type": "h3",
+          "text": "2. Register characters and locations"
+        },
+        {
+          "type": "p",
+          "text": "Register your characters and locations with @image name tags so the same face and the same place carry over from cut to cut. This is also where you set the number of panels and the shot length."
+        },
+        {
+          "type": "h3",
+          "text": "3. Review your cuts"
+        },
+        {
+          "type": "p",
+          "text": "Use Sheet view to see the images in sequence and check the overall flow, and Panel view to check the timing and edit buttons for each cut."
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/flexboard-3-0-update/d956429eabce7c3c41991584.png",
+          "caption": "image-4452eb"
+        },
+        {
+          "type": "p",
+          "text": "Step 3 — Review your cuts with Sheet view"
+        },
+        {
+          "type": "h3",
+          "text": "4. Fix only the cuts you need"
+        },
+        {
+          "type": "p",
+          "text": "Instead of regenerating everything, pick only the cuts that need changes. Describe what should change and what should stay the same. You can also choose shot size, camera angle and camera movement, and the credit cost is shown on the button."
+        },
+        {
+          "type": "h3",
+          "text": "5. Send it to the next step"
+        },
+        {
+          "type": "p",
+          "text": "Click Make Video to send your confirmed cuts to video generation. (Sending to Blocking Board is not yet available and will be released in stages.)"
+        },
+        {
+          "type": "img",
+          "src": "https://www.xconda.ai/hub/assets/en/flexboard-3-0-update/7afeef85c88ed9f9c3aab7b0.png",
+          "caption": "image-4452eb"
+        },
+        {
+          "type": "p",
+          "text": "Step 5 — Press Make video to send confirmed cuts to video"
+        },
+        {
+          "type": "p",
+          "text": "Planning and chatting are free; credits are deducted only for generations you approve."
+        },
+        {
+          "type": "p",
+          "text": "For detailed instructions, see the video guide and the Hub guide."
+        },
+        {
+          "type": "p",
+          "text": "**Direct first, then generate.**"
+        },
+        {
+          "type": "p",
+          "text": "👉 xconda.ai · Flex Board"
+        }
+      ],
+      "seoTitle": "FlexBoard 3.0 Update: Cut-by-Cut Storyboards in 5 Steps",
+      "seoDescription": "FlexBoard 3.0 is live. Add a script, register characters and locations, review cuts, fix only the cuts you need, then press Make video.",
       "review": "초안(자동 변환) — MHW 승인분; 사람 검수 필요"
     }
   },

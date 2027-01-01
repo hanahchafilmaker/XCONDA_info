@@ -2,39 +2,87 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import type { Entry } from "../content/types";
 import { useContent } from "../content/ContentContext";
 import { formatDate, isNew } from "../notion";
-import { categoryLabel, useLang } from "../i18n";
-import { EntryLink, EntryText, HubSectionHead } from "./common";
+import { categoryLabel, UiLabel, useLang } from "../i18n";
+import { EntryLink, EntryText, HubSection } from "./common";
+import { bannerCopy } from "../content/bannerCopy";
+import { siteAssetUrl } from "../content/siteAssets";
+import { isStepEntry, stepHtmlLang, stepLang } from "../content/stepGuides";
+import { LogoMark } from "./volt";
 import EntryListDialog from "./EntryListDialog";
 import { hubBase } from "../seo";
 
 /** 시안: 홈에는 상위 3건 캐러셀만 둡니다. 나머지 공지는 「전체 보기」 목록에서 봅니다. */
 const SLIDES = 3;
 
+/** 저장소 안 표지(`assets/…`)는 글 주소(/notice/…)에서 열려도 읽히게 절대 주소로 풉니다. */
+const assetSrc = (src?: string) => (src && /^\.?\/?assets\//.test(src) ? siteAssetUrl(src) : src);
+
 /**
- * 배너 오른쪽 큰 글자 (시안의 500 · 4K · TEAM 자리).
- * 제목에서 해상도 → 크레딧 수 → 버전 → 짧은 영문 이름 순으로 고릅니다. 긴 태그는 184px 칸에서
- * 줄이 갈라지므로 쓰지 않습니다.
+ * 배너 전용 배경 — 표지에서 글자를 빼고 가로로 길게 다시 만든 그림(1896×640, 왼쪽은 문구 자리).
+ * 새 공지는 `assets/img/banners/` 에 그림을 넣고 여기에 슬러그만 더하면 됩니다.
  */
-function bannerBig(entry: Entry): string {
-  const title = entry.title;
-  const hit =
-    /\b\d+K\b/i.exec(title)?.[0] ??
-    /(?:크레딧|credits?)\s*(\d{2,5})\b/i.exec(title)?.[1] ??
-    /\b(\d{2,5})\s*(?:크레딧|(?:welcome\s+)?credits?)/i.exec(title)?.[1] ??
-    /\bV?\d+\.\d+\b/i.exec(title)?.[0] ??
-    /\b(?!AI\b)[A-Z]{2,6}\b/.exec(title)?.[0];
-  return (hit ?? "X").toUpperCase();
+const BANNER_ART = new Set([
+  "xconda-skill-set",
+  "seedance-26-4k-pixverse-v7",
+  "welcome-credit-resume",
+  "kocca-ai-webdrama-showcase",
+  "xconda-workspace-beta-open",
+]);
+
+/** 공지 뒤에 함께 넘기는 블로그 글: 스킬 무료 배포. 빼려면 PROMO_SLUG 를 빈 글자로 바꾸면 됩니다. */
+const PROMO_SLUG = "xconda-skill-set";
+const PROMO_COPY = {
+  ko: { label: "무료 배포", title: "사진·영상용 AI 스킬 무료 배포", subtitle: "플렉스보드용 스킬과 영상 프롬프트 편집기를 Claude에 넣어 쓰세요" },
+  en: { label: "Free download", title: "Free AI image and video skills", subtitle: "A Flex Board skill and a video prompt editor for Claude" },
+  ja: { label: "無料配布", title: "写真・動画用AIスキルを無料配布", subtitle: "Flex Board用のスキルと動画プロンプトエディターをClaudeに入れて使えます" },
+  zh: { label: "免费发布", title: "图片和视频 AI 技能免费下载", subtitle: "把 Flex Board 技能和视频提示词编辑器放进 Claude 使用" },
+};
+
+/**
+ * 배너 배경 그림 — 배너 전체에 깔고 문구를 그 위에 올립니다.
+ * 전용 배경이 없는 공지는 표지를 흐리게 전체에 깔고, 오른쪽에 원본을 경계 없이 녹여 얹습니다.
+ * 그림이 없거나 못 불러오면 로고 그래픽입니다.
+ */
+function BannerArt({ entry }: { entry: Entry }) {
+  const art = entry.bannerArt ? siteAssetUrl(entry.bannerArt) : entry.slug && BANNER_ART.has(entry.slug) ? siteAssetUrl(`assets/img/banners/${entry.slug}.jpg`) : undefined;
+  const sources = [art, assetSrc(entry.cover), assetSrc(entry.coverFallback), entry.ogImage].filter(
+    (src): src is string => Boolean(src),
+  );
+  const [failed, setFailed] = useState<string[]>([]);
+  const src = sources.find((item) => !failed.includes(item));
+  if (!src) {
+    return (
+      <span className="hub-banner-art is-fallback" data-banner-fallback aria-hidden>
+        <LogoMark variant="brand" className="h-24 w-auto" />
+      </span>
+    );
+  }
+  const wide = src === art;
+  return (
+    <span className={`hub-banner-art ${wide ? "is-wide" : "is-cover"}`} aria-hidden>
+      {wide ? null : <img src={src} alt="" className="hub-banner-backdrop" />}
+      <img
+        src={src}
+        alt=""
+        data-banner-image
+        className="hub-banner-image"
+        onError={() => setFailed((prev) => [...prev, src])}
+      />
+    </span>
+  );
 }
 
 export default function Notices() {
-  const { t, lang } = useLang();
-  const { notices, openEntry } = useContent();
+  const { t, lang, target } = useLang();
+  const { notices, entries, openEntry } = useContent();
   const [index, setIndex] = useState(0);
   const [listOpen, setListOpen] = useState(false);
   const timerRef = useRef<number | null>(null);
   const pausedRef = useRef(false);
 
-  const slides = notices.slice(0, SLIDES);
+  const promo = entries.find((e) => e.slug === PROMO_SLUG);
+  // 공지 3건, 첫걸음 글, 스킬 무료 배포 순서
+  const slides = [...notices.filter((n) => !isStepEntry(n)).slice(0, SLIDES), ...notices.filter(isStepEntry), ...(promo ? [promo] : [])];
   const safeIndex = slides.length ? index % slides.length : 0;
 
   const go = useCallback(
@@ -59,25 +107,21 @@ export default function Notices() {
 
   if (!notices.length) {
     return (
-      <section id="notices" className="hub-shell">
-        <div className="border-b border-hub-line pb-[38px] pt-[30px]">
-          <HubSectionHead title={t("hub.tabNotices")} />
-          <p className="text-sm text-neutral-500">{t("hub.noticeEmpty")}</p>
-        </div>
-      </section>
+      <HubSection id="notices" title={<UiLabel k="hub.tabNotices" />}>
+        <p className="text-sm text-neutral-500">{t("hub.noticeEmpty")}</p>
+      </HubSection>
     );
   }
 
   return (
-    <section id="notices" className="hub-shell">
-      <div className="border-b border-hub-line pb-[38px] pt-[30px]">
-        <HubSectionHead
-          title={t("hub.tabNotices")}
-          count={t("hub.noticeCount").replace("{n}", String(notices.length))}
-          viewAllHref={`${hubBase()}notice/`}
-          viewAllLabel={t("hub.viewAll")}
-          onViewAll={() => setListOpen(true)}
-        />
+    <HubSection
+      id="notices"
+      title={<UiLabel k="hub.tabNotices" />}
+      count={<UiLabel k="hub.noticeCount" n={notices.length} />}
+      viewAllHref={`${hubBase()}notice/`}
+      viewAllLabel={<UiLabel k="hub.viewAll" />}
+      onViewAll={() => setListOpen(true)}
+    >
 
         {slides.length > 0 && (
           <div
@@ -94,7 +138,13 @@ export default function Notices() {
                 role="region"
                 aria-label={t("hub.tabNotices")}
               >
-                {slides.map((n, i) => (
+                {slides.map((n, i) => {
+                  // 배너에서만 짧은 문구 — 목록·글 창·검색은 원래 제목 그대로입니다.
+                  const promoCopy = n === promo ? PROMO_COPY[stepLang(target)] : null;
+                  const copy = promoCopy ?? bannerCopy(lang === "ko" || isStepEntry(n) ? n : { title: n.title, summary: n.summary });
+                  // 화면 언어로 이미 적은 문구는 자동 번역을 막습니다.
+                  const shown = promoCopy ? { ...n, approvedText: true, textLang: stepHtmlLang(target) } : n;
+                  return (
                   <EntryLink
                     key={n.id}
                     entry={n}
@@ -105,29 +155,24 @@ export default function Notices() {
                     onOpen={() => openEntry(n)}
                     className={`hub-banner-slide s${(i % 3) + 1}`}
                   >
-                    <span className="relative z-[2] flex max-w-[560px] flex-col gap-2 text-left">
-                      <span className="text-[13px] font-bold tracking-[-0.01em] text-hub-accent">
-                        {n.pinned ? t("hub.noticePinned") : categoryLabel(n.category, lang)}
-                        {isNew(n.date) ? " · NEW" : ""} · {formatDate(n.date)}
+                    <BannerArt entry={n} />
+                    <span className="hub-banner-copy relative z-[2] flex min-w-0 max-w-hub-copy flex-1 flex-col gap-2 text-left">
+                      <span className="hub-banner-label">
+                        {promoCopy ? promoCopy.label : <>{n.pinned ? <UiLabel k="hub.noticePinned" /> : categoryLabel(n.category, lang)}{isNew(n.date) ? " · NEW" : ""} · {formatDate(n.date)}</>}
                       </span>
-                      <span className="text-[clamp(20px,3vw,28px)] font-extrabold leading-[1.28] tracking-[-0.03em] text-white">
-                        <EntryText entry={n} field="title" />
+                      <span className="hub-banner-title">
+                        <EntryText entry={{ ...shown, title: copy.title }} field="title" />
                       </span>
-                      {n.summary ? (
-                        <span className="line-clamp-2 text-sm leading-relaxed text-white/80"><EntryText entry={n} field="summary" /></span>
+                      {copy.subtitle ? (
+                        <span className="hub-banner-sub line-clamp-2"><EntryText entry={{ ...shown, summary: copy.subtitle }} field="summary" /></span>
                       ) : null}
-                      <span className="inline-flex items-center gap-1 text-[13.5px] font-bold text-white">
-                        {t("hub.noticeReadMore")}
-                      </span>
-                    </span>
-                    <span className="hub-banner-visual" aria-hidden>
-                      <span className="hub-banner-big" data-long={bannerBig(n).length > 4 || undefined}>{bannerBig(n)}</span>
-                      <span className="hub-banner-big-label">
-                        {(categoryLabel(n.category, lang) || t("hub.tabNotices")).toUpperCase()}
+                      <span className="hub-banner-more">
+                        <UiLabel k="hub.noticeReadMore" />
                       </span>
                     </span>
                   </EntryLink>
-                ))}
+                  );
+                })}
               </div>
             </div>
             {slides.length > 1 && (
@@ -169,8 +214,7 @@ export default function Notices() {
           </div>
         )}
 
-        <EntryListDialog title={t("hub.bottomNotice")} entries={notices} open={listOpen} onClose={() => setListOpen(false)} />
-      </div>
-    </section>
+        <EntryListDialog title={<UiLabel k="hub.bottomNotice" />} entries={notices} open={listOpen} onClose={() => setListOpen(false)} />
+    </HubSection>
   );
 }

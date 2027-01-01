@@ -1,11 +1,11 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Entry } from "./types";
 import { SAMPLE_ENTRIES } from "./sample";
-import { TOOLS, toolToEntry } from "./tools";
 import { readCache, resolveEndpoint, syncFromNotion } from "../notion";
 import { addressTarget, localizeEntry, useLang } from "../i18n";
 import { loadApprovedCards, withApprovedCard } from "./approvedCards";
 import type { ChatTranslations } from "./chatI18n";
+import { findStepGuide, isStepEntry, stepGuideEntry, stepGuidePath, withNoticeGuides, withStepGuides, type StepGuide } from "./stepGuides";
 import { parseRoute, routePathFor, routePrefixFor } from "./seo";
 import { applyArticleMeta, applySiteMeta, hubBase } from "../seo";
 
@@ -48,8 +48,6 @@ const ContentCtx = createContext<Ctx | null>(null);
 
 const byDateDesc = (a: Entry, b: Entry) => +new Date(b.date) - +new Date(a.date);
 const byOrder = (a: Entry, b: Entry) => (a.order ?? 999) - (b.order ?? 999) || byDateDesc(a, b);
-const remoteGuideFor = (entries: Entry[], toolName: string) =>
-  entries.find((e) => e.type === "guide" && e.tool?.toLowerCase() === toolName.toLowerCase() && e.remote);
 
 /** 섹션별 목록 */
 const listsOf = (entries: Entry[]): Lists => ({
@@ -132,7 +130,23 @@ export function ContentProvider({ children }: { children: ReactNode }) {
   }, [endpoint, refresh]);
 
   /* ---------------- 모달 & 글 주소 (/post/{slug}/ 등 · 예전 #post=ID) ---------------- */
+  /** 실제 화면이 움직이는 툴사용법 글(stepGuides.ts). 글마다 자기 주소(/guide/{slug}/)가 있습니다. */
+  const openStepGuide = useCallback((guide: StepGuide) => {
+    setActive(stepGuideEntry(guide));
+    setActiveToolSlug(guide.slug);
+    try {
+      history.replaceState(null, "", `${hubBase()}${stepGuidePath(guide)}${location.search}`);
+    } catch {
+      /* noop */
+    }
+  }, []);
+
   const openEntry = useCallback((entry: Entry) => {
+    const guide = isStepEntry(entry) ? findStepGuide(entry.id.slice(5), target) : undefined;
+    if (guide) {
+      openStepGuide(guide);
+      return;
+    }
     // Components receive localized entries; keep the source entry in state so
     // switching back to Korean can always recover the original fields.
     const source = entries.find((item) => item.id === entry.id) ?? entry;
@@ -146,7 +160,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     } catch {
       /* noop */
     }
-  }, [entries]);
+  }, [entries, target, openStepGuide]);
 
   const closeEntry = useCallback(() => {
     setActive(null);
@@ -161,21 +175,10 @@ export function ContentProvider({ children }: { children: ReactNode }) {
 
   const openTool = useCallback(
     (slug: string) => {
-      const tool = TOOLS.find((t) => t.slug === slug);
-      if (!tool) return;
-      // Preserve the existing Notion/local guide as the secondary view.
-      const notionGuide = remoteGuideFor(entries, tool.name);
-      openEntry(notionGuide ?? toolToEntry(tool, lang, target));
-      setActiveToolSlug(tool.slug);
-      try {
-        // Reloading or sharing the tool dialog should reopen the illustrated guide,
-        // without changing what a direct Notion article URL displays.
-        history.replaceState(null, "", `${hubBase()}${location.search}#post=${encodeURIComponent(`tool-${tool.slug}`)}`);
-      } catch {
-        /* noop */
-      }
+      const guide = findStepGuide(slug, target);
+      if (guide) openStepGuide(guide);
     },
-    [entries, lang, target, openEntry]
+    [target, openStepGuide]
   );
 
   /**
@@ -188,6 +191,11 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     if (active) return;
     const route = parseRoute(location.pathname);
     if (route) {
+      const guide = findStepGuide(route.slug, target);
+      if (guide && stepGuidePath(guide) === `${route.prefix}/${route.slug}/`) {
+        openStepGuide(guide);
+        return;
+      }
       const hit = entries.find((e) => e.slug === route.slug && routePrefixFor(e.type) === route.prefix);
       if (hit) setActive(hit);
       return;
@@ -196,11 +204,9 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     if (!m) return;
     const id = decodeURIComponent(m[1]);
     if (id.startsWith("tool-")) {
-      const tool = TOOLS.find((t) => `tool-${t.slug}` === id);
-      if (tool) {
-        const notionGuide = remoteGuideFor(entries, tool.name);
-        setActive(notionGuide ?? toolToEntry(tool, lang, target));
-        setActiveToolSlug(tool.slug);
+      const guide = findStepGuide(id.slice(5), target);
+      if (guide) {
+        openStepGuide(guide); // 예전 주소(#post=tool-…)로 와도 글이 열리고, 주소는 새 주소로 바뀝니다.
         return;
       }
     }
@@ -210,16 +216,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       return;
     }
     if (hit) setActive(hit);
-  }, [entries, lang, target]);
-
-  // A shared tool link opens immediately even when Notion is still loading.
-  // If a matching remote guide arrives later, retain it as the original view.
-  useEffect(() => {
-    if (!activeToolSlug || active?.id !== `tool-${activeToolSlug}`) return;
-    const tool = TOOLS.find((t) => t.slug === activeToolSlug);
-    const notionGuide = tool && remoteGuideFor(entries, tool.name);
-    if (notionGuide) setActive(notionGuide);
-  }, [entries, active, activeToolSlug]);
+  }, [entries, lang, target, openStepGuide]);
 
   /* 페이지 메타 — 글을 열면 글별 값, 홈이면 언어별 사이트 값 (빌드된 HTML 의 기본값과 같은 규칙) */
   // 첫 로딩 동안 서버가 만든 글 JSON-LD는 보존하고, 글을 닫을 때만 정리합니다.
@@ -241,9 +238,12 @@ export function ContentProvider({ children }: { children: ReactNode }) {
     const localized = entries.map((entry) => localizeEntry(entry, lang));
     const shown = (entry: Entry) => (lang === "en" ? withApprovedCard(entry, cards) : entry);
     const visible = localized.map(shown);
+    const lists = listsOf(visible);
     return {
       entries: visible,
-      ...listsOf(visible),
+      ...lists,
+      notices: withNoticeGuides(lists.notices, target),
+      guides: withStepGuides(lists.guides, target),
       original: listsOf(localized),
       source,
       status,
@@ -256,7 +256,7 @@ export function ContentProvider({ children }: { children: ReactNode }) {
       active: active ? shown(localizeEntry(active, lang)) : null,
       activeToolSlug,
     };
-  }, [entries, lang, cards, source, status, syncedAt, endpoint, refresh, openEntry, openTool, closeEntry, active, activeToolSlug]);
+  }, [entries, lang, target, cards, source, status, syncedAt, endpoint, refresh, openEntry, openTool, closeEntry, active, activeToolSlug]);
 
   return <ContentCtx.Provider value={value}>{children}</ContentCtx.Provider>;
 }

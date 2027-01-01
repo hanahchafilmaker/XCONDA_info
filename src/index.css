@@ -45,6 +45,90 @@
   --color-hub-logo-paper: #f8f8fa;
   --color-hub-logo-ink: #0c0c0c;
 
+  /* 로고 타일·배지 판 색 (2027-01-01 UI 토큰화 후속).
+     Hero 로고 타일, volt brand-ink 마크, .xconda-ai-badge 배경에
+     하드코딩돼 있던 #0b0b0b와 동일 값입니다. hub-copy는 Hero 부제와
+     공지 배너 문구가 함께 쓰는 본문 폭(560px)입니다. */
+  --color-hub-logo-tile: #0b0b0b;
+  --container-hub-copy: 560px;
+
+  /* 허브 라이트 보조 색 (2027-01-01 UI 토큰화 3차).
+     common.tsx 등 여러 컴포넌트에 하드코딩돼 있던 값과 동일합니다.
+     sub는 hub-muted(#66635e)보다 옅은 보조 글자, soft는 개수 pill·하단 공지
+     글자, pill/pill-line은 개수·카테고리 pill 배경과 테두리,
+     line-strong은 hub-line의 hover 강조 테두리입니다. */
+  --color-hub-sub: #6b6860;
+  --color-hub-soft: #524f49;
+  --color-hub-pill: #eceae4;
+  --color-hub-pill-line: #dfdcd4;
+  --color-hub-line-strong: #cfc9bd;
+
+  /* 허브 라이트 반복 색·그림자·행간 (2027-01-01 UI 토큰화 5차).
+     Blog·Guides·Nav·News·StartHere에 하드코딩돼 있던 값과 동일합니다.
+     caption은 날짜·작성자·그룹 같은 메타 글자, track은 썸네일 자리와
+     언어 토글 트랙처럼 한 단계 눌린 배경, shadow-hub-card는 카드
+     hover 그림자, leading-card는 카드 제목 행간입니다.
+     일회성 값(Blog 카테고리 #3f3d38, Nav 테두리·hover 색, News
+     썸네일 배경 #1b1916)과 외부 브랜드 색(Closing 유튜브·인스타·
+     페이스북)은 토큰화하지 않고 남겼습니다. */
+  --color-hub-caption: #5f5b54;
+  --color-hub-track: #eae7e0;
+  --shadow-hub-card: 0 10px 24px -12px rgb(20 20 19 / 0.35);
+  --leading-card: 1.38;
+
+  /* 챗봇 다크 패널 토큰 (2027-01-01 UI 토큰화 1차).
+     ChatBot.tsx 에 하드코딩돼 있던 값과 동일합니다 — 색을 바꾸는 게 아니라
+     단일 소스로 옮기는 것입니다. 포인트 옐로는 hub-logo-yellow(#fdcb1d)를
+     그대로 쓰고, hover 옐로만 여기서 정의합니다. */
+  --color-chat-panel: #17171b;
+  --color-chat-surface: #222228;
+  --color-chat-raised: #2e2e2e;
+  --color-chat-line: #3a3a42;
+  --color-chat-text: #ededef;
+  --color-chat-muted: #b8b8bc;
+  --color-chat-faint: #8e8e93;
+  --color-chat-accent-hover: #ffd546;
+
+  /* 챗봇 잔여 색 (2027-01-01 UI 토큰화 4차).
+     런처 잉크·hover 면·경고/오류 상태색이 ChatBot.tsx 에 하드코딩돼
+     있던 값과 동일합니다. 런처 변형별 일회성 hover 색(#6b5000 등)은
+     변형 시안 값이라 토큰화하지 않고 남겼습니다. */
+  --color-chat-ink: #1c1c1a;
+  --color-chat-hover: #2a2a30;
+  --color-chat-warning-line: #6b5a14;
+  --color-chat-warning-bg: #2b2610;
+  --color-chat-warning-text: #fde68a;
+  --color-chat-error-line: #7f1d1d;
+  --color-chat-error-bg: #2a1215;
+  --color-chat-error-text: #fecdd3;
+
+  /* 칩·작은 버튼 공통 치수. rounded-[8px]·text-[11px]·text-[13px]·px-[11px]
+     하드코딩과 동일 값입니다. */
+  --radius-chip: 8px;
+  --text-caption: 11px;
+  --text-ui: 13px;
+  --spacing-chip-x: 11px;
+
+  /* 반복 임의 폰트 크기·자간 (2027-01-01 UI 토큰화 3차).
+     text-[9px]·[12px]·[13.5px]·[15px]·[20px]·tracking-[-0.02em]
+     하드코딩과 동일 값입니다. 근사 치환이 아니라 값을 그대로 옮겼습니다. */
+  --text-micro: 9px;
+  --text-meta: 12px;
+  --text-copy: 13.5px;
+  --text-body: 15px;
+  --text-title: 20px;
+  --tracking-hub: -0.02em;
+
+  /* common 밖 반복 임의 폰트 크기 (2027-01-01 UI 토큰화 4차).
+     text-[10px] 배지·[10.5px] 작은 라벨·[12.5px] 라벨·[14px] 본문·
+     [14.5px] 카드 제목 하드코딩과 동일 값입니다. 13px는 text-ui가
+     이미 있고 남은 사용처가 Hero·volt(열린 PR)라 제외했습니다. */
+  --text-badge: 10px;
+  --text-fine: 10.5px;
+  --text-label: 12.5px;
+  --text-read: 14px;
+  --text-card: 14.5px;
+
   --animate-marquee: marquee 42s linear infinite;
   --animate-marquee-slow: marquee 70s linear infinite;
   --animate-drift: drift 24s ease-in-out infinite;
@@ -224,7 +308,7 @@
 .ai-dot:nth-child(2) { animation-delay: 0.16s; }
 .ai-dot:nth-child(3) { animation-delay: 0.32s; }
 .xconda-ai-badge {
-  background: #0b0b0b;
+  background: var(--color-hub-logo-tile);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
     0 2px 8px -2px rgba(11, 11, 11, 0.34),
@@ -438,6 +522,17 @@ html:lang(ja) body, html:lang(zh-CN) body { word-break: normal; }
     0 14px 38px rgb(0 0 0 / 0.24),
     0 0 0 4px rgb(247 209 23 / 0.1);
   text-align: left;
+  transition: box-shadow 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.hub-prompt-box:hover {
+  border-color: #d4b200;
+  box-shadow: 0 16px 42px rgb(247 209 23 / 0.28), 0 6px 18px rgb(20 20 19 / 0.08);
+  transform: translateY(-1px);
+}
+.hub-prompt-box:focus-within {
+  border-color: var(--color-hub-text);
+  box-shadow: 0 14px 40px rgb(20 20 19 / 0.12), 0 0 0 3px rgb(247 209 23 / 0.3);
+  transform: translateY(-1px);
 }
 .hub-prompt-input {
   width: 100%;
@@ -459,15 +554,14 @@ html:lang(ja) body, html:lang(zh-CN) body { word-break: normal; }
   z-index: 50;
   display: flex;
   justify-content: center;
-  padding: 34px 16px 18px;
-  margin-bottom: 18px;
+  /* 고정될 때 높이가 바뀌면 화면이 밀려 고정·해제를 반복(떨림)합니다. 여백은 margin 으로만 둡니다. */
+  padding: 10px 16px;
+  margin: 24px 0 26px;
   background: var(--color-hub-bg);
   border-bottom: 1px solid transparent;
-  transition: padding 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 .hub-pill-nav-wrap.is-stuck {
-  padding-top: 10px;
-  padding-bottom: 10px;
   border-bottom-color: var(--color-hub-line);
   box-shadow: 0 8px 24px rgb(20 20 19 / 0.06);
 }
@@ -508,6 +602,7 @@ html:lang(ja) body, html:lang(zh-CN) body { word-break: normal; }
   transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
 }
 .hub-banner-slide {
+  position: relative;
   flex: 0 0 100%;
   min-height: 290px;
   padding: 40px 48px;
@@ -537,37 +632,25 @@ html:lang(ja) body, html:lang(zh-CN) body { word-break: normal; }
     radial-gradient(circle at 84% 52%, rgb(255 255 255 / 0.16) 0%, transparent 46%),
     linear-gradient(125deg, #2d2920 0%, var(--color-hub-text) 100%);
 }
-.hub-banner-visual {
-  flex-shrink: 0;
-  width: 184px;
-  height: 184px;
-  border-radius: 32px;
-  background: rgb(255 255 255 / 0.06);
-  border: 1px solid rgb(255 255 255 / 0.14);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.18);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 2px;
+/* 배경 그림은 배너 전체에 깔고, 문구 쪽만 살짝 어둡게 눌러 글자가 읽히게 합니다. */
+.hub-banner-art { position: absolute; inset: 0; overflow: hidden; }
+.hub-banner-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgb(12 12 14 / 0.42) 0%, rgb(12 12 14 / 0.3) 45%, transparent 72%);
 }
-.hub-banner-big {
-  font-size: 46px;
-  font-weight: 900;
-  line-height: 1;
-  letter-spacing: -0.04em;
-  color: var(--color-hub-accent);
-  max-width: 100%;
-  text-align: center;
-}
-.hub-banner-big { white-space: nowrap; }
-.hub-banner-big[data-long] { font-size: 34px; }
-.hub-banner-big-label {
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.10em;
-  color: rgb(255 255 255 / 0.85);
-  text-align: center;
+.hub-banner-art.is-fallback { display: grid; align-items: center; justify-items: end; padding-right: 12%; }
+.hub-banner-image, .hub-banner-backdrop { position: absolute; inset: 0; width: 100%; height: 100%; }
+.hub-banner-art.is-wide .hub-banner-image { object-fit: cover; object-position: 100% 50%; }
+.hub-banner-backdrop { object-fit: cover; filter: blur(34px) brightness(0.5) saturate(1.2); transform: scale(1.25); }
+.hub-banner-art.is-cover .hub-banner-image {
+  inset: 0 0 0 auto;
+  width: auto;
+  max-width: 54%;
+  object-fit: cover;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 38%);
 }
 
 .hub-carousel-arrow {
@@ -626,17 +709,26 @@ html:lang(ja) body, html:lang(zh-CN) body { word-break: normal; }
 .hub-guide-cover.c-amber .hub-guide-hash { background: rgb(20 20 19 / 0.9); color: var(--color-hub-accent); }
 
 @media (max-width: 47.99rem) {
-  .hub-pill-nav-wrap { padding-top: 22px; }
+  .hub-pill-nav-wrap { margin-top: 12px; }
   .hub-pill-tab { padding: 9px 4px; font-size: 13px; }
 }
 @media (max-width: 35rem) {
   .hub-topbar { padding-inline: 1rem; gap: 0.5rem; }
   .hub-brand-chip { width: 108px; }
-  .hub-banner-slide { min-height: 255px; padding: 28px 22px 48px; gap: 16px; }
-  .hub-banner-visual { width: 92px; height: 92px; border-radius: 20px; }
-  .hub-banner-big { font-size: 28px; }
-  .hub-banner-big[data-long] { font-size: 19px; }
-  .hub-banner-big-label { font-size: 9px; }
+  /* 모바일: 그림은 똑같이 전체에 깔고, 문구는 아래쪽 어두운 자리에 둡니다. 화살표는 아래 점 옆. */
+  .hub-banner-slide { min-height: 380px; align-items: flex-end; padding: 0 20px 58px; }
+  .hub-banner-copy { max-width: none; }
+  .hub-banner-art::after { background: linear-gradient(180deg, transparent 14%, rgb(10 10 12 / 0.8) 54%, rgb(10 10 12 / 0.92) 100%); }
+  .hub-banner-art.is-fallback { align-items: start; justify-items: center; padding: 56px 0 0; }
+  .hub-banner-art.is-cover .hub-banner-image {
+    inset: 0 0 auto;
+    width: 100%;
+    max-width: none;
+    height: 62%;
+    object-position: 50% 30%;
+    -webkit-mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+    mask-image: linear-gradient(180deg, #000 55%, transparent 100%);
+  }
   /* 시안은 세로 가운데지만 좁은 화면에서는 제목을 가려, 점과 같은 줄로 내립니다. */
   .hub-carousel-arrow { top: auto; bottom: 8px; width: 32px; height: 32px; font-size: 17px; transform: none; }
   .hub-carousel-arrow:active { transform: scale(0.94); }
@@ -646,3 +738,86 @@ html:lang(ja) body, html:lang(zh-CN) body { word-break: normal; }
   .hub-brand-chip { width: 94px; padding-inline: 8px; }
   .hub-pill-tab { font-size: 11.5px; }
 }
+
+/* 전체 보기 목록 창의 작은 그림 — 무슨 글인지 한눈에 보이게. 16:9 칸에 맞춰 채웁니다. */
+.hub-list-thumb.hub-list-thumb {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 96px;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border-radius: 8px;
+}
+.hub-list-thumb:not(.hub-guide-cover) { background: var(--color-hub-text); }
+.hub-list-thumb img { width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 560px) { .hub-list-thumb.hub-list-thumb { width: 84px; } }
+
+/* ── 툴사용법 글: 카드 그림, 움직이는 단계별 화면, 이전·다음 글, 공지 배너 글자 ── */
+/* 툴사용법 썸네일 */
+.hub-guide-cover.has-pic { padding: 0; background: var(--color-hub-line); }
+.hub-guide-cover.has-pic img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+
+/* 글 창 안의 단계별 움직이는 화면 */
+.step-guide { display: grid; gap: 16px; margin: 0; padding: 0; list-style: none; }
+.step-guide-item { min-width: 0; padding: 18px; border: 1px solid var(--color-hub-line); border-radius: 14px; background: var(--color-hub-card); }
+.step-guide-head { display: flex; align-items: baseline; gap: 10px; }
+.step-guide-num { flex-shrink: 0; padding: 3px 9px; border-radius: 999px; background: var(--color-hub-text); color: var(--color-hub-accent); font-size: 12px; font-weight: 800; line-height: 1.4; }
+.step-guide-title { margin: 0; font-size: 17px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: var(--color-hub-text); word-break: keep-all; }
+.step-guide-desc { margin: 8px 0 12px; font-size: 14.5px; line-height: 1.65; color: var(--color-hub-text); word-break: keep-all; overflow-wrap: anywhere; }
+.step-guide-desc { white-space: pre-line; }
+.step-guide-toc { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 14px; }
+.step-guide-toc .step-guide-again { height: 36px; padding: 0 14px; font-size: 13.5px; font-weight: 700; }
+.step-guide-part { min-width: 0; margin-top: 26px; padding-left: 14px; border-left: 4px solid var(--color-hub-accent); }
+.step-guide-part:first-child { margin-top: 4px; }
+.step-guide-part-title { margin: 0; font-size: 21px; font-weight: 800; line-height: 1.4; letter-spacing: -0.02em; color: var(--color-hub-text); word-break: keep-all; }
+.step-guide-part-desc { margin: 6px 0 0; font-size: 15px; line-height: 1.65; color: var(--color-hub-text); word-break: keep-all; overflow-wrap: anywhere; }
+.step-guide-where { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 10px; font-size: 12.5px; font-weight: 700; color: var(--color-hub-muted); word-break: keep-all; }
+.step-guide-buttons { display: flex; flex-shrink: 0; gap: 6px; }
+.step-guide-again { flex-shrink: 0; height: 32px; padding: 0 12px; border: 1px solid var(--color-hub-line); border-radius: 999px; background: var(--color-hub-card); color: var(--color-hub-text); font: inherit; cursor: pointer; }
+.step-guide-again:hover { background: var(--color-hub-bg); }
+.step-play { position: relative; overflow: hidden; border-radius: 10px; background: var(--color-hub-text); }
+.step-play canvas { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; cursor: pointer; }
+.step-play-fail { position: absolute; inset: 0 0 26px; padding: 16px; border: 0; background: none; color: var(--color-hub-card); font: inherit; font-size: 14px; cursor: pointer; }
+.step-play input { position: absolute; left: 0; bottom: 0; width: 100%; height: 26px; margin: 0; -webkit-appearance: none; appearance: none; background: linear-gradient(to right, var(--color-hub-accent) var(--p, 0%), var(--color-hub-muted) var(--p, 0%)) bottom / 100% 6px no-repeat; cursor: pointer; touch-action: none; }
+.step-play input:hover, .step-play input:focus-visible { background-size: 100% 10px; outline: none; }
+.step-play input::-webkit-slider-thumb { -webkit-appearance: none; width: 16px; height: 16px; margin-top: 13px; border-radius: 999px; border: 2px solid var(--color-hub-card); background: var(--color-hub-accent); }
+.step-play input::-moz-range-thumb { width: 12px; height: 12px; border-radius: 999px; border: 2px solid var(--color-hub-card); background: var(--color-hub-accent); transform: translateY(9px); }
+@media (max-width: 560px) {
+  .step-guide-item { padding: 14px; }
+  .step-guide-title { font-size: 16px; }
+  .step-guide-where { flex-wrap: wrap; }
+}
+
+/* 글 맨 아래의 이전 글, 다음 글 */
+.step-guide-nav { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 40px; padding-top: 28px; border-top: 1px solid var(--color-hub-line); }
+.step-guide-nav-button { display: grid; align-content: start; gap: 6px; min-width: 0; padding: 16px 18px; border: 1px solid var(--color-hub-line); border-radius: 14px; background: var(--color-hub-card); color: var(--color-hub-text); font: inherit; text-align: left; cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.step-guide-nav-button:hover { border-color: var(--color-hub-text); background: var(--color-hub-bg); }
+.step-guide-nav-button.is-next { grid-column: 2; text-align: right; }
+.step-guide-nav-label { font-size: 13px; font-weight: 700; color: var(--color-hub-muted); }
+.step-guide-nav-title { font-size: 15.5px; font-weight: 700; line-height: 1.45; letter-spacing: -0.015em; word-break: keep-all; overflow-wrap: anywhere; }
+@media (max-width: 560px) {
+  .step-guide-nav { gap: 8px; }
+  .step-guide-nav-button { padding: 13px 14px; }
+  .step-guide-nav-title { font-size: 14px; }
+}
+
+/* 공지 배너 글자 크기 */
+.hub-banner-label { font-size: 15px; font-weight: 700; letter-spacing: -0.01em; color: var(--color-hub-accent); }
+.hub-banner-title { font-size: clamp(25px, 3.4vw, 36px); font-weight: 800; line-height: 1.26; letter-spacing: -0.03em; color: var(--color-hub-card); text-wrap: balance; word-break: keep-all; }
+.hub-banner-sub { font-size: 16.5px; line-height: 1.55; color: rgb(255 255 255 / 0.84); text-wrap: balance; word-break: keep-all; }
+.hub-banner-more { display: inline-flex; align-items: center; gap: 4px; margin-top: 4px; font-size: 15px; font-weight: 700; color: var(--color-hub-card); }
+@media (min-width: 561px) and (max-width: 960px) { .hub-banner-sub { max-width: 44vw; } }
+@media (max-width: 560px) {
+  .hub-banner-label, .hub-banner-more { font-size: 14px; }
+  .hub-banner-sub { font-size: 15px; }
+}
+
+/* 휴대폰에서 질문 칸 안내 글이 두 줄이 되면 아랫줄이 잘려서, 칸을 내용 높이에 맞춥니다. */
+.hub-prompt-input { field-sizing: content; max-height: 6em; }
+@media (max-width: 640px) { .hub-prompt-input { min-height: 3em; } }
+/* 일본어, 중국어는 띄어쓰기가 없어서 글자 단위로 줄을 바꿉니다. */
+:is(.step-guide, .step-guide-part, .step-guide-nav, .hub-banner-copy, [data-tool-card], #article-title, article):is(:lang(ja), :lang(zh)) :is(h2, h3, p, span, button),
+:is(#article-title, .hub-banner-title, .hub-banner-sub):is(:lang(ja), :lang(zh)) { word-break: normal; line-break: strict; letter-spacing: normal; }

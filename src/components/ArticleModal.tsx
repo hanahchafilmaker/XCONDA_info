@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { ArrowUpRight, CalendarDays, Link2, X, Pin } from "lucide-react";
 import { useContent } from "../content/ContentContext";
 import { useChatDockWidth } from "../content/chatDock";
-import { categoryLabel, changeLabel, useLang } from "../i18n";
+import { categoryLabel, changeLabel, UiLabel, useLang } from "../i18n";
 import type { Block } from "../content/types";
 import { cleanFaqBlocks } from "../content/body";
 import { fetchBlocks, formatDate } from "../notion";
@@ -11,22 +11,22 @@ import { isNew } from "../notion";
 import { cn } from "../utils/cn";
 import { toast } from "sonner";
 import { Button } from "./ui/button";
-import { htmlGuideLabels, htmlGuideUrl } from "../content/htmlGuides";
-import { getToolVideo } from "../content/toolVideos";
-import { hubAbsolute, shareUrlFor } from "../seo";
+import { shareUrlFor } from "../seo";
 import { siteAssetUrl } from "../content/siteAssets";
 import { productLinks } from "../content/cta";
 import { isEndedTitle } from "../content/seo";
-import { DRIVE_GUIDE_UPDATED } from "../content/driveGuides";
+import { findStepGuide, stepGuideNavLabel, stepGuideNeighbors, stepGuideUrl, stepHtmlLang } from "../content/stepGuides";
+import { StepGuide } from "./StepGuide";
 
 /**
  * 제품 사이트 링크(관련 툴 · 시작 · 요금). 정적 페이지(scripts/build-seo.mjs)와 같은
  * 함수(src/content/cta.js)로 주소를 만들어 UTM 이 어긋나지 않게 합니다.
  */
-function ProductLinks({ lang, tool, title, placement }: { lang: string; tool?: string; title: string; placement: "top" | "bottom" }) {
-  const { label, links } = productLinks({ lang, tool, title, placement });
+function ProductLinks({ lang, tool, title, placement, pricingOnly = false }: { lang: string; tool?: string; title: string; placement: "top" | "bottom"; pricingOnly?: boolean }) {
+  const { label, links: all } = productLinks({ lang, tool, title, placement });
+  const links = pricingOnly ? all.filter((link) => link.kind === "pricing") : all;
   return (
-    <nav aria-label={label} data-cta={placement} className={cn("notranslate flex flex-wrap gap-2", placement === "top" ? "mt-5" : "mt-10")}>
+    <nav aria-label={label} data-cta={placement} className={cn("notranslate flex flex-wrap gap-2", pricingOnly ? "" : placement === "top" ? "mt-5" : "mt-10")}>
       {links.map((link, i) => (
         <a
           key={link.kind}
@@ -34,7 +34,7 @@ function ProductLinks({ lang, tool, title, placement }: { lang: string; tool?: s
           data-cta-kind={link.kind}
           className={cn(
             "inline-flex items-center gap-1.5 rounded-full border px-4 py-2 text-sm font-medium transition active:scale-95",
-            i === 0 ? "border-black bg-black text-white hover:opacity-80" : "border-black/20 text-neutral-800 hover:border-black"
+            i === 0 && !pricingOnly ? "border-black bg-black text-white hover:opacity-80" : "border-black/20 text-neutral-800 hover:border-black"
           )}
         >
           <RichText value={link.label} />
@@ -44,6 +44,21 @@ function ProductLinks({ lang, tool, title, placement }: { lang: string; tool?: s
     </nav>
   );
 }
+
+/** 이보다 긴 글만 버튼을 위·아래에 둘 다 둡니다. 짧은 글은 한 화면에 같은 버튼이 두 번 보입니다. */
+const LONG_ARTICLE_CHARS = 900;
+
+/** 본문 글자 수(대략). 블록 모양이 여러 가지라 안쪽의 text 값만 모두 더합니다. */
+function textLength(value: unknown): number {
+  if (typeof value === "string") return value.length;
+  if (Array.isArray(value)) return value.reduce<number>((sum, item) => sum + textLength(item), 0);
+  if (value && typeof value === "object")
+    return Object.entries(value).reduce((sum, [key, item]) => (/^(id|type|href|url|src|color|lang|language)$/.test(key) ? sum : sum + textLength(item)), 0);
+  return 0;
+}
+
+/** 글의 주 버튼(스튜디오에서 해보기 등)이 이미 Xconda 로 가는지 */
+const isXcondaUrl = (url?: string) => Boolean(url && /^https?:\/\/(?:www\.)?xconda\.ai(?:[/?#]|$)/i.test(url));
 
 const KIND_TONE = {
   New: "border-emerald-400/25 bg-emerald-400/10 text-emerald-800",
@@ -75,10 +90,9 @@ export default function ArticleModal() {
   const scrollRef = useRef<HTMLDivElement>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
-  const modalGuideUrl = activeToolSlug ? htmlGuideUrl(activeToolSlug, target) : undefined;
-  const modalVideoUrl = activeToolSlug ? getToolVideo(activeToolSlug, target) : undefined;
+  /** 실제 화면이 움직이는 툴사용법 글 */
+  const stepGuide = findStepGuide(activeToolSlug, target);
   const focusKey = activeToolSlug ?? active?.id;
-  const labels = htmlGuideLabels[target];
   // 챗봇이 오른쪽에 도킹해 있으면 글 상세는 패널을 덮지 않고 "허브 글 옆"에 뜹니다.
   // 그때는 모달이 화면 전체를 덮지 않으므로 aria-modal 을 빼고, 포커스 가둠 범위는 [챗봇 패널, 글 상세]로 넓힙니다.
   // Esc 는 패널 안에서 누른 것만 챗봇에 넘깁니다.
@@ -148,17 +162,20 @@ export default function ArticleModal() {
 
   if (!active) return null;
 
-  const related = entries
+  // 툴 사용법은 모두 길어서 항상 위에도 둡니다(툴마다 달라 보이지 않게).
+  const isLong = active.type === "guide" || (!loading && textLength(blocks) >= LONG_ARTICLE_CHARS);
+  // 주 버튼이 이미 Xconda 로 가면 같은 버튼을 또 두지 않고, 옆에 요금 보기만 붙입니다.
+  const ownsXcondaCta = isXcondaUrl(active.url);
+
+  // 툴사용법 글은 관련 글 대신 이전 글 · 다음 글을 둡니다.
+  const related = stepGuide ? [] : entries
     // 끝난 행사 글(제목에 「종료」)은 추천하지 않습니다 — 정적 페이지의 관련 글과 같은 기준.
     .filter((e) => e.id !== active.id && e.type === active.type && e.type !== "faq" && !isEndedTitle(e.title))
     .slice(0, 3);
 
   const share = async () => {
-    // Tool-dialog links reopen the same current guide and selected language;
-    // ordinary article links continue to use their canonical article URL.
-    const url = modalGuideUrl && activeToolSlug
-      ? `${hubAbsolute("")}?lang=${encodeURIComponent(target)}#post=${encodeURIComponent(`tool-${activeToolSlug}`)}`
-      : shareUrlFor(active);
+    // 툴사용법 글은 보고 있는 언어까지 담긴 자기 주소를, 다른 글은 원래대로 글 주소를 복사합니다.
+    const url = stepGuide ? stepGuideUrl(stepGuide, target) : shareUrlFor(active);
     setSharing(true);
     try {
       if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
@@ -172,23 +189,22 @@ export default function ArticleModal() {
   };
 
   return (
-    <div role="dialog" aria-modal={chatDocked ? undefined : "true"} aria-labelledby={modalGuideUrl ? "manual-modal-title" : "article-title"} className="chat-dock-offset fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:p-6">
+    <div role="dialog" aria-modal={chatDocked ? undefined : "true"} aria-labelledby="article-title" className="chat-dock-offset fixed inset-0 z-[80] flex items-end justify-center sm:items-center sm:p-6">
       <button type="button" aria-label={t("common.close")} tabIndex={-1} onClick={closeEntry} className="absolute inset-0 cursor-default bg-neutral-950/35 backdrop-blur-sm" />
       <div
         ref={dialogRef}
         className={cn(
           "anim-modal relative z-10 flex max-h-[94dvh] w-full flex-col overflow-hidden rounded-t-2xl border border-black/10 bg-ink-900 shadow-2xl sm:rounded-2xl",
-          modalGuideUrl ? "h-[94dvh] sm:h-[min(90dvh,900px)] sm:max-w-[980px]" : "sm:max-w-3xl",
+          stepGuide ? "h-[94dvh] sm:h-[min(90dvh,900px)] sm:max-w-[980px]" : "sm:max-w-3xl",
         )}
       >
-        {modalGuideUrl && <h2 id="manual-modal-title" className="sr-only">{active.title} — {labels.illustrated}</h2>}
         {/* Top bar */}
         <div className="flex shrink-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 border-b border-black/[0.06] px-4 py-3 sm:px-7">
           <div className="flex min-w-0 items-center gap-2">
             <TypeLabel type={active.type} />
             {active.category && !["공지", "Notice"].includes(active.category) && (
-              <span className={modalGuideUrl ? "hidden sm:contents" : "contents"}>
-                <CategoryBadge>{categoryLabel(active.category, lang)}</CategoryBadge>
+              <span className={stepGuide ? "hidden sm:contents" : "contents"}>
+                <span className={stepGuide ? "notranslate contents" : "contents"}><CategoryBadge>{categoryLabel(active.category, lang)}</CategoryBadge></span>
               </span>
             )}
             {active.version && <span className="font-mono text-xs text-neutral-500">{active.version}</span>}
@@ -203,7 +219,7 @@ export default function ArticleModal() {
               aria-label={t("common.share")}
             >
               <Link2 className="h-3.5 w-3.5" aria-hidden />
-              <span className={modalGuideUrl ? "sr-only min-[480px]:not-sr-only" : undefined}>{t("common.share")}</span>
+              <span className={stepGuide ? "sr-only min-[480px]:not-sr-only" : undefined}><UiLabel k="common.share" /></span>
             </Button>
             <button
               ref={closeRef}
@@ -219,40 +235,7 @@ export default function ArticleModal() {
         </div>
 
         <div id="original-guide" ref={scrollRef} className="min-h-0 overflow-y-auto overscroll-contain">
-          {modalGuideUrl && (
-            <section data-current-guide className="border-b border-black/[0.06] bg-neutral-50 px-4 py-6 sm:px-7">
-              <div className="mx-auto max-w-4xl">
-                <p className="text-[11px] font-semibold uppercase tracking-wider text-neutral-500">
-                  Xconda / CURRENT GUIDE · {DRIVE_GUIDE_UPDATED} · {labels.illustrated}
-                </p>
-                <h3 className="mt-2 text-xl font-bold tracking-tight text-neutral-950 notranslate">{active.title}</h3>
-                {modalVideoUrl && (
-                  <video
-                    data-tool-video={activeToolSlug}
-                    src={modalVideoUrl}
-                    controls
-                    playsInline
-                    preload="metadata"
-                    aria-label={`${active.title} 공식 영상 가이드`}
-                    className="mt-5 aspect-video w-full rounded-xl bg-black"
-                  />
-                )}
-                <div className="mt-5 overflow-hidden rounded-xl border border-neutral-200 bg-white">
-                  <iframe
-                    key={modalGuideUrl}
-                    data-html-guide={activeToolSlug}
-                    src={modalGuideUrl}
-                    title={`${active.title} — ${labels.illustrated}`}
-                    loading="lazy"
-                    referrerPolicy="no-referrer"
-                    className="block h-[min(70dvh,900px)] min-h-[520px] w-full border-0 bg-white"
-                  />
-                </div>
-              </div>
-            </section>
-          )}
-
-          {!modalGuideUrl && (() => {
+          {!stepGuide && (() => {
             // Link 가 YouTube 영상이면 상단 커버 자리에 바로 재생할 수 있게 끼워 넣습니다.
             const ytEmbed = active.url ? youTubeEmbed(active.url) : null;
             if (ytEmbed) {
@@ -274,7 +257,11 @@ export default function ArticleModal() {
               </div>
             ) : null;
           })()}
-          <article className="px-5 pb-10 pt-7 sm:px-10">
+          <article
+            lang={stepGuide ? stepHtmlLang(target) : undefined}
+            translate={stepGuide ? "no" : undefined}
+            className={cn("px-5 pb-10 pt-7 sm:px-10", stepGuide && "notranslate")}
+          >
             <div className="flex flex-wrap items-center gap-2 text-xs text-neutral-500">
               {active.pinned && (
                 <span className="inline-flex items-center gap-1 text-volt-300">
@@ -301,13 +288,13 @@ export default function ArticleModal() {
               <EntryText entry={active} field="title" />
             </h2>
             {active.summary && <p className="mt-3 text-pretty text-base leading-relaxed text-neutral-500"><EntryText entry={active} field="summary" /></p>}
-            <ProductLinks lang={String(target).slice(0, 2)} tool={active.tool} title={active.title} placement="top" />
+            {isLong && !stepGuide && <ProductLinks lang={String(target).slice(0, 2)} tool={active.tool} title={active.title} placement="top" />}
 
             {active.changes && active.changes.length > 0 && (
               <ul className="mt-6 space-y-2 rounded-none bg-black/[0.03] p-4 border border-black/[0.07]">
                 {active.changes.map((c, i) => (
                   <li key={i} className="flex items-start gap-3 text-sm text-neutral-800">
-                    <span className={cn("mt-0.5 w-[68px] shrink-0 rounded-md border py-0.5 text-center text-[11px] font-medium", KIND_TONE[c.kind])}>{changeLabel(c.kind, lang)}</span>
+                    <span className={cn("mt-0.5 w-[68px] shrink-0 rounded-md border py-0.5 text-center text-caption font-medium", KIND_TONE[c.kind])}>{changeLabel(c.kind, lang)}</span>
                     {c.text}
                   </li>
                 ))}
@@ -315,7 +302,9 @@ export default function ArticleModal() {
             )}
 
             <div className="mt-8">
-              {loading ? (
+              {stepGuide ? (
+                <StepGuide key={stepGuide.slug} guide={stepGuide} />
+              ) : loading ? (
                 <div className="space-y-3" aria-label={t("modal.loadingAria")}>
                   {[100, 92, 96, 70, 88].map((w, i) => (
                     <div key={i} className="skeleton h-4 rounded" style={{ width: `${w}%` }} />
@@ -336,17 +325,30 @@ export default function ArticleModal() {
             )}
 
             {active.url && (
+              <div className="mt-8 flex flex-wrap items-center gap-2">
               <a
                 href={active.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-8 inline-flex items-center gap-2 rounded-full bg-black px-5 py-3 text-sm font-extrabold text-white transition hover:opacity-80 active:scale-95"
+                className="inline-flex items-center gap-2 rounded-full bg-black px-5 py-2.5 text-sm font-extrabold text-white transition hover:opacity-80 active:scale-95"
               >
-                {active.type === "guide" ? t("modal.tryInStudio") : t("common.readMore")}
+                {stepGuide?.cta ? stepGuide.cta : active.type === "guide" ? t("modal.tryInStudio") : t("common.readMore")}
                 <ArrowUpRight className="h-4 w-4" />
               </a>
+              {ownsXcondaCta && <ProductLinks lang={String(target).slice(0, 2)} tool={active.tool} title={active.title} placement="bottom" pricingOnly />}
+              </div>
             )}
 
+            {stepGuide && (
+              <nav className="step-guide-nav" aria-label={stepGuideNavLabel(stepGuide)}>
+                {stepGuideNeighbors(stepGuide).map(({ side, label, title, entry }) => (
+                  <button key={side} type="button" className={`step-guide-nav-button is-${side}`} onClick={() => openEntry(entry)}>
+                    <span className="step-guide-nav-label">{label}</span>
+                    <span className="step-guide-nav-title">{title}</span>
+                  </button>
+                ))}
+              </nav>
+            )}
             {related.length > 0 && (
               <div className="mt-12 border-t border-black/[0.06] pt-8">
                 <p className="text-sm font-medium text-black">{t("modal.related")}</p>
@@ -366,7 +368,7 @@ export default function ArticleModal() {
                 </ul>
               </div>
             )}
-            <ProductLinks lang={String(target).slice(0, 2)} tool={active.tool} title={active.title} placement="bottom" />
+            {!ownsXcondaCta && <ProductLinks lang={String(target).slice(0, 2)} tool={active.tool} title={active.title} placement="bottom" />}
           </article>
         </div>
       </div>

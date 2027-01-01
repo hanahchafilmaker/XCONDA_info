@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "../utils/cn";
-import { useLang } from "../i18n";
+import { UiLabel, useLang } from "../i18n";
 
 /**
  * 허브 개편 시안 (2026-12-23) 스티키 5탭 — 히어로 아래에 붙어 스크롤하면
@@ -73,7 +73,7 @@ export default function PillNav() {
               onClick={() => go(tab.id)}
               className={cn("hub-pill-tab", active === tab.id && "is-active")}
             >
-              {t(tab.key)}
+              <UiLabel k={tab.key} />
             </button>
           ))}
         </nav>

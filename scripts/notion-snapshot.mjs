@@ -412,11 +412,34 @@ const msToDate = (value) => {
 
 /* --------------------------- 본문 재사용 캐시 --------------------------- */
 
+/** 방금 고친 글은 아직 편집 중일 수 있습니다(노션 수정 시각은 분 단위로 뭉쳐 옵니다) — 이 시간이 지나야 확정합니다. */
+const EDIT_SETTLE_MS = 2 * 60_000;
+/** 수정 시각 기록이 없는 글 중 다시 확인할 범위 — 이보다 오래된 글은 날짜만 같으면 재사용합니다. */
+const RECHECK_DAYS = 7;
+
+/**
+ * 노션 수정 시각(ms) → `__editedAt`(ISO). 날짜만 있는 `__modified` 로는 **같은 날 두 번째 수정**을
+ * 알 수 없어(2026-12-30 Q&A 본문 누락) 시각까지 남깁니다. 방금 고친 글은 빈 값 → 다음 실행에서 다시 읽습니다.
+ */
+export function editedAtOf(value, now = Date.now()) {
+  const n = Number(value);
+  if (!Number.isFinite(n) || n <= 0 || now - n < EDIT_SETTLE_MS) return "";
+  const date = new Date(n);
+  return Number.isFinite(date.getTime()) ? date.toISOString() : "";
+}
+
+/** 이전 스냅샷을 만든 뒤로 글이 그대로인가 (모르면 false → 다시 읽기) */
+export function isSameEdit(before, { modified, editedAt }, now = Date.now()) {
+  if (!modified || String(before?.__modified ?? "") !== String(modified)) return false;
+  if (before.__editedAt && editedAt) return before.__editedAt === editedAt;
+  return now - Date.parse(modified) > RECHECK_DAYS * 86_400_000;
+}
+
 /**
  * 이전 스냅샷의 본문을 그대로 써도 되는지 판단합니다.
  *
  * 노션 공개 API 는 한 번에 100건이 넘는 요청을 레이트리밋(429)합니다. 그런데 동기화는 5분마다
- * 돌면서 **모든 글의 본문**을 다시 읽고 있었습니다. 행의 `last_edited_time`(스냅샷의 `__modified`)이
+ * 돌면서 **모든 글의 본문**을 다시 읽고 있었습니다. 행의 `last_edited_time`(스냅샷의 `__modified` · `__editedAt`)이
  * 그대로면 본문도 그대로이므로, 그때는 이전 스냅샷의 본문 블록을 재사용합니다.
  * (수정 시각을 모르는 경우에는 안전하게 다시 읽습니다.)
  *
@@ -428,8 +451,7 @@ export function reusableBody(previous, row) {
   if (!isRecord(cached) || Object.keys(cached).length === 0) return null;
   const before = (Array.isArray(previous.rows) ? previous.rows : []).find((r) => r?.id === row.id);
   if (!before) return null;
-  const modified = String(row.__modified ?? "");
-  if (!modified || String(before.__modified ?? "") !== modified) return null;
+  if (!isSameEdit(before, { modified: row.__modified, editedAt: row.__editedAt })) return null;
   return cached;
 }
 
@@ -448,12 +470,11 @@ function previousQnaRow(previous, id) {
 }
 
 /** 허브 Q&A 문항 — 질문 페이지가 그대로면 이전 스냅샷의 사이트 행·본문을 그대로 씁니다. */
-function cachedQnaRow(previous, id, modified) {
-  if (!modified) return null;
+function cachedQnaRow(previous, id, edit) {
   const cached = previousQnaRow(previous, id);
   if (!cached || !cached.body) return null;
-  if (String(cached.row.__modified ?? "") !== String(modified)) return null;
-  return cached.row;
+  if (!isSameEdit(cached.row, edit)) return null;
+  return edit.editedAt ? { ...cached.row, __editedAt: edit.editedAt } : cached.row;
 }
 
 /**
@@ -564,7 +585,8 @@ export async function loadHubQna({ pageId, databaseId, dataSourceId, previous } 
     /* 질문 페이지가 그대로면 본문을 다시 읽지 않습니다 — 5분마다 70여 건을 다시 받아
      * 노션 레이트리밋(429)에 걸리던 문제의 주 원인이었습니다. */
     const modified = msToDate(block.last_edited_time);
-    const cached = cachedQnaRow(previous, row.id, modified);
+    const editedAt = editedAtOf(block.last_edited_time);
+    const cached = cachedQnaRow(previous, row.id, { modified, editedAt });
     if (cached) {
       result.rows.push(normalizeBrandRow(cached));
       if (isRecord(previous.pages?.[row.id])) result.pages[row.id] = normalizeBrandPageMap(previous.pages[row.id]);
@@ -615,6 +637,7 @@ export async function loadHubQna({ pageId, databaseId, dataSourceId, previous } 
     });
     // 다음 실행에서 본문을 재사용할 수 있도록 수정 시각을 남깁니다(메인 표 행의 __modified 와 같은 규칙).
     if (modified) siteRow.__modified = modified;
+    if (editedAt) siteRow.__editedAt = editedAt;
     result.rows.push(siteRow);
     if (Object.keys(publicBody.map).length) result.pages[siteRow.id] = publicBody.map;
     report.included.push(info);
@@ -714,6 +737,8 @@ export async function buildSnapshot({ pageId, databaseId, previous } = {}) {
     // 로 씁니다(작성일과 다를 때만 노출). 노션 블록의 last_edited_time 을 그대로 옮겨 둡니다.
     const editedDate = msToDate(block.last_edited_time);
     if (editedDate) row.__modified = editedDate;
+    const editedAt = editedAtOf(block.last_edited_time);
+    if (editedAt) row.__editedAt = editedAt;
     const link = pickRow(row, ["Link", "URL", "링크"]);
     const info = {
       title,
@@ -759,6 +784,7 @@ export async function buildSnapshot({ pageId, databaseId, previous } = {}) {
         pages[row.id] = await loadBlockMap(row.id);
       } catch (error) {
         console.warn(`  · 본문 로드 실패 (${row.id}): ${error?.message ?? error}`);
+        delete row.__editedAt; // 이번 본문은 확정하지 않습니다 — 다음 실행에서 다시 읽습니다.
         // 읽기에 실패했다고 **빈 본문을 게시하지 않습니다.** 이전 스냅샷에 본문이 있으면 그대로 씁니다.
         // (빈 본문을 쓰면 사이트에서 글이 잠깐 사라지고, 다음 실행에서 되돌아오는 요동 커밋이 생깁니다.)
         const fallback = previousBodyOf(previous, row.id);
