@@ -34,35 +34,44 @@ export default function Guides() {
         sub={<UiLabel k="hub.guideSub" />}
     >
 
-      <div id="guide-cards" className="grid grid-cols-1 gap-x-4 gap-y-6 min-[561px]:grid-cols-2 min-[761px]:grid-cols-4">
-        {(expanded ? guides : guides.slice(0, FOLDED)).map((guide) => {
-          const entry = stepGuideEntry(guide);
-          return (
-            <EntryLink
-              key={guide.slug}
-              entry={entry}
-              data-guide-card={guide.slug}
-              data-tool-card={guide.slug}
-              lang={entry.textLang}
-              translate="no"
-              onOpen={() => openTool(guide.slug)}
-              className="notranslate group flex min-w-0 flex-col text-left transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0"
-            >
-              <span className="hub-guide-cover has-pic">
-                <img src={stepThumb(guide)} alt="" loading="lazy" />
-              </span>
-              <span className="mb-1.5 line-clamp-2 text-card font-bold leading-[1.42] tracking-[-0.015em] text-hub-text">
-                {cardTitle(guide)}
-              </span>
-              <span className="text-xs text-[#5f5b54]">{guide.group}</span>
-            </EntryLink>
-          );
-        })}
-      </div>
+        <div id="guide-cards" className="grid grid-cols-1 gap-x-4 gap-y-6 min-[561px]:grid-cols-2 min-[761px]:grid-cols-4">
+          {(expanded ? guides : guides.slice(0, FOLDED)).map((guide) => {
+            const entry = stepGuideEntry(guide);
+            return (
+              <EntryLink
+                key={guide.slug}
+                entry={entry}
+                data-guide-card={guide.slug}
+                data-tool-card={guide.slug}
+                lang={entry.textLang}
+                translate="no"
+                onOpen={() => openTool(guide.slug)}
+                className="notranslate group flex min-w-0 flex-col text-left transition-transform duration-150 hover:-translate-y-0.5 active:translate-y-0"
+              >
+                <span className="hub-guide-cover has-pic">
+                  <img src={stepThumb(guide)} alt="" loading="lazy" />
+                </span>
+                <span className="mb-1.5 line-clamp-2 text-card font-bold leading-[1.42] tracking-[-0.015em] text-hub-text">
+                  {cardTitle(guide)}
+                </span>
+                <span className="text-xs text-[#5f5b54]">{guide.group}</span>
+              </EntryLink>
+            );
+          })}
+        </div>
 
-      <MoreToggle ref={more} data-guides-more aria-expanded={expanded} aria-controls="guide-cards" onClick={toggle} className="mt-6">
-        <UiLabel k={expanded ? "hub.guideCollapse" : "hub.guideMore"} />
-      </MoreToggle>
+        <div className="mt-6 flex flex-wrap items-center gap-2">
+          <MoreToggle ref={more} data-guides-more aria-expanded={expanded} aria-controls="guide-cards" onClick={toggle}>
+            <UiLabel k={expanded ? "hub.guideCollapse" : "hub.guideMore"} />
+          </MoreToggle>
+          <a
+            href="/user-guide.html"
+            data-full-guide-link
+            className="inline-flex min-h-9 items-center rounded-full border border-hub-line bg-white px-4 text-sm font-semibold text-hub-text transition-colors hover:bg-hub-accent-soft"
+          >
+            <UiLabel k="hub.fullGuide" />
+          </a>
+        </div>
     </HubSection>
   );
 }
