@@ -51,7 +51,7 @@ export default function Guides() {
               <span className="hub-guide-cover has-pic">
                 <img src={stepThumb(guide)} alt="" loading="lazy" />
               </span>
-              <span className="mb-1.5 line-clamp-2 text-[14.5px] font-bold leading-[1.42] tracking-[-0.015em] text-hub-text">
+              <span className="mb-1.5 line-clamp-2 text-card font-bold leading-[1.42] tracking-[-0.015em] text-hub-text">
                 {cardTitle(guide)}
               </span>
               <span className="text-xs text-[#5f5b54]">{guide.group}</span>

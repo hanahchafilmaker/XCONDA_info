@@ -106,7 +106,7 @@ export default function EntryListDialog({
                     {isNew(entry.date) ? "NEW" : categoryLabel(entry.category, lang)}
                   </span>
                 )}
-                <span className="min-w-0 flex-1 text-[14.5px] font-semibold leading-snug text-hub-text"><EntryText entry={entry} field="title" /></span>
+                <span className="min-w-0 flex-1 text-card font-semibold leading-snug text-hub-text"><EntryText entry={entry} field="title" /></span>
                 <time dateTime={entry.date} className="shrink-0 text-xs text-hub-muted">{formatDate(entry.date)}</time>
                 </span>
               </EntryLink>

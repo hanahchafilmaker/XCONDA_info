@@ -69,7 +69,7 @@ function NewsThumb({ item, onOpen }: { item: Entry; onOpen: () => void }) {
             </span>
           </span>
         )}
-        <span className="absolute left-2 top-2 rounded-md bg-hub-text/80 px-2 py-0.5 text-[10px] font-extrabold tracking-[0.06em] text-hub-accent backdrop-blur">
+        <span className="absolute left-2 top-2 rounded-md bg-hub-text/80 px-2 py-0.5 text-badge font-extrabold tracking-[0.06em] text-hub-accent backdrop-blur">
           {isNew(item.date) ? "NEW" : (categoryLabel(item.category, lang) || channel?.name || "NEWS").toUpperCase()}
         </span>
         <span className="sr-only">{t("v.news.play")}</span>
@@ -136,10 +136,10 @@ export default function News() {
                   onOpen={() => openEntry(item)}
                   className="group flex w-full items-center justify-between gap-3 border-b border-hub-line py-[13px] px-1 text-left transition hover:bg-black/[0.02] hover:pl-2"
                 >
-                  <span className="flex min-w-0 items-center gap-1.5 truncate text-[14.5px] font-semibold leading-snug text-hub-text">
+                  <span className="flex min-w-0 items-center gap-1.5 truncate text-card font-semibold leading-snug text-hub-text">
                     <EntryText entry={item} field="title" className="truncate" />
                     {isNew(item.date) && (
-                      <span role="img" aria-label="NEW" className="shrink-0 rounded bg-hub-text px-1 text-[10px] font-extrabold text-hub-accent">
+                      <span role="img" aria-label="NEW" className="shrink-0 rounded bg-hub-text px-1 text-badge font-extrabold text-hub-accent">
                         {lang === "en" ? "NEW" : "N"}
                       </span>
                     )}
