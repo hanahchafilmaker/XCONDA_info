@@ -859,6 +859,66 @@ export function sitemapXml(urls) {
 }
 
 /**
+ * RSS 2.0 피드(feed.xml) 생성 — 2026-12-28 네이버 점검에서 추가.
+ *
+ * 네이버 수집·신선도 신호와 피드 구독용입니다. 글 목록은 빌드(scripts/build-seo.mjs)가
+ * 사이트맵과 같은 pageRecords 에서 넘기므로, 게시 해제된 글은 다음 생성 때 함께 빠집니다.
+ * 날짜는 글의 작성일(date)을 쓰고, 형식이 맞지 않으면 pubDate 를 생략합니다(가짜 날짜 금지).
+ * items: [{ title, url, summary?, description?, date?, modified?, type? }]
+ */
+export function rssXml({ siteUrl, title, description, items = [], limit = 50 }) {
+  const site = String(siteUrl || DEFAULT_SITE_URL);
+  const feedUrl = absoluteUrl(site, "feed.xml");
+  const LABEL = { guide: "툴 사용법", notice: "공지사항", news: "뉴스", blog: "블로그", faq: "Q&A" };
+  const pubDate = (value) => {
+    const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(value ?? ""));
+    if (!m) return "";
+    const d = new Date(Date.UTC(Number(m[1]), Number(m[2]) - 1, Number(m[3])));
+    return Number.isNaN(d.getTime()) ? "" : d.toUTCString();
+  };
+  const sorted = [...items]
+    .filter((i) => i?.url && i?.title)
+    .sort((a, b) => String(b.date || b.modified || "").localeCompare(String(a.date || a.modified || "")))
+    .slice(0, limit);
+  const body = sorted
+    .map((i) => {
+      const date = pubDate(i.date || i.modified);
+      const desc = String(i.summary || i.description || "").replace(/\s+/g, " ").trim();
+      return [
+        "    <item>",
+        `      <title>${escapeXml(i.title)}</title>`,
+        `      <link>${escapeXml(i.url)}</link>`,
+        `      <guid isPermaLink="true">${escapeXml(i.url)}</guid>`,
+        desc ? `      <description>${escapeXml(desc)}</description>` : "",
+        LABEL[i.type] ? `      <category>${escapeXml(LABEL[i.type])}</category>` : "",
+        date ? `      <pubDate>${date}</pubDate>` : "",
+        "    </item>",
+      ]
+        .filter(Boolean)
+        .join("\n");
+    })
+    .join("\n");
+  const lastBuild = pubDate(sorted[0]?.modified || sorted[0]?.date);
+  return [
+    `<?xml version="1.0" encoding="UTF-8"?>`,
+    `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">`,
+    `  <channel>`,
+    `    <title>${escapeXml(title)}</title>`,
+    `    <link>${escapeXml(site)}</link>`,
+    `    <description>${escapeXml(description)}</description>`,
+    `    <language>ko</language>`,
+    `    <atom:link href="${escapeXml(feedUrl)}" rel="self" type="application/rss+xml" />`,
+    lastBuild ? `    <lastBuildDate>${lastBuild}</lastBuildDate>` : "",
+    body,
+    `  </channel>`,
+    `</rss>`,
+    ``,
+  ]
+    .filter((line) => line !== "")
+    .join("\n");
+}
+
+/**
  * 이름으로 명시하는 AI 크롤러 — 2026-11-26.
  *
  * 정책: **검색용은 허용, 학습용은 차단.** (2026-11-26 대표 결정 — 학습 이용은 허용하지 않습니다.)
@@ -895,6 +955,14 @@ export function robotsTxt(siteUrl) {
   return [
     "# AI 검색 크롤러 — 허용 (AI 검색 결과에 인용하기 위해 읽는 크롤러)",
     ...AI_CRAWLERS.search.map((name) => `User-agent: ${name}`),
+    "Allow: /",
+    "Disallow: /reports/",
+    "",
+    // 네이버 검색 크롤러 — 이름으로 명시해 허용합니다(2026-12-28 네이버 점검).
+    // 전역 `User-agent: *` 로도 허용되지만, 서치어드바이저 robots 검사에서
+    // Yeti 규칙이 바로 읽히도록 따로 적습니다. 학습 차단 목록에는 넣지 않습니다.
+    "# 네이버 검색 크롤러 — 허용 (네이버 검색·AI 브리핑 수집)",
+    "User-agent: Yeti",
     "Allow: /",
     "Disallow: /reports/",
     "",

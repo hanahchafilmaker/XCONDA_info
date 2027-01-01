@@ -398,6 +398,7 @@ test("주소 조건을 통과한 글만 파일이 만들어지고, 나머지는 
   const written = [...result.files.keys()].sort();
   assert.deepEqual(written, [
     "404.html",
+    "feed.xml",
     "index.html",
     "llms.txt",
     "post/deepseek-official-harness/index.html",
@@ -592,6 +593,17 @@ test("구조화 데이터: 글 종류별 명찰 — 뉴스 NewsArticle · 블로
   assert.deepEqual(bare.author, { "@id": "https://www.cuberry.kr/#organization" });
 });
 
+test("feed.xml 은 RSS 2.0 으로 최신 글을 담고, 홈 head 에 피드 링크가 있다 (2026-12-28 네이버 점검)", () => {
+  const feed = pageOf("feed.xml");
+  assert.ok(feed, "feed.xml 이 생성되지 않았습니다");
+  assert.match(feed, /<rss version="2\.0"/);
+  assert.match(feed, /<atom:link href="https:\/\/example\.test\/XCONDA_info\/feed\.xml" rel="self"/);
+  assert.match(feed, /<item>[\s\S]*<link>https:\/\/example\.test\/XCONDA_info\/(post|qna)\//);
+  assert.match(feed, /<pubDate>[A-Z][a-z]{2}, \d{2} [A-Z][a-z]{2} \d{4} 00:00:00 GMT<\/pubDate>/);
+  // 홈 head 에서 피드를 발견할 수 있어야 합니다.
+  assert.match(pageOf("index.html"), /<link rel="alternate" type="application\/rss\+xml"[^>]*feed\.xml/);
+});
+
 test("llms.txt 요금·크레딧·환불 핵심 기준 — 목록보다 앞에 확인된 기준과 링크를 싣는다", () => {
   const txt = pageOf("llms.txt");
   assert.match(txt, /^## 요금 · 크레딧 · 환불 핵심 기준$/m);
@@ -721,6 +733,9 @@ test("robots.txt 는 AI 검색 크롤러만 이름으로 허용하고, 학습 �
   assert.match(txt, /겸하는 크롤러\(Googlebot 등\)는 검색 노출을 위해 막지 않습니다/);
   // 민감한 보고서는 검색 크롤러도 색인하지 않습니다.
   assert.match(txt, /^Allow: \/$\nDisallow: \/reports\/$/m);
+  // 네이버 검색 크롤러(Yeti)는 이름으로 명시해 허용합니다(2026-12-28 네이버 점검).
+  assert.equal(ruleFor("Yeti"), "Allow: /", "Yeti");
+  assert.ok(!AI_CRAWLERS.training.includes("Yeti"), "Yeti 가 학습 차단 목록에 있습니다");
 });
 
 test("robots.txt 는 학습 크롤러를 막아도 검색·브라우저 크롤러는 계속 허용한다", () => {

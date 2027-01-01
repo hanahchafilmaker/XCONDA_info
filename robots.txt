@@ -8,6 +8,11 @@ User-agent: Perplexity-User
 Allow: /
 Disallow: /reports/
 
+# 네이버 검색 크롤러 — 허용 (네이버 검색·AI 브리핑 수집)
+User-agent: Yeti
+Allow: /
+Disallow: /reports/
+
 # AI 학습 크롤러 — 차단 (2026-11-26: 모델 학습 이용 불허)
 # 검색용과 학습용을 겸하는 크롤러(Googlebot 등)는 검색 노출을 위해 막지 않습니다.
 User-agent: GPTBot
