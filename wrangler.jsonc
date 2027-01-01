@@ -1,0 +1,13 @@
+{
+  // 허브(xconda-info-news) Cloudflare Workers 설정.
+  // 운영 Worker 현재 설정과 동일하게 맞춘 값이다 (assets SPA, compatibility_date).
+  // previews 블록이 없으면 `npx wrangler preview`(브랜치 미리보기 배포)가 실패한다.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "xconda-info-news",
+  "compatibility_date": "2026-12-17",
+  "assets": {
+    "directory": ".",
+    "not_found_handling": "single-page-application"
+  },
+  "previews": {}
+}
