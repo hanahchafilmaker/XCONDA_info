@@ -11,6 +11,9 @@ const twMerge = extendTailwindMerge({
   extend: {
     classGroups: {
       "font-size": [{ text: ["caption", "ui", "micro", "meta", "copy", "body", "title", "badge", "fine", "label", "read", "card"] }],
+      // leading-card(1.38)·shadow-hub-card도 @theme 토큰입니다(5차).
+      leading: [{ leading: ["card"] }],
+      shadow: [{ shadow: ["hub-card"] }],
     },
   },
 });
