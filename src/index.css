@@ -45,6 +45,17 @@
   --color-hub-logo-paper: #f8f8fa;
   --color-hub-logo-ink: #0c0c0c;
 
+  /* 허브 라이트 보조 색 (2027-01-01 UI 토큰화 3차).
+     common.tsx 등 여러 컴포넌트에 하드코딩돼 있던 값과 동일합니다.
+     sub는 hub-muted(#66635e)보다 옅은 보조 글자, soft는 개수 pill·하단 공지
+     글자, pill/pill-line은 개수·카테고리 pill 배경과 테두리,
+     line-strong은 hub-line의 hover 강조 테두리입니다. */
+  --color-hub-sub: #6b6860;
+  --color-hub-soft: #524f49;
+  --color-hub-pill: #eceae4;
+  --color-hub-pill-line: #dfdcd4;
+  --color-hub-line-strong: #cfc9bd;
+
   /* 챗봇 다크 패널 토큰 (2027-01-01 UI 토큰화 1차).
      ChatBot.tsx 에 하드코딩돼 있던 값과 동일합니다 — 색을 바꾸는 게 아니라
      단일 소스로 옮기는 것입니다. 포인트 옐로는 hub-logo-yellow(#fdcb1d)를
@@ -64,6 +75,16 @@
   --text-caption: 11px;
   --text-ui: 13px;
   --spacing-chip-x: 11px;
+
+  /* 반복 임의 폰트 크기·자간 (2027-01-01 UI 토큰화 3차).
+     text-[9px]·[12px]·[13.5px]·[15px]·[20px]·tracking-[-0.02em]
+     하드코딩과 동일 값입니다. 근사 치환이 아니라 값을 그대로 옮겼습니다. */
+  --text-micro: 9px;
+  --text-meta: 12px;
+  --text-copy: 13.5px;
+  --text-body: 15px;
+  --text-title: 20px;
+  --tracking-hub: -0.02em;
 
   --animate-marquee: marquee 42s linear infinite;
   --animate-marquee-slow: marquee 70s linear infinite;

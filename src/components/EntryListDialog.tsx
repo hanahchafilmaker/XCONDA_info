@@ -101,7 +101,7 @@ export default function EntryListDialog({
                 <span className="flex min-w-0 flex-1 flex-col items-start gap-1.5 min-[561px]:flex-row min-[561px]:items-center min-[561px]:gap-3">
                 {(isNew(entry.date) || entry.category) && (
                   <span
-                    className={`shrink-0 rounded-full px-[7px] py-0.5 text-caption font-bold text-hub-text ${isNew(entry.date) ? "bg-hub-accent" : "bg-[#eceae4]"}`}
+                    className={`shrink-0 rounded-full px-[7px] py-0.5 text-caption font-bold text-hub-text ${isNew(entry.date) ? "bg-hub-accent" : "bg-hub-pill"}`}
                   >
                     {isNew(entry.date) ? "NEW" : categoryLabel(entry.category, lang)}
                   </span>

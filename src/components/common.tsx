@@ -24,7 +24,7 @@ export function CategoryBadge({ children, className }: { children: ReactNode; cl
   return (
     <span
       className={cn(
-        "inline-flex shrink-0 items-center rounded-md px-2 py-0.5 text-[12px] font-medium",
+        "inline-flex shrink-0 items-center rounded-md px-2 py-0.5 text-meta font-medium",
         tone ?? "bg-black/[0.06] text-neutral-500",
         className
       )}
@@ -73,7 +73,7 @@ export function Byline({ author, date, className }: { author?: string; date?: st
 
 export function NewBadge() {
   return (
-    <span className="inline-flex shrink-0 items-center rounded-full bg-black px-2 py-px text-[9px] font-extrabold tracking-wider text-white">
+    <span className="inline-flex shrink-0 items-center rounded-full bg-black px-2 py-px text-micro font-extrabold tracking-wider text-white">
       NEW
     </span>
   );
@@ -239,7 +239,7 @@ export function MoreToggle({ children, className, ...props }: ComponentProps<"bu
       type="button"
       {...props}
       className={cn(
-        "flex w-full items-center justify-center gap-2 rounded-xl border border-hub-line py-3 text-ui font-semibold text-hub-muted transition hover:border-[#cfc9bd] hover:bg-white hover:text-hub-text",
+        "flex w-full items-center justify-center gap-2 rounded-xl border border-hub-line py-3 text-ui font-semibold text-hub-muted transition hover:border-hub-line-strong hover:bg-white hover:text-hub-text",
         className,
       )}
     >
@@ -280,14 +280,14 @@ export function HubSectionHead({
       <div className="min-w-0">
         <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-2">
           <span aria-hidden className="ml-0.5 size-2 shrink-0 rounded-full bg-hub-accent shadow-[0_0_0_2px_var(--color-hub-text)]" />
-          <h2 id={headId} className="text-[20px] font-extrabold leading-tight tracking-[-0.02em] text-hub-text">{title}</h2>
+          <h2 id={headId} className="text-title font-extrabold leading-tight tracking-hub text-hub-text">{title}</h2>
           {count ? (
-            <span className="rounded-full border border-[#dfdcd4] bg-[#eceae4] px-2 py-0.5 text-xs font-semibold text-[#524f49]">
+            <span className="rounded-full border border-hub-pill-line bg-hub-pill px-2 py-0.5 text-xs font-semibold text-hub-soft">
               {count}
             </span>
           ) : null}
         </div>
-        {sub ? <p className="mt-1.5 text-[13.5px] leading-snug text-[#6b6860]">{sub}</p> : null}
+        {sub ? <p className="mt-1.5 text-copy leading-snug text-hub-sub">{sub}</p> : null}
       </div>
       {viewAllHref && viewAllLabel ? (
         <a
@@ -404,6 +404,14 @@ function protectSlogan(text: string): ReactNode {
   ));
 }
 
+/**
+ * 노션 글자 색 이름 → 실제 색값. 디자인 토큰이 아니라 노션 API가 주는
+ * 색 이름(orange, red_background 등)을 화면 색으로 옮기는 데이터 맵이라
+ * @theme 토큰으로 만들지 않고 여기 한곳에만 둡니다.
+ * (예전에는 RichText가 글자 조각마다 이 맵을 새로 만들었습니다.)
+ */
+const NOTION_COLORS: Record<string, string> = { gray: "#9ca3af", brown: "#a16207", orange: "#f97316", yellow: "#eab308", green: "#22c55e", blue: "#3b82f6", purple: "#a855f7", pink: "#ec4899", red: "#ef4444", gray_background: "#6b7280", brown_background: "#78350f", orange_background: "#7c2d12", yellow_background: "#713f12", green_background: "#14532d", blue_background: "#1e3a8a", purple_background: "#581c87", pink_background: "#831843", red_background: "#7f1d1d" };
+
 export function RichText({ value }: { value: Rich }) {
   if (typeof value === "string") return <>{protectSlogan(value)}</>;
   return (
@@ -420,8 +428,7 @@ export function RichText({ value }: { value: Rich }) {
               {node}
             </a>
           );
-        const colorMap: Record<string, string> = { gray: "#9ca3af", brown: "#a16207", orange: "#f97316", yellow: "#eab308", green: "#22c55e", blue: "#3b82f6", purple: "#a855f7", pink: "#ec4899", red: "#ef4444", gray_background: "#6b7280", brown_background: "#78350f", orange_background: "#7c2d12", yellow_background: "#713f12", green_background: "#14532d", blue_background: "#1e3a8a", purple_background: "#581c87", pink_background: "#831843", red_background: "#7f1d1d" };
-        return <span key={i} style={s.color ? { color: colorMap[s.color] ?? undefined, backgroundColor: s.color.endsWith("_background") ? `${colorMap[s.color]}33` : undefined } : undefined}>{node}</span>;
+        return <span key={i} style={s.color ? { color: NOTION_COLORS[s.color] ?? undefined, backgroundColor: s.color.endsWith("_background") ? `${NOTION_COLORS[s.color]}33` : undefined } : undefined}>{node}</span>;
       })}
     </>
   );
@@ -477,13 +484,13 @@ function CodeBlock({ text, language }: { text: string; language?: string }) {
  */
 export function Blocks({ blocks, alt = "" }: { blocks: Block[]; alt?: string }) {
   return (
-    <div className="space-y-4 text-[15px] leading-[1.8] text-neutral-700">
+    <div className="space-y-4 text-body leading-[1.8] text-neutral-700">
       {blocks.map((b, i) => {
         switch (b.type) {
           case "p":
             return <p key={i}><RichText value={b.text} /></p>;
           case "h2":
-            return <h2 key={i} className="pt-4 text-xl font-medium tracking-[-0.02em] text-black"><RichText value={b.text} /></h2>;
+            return <h2 key={i} className="pt-4 text-xl font-medium tracking-hub text-black"><RichText value={b.text} /></h2>;
           case "h3":
             return <h3 key={i} className="pt-2 text-base font-medium text-black"><RichText value={b.text} /></h3>;
           case "ul":

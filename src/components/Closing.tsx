@@ -26,7 +26,7 @@ export default function Closing() {
           <div className="grid gap-10 sm:grid-cols-[2fr_1fr_1fr]">
             <div>
               <Logo />
-              <p className="mt-4 max-w-sm text-[13.5px] leading-relaxed text-neutral-500"><UiLabel k="v.footer.desc" /></p>
+              <p className="mt-4 max-w-sm text-copy leading-relaxed text-neutral-500"><UiLabel k="v.footer.desc" /></p>
               <div className="mt-5 flex items-center gap-2.5">
                 <svg aria-hidden="true" width="0" height="0" className="absolute">
                   <defs>
@@ -68,7 +68,7 @@ export default function Closing() {
                   { l: <UiLabel k="nav.qna" />, h: "#faq" },
                 ].map((x) => (
                   <li key={x.h}>
-                    <a href={x.h} className="text-[13.5px] text-neutral-500 transition-colors hover:text-black">
+                    <a href={x.h} className="text-copy text-neutral-500 transition-colors hover:text-black">
                       {x.l}
                     </a>
                   </li>
@@ -85,7 +85,7 @@ export default function Closing() {
                       href={tool.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-[13.5px] text-neutral-500 transition-colors hover:text-black"
+                      className="text-copy text-neutral-500 transition-colors hover:text-black"
                     >
                       {tool.name}
                     </a>

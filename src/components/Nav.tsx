@@ -57,7 +57,7 @@ export default function Nav({ onSearch }: { onSearch: () => void }) {
     <header data-hub-header className="hub-topbar">
       <div className="flex min-w-0 shrink-0 items-center gap-2">
         <Logo href="#top" tone="light" className="hub-brand-chip" />
-        <span className="notranslate hidden text-[15px] font-medium text-[#6b6860] min-[561px]:inline">Hub</span>
+        <span className="notranslate hidden text-body font-medium text-hub-sub min-[561px]:inline">Hub</span>
       </div>
 
       <div className="flex shrink-0 items-center gap-2">
