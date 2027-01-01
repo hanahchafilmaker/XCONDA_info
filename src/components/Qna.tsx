@@ -1,7 +1,7 @@
 import { useId, useMemo, useState } from "react";
 import { cn } from "../utils/cn";
 import type { Entry } from "../content/types";
-import { EntryLink, EntryText, HubSectionHead } from "./common";
+import { EntryLink, EntryText, HubSection } from "./common";
 import { useContent } from "../content/ContentContext";
 import { formatDate, isNew } from "../notion";
 import { UiLabel, useLang } from "../i18n";
@@ -92,39 +92,36 @@ export default function Qna() {
   const visible = faqs.slice(0, PAGE);
 
   return (
-    <section id="faq" className="hub-shell">
-      <div className="border-b border-hub-line pb-[38px] pt-[30px]">
-        <HubSectionHead
-          title="Q&A"
-          count={<UiLabel k="hub.qnaCount" />}
-          sub={
-            <>
-              <UiLabel k="hub.qnaSub" />{" "}
-              <a
-                href={`mailto:${supportEmail}`}
-                className="ml-1 inline-flex items-center gap-1 border-b border-hub-text/30 font-bold text-hub-text transition-colors hover:border-hub-text"
-              >
-                <span aria-hidden>→</span>
-                <span className="notranslate">{supportEmail}</span>
-              </a>
-            </>
-          }
-          viewAllHref={`${hubBase()}qna/`}
-          viewAllLabel={<UiLabel k="hub.viewAll" />}
-          onViewAll={() => setListOpen(true)}
-        />
-        {faqs.length === 0 ? (
-          <p className="text-sm text-neutral-500">{t("hub.qnaEmpty")}</p>
-        ) : (
-          <div className="border-t-[1.5px] border-hub-text">
-            {visible.map((f) => (
-              <QnaItem key={f.id} f={f} onOpen={() => openEntry(f)} />
-            ))}
-          </div>
-        )}
-        <EntryListDialog title="Q&A" entries={byDate} thumbs={false} open={listOpen} onClose={() => setListOpen(false)} />
-      </div>
-    </section>
+    <HubSection id="faq"
+        title="Q&A"
+        count={<UiLabel k="hub.qnaCount" />}
+        sub={
+          <>
+            <UiLabel k="hub.qnaSub" />{" "}
+            <a
+              href={`mailto:${supportEmail}`}
+              className="ml-1 inline-flex items-center gap-1 border-b border-hub-text/30 font-bold text-hub-text transition-colors hover:border-hub-text"
+            >
+              <span aria-hidden>→</span>
+              <span className="notranslate">{supportEmail}</span>
+            </a>
+          </>
+        }
+        viewAllHref={`${hubBase()}qna/`}
+        viewAllLabel={<UiLabel k="hub.viewAll" />}
+        onViewAll={() => setListOpen(true)}
+    >
+      {faqs.length === 0 ? (
+        <p className="text-sm text-neutral-500">{t("hub.qnaEmpty")}</p>
+      ) : (
+        <div className="border-t-[1.5px] border-hub-text">
+          {visible.map((f) => (
+            <QnaItem key={f.id} f={f} onOpen={() => openEntry(f)} />
+          ))}
+        </div>
+      )}
+      <EntryListDialog title="Q&A" entries={byDate} thumbs={false} open={listOpen} onClose={() => setListOpen(false)} />
+    </HubSection>
   );
 }
 
