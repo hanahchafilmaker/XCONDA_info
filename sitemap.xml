@@ -2,23 +2,23 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://hub.xconda.ai/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/post/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/notice/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/guide/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/post/xconda-global-beta-launch/</loc>
@@ -66,7 +66,7 @@
   </url>
   <url>
     <loc>https://hub.xconda.ai/post/seedance-storyboard-before-render/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/post/ai-video-background-consistency/</loc>
@@ -74,11 +74,7 @@
   </url>
   <url>
     <loc>https://hub.xconda.ai/post/scenario-to-final-video/</loc>
-    <lastmod>2026-12-26</lastmod>
-  </url>
-  <url>
-    <loc>https://hub.xconda.ai/notice/seedance-30-off-package-quantities/</loc>
-    <lastmod>2026-11-13</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/post/opus-5-5-blender-game-3d-model/</loc>
@@ -86,11 +82,11 @@
   </url>
   <url>
     <loc>https://hub.xconda.ai/guide/flexboard-storyboard-guide/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/notice/blocking-board-beta-free-open/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/post/ai-video-9-cut-curse-fix/</loc>
@@ -166,7 +162,7 @@
   </url>
   <url>
     <loc>https://hub.xconda.ai/post/ai-web-drama-first-episode-guide/</loc>
-    <lastmod>2026-11-07</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/post/xconda-skill-set/</loc>
@@ -210,7 +206,7 @@
   </url>
   <url>
     <loc>https://hub.xconda.ai/notice/kocca-ai-webdrama-showcase/</loc>
-    <lastmod>2026-11-20</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/notice/seedream-55-4k/</loc>
@@ -310,7 +306,7 @@
   </url>
   <url>
     <loc>https://hub.xconda.ai/post/ai-webdrama-3-blocking-board-180-axis/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/post/ai-webdrama-2-flexboard-seedance-prompt/</loc>
@@ -385,6 +381,18 @@
     <lastmod>2026-12-10</lastmod>
   </url>
   <url>
+    <loc>https://hub.xconda.ai/notice/blocking-board-ai-credit/</loc>
+    <lastmod>2027-01-01</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/post/flexboard-3-0-changes-benefits-guide/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/notice/flexboard-3-0-update/</loc>
+    <lastmod>2026-12-29</lastmod>
+  </url>
+  <url>
     <loc>https://hub.xconda.ai/post/turn-blocking-board-reusable-asset-library/</loc>
     <lastmod>2026-12-26</lastmod>
   </url>
@@ -430,19 +438,19 @@
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/korean-language-ai-video-service/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/xconda-pricing/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/where-to-use-pixverse-v7/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/seedance-2-6-vs-flash/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/workspace-invite-pending-cannot-send-more/</loc>
@@ -486,91 +494,87 @@
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/blocking-actors-camera-before-shoot/</loc>
-    <lastmod>2026-12-07</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/multi-model-ai-video-platform/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/script-to-shot-breakdown/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/credit-based-ai-video-platform-comparison/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/blocking-camera-simulation-tool/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/regenerate-single-ai-video-cut/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/ai-short-film-tools/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/ai-video-character-face-consistency/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/photo-to-360-virtual-set/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/kling-and-veo-in-one-platform/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/where-to-use-seedance-2-5/</loc>
-    <lastmod>2026-12-24</lastmod>
-  </url>
-  <url>
-    <loc>https://hub.xconda.ai/qna/korean-ai-video-service/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/ai-storyboard-tool/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/easy-ai-video-tool-for-beginners/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/ai-image-and-video-in-one-site/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/ai-ad-video-platform/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/ai-drama-production-tools/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/ai-preproduction-tools/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/korean-made-ai-video-platform/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/script-to-ai-video/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/ai-video-generator-recommendation/</loc>
-    <lastmod>2026-12-24</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/ai-youtube-shorts-maker/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/seedance-completed-video-no-expiry/</loc>
@@ -718,7 +722,7 @@
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/what-is-blocking-board/</loc>
-    <lastmod>2026-11-02</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/where-to-get-skills/</loc>
@@ -762,7 +766,7 @@
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/seedance-2-5-length-resolution/</loc>
-    <lastmod>2026-11-14</lastmod>
+    <lastmod>2026-12-30</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/what-is-xconda-claude-skill/</loc>
@@ -814,7 +818,7 @@
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/flexboard-cut-count-and-length/</loc>
-    <lastmod>2026-11-23</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/video-generation-inputs/</loc>
@@ -882,7 +886,7 @@
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/what-is-xconda/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/qna/credit-expiry-and-refund-policy/</loc>
@@ -1325,11 +1329,11 @@
   </url>
   <url>
     <loc>https://hub.xconda.ai/ja/guide/flexboard-storyboard-guide/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/ja/notice/blocking-board-beta-free-open/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/ja/notice/seedance-2-5-promotion-30-off/</loc>
@@ -1342,10 +1346,6 @@
   <url>
     <loc>https://hub.xconda.ai/ja/notice/seedance-25-draft-480p-preview/</loc>
     <lastmod>2026-12-26</lastmod>
-  </url>
-  <url>
-    <loc>https://hub.xconda.ai/ja/notice/seedance-30-off-package-quantities/</loc>
-    <lastmod>2026-11-13</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/ja/notice/welcome-credit-resume/</loc>
@@ -1389,11 +1389,11 @@
   </url>
   <url>
     <loc>https://hub.xconda.ai/ja/post/scenario-to-final-video/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/ja/post/seedance-storyboard-before-render/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/ja/post/skillry-ai-video-prompt-reference/</loc>
@@ -1421,11 +1421,11 @@
   </url>
   <url>
     <loc>https://hub.xconda.ai/zh/guide/flexboard-storyboard-guide/</loc>
-    <lastmod>2026-11-29</lastmod>
+    <lastmod>2026-12-29</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/zh/notice/blocking-board-beta-free-open/</loc>
-    <lastmod>2026-11-10</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/zh/notice/seedance-2-5-promotion-30-off/</loc>
@@ -1438,10 +1438,6 @@
   <url>
     <loc>https://hub.xconda.ai/zh/notice/seedance-25-draft-480p-preview/</loc>
     <lastmod>2026-12-26</lastmod>
-  </url>
-  <url>
-    <loc>https://hub.xconda.ai/zh/notice/seedance-30-off-package-quantities/</loc>
-    <lastmod>2026-11-13</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/zh/notice/welcome-credit-resume/</loc>
@@ -1485,11 +1481,11 @@
   </url>
   <url>
     <loc>https://hub.xconda.ai/zh/post/scenario-to-final-video/</loc>
-    <lastmod>2026-12-26</lastmod>
+    <lastmod>2027-01-01</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/zh/post/seedance-storyboard-before-render/</loc>
-    <lastmod>2026-12-01</lastmod>
+    <lastmod>2026-12-31</lastmod>
   </url>
   <url>
     <loc>https://hub.xconda.ai/zh/post/skillry-ai-video-prompt-reference/</loc>
@@ -1514,5 +1510,317 @@
   </url>
   <url>
     <loc>https://hub.xconda.ai/zh/</loc>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/flexboard/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/flexboard/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/flexboard/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/image/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/image/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/image/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/video/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/video/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/video/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/draft/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/draft/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/draft/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/upscale/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/upscale/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/upscale/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/video-upscale/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/video-upscale/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/video-upscale/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/blocking-board/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/blocking-board/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/blocking-board/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/blocking-board-move/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/blocking-board-move/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/blocking-board-move/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/blocking-board-camera/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/blocking-board-camera/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/blocking-board-camera/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/blocking-board-video/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/blocking-board-video/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/blocking-board-video/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/turn/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/turn/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/turn/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/workspace/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/workspace/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/workspace/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/directors-cut/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/directors-cut/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/directors-cut/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/art-director-pro/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/art-director-pro/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/art-director-pro/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/scene-snap/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/scene-snap/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/scene-snap/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/youtube-ref/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/youtube-ref/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/youtube-ref/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/drct-seq/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/drct-seq/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/drct-seq/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/spin-angle/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/spin-angle/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/spin-angle/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/arw-view/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/arw-view/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/arw-view/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/auto-angle/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/auto-angle/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/auto-angle/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/cloth-swap/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/cloth-swap/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/cloth-swap/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/expression/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/expression/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/expression/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/face-swap/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/face-swap/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/face-swap/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/background-blend/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/background-blend/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/background-blend/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/guide/cine-grade/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/guide/cine-grade/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/guide/cine-grade/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/notice/first-steps/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/ja/notice/first-steps/</loc>
+    <lastmod>2026-12-30</lastmod>
+  </url>
+  <url>
+    <loc>https://hub.xconda.ai/zh/notice/first-steps/</loc>
+    <lastmod>2026-12-30</lastmod>
   </url>
 </urlset>

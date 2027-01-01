@@ -158,8 +158,8 @@ export function LogoMark({
   variant?: "mono" | "brand" | "brand-ink";
 }) {
   const uid = useId().replace(/[^a-zA-Z0-9_-]/g, "");
-  const primaryFill = variant === "brand" ? "#FDCB1D" : variant === "brand-ink" ? "#F3C928" : "currentColor";
-  const secondaryFill = variant === "brand" ? "#FFFFFF" : variant === "brand-ink" ? "#0B0B0B" : "currentColor";
+  const primaryFill = variant === "brand" ? "var(--color-hub-logo-yellow)" : variant === "brand-ink" ? "var(--color-volt-500)" : "currentColor";
+  const secondaryFill = variant === "brand" ? "var(--color-hub-card)" : variant === "brand-ink" ? "var(--color-hub-logo-tile)" : "currentColor";
   return (
     <svg
       viewBox="0 0 27 32"
@@ -176,16 +176,16 @@ export function LogoMark({
         </mask>
       </defs>
       {/* 화이트/잉크 획 (／) — 옐로 획 주변을 잘라냄 */}
-      <path d={LOGO_WHITE} fill={secondaryFill} mask={`url(#${uid}-cut)`} />
+      <path d={LOGO_WHITE} style={{ fill: secondaryFill }} mask={`url(#${uid}-cut)`} />
       {/* 옐로 획 (＼) */}
-      <path d={LOGO_YELLOW} fill={primaryFill} />
+      <path d={LOGO_YELLOW} style={{ fill: primaryFill }} />
     </svg>
   );
 }
 
 const AI_AVATAR_SIZES = {
   xs: { box: "size-6 rounded-[7px]", mark: "h-3.5 w-auto" },
-  sm: { box: "size-7 rounded-[8px]", mark: "h-4 w-auto" },
+  sm: { box: "size-7 rounded-chip", mark: "h-4 w-auto" },
   md: { box: "size-8 rounded-[10px]", mark: "h-[18px] w-auto" },
   lg: { box: "size-9 rounded-[11px]", mark: "h-5 w-auto" },
   // 플로팅 런처(2026-12-03) — 원형 다크 판. 영상 속 X 는 판을 거의 꽉 채우므로(160px 중 123px)
@@ -278,6 +278,27 @@ export function XcondaAiAvatar({
         <LogoMark variant="brand" className={s.mark} />
       )}
     </span>
+  );
+}
+
+/** 홈 히어로의 움직이는 로고 — 시안(xconda-hub-final-20261223) 원본 GIF, 160×160 · 6.1초 루프. */
+const HERO_LOGO = "assets/img/logo/xconda-hero-logo.gif";
+
+/** 움직임 줄이기 설정이거나 GIF 를 못 불러오면 정적 마크를 씁니다. 테두리·그림자는 바깥 타일이 그립니다. */
+export function HeroLogo() {
+  const reduceMotion = usePrefersReducedMotion();
+  const [failed, setFailed] = useState(false);
+  if (reduceMotion || failed) return <LogoMark variant="brand" className="h-12 w-auto" />;
+  return (
+    <img
+      src={siteAssetUrl(HERO_LOGO)}
+      alt=""
+      width={68}
+      height={68}
+      data-hero-logo
+      onError={() => setFailed(true)}
+      className="block h-full w-full object-cover"
+    />
   );
 }
 
@@ -384,7 +405,7 @@ export function SectionHeader({
   return (
     <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
       <div className="min-w-0">
-        {eyebrow && <p className="mb-3 text-[10px] font-medium uppercase tracking-[0.14em] text-neutral-500">{eyebrow}</p>}
+        {eyebrow && <p className="mb-3 text-badge font-medium uppercase tracking-[0.14em] text-neutral-500">{eyebrow}</p>}
         <h2 className="text-[26px] font-bold leading-tight tracking-[-0.04em] text-neutral-950 sm:text-[32px]">
           {title}
         </h2>
@@ -421,7 +442,7 @@ export function Tabs<T extends string>({
           aria-selected={value === it.id}
           onClick={() => onChange(it.id)}
           className={cn(
-            "shrink-0 rounded-lg px-3.5 py-2 text-[12px] font-medium transition-colors",
+            "shrink-0 rounded-lg px-3.5 py-2 text-meta font-medium transition-colors",
             value === it.id ? "bg-neutral-950 text-white" : "text-neutral-600 hover:bg-neutral-100 hover:text-black",
           )}
         >
@@ -482,7 +503,7 @@ export function FilterChip({
       type="button"
       onClick={onClick}
       className={cn(
-        "group inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-[12.5px] font-medium transition-all duration-300",
+        "group inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-label font-medium transition-all duration-300",
         active
           ? "border-volt-400 bg-black text-white"
           : "border-black/10 bg-black/[0.02] text-neutral-500 hover:border-black/25 hover:text-black",
@@ -490,7 +511,7 @@ export function FilterChip({
     >
       {children}
       {count !== undefined && (
-        <span className={cn("font-mono text-[10px]", active ? "text-white/60" : "text-neutral-500")}>
+        <span className={cn("font-mono text-badge", active ? "text-white/60" : "text-neutral-500")}>
           {String(count).padStart(2, "0")}
         </span>
       )}
@@ -514,7 +535,7 @@ export function VoltButton({
   icon?: boolean;
 }) {
   const cls = cn(
-    "group inline-flex items-center justify-center gap-2 rounded-lg bg-neutral-950 px-5 py-3 text-[13px] font-medium text-white transition-colors hover:bg-neutral-800 active:scale-[0.98]",
+    "group inline-flex items-center justify-center gap-2 rounded-lg bg-neutral-950 px-5 py-3 text-ui font-medium text-white transition-colors hover:bg-neutral-800 active:scale-[0.98]",
     className,
   );
   const inner = (
@@ -548,7 +569,7 @@ export function GhostButton({
   "aria-haspopup"?: "dialog";
 }) {
   const cls = cn(
-    "inline-flex items-center justify-center gap-2 rounded-lg border border-neutral-300 px-5 py-3 text-[13px] font-medium text-neutral-800 transition-colors hover:border-black/25 hover:bg-black/[0.04] hover:text-black active:scale-[0.98]",
+    "inline-flex items-center justify-center gap-2 rounded-lg border border-neutral-300 px-5 py-3 text-ui font-medium text-neutral-800 transition-colors hover:border-black/25 hover:bg-black/[0.04] hover:text-black active:scale-[0.98]",
     className,
   );
   return href ? (

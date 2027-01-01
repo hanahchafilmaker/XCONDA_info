@@ -9,7 +9,7 @@ import {
 } from "react";
 import { CRAWLER_UA_RE, hubBaseFromPathname, i18nPathsUrl, isProxiedLocalePath, localeBaseUrl, pathLanguage } from "../content/seo";
 import { prefetchI18nPaths } from "../seo";
-import { setCurrentLang, translate, type Lang } from "./dict";
+import { FIXED_LABELS, setCurrentLang, translate, type Lang } from "./dict";
 import { applyGoogtransCookie, isTarget, loadTranslateWidget, readGoogtransTarget, type Target } from "./google";
 
 export type { Lang } from "./dict";
@@ -95,7 +95,8 @@ function browserPrefersKorean(): boolean {
  * 목표 언어 결정 — 사이트 전체에서 이 함수 한 곳뿐입니다.
  *   ① 사용자가 직접 고른 언어(localStorage) — 항상 최우선
  *   ② (저장소를 쓸 수 없을 때만) googtrans 쿠키
- *   ③ 브라우저 선호 언어 목록(`navigator.languages` 순서, `browserTarget`)
+ *   ③ 접속 국가(`countryTarget`) — KR 한국어 · JP 일본어 · CN 중국어 · 그 밖은 영어
+ *   ④ 국가를 모를 때: 브라우저 선호 언어 목록(`navigator.languages` 순서, `browserTarget`)
  *
  * googtrans 쿠키는 이 결정의 결과물(위젯 구동용)이지 입력이 아닙니다.
  * 예전에는 쿠키를 먼저 믿었고, <head> 부트스트랩이 저장된 "ko"를 무시한 채 브라우저 언어로
@@ -162,6 +163,62 @@ export function addressTarget(): Target | null {
   return fromUrl ?? pathTarget() ?? (isProxiedLocalePath(window.location.pathname) ? "en" : null);
 }
 
+/* ---------------- 접속 국가 → 첫 언어 (2026-12-31 대표 승인, 허재구 PD 제안) ----------------
+ * 영어가 기본이고, 한국은 한국어 · 일본은 일본어 · 중국은 중국어로 엽니다.
+ * hub.xconda.ai 앞의 Cloudflare 가 알려 주는 국가 코드(`loc=KR`)만 씁니다. IP 는 읽거나 저장하지 않습니다.
+ * 직접 고른 언어 · `?lang=` · 언어가 붙은 주소 · 크롤러에게는 적용하지 않습니다.
+ * 응답이 없거나 늦으면(1.5초) 기기 시간대로 짐작하고, 그것도 아니면 예전 규칙(브라우저 언어, /hub/ 는 영어)으로 엽니다.
+ */
+const COUNTRY_URL = "https://hub.xconda.ai/cdn-cgi/trace";
+const COUNTRY_KEY = "xconda-country";
+const COUNTRY_TIMEOUT_MS = 1500;
+const ZONE_COUNTRIES: Record<string, string> = { "Asia/Seoul": "KR", "Asia/Tokyo": "JP", "Asia/Shanghai": "CN" };
+const COUNTRY_TARGETS: Record<string, Target> = { KR: "ko", JP: "ja", CN: "zh-CN" };
+let visitorCountry: string | null = null;
+
+/** 국가로 언어를 정하는 주소인가 — 허브 전체와 영어 허브의 첫 화면(`/hub/`). 영어 글 주소(`/hub/post/…`)는 영어 그대로입니다. */
+function usesCountry(): boolean {
+  const { hostname, pathname } = window.location;
+  if (hostname === "hub.xconda.ai") return true;
+  return (hostname === "www.xconda.ai" || hostname === "xconda.ai") && /^\/hub\/?(?:index\.html)?$/.test(pathname);
+}
+
+function countryTarget(): Target | null {
+  return visitorCountry && usesCountry() ? COUNTRY_TARGETS[visitorCountry] ?? "en" : null;
+}
+
+/** 첫 렌더 전에 국가를 알아봅니다. 필요 없는 방문이면 null 을 돌려줘 기다리지 않습니다. */
+export function loadVisitorCountry(): Promise<void> | null {
+  if (typeof window === "undefined" || !usesCountry() || isCrawlerUA() || urlTarget() || pathTarget()) return null;
+  const saved = readSavedTarget();
+  if (saved || (saved === undefined && readGoogtransTarget())) return null;
+  try {
+    visitorCountry = window.sessionStorage.getItem(COUNTRY_KEY);
+  } catch {
+    /* noop */
+  }
+  if (visitorCountry || typeof window.fetch !== "function") return null;
+  const lookup = window
+    .fetch(COUNTRY_URL, { cache: "no-store", credentials: "omit" })
+    .then((res) => (res.ok ? res.text() : ""))
+    .then((text) => /^loc=([A-Z]{2})$/m.exec(text)?.[1] ?? null)
+    .catch(() => null);
+  const timeout = new Promise<null>((resolve) => window.setTimeout(() => resolve(null), COUNTRY_TIMEOUT_MS));
+  return Promise.race([lookup, timeout]).then((code) => {
+    // XX = 알 수 없음, T1 = Tor. 짐작한 값은 저장하지 않아 다음 화면에서 다시 확인합니다.
+    if (!code || code === "XX") {
+      visitorCountry = ZONE_COUNTRIES[Intl.DateTimeFormat().resolvedOptions().timeZone] ?? null;
+      return;
+    }
+    visitorCountry = code;
+    try {
+      window.sessionStorage.setItem(COUNTRY_KEY, code);
+    } catch {
+      /* noop */
+    }
+  });
+}
+
 export function detectInitialTarget(): Target {
   if (typeof window === "undefined") return "ko";
   // ① 크롤러 — 주소가 정해 주는 언어(영어 허브 `/hub/`), 없으면 한국어 원문 (위 isCrawlerUA 설명)
@@ -174,14 +231,16 @@ export function detectInitialTarget(): Target {
   if (fromPath) return fromPath;
   const saved = readSavedTarget();
   if (saved) return saved;
-  // 제품 사이트 프록시(`/hub/*`)는 영어 허브(en/)만 넘깁니다. 언어 조각이 없어도
-  // 영어 주소이므로, 직접 고른 언어가 없을 때만 영어를 씁니다(브라우저 언어로 떨어져
-  // 영어 주소에 한국어가 뜨던 문제).
-  if (typeof window !== "undefined" && isProxiedLocalePath(window.location.pathname)) return "en";
   if (saved === undefined) {
     const fromCookie = readGoogtransTarget();
     if (fromCookie) return fromCookie;
   }
+  const fromCountry = countryTarget();
+  if (fromCountry) return fromCountry;
+  // 제품 사이트 프록시(`/hub/*`)는 영어 허브(en/)만 넘깁니다. 언어 조각이 없어도
+  // 영어 주소이므로, 직접 고른 언어가 없을 때만 영어를 씁니다(브라우저 언어로 떨어져
+  // 영어 주소에 한국어가 뜨던 문제).
+  if (typeof window !== "undefined" && isProxiedLocalePath(window.location.pathname)) return "en";
   return browserTarget();
 }
 
@@ -412,4 +471,24 @@ export function useLang() {
   const ctx = useContext(LangCtx);
   if (!ctx) throw new Error("useLang must be used within LanguageProvider");
   return ctx;
+}
+
+/** JA/ZH 로 직접 적어 둔 문구. 없으면 undefined (placeholder·aria-label 처럼 글자만 필요한 곳에 씁니다) */
+export const fixedLabel = (k: string, target: Target): string | undefined =>
+  target === "ja" || target === "zh-CN" ? FIXED_LABELS[k]?.[target] : undefined;
+
+/**
+ * 메뉴·"전체 보기" 같은 고정 라벨. KO/EN 은 사전 글자 그대로이고, JA/ZH 는 직접 적은 번역을
+ * `notranslate` 로 감싸 Google 번역 위젯이 한국어로 오인해 다시 바꾸지 않게 합니다.
+ */
+export function UiLabel({ k, n }: { k: string; /** 문구 속 {n} 자리에 넣을 숫자 */ n?: number }) {
+  const { t, target } = useLang();
+  const fixed = fixedLabel(k, target);
+  const fill = (text: string) => (n === undefined ? text : text.replace("{n}", String(n)));
+  if (!fixed) return <>{fill(t(k))}</>;
+  return (
+    <span lang={target} translate="no" className="notranslate">
+      {fill(fixed)}
+    </span>
+  );
 }

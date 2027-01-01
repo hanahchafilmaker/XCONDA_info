@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, interactive-widget=resizes-content" />
+    <!-- 제목 · 설명 · canonical · OG · 트위터 카드는 빌드 시 scripts/build-seo.mjs 가 채웁니다.
+         (한국어 문구의 원본: src/content/seo.js › SITE_META.ko) -->
+    <meta name="theme-color" content="#f5f4f0" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2032%2032%22%20fill%3D%22none%22%20role%3D%22img%22%20aria-label%3D%22Xconda%22%3E%0A%20%20%3Crect%20width%3D%2232%22%20height%3D%2232%22%20rx%3D%227%22%20fill%3D%22%230B0B0B%22%2F%3E%0A%20%20%3Cg%20transform%3D%22translate(6.28%204.48)%20scale(.72)%22%3E%0A%20%20%20%20%3Cdefs%3E%0A%20%20%20%20%20%20%3Cmask%20id%3D%22xconda-fav-cut%22%20maskUnits%3D%22userSpaceOnUse%22%20x%3D%220%22%20y%3D%220%22%20width%3D%2227%22%20height%3D%2232%22%3E%0A%20%20%20%20%20%20%20%20%3Crect%20width%3D%2227%22%20height%3D%2232%22%20fill%3D%22%23fff%22%2F%3E%0A%20%20%20%20%20%20%20%20%3Cpath%20d%3D%22M0.25%200H8.75L26.75%2032H18.25Z%22%20fill%3D%22%23000%22%20stroke%3D%22%23000%22%20stroke-width%3D%224.8%22%20stroke-linejoin%3D%22round%22%2F%3E%0A%20%20%20%20%20%20%3C%2Fmask%3E%0A%20%20%20%20%3C%2Fdefs%3E%0A%20%20%20%20%3Cpath%20d%3D%22M18.75%200H26.25L7.75%2032H0.25Z%22%20fill%3D%22%23FFFFFF%22%20mask%3D%22url(%23xconda-fav-cut)%22%2F%3E%0A%20%20%20%20%3Cpath%20d%3D%22M0.25%200H8.75L26.75%2032H18.25Z%22%20fill%3D%22%23FFD60A%22%2F%3E%0A%20%20%3C%2Fg%3E%0A%3C%2Fsvg%3E%0A" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+      <!-- SEO:START -->
+    <title>When Faces Change Every Cut in AI Video: How to Make a Character Sheet | Xconda Hub — Q&amp;A, Guides and Notices</title>
+    <meta name="description" content="Why faces and outfits change from cut to cut in AI video, and how to build a character sheet that fixes it, with side-by-side tests and two failures fixed." />
+    <link rel="canonical" href="https://www.xconda.ai/hub/post/ai-video-character-sheet-guide/" />
+    <link rel="alternate" hreflang="ko" href="https://hub.xconda.ai/post/ai-video-character-sheet-guide/" />
+    <link rel="alternate" hreflang="en" href="https://www.xconda.ai/hub/post/ai-video-character-sheet-guide/" />
+    <link rel="alternate" hreflang="x-default" href="https://hub.xconda.ai/post/ai-video-character-sheet-guide/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Xconda Hub" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:title" content="When Faces Change Every Cut in AI Video: How to Make a Character Sheet" />
+    <meta property="og:description" content="Why faces and outfits change from cut to cut in AI video, and how to build a character sheet that fixes it, with side-by-side tests and two failures fixed." />
+    <meta property="og:image" content="https://hub.xconda.ai/assets/img/og/posts/post-ai-video-character-sheet-guide.jpg" />
+    <meta property="og:url" content="https://www.xconda.ai/hub/post/ai-video-character-sheet-guide/" />
+    <meta property="article:published_time" content="2026-12-24" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="When Faces Change Every Cut in AI Video: How to Make a Character Sheet" />
+    <meta name="twitter:description" content="Why faces and outfits change from cut to cut in AI video, and how to build a character sheet that fixes it, with side-by-side tests and two failures fixed." />
+    <meta name="twitter:image" content="https://hub.xconda.ai/assets/img/og/posts/post-ai-video-character-sheet-guide.jpg" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://www.cuberry.kr/#organization","name":"Cubeberry","alternateName":"큐브베리","legalName":"주식회사 큐브베리","description":"Xconda is an AI video and image production platform developed by Cubeberry.","url":"https://www.cuberry.kr/","logo":"https://www.cuberry.kr/images/logo-512.png","foundingDate":"2023-08","email":"cubeberry@cuberry.kr","contactPoint":{"@type":"ContactPoint","contactType":"customer support","email":"product@cubeberry.ai","availableLanguage":["ko","en","ja","zh"]},"brand":{"@type":"Brand","name":"Xconda","alternateName":["엑스콘다"]},"sameAs":["https://www.xconda.ai","https://hub.xconda.ai","https://www.instagram.com/xconda_official/","https://www.threads.com/@xconda_official","https://www.youtube.com/@xconda_official","https://www.facebook.com/profile.php?id=61584980414012","https://www.instagram.com/xconda_korea/","https://www.threads.com/@xconda_korea","https://www.youtube.com/@xconda_korea","https://www.facebook.com/profile.php?id=61587791698809","https://x.com/Xconda_official/"]},{"@type":"Organization","@id":"https://www.cuberry.kr/#reseller-us","name":"Cubeberry Co., Ltd","description":"Authorized reseller of Xconda. Sells and bills Xconda purchases paid through Stripe under its own name; payments and contracts: info@cubeberry.ai. Xconda is developed and operated by Cubeberry Co., Ltd. (Korea).","email":"info@cubeberry.ai","address":{"@type":"PostalAddress","addressRegion":"DE","addressCountry":"US"}},{"@type":"WebSite","@id":"https://hub.xconda.ai/#website","url":"https://hub.xconda.ai/","name":"Xconda Hub","publisher":{"@id":"https://www.cuberry.kr/#organization"},"inLanguage":"en"},{"@type":"WebPage","@id":"https://www.xconda.ai/hub/post/ai-video-character-sheet-guide/#webpage","url":"https://www.xconda.ai/hub/post/ai-video-character-sheet-guide/","name":"When Faces Change Every Cut in AI Video: How to Make a Character Sheet","inLanguage":"en","isPartOf":{"@id":"https://hub.xconda.ai/#website"}}]}</script>
+    <script type="application/ld+json" data-article-jsonld>{"@context":"https://schema.org","@type":"BlogPosting","@id":"https://www.xconda.ai/hub/post/ai-video-character-sheet-guide/#article","publisher":{"@id":"https://www.cuberry.kr/#organization"},"inLanguage":"en","headline":"When Faces Change Every Cut in AI Video: How to Make a Character Sheet","description":"Why faces and outfits change from cut to cut in AI video, and how to build a character sheet that fixes it, with side-by-side tests and two failures fixed.","mainEntityOfPage":{"@type":"WebPage","@id":"https://www.xconda.ai/hub/post/ai-video-character-sheet-guide/"},"isPartOf":{"@id":"https://hub.xconda.ai/#website"},"image":["https://hub.xconda.ai/assets/img/og/posts/post-ai-video-character-sheet-guide.jpg"],"datePublished":"2026-12-24","author":{"@id":"https://www.cuberry.kr/#organization"}}</script>
+    <script data-hub-moved>(function(){var c={"host":"hub.xconda.ai","to":"https://www.xconda.ai/hub/post/ai-video-character-sheet-guide/"};if(location.hostname===c.host)location.replace(c.to+location.search+location.hash)})();</script>
+    <!-- SEO:END -->
+  </head>
+  <body>
+    <style id="xconda-static-style">html{background:#fff;color:#000;scroll-behavior:smooth}body{margin:0;background:#fff;color:#000;font-family:"Inter Tight","Pretendard Variable",Pretendard,system-ui,sans-serif;word-break:keep-all;overflow-wrap:break-word}*{box-sizing:border-box}a:focus-visible{outline:2px solid #000;outline-offset:4px}::selection{background:#000;color:#fff}.seo-article{box-sizing:border-box;min-height:100vh;max-width:960px;margin:0 auto;padding:48px 24px 80px;background:#fff;color:#171717;font:16px/1.8 "Inter Tight","Pretendard Variable",Pretendard,system-ui,sans-serif}.seo-article h1{font-size:clamp(28px,5vw,44px);font-weight:500;letter-spacing:-.035em;line-height:1.2;color:#000;margin:12px 0}.seo-article h2{font-size:26px;font-weight:500;color:#000;margin:28px 0 8px}.seo-article h3{font-size:17px;color:#000;margin:20px 0 6px}.seo-article img{max-width:100%;height:auto}.seo-article a{color:#171717;text-underline-offset:4px}.seo-article a:hover{opacity:.6}.seo-article nav{font-size:14px}.seo-article[data-lang] h2{border-top:1px solid #e5e5e5;padding-top:28px}.seo-langs{border-bottom:1px solid #e5e5e5;padding-bottom:20px}.seo-meta{color:#737373;font-size:14px}.seo-article .notion-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}.seo-article .notion-column{min-width:0}.seo-article .notion-table-wrap{max-width:100%;overflow-x:auto}.seo-article table{border-collapse:collapse;width:100%}.seo-article td{border:1px solid #d4d4d4;padding:8px 12px}.seo-article .notion-file{display:inline-flex;padding:10px 14px;border:1px solid #d4d4d4;border-radius:8px}.seo-article .notion-video{display:block;width:100%;max-height:70vh}.seo-article audio{max-width:100%}.seo-article ul,.seo-article ol{padding-left:22px}.seo-article li{margin:8px 0}.seo-article .seo-toc{display:flex;flex-wrap:wrap;gap:6px 16px;margin:18px 0}.seo-article section{margin-top:34px}.seo-langs{display:flex;flex-wrap:wrap;gap:8px 14px;margin:10px 0 18px;font-size:14px;color:#737373}.seo-langs strong{color:#000}.seo-cta{display:flex;flex-wrap:wrap;gap:8px 10px;margin:20px 0}.seo-article .seo-cta a{display:inline-block;padding:8px 16px;border:1px solid #171717;border-radius:999px;font-size:14px;line-height:1.4;text-decoration:none}.seo-article .seo-cta a:first-child{background:#000;color:#fff}.seo-ended{border:1px solid #d4d4d4;padding:10px 14px;font-size:14px;color:#525252}.seo-note{color:#737373;font-size:14px;border-top:1px solid #e5e5e5;margin-top:32px;padding-top:16px}.seo-article .seo-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:14px;margin:18px 0 8px;padding:0;list-style:none}.seo-article .seo-card{display:flex;margin:0;min-width:0}.seo-article .seo-card>a{display:flex;align-items:flex-start;width:100%;padding:18px 20px;border:1px solid #e5e5e5;border-radius:14px;background:#fafafa;color:#171717;font-size:16px;line-height:1.5;text-decoration:none;transition:background .15s ease,border-color .15s ease,transform .15s ease}.seo-article .seo-card>a::after{content:">";margin-left:auto;padding-left:12px;color:#a3a3a3;font-size:15px;line-height:1.5}.seo-article .seo-card>a:hover{background:#fff;border-color:#171717;transform:translateY(-1px);opacity:1}.seo-article .seo-card-section{margin-top:44px}.seo-article .seo-card-heading{margin:0 0 4px}.seo-article .seo-card-heading>a{text-decoration:none}.seo-article .seo-card-heading>a:hover{opacity:.6}.seo-article .seo-card>a>img{width:88px;height:64px;object-fit:cover;border-radius:8px;flex-shrink:0}.seo-article .seo-card-text{display:flex;flex-direction:column;gap:4px;min-width:0}.seo-article .seo-card-title{font-size:16px;line-height:1.5}.seo-legal{display:flex;flex-wrap:wrap;gap:8px 16px;margin-top:32px;padding-top:16px;border-top:1px solid #e5e5e5;font-size:13px;color:#737373}.seo-legal a{color:#525252}.seo-article.seo-home{max-width:1180px}@media (prefers-reduced-motion:reduce){.seo-article .seo-card>a{transition:none}.seo-article .seo-card>a:hover{transform:none}}@media print{.seo-article .seo-cards{gap:6px}.seo-article .seo-card>a{border-color:#d4d4d4;background:#fff}}</style>
+    <div id="root"><main class="seo-article" data-lang="en">
+<nav aria-label="breadcrumb"><a href="../../">Home</a> / <a href="../">Xconda Blog</a></nav>
+<nav class="seo-langs" aria-label="Language"><strong aria-current="true">English</strong><a href="https://hub.xconda.ai/post/ai-video-character-sheet-guide/" hreflang="ko">한국어</a></nav>
+<article>
+<h1>When Faces Change Every Cut in AI Video: How to Make a Character Sheet</h1>
+<p class="seo-meta">Published <time datetime="2026-12-24">December 24, 2026</time> · Xconda Team</p>
+<nav class="seo-cta" data-cta="top" aria-label="Go to Xconda"><a href="https://www.xconda.ai/" data-cta-kind="start" lang="en" translate="no">Direct first, then generate.</a><a href="https://www.xconda.ai/pricing" data-cta-kind="pricing">See pricing</a></nav>
+<figure class="seo-cover"><img src="https://hub.xconda.ai/assets/img/covers/7139b00d54c2a2c7a67f76b3a0eae4453b52db6aab6fe3b557e4c8e03b4f6434.jpg" alt="When Faces Change Every Cut in AI Video: How to Make a Character Sheet" loading="eager"></figure>
+<p>Why faces and outfits change from cut to cut in AI video, and how to build a character sheet that fixes it, with side-by-side tests and two failures fixed.</p>
+<p class="notion-default">When you make videos with AI, the main character&#39;s face shifts a little every time the cut changes.</p>
+<p class="notion-default">To stop this, make one character sheet and add that sheet to every cut.</p>
+<p class="notion-default">The sheet holds a full-body front view, a full-body back view, and a bust shot where the face is clearly visible.</p>
+<p class="notion-default">Here, <strong>it&#39;s best to leave the head out of the full-body front view entirely.</strong></p>
+<figure><img src="https://www.xconda.ai/hub/assets/en/ai-video-character-sheet-guide/125eac07a6ef8711eb4b0234.jpg" alt="A character sheet on a gray background: a full-body front view with the head removed, a full-body back view, and a bust shot with a clear face" loading="lazy" decoding="async"></figure>
+<h2>Why the Face Still Changes Even With a Sheet</h2>
+<p class="notion-default">AI doesn&#39;t know what face appeared in the previous cut.</p>
+<p class="notion-default">If you only write &quot;female detective with a bob,&quot; you get a female detective with a bob, but a different person every time.</p>
+<p class="notion-default">That&#39;s why you add a reference image to work from.</p>
+<p class="notion-default">But sometimes the face changes even with a sheet.</p>
+<p class="notion-default">In a full-body image especially, the face is small and the eyes, nose and mouth blur easily, and the AI sometimes copies this blurry face instead of the bust shot.</p>
+<p class="notion-default">If you remove the head from the full-body front view, only the large, clear face remains, so there&#39;s less room for confusion.</p>
+<p class="notion-default">Below are the two faces from the same sheet, enlarged to the same size. The full-body face is on the left, the bust shot on the right.</p>
+<p class="notion-default">The scar above the eyebrow is faint in the full-body view and sharp in the bust shot.</p>
+<figure><img src="https://www.xconda.ai/hub/assets/en/ai-video-character-sheet-guide/cd14c8f4bbf5547b7fbb76d8.jpg" alt="The full-body face and the bust-shot face enlarged to the same size for comparison" loading="lazy" decoding="async"></figure>
+<h2>Making a Character Sheet</h2>
+<h3>1. Write Down Who the Character Is First</h3>
+<p class="notion-default">Before you start, write down at least the age, hairstyle, clothes and shoes.</p>
+<p class="notion-default">If you add one noticeable feature, like a scar or glasses, it&#39;s also easier to check later whether the face has changed.</p>
+<p class="notion-default">Here, we&#39;ll make a female detective in her late 20s.</p>
+<p class="notion-default">She has a short black bob and a small scar above her left eyebrow.</p>
+<p class="notion-default">She wears a khaki jacket, a gray T-shirt, jeans and black sneakers.</p>
+<h3>2. Generate the Sheet</h3>
+<p class="notion-default">I make mine in 16:9.</p>
+<p class="notion-default">The wide frame makes it easy to place the three views side by side.</p>
+<p class="notion-default">Use a plain gray background with nothing in it.</p>
+<p class="notion-default">If the background has objects or colors, they can bleed into the video.</p>
+<p class="notion-default">Here is the prompt to put into Seedream.</p>
+<pre><code>Character sheet in a 16:9 horizontal frame. Plain gray background, even lighting.
+Left: full-body front view. Visible from head to toe, arms relaxed at the sides.
+Center: full-body back view of the same person.
+Right: bust shot of the same person. Facing front, neutral expression, hair not cropped.
+Character: Korean female detective in her late 20s. Short black bob, small scar above the left eyebrow.
+Outfit: khaki jacket, gray T-shirt, jeans, black sneakers.
+Same person and same outfit in all three views. No text or logos. Live-action film still look.</code></pre>
+<p class="notion-default">Here&#39;s the result. At this point, the full-body front view still has a face.</p>
+<figure><img src="https://www.xconda.ai/hub/assets/en/ai-video-character-sheet-guide/c6e7290be8798d4123dccade.jpg" alt="The first character sheet generated with Seedream" loading="lazy" decoding="async"></figure>
+<h3>3. Remove the Head From the Full-Body Front View</h3>
+<p class="notion-default">Open the sheet in Paint or Photoshop and cover the head in the full-body front view with the same gray as the background.</p>
+<p class="notion-default"><strong>Don&#39;t just smudge the face. Make sure there&#39;s no head at all above the neck.</strong></p>
+<p class="notion-default">If editing it yourself is a hassle, you can put the sheet back into Seedream and write this instead.</p>
+<pre><code>In this sheet, erase only the head of the full-body front view on the left.
+Remove the face, hair and ears completely, and fill that area with the gray background behind it.
+Leave just a little of the neck above the jacket collar.
+Keep the long sleeves of the khaki jacket, the gray T-shirt, jeans, hands and pose exactly as in the original.
+Keep the back view in the center and the bust shot on the right unchanged.</code></pre>
+<p class="notion-default">Now the bust shot is the only front-facing face left.</p>
+<figure><img src="https://www.xconda.ai/hub/assets/en/ai-video-character-sheet-guide/e17937c34af0b19f3e389d81.jpg" alt="The full-body front view before and after removing the head" loading="lazy" decoding="async"></figure>
+<p class="notion-default">If you ask the image model to make a full-body shot without a face from the start, it&#39;s likely to come out wrong.</p>
+<p class="notion-default">Example 1) To get rid of the face, the front view alone got bigger, was cropped at the top of the frame, and didn&#39;t match the size of the back view.</p>
+<figure><img src="https://www.xconda.ai/hub/assets/en/ai-video-character-sheet-guide/a5055b5e4e85d897a471fe54.jpg" alt="A sheet where the full-body front view is cropped at the top and differs in size from the back view" loading="lazy" decoding="async"></figure>
+<p class="notion-default">Example 2) The head was gone, but a mannequin-like neck cross-section remained, and the outfit differed between the front and back.</p>
+<figure><img src="https://www.xconda.ai/hub/assets/en/ai-video-character-sheet-guide/c9369f6b0d085b5b8226fec6.jpg" alt="A sheet with no head but a visible neck cross-section and different clothes front and back" loading="lazy" decoding="async"></figure>
+<p class="notion-default">So it&#39;s better to generate the sheet properly first and erase the head afterward.</p>
+<h3>4. Add the Same Sheet to Every Cut</h3>
+<p class="notion-default">Now just add this sheet every time you generate a cut.</p>
+<p class="notion-default">You don&#39;t need to describe the character&#39;s appearance at length in the prompt again.</p>
+<p class="notion-default">Just write &quot;the person in the reference image,&quot; and only describe what they&#39;re doing in that cut and how the camera should move.</p>
+<p class="notion-default">Add one more line for small features like a scar or a mole. I&#39;ll show you why in the comparison right below.</p>
+<h2>Comparing Cuts Made Without a Sheet</h2>
+<p class="notion-default">We placed the same detective in two scenes: a night alley and an office. These are results generated with Seedream 5.5 on Xconda on December 24, 2026.</p>
+<h3>Failure 1. Text Alone Changed the Outfit</h3>
+<p class="notion-default">First, without a sheet, we wrote the same character description for both scenes.</p>
+<figure><img src="https://www.xconda.ai/hub/assets/en/ai-video-character-sheet-guide/c06e891baf17a2f768e28e9e.jpg" alt="Two cuts generated from text only, without a sheet. The jacket in the alley cut has a chest pocket; the one in the office cut doesn&#39;t" loading="lazy" decoding="async"></figure>
+<p class="notion-default">At a glance they look similar, but the jackets are different garments.</p>
+<p class="notion-default">In the alley, the jacket has a chest pocket; in the office, it doesn&#39;t.</p>
+<p class="notion-default">In the office, an extra scar also appeared on her forehead.</p>
+<h3>Fix 1. With the Sheet, the Same Outfit Came Out</h3>
+<p class="notion-default">This time we added the sheet with the head removed and deleted the appearance description.</p>
+<figure><img src="https://www.xconda.ai/hub/assets/en/ai-video-character-sheet-guide/3a3fb7c7e7a55ab6bff7366a.jpg" alt="Two cuts generated with the character sheet. She wears the same jacket in the alley and the office" loading="lazy" decoding="async"></figure>
+<p class="notion-default">In both cuts, she came out wearing exactly the jacket from the sheet.</p>
+<h3>Failure 2. But the Scar Disappeared</h3>
+<p class="notion-default">Look closely at the office cut and the scar above her eyebrow is gone.</p>
+<p class="notion-default">Small features like a scar can sometimes drop out even with a sheet.</p>
+<h3>Fix 2. One Line About the Scar Brought It Back</h3>
+<p class="notion-default">We kept the sheet as is and added only this sentence to the prompt.</p>
+<pre><code>The same small scar as in the reference is clearly visible above the left eyebrow.</code></pre>
+<figure><img src="https://www.xconda.ai/hub/assets/en/ai-video-character-sheet-guide/c5005ec3d6468b3205f1f4d5.jpg" alt="Left: the cut where the scar disappeared. Right: the cut regenerated with the scar sentence added" loading="lazy" decoding="async"></figure>
+<p class="notion-default">Left is before the fix, right is after.</p>
+<p class="notion-default">Generating the 5 comparison cuts cost 49 credits in total. Without a sheet it was 8 credits per image; with a sheet, 11 credits.</p>
+<p class="notion-default">These results come from generating just one image per condition, so it doesn&#39;t mean you&#39;ll get the same result every time. For important cuts, put them side by side with the sheet and check the clothes and small features once.</p>
+<h2>If It Still Looks Off</h2>
+<p class="notion-default"><strong>If the face changes in a cut shot from a distance,</strong> check the full-body front view again.</p>
+<p class="notion-default">If the head is still there, erase it and generate again.</p>
+<p class="notion-default"><strong>If the clothes change when the character turns around,</strong> look at the back view.</p>
+<p class="notion-default">If there&#39;s no back view, or its clothes differ from the front view, the AI will draw the back however it likes.</p>
+<p class="notion-default"><strong>If the teeth look strange when the character smiles or talks,</strong> try adding one more bust shot with the mouth open.</p>
+<p class="notion-default">If you only have a closed-mouth face, the AI has to invent the teeth, so they can differ from cut to cut.</p>
+<p class="notion-default">The rule is to add only one face image, but when you really need a smiling expression, you can add one more like this.</p>
+<p class="notion-default">In that case, use an image of the same face with only the expression changed.</p>
+<figure><img src="https://www.xconda.ai/hub/assets/en/ai-video-character-sheet-guide/960820eeafaec127e26182b5.jpg" alt="A neutral bust shot and a smiling bust shot showing teeth of the same character" loading="lazy" decoding="async"></figure>
+<h2>FAQ</h2>
+<h3>What if there&#39;s a scene where the character changes clothes?</h3>
+<p class="notion-default">Add the finished sheet and ask to change only the clothes, to make one more sheet.</p>
+<p class="notion-default">If you generate it from scratch again, the face may change too.</p>
+<h3>If two people appear, can I put them on one sheet?</h3>
+<p class="notion-default">It&#39;s better to make a separate sheet for each person.</p>
+<p class="notion-default">If you put them together, the AI may mix up their faces.</p>
+<h3>What tool do I use to make a character sheet?</h3>
+<p class="notion-default">Any image generation tool that lets you add images as references will work.</p>
+<p class="notion-default">All the sheets and cuts in this article were generated with Seedream 5.5 in the Xconda image generation screen.</p>
+<p class="notion-default">In Xconda, you can also register a finished sheet as a character card in FLEXBOARD and pull it out for each cut.</p>
+<nav class="seo-cta" data-cta="bottom" aria-label="Go to Xconda"><a href="https://www.xconda.ai/" data-cta-kind="start" lang="en" translate="no">Direct first, then generate.</a><a href="https://www.xconda.ai/pricing" data-cta-kind="pricing">See pricing</a></nav>
+<p><a href="https://hub.xconda.ai/post/ai-video-character-sheet-guide/" hreflang="ko">Read this in Korean</a></p>
+</article>
+<nav class="seo-related" aria-label="More"><h2>Related</h2><ul class="seo-cards"><li class="seo-card"><a href="../../post/video-models-45-60-second-race/">Video Models Move to the 45–60 Second Race</a></li><li class="seo-card"><a href="../../post/veteran-directors-xconda-blocking-case/">What Did Veteran Directors and Writers Lock First When Facing AI? Directing Standards from Four Web Dramas Completed with Xconda</a></li><li class="seo-card"><a href="../../post/xconda-reducing-rework-cost-4dramas/">How Cutting Rework Costs Let Us Finish Four Dramas at Once: 3 Principles for Protecting an AI Drama Budget</a></li><li class="seo-card"><a href="../../post/bytedance-seedance-2-6-flash-runway-launch/">ByteDance Unveils Seedance 2.6 and Flash, Available at Once on Runway&#39;s App, API and MCP</a></li></ul></nav>
+<p class="seo-note">Questions about Xconda? Product inquiries: <a href="mailto:product@cubeberry.ai">product@cubeberry.ai</a> · Payments and contracts: <a href="mailto:info@cubeberry.ai">info@cubeberry.ai</a> (Cubeberry Co., Ltd.)</p>
+<nav class="seo-legal" aria-label="Legal"><a href="https://www.xconda.ai/legal/terms" rel="noopener noreferrer">Terms of Use</a><a href="https://www.xconda.ai/legal/privacy" rel="noopener noreferrer">Privacy Policy</a><a href="https://www.xconda.ai/legal/refund" rel="noopener noreferrer">Refund Policy</a></nav>
+</main></div>
+    <!-- 언어 결정 · googtrans 쿠키 · Google 번역 위젯 로드(EN/JA/ZH만)는 앱 번들이 첫 렌더 전에 처리합니다.
+         → src/i18n/index.tsx (bootstrapLanguage) · src/i18n/google.ts (loadTranslateWidget)
+         여기에 언어 관련 인라인 스크립트를 다시 두지 마세요 — 결정 로직이 두 벌이 되면 서로 어긋납니다. -->
+  </body>
+</html>

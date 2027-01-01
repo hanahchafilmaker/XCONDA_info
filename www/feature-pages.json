@@ -33,7 +33,7 @@
         "faq": [
           {
             "q": "플렉스보드는 무료로 쓸 수 있나요?",
-            "a": "베타 기간에는 영상 생성 전 단계(스토리보드 제작·수정·내려받기)를 무료로 제공합니다. 영상을 생성할 때만 크레딧이 차감됩니다."
+            "a": "글로 된 컷 설명은 무료로 만들 수 있고, 컷 이미지와 영상을 만들 때 크레딧이 차감됩니다."
           },
           {
             "q": "컷 하나만 고칠 수 있나요?",
@@ -59,7 +59,7 @@
         "faq": [
           {
             "q": "Is FLEXBOARD free?",
-            "a": "During the beta, storyboarding — split, revise and download — is free. Credits are only used when you generate video."
+            "a": "Text descriptions for each shot are free. Credits are used when you generate shot images or video."
           },
           {
             "q": "Can I fix just one shot?",
@@ -92,7 +92,7 @@
         "faq": [
           {
             "q": "블로킹 보드는 지금 쓸 수 있나요?",
-            "a": "무료 베타로 순차 공개 중입니다. 허브 공지사항에서 공개 일정을 안내합니다."
+            "a": "네, 웹에서 쓸 수 있습니다. 영상 생성 전 단계는 2027년 1월 30일까지 무료이고, 1월 31일부터 AI 기능을 쓸 때 크레딧이 차감됩니다."
           },
           {
             "q": "퍼펙 영상은 왜 필요한가요?",
@@ -118,7 +118,7 @@
         "faq": [
           {
             "q": "Can I use Blocking Board today?",
-            "a": "It is rolling out as a free beta. The schedule is announced in the hub notices."
+            "a": "Yes, on the web. Everything before video generation is free through January 30, 2027. From January 31, its AI features use credits."
           },
           {
             "q": "Why do I need a puppet clip?",

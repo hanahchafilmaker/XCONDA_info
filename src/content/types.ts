@@ -67,6 +67,9 @@ export type Entry = {
    * (규칙: `src/content/fields.js` — 사이트와 동기화 스크립트가 함께 사용)
    */
   cover?: string;
+  /** 공지 배너 전용 짧은 제목·부제 (노션 `배너 제목`·`배너 부제`, 없으면 원문에서 자동 정리) */
+  bannerTitle?: string;
+  bannerSubtitle?: string;
   /** `cover` 가 열리지 않을 때 이어서 시도할 같은 이미지의 다른 공개 주소 (노션 첨부용) */
   coverFallback?: string;
   /** 작성자 — 노션 `Author`(또는 `작성자`) 속성. 블로그 카드 · 상세 모달에 표시됩니다. */
@@ -93,6 +96,12 @@ export type Entry = {
   blocks?: Block[];
   /** 제목 · 요약이 검수된 번역이라 Google 번역을 거치면 안 되는지 (approvedCards.ts) */
   approvedText?: boolean;
+  /** `approvedText` 글자의 언어 (없으면 en) */
+  textLang?: string;
+  /** 통합검색에서만 쓰는 다른 이름 — 화면에는 나오지 않습니다 (stepGuides.ts) */
+  keywords?: string;
+  /** 공지 배너 배경 그림을 직접 정할 때 (`assets/…`) */
+  bannerArt?: string;
   /** 본문을 Notion에서 지연 로딩해야 하는지 */
   remote?: boolean;
   /** 정적 콘텐츠 또는 Notion의 언어별 보조 필드 */

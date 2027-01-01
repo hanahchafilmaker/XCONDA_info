@@ -11,6 +11,7 @@ import {
 } from "react";
 import type { Entry } from "../content/types";
 import { RichText } from "./common";
+import { ChatChipButton, ChatChipLink, ChatPrimaryButton } from "./ui/chat-actions";
 import { useContent } from "../content/ContentContext";
 import { buildChatIndex, searchChat, SCORE_GOOD, SCORE_MAYBE } from "../content/chatSearch";
 import { blocksToChatChunks, buildAiAnswerText } from "../content/chatBody";
@@ -26,9 +27,8 @@ import {
   type ChatInputSource,
   type ChatSourceKind,
 } from "../content/chatAnalytics";
-import { TOOLS } from "../content/tools";
-import { localizeTool } from "../i18n/content";
-import { useLang } from "../i18n";
+import { stepGuideDocs } from "../content/stepGuides";
+import { fixedLabel, useLang } from "../i18n";
 import { routePathFor, routePrefixFor } from "../content/seo";
 import { aiLangOf, loadChatTranslations, type ChatTranslations } from "../content/chatI18n";
 import { askQnaAiDetailed, resolveQnaAiEndpoint, type AiDoc, type AiHistoryTurn } from "../content/qnaAi";
@@ -230,7 +230,6 @@ const STARTER_PROMPTS = [
   { key: "chat.ex3" as const, group: "make" as const, Icon: Video },
   { key: "chat.ex4" as const, group: "use" as const, Icon: Coins },
 ];
-const CORE_TOOL_SLUGS = new Set(["flexboard", "blocking-board", "turn", "image", "video", "upscale"]);
 
 type AnswerBlock = { type: "p"; text: string } | { type: "steps"; items: string[] };
 
@@ -319,36 +318,36 @@ function ThinkingProgressCard({
       data-testid="chat-pending"
       role="status"
       aria-busy="true"
-      className="min-w-0 flex-1 rounded-[8px] border border-[#3a3a42] bg-[#222228] px-[11px] py-2.5"
+      className="min-w-0 flex-1 rounded-chip border border-chat-line bg-chat-surface px-chip-x py-2.5"
     >
       <div className="flex items-center gap-2">
         <span className="inline-flex items-center gap-1" aria-hidden>
-          <span className="ai-dot size-1.5 rounded-full bg-[#F8F8FA]" />
-          <span className="ai-dot size-1.5 rounded-full bg-[#F8F8FA]" />
-          <span className="ai-dot size-1.5 rounded-full bg-[#F8F8FA]" />
+          <span className="ai-dot size-1.5 rounded-full bg-hub-logo-paper" />
+          <span className="ai-dot size-1.5 rounded-full bg-hub-logo-paper" />
+          <span className="ai-dot size-1.5 rounded-full bg-hub-logo-paper" />
         </span>
-        <p className="text-[12.5px] font-medium text-[#EDEDEF]">{pendingLabel}</p>
+        <p className="text-label font-medium text-chat-text">{pendingLabel}</p>
       </div>
-      <ol data-testid="chat-pending-steps" className="mt-2.5 space-y-1.5 border-t border-[#2E2E2E] pt-2.5">
+      <ol data-testid="chat-pending-steps" className="mt-2.5 space-y-1.5 border-t border-chat-raised pt-2.5">
         {steps.map((label, idx) => {
           const done = idx < stage;
           const active = idx === stage;
           return (
             <li key={label} className="flex items-center gap-2 text-xs">
               {done ? (
-                <span className="grid size-4 shrink-0 place-items-center rounded-full bg-[#FDCB1D] text-[#0C0C0C]" aria-hidden>
+                <span className="grid size-4 shrink-0 place-items-center rounded-full bg-hub-logo-yellow text-hub-logo-ink" aria-hidden>
                   <Check className="size-2.5" strokeWidth={3} />
                 </span>
               ) : active ? (
                 <span className="grid size-4 shrink-0 place-items-center" aria-hidden>
-                  <span className="size-2 rounded-full bg-[#FDCB1D] ring-2 ring-[#FDCB1D]/40 animate-pulse" />
+                  <span className="size-2 rounded-full bg-hub-logo-yellow ring-2 ring-hub-logo-yellow/40 animate-pulse" />
                 </span>
               ) : (
                 <span className="grid size-4 shrink-0 place-items-center" aria-hidden>
-                  <span className="size-1.5 rounded-full bg-[#3a3a42]" />
+                  <span className="size-1.5 rounded-full bg-chat-line" />
                 </span>
               )}
-              <span className={active ? "font-semibold text-white" : done ? "font-medium text-[#B8B8BC]" : "text-[#8E8E93]"}>
+              <span className={active ? "font-semibold text-white" : done ? "font-medium text-chat-muted" : "text-chat-faint"}>
                 {label}
               </span>
             </li>
@@ -376,16 +375,16 @@ function AiAnswerBody({
     <div className={`space-y-3${cls}`}>
       {blocks.map((block, idx) =>
         block.type === "p" ? (
-          <p key={idx} className="whitespace-pre-line text-pretty text-[13px] leading-[1.7] text-[#EDEDEF]">
+          <p key={idx} className="whitespace-pre-line text-pretty text-ui leading-[1.7] text-chat-text">
             {block.text}
           </p>
         ) : (
-          <div key={idx} data-testid="chat-ai-steps" className="border-l-2 border-[#FDCB1D] py-0.5 pl-3">
-            <p className="mb-2 text-[11px] font-semibold tracking-tight text-[#B8B8BC]">{stepsLabel}</p>
+          <div key={idx} data-testid="chat-ai-steps" className="border-l-2 border-hub-logo-yellow py-0.5 pl-3">
+            <p className="mb-2 text-caption font-semibold tracking-tight text-chat-muted">{stepsLabel}</p>
             <ol className="space-y-2">
               {block.items.map((item, sIdx) => (
-                <li key={sIdx} className="flex items-start gap-2 text-[13px] leading-relaxed text-[#EDEDEF]">
-                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#FDCB1D] text-[11px] font-bold text-[#0C0C0C]">
+                <li key={sIdx} className="flex items-start gap-2 text-ui leading-relaxed text-chat-text">
+                  <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-hub-logo-yellow text-caption font-bold text-hub-logo-ink">
                     {sIdx + 1}
                   </span>
                   <span className="min-w-0 flex-1 text-pretty">{item}</span>
@@ -495,18 +494,18 @@ function buildFollowUpsFor(question: string, docs: Doc[], lang: "ko" | "en"): st
 /** 변형별 버튼 껍데기. 글자·아바타 색은 여기서 정해집니다. */
 const LAUNCHER_SKIN: Record<LauncherVariant, string> = {
   // 1 브랜드 채움 — 로고와 같은 옐로(#FDCB1D) + 잉크 텍스트
-  1: "rounded-full gap-2.5 bg-[#FDCB1D] px-3.5 py-2 text-[#1c1c1a] shadow-[0_12px_30px_-10px_rgba(217,165,0,0.45)] hover:bg-[#FFD546] hover:shadow-[0_16px_36px_-12px_rgba(217,165,0,0.5)]",
+  1: "rounded-full gap-2.5 bg-hub-logo-yellow px-3.5 py-2 text-chat-ink shadow-[0_12px_30px_-10px_rgba(217,165,0,0.45)] hover:bg-chat-accent-hover hover:shadow-[0_16px_36px_-12px_rgba(217,165,0,0.5)]",
   // 2 아이콘만 — 52px 원형. 텍스트는 sr-only
   // 크기(width/height)는 index.css 의 [data-launcher="2"] 규칙이 정합니다.
   // size-13 은 Tailwind 기본 스케일에 없어 클래스가 무효입니다 — 넣지 마세요.
-  2: "justify-center rounded-full bg-[#806000] p-0 text-white shadow-[0_10px_26px_-9px_rgba(128,96,0,0.55)] hover:bg-[#6b5000]",
+  2: "justify-center rounded-full bg-volt-400 p-0 text-white shadow-[0_10px_26px_-9px_rgba(128,96,0,0.55)] hover:bg-[#6b5000]",
   // 3 브랜드 외곽선 — 흰 바탕 + 2px 테두리
-  3: "rounded-full gap-2.5 border-2 border-[#806000] bg-white px-3.5 py-1.5 text-[#1c1c1a] shadow-[0_10px_26px_-12px_rgba(20,20,18,0.25)] hover:bg-[#fffaf0]",
+  3: "rounded-full gap-2.5 border-2 border-volt-400 bg-white px-3.5 py-1.5 text-chat-ink shadow-[0_10px_26px_-12px_rgba(20,20,18,0.25)] hover:bg-[#fffaf0]",
   // 4 스튜디오 흰 pill (2026-12-04 ~ 12-23 기본값) — 시안 `.chb` 그대로: 흰 바탕(#fff) + #111 텍스트 800 + 0 10px 30px 그림자.
   //   시안 원문은 "도움이 필요하세요?" 한 줄이지만, 허브는 label + hint 두 줄을 유지합니다(기존 UI 테스트 계약).
   4: "rounded-full gap-2.5 bg-white px-[18px] py-[11px] text-[#111111] shadow-[0_10px_30px_rgba(0,0,0,0.4)] hover:bg-[#f5f5f4]",
   // 5 잉크 채움 — 검정 + 공식 마크
-  5: "rounded-full gap-2.5 bg-[#1c1c1a] px-3.5 py-2 text-white shadow-[0_12px_30px_-10px_rgba(20,20,18,0.5)] hover:bg-[#33322f]",
+  5: "rounded-full gap-2.5 bg-chat-ink px-3.5 py-2 text-white shadow-[0_12px_30px_-10px_rgba(20,20,18,0.5)] hover:bg-[#33322f]",
   // 6 큰 X (기본값) — 허브 개편 시안(2026-12-23) `.floating-ai-btn`. 크기·라벨 색은 index.css 가 정합니다.
   6: "flex-col gap-1 bg-transparent",
 };
@@ -525,6 +524,7 @@ function ChatLauncher({
   variant,
   label,
   hint,
+  fixed,
   onClick,
   buttonRef,
   panelId,
@@ -532,6 +532,8 @@ function ChatLauncher({
   variant: LauncherVariant;
   label: string;
   hint: string;
+  /** 화면 언어로 직접 적은 문구라 Google 번역을 막습니다 (JA·ZH) */
+  fixed?: boolean;
   onClick: (e: React.MouseEvent<HTMLButtonElement>) => void;
   buttonRef: React.RefObject<HTMLButtonElement | null>;
   panelId: string;
@@ -549,7 +551,8 @@ function ChatLauncher({
       data-launcher={variant}
       data-launcher-place="floating"
       aria-label={iconOnly ? label : undefined}
-      className={`chat-launcher group fixed z-[60] inline-flex items-center text-left transition-all active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-[#806000] ${LAUNCHER_SKIN[variant]}`}
+      translate={fixed ? "no" : undefined}
+      className={`${fixed ? "notranslate " : ""}chat-launcher group fixed z-[60] inline-flex items-center text-left transition-all active:scale-[0.98] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-volt-400 ${LAUNCHER_SKIN[variant]}`}
     >
       {/* 6번은 시안의 큰 X, 나머지는 공식 애니메이션 로고(다크 판 + 흰/노랑 두 획) */}
       {variant === 6 ? <LogoMark variant="brand" className="chat-launcher-x" /> : <XcondaAiAvatar size="launcher" />}
@@ -567,13 +570,13 @@ function ChatLauncher({
       ) : (
         <span className="flex flex-col">
           {/* 시안 `.chb` 는 font-weight 800 — 허브도 4번(기본값)은 800, 그 밖은 기존 600을 유지합니다. */}
-          <span className={`text-[13.5px] leading-tight tracking-[-0.015em] ${variant === 4 ? "font-extrabold" : "font-semibold"}`}>{label}</span>
+          <span className={`text-copy leading-tight tracking-[-0.015em] ${variant === 4 ? "font-extrabold" : "font-semibold"}`}>{label}</span>
           <span
-            className={`mt-0.5 text-[11px] font-medium leading-tight ${
+            className={`mt-0.5 text-caption font-medium leading-tight ${
               // 11px 작은 글씨는 AA 4.5:1 이 필요합니다. white/75 는 3.20:1 이라 미달 →
               // 흰색 100%(5.85:1)로 올렸습니다. 로고 노랑·흰 바탕은 70% 검정도 5.16:1 이상으로 충분합니다.
               // 4번(기본값)은 '질문하기' 한 줄 버튼이라 설명 줄은 화면에서 숨기고 스크린리더에만 남깁니다.
-              variant === 4 ? "sr-only" : variant === 5 ? "text-white" : variant === 1 ? "text-[#1c1c1a]/70" : "text-neutral-600"
+              variant === 4 ? "sr-only" : variant === 5 ? "text-white" : variant === 1 ? "text-chat-ink/70" : "text-neutral-600"
             }`}
           >
             {hint}
@@ -695,26 +698,11 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
 
   const trMap = tr.target === target ? tr.map : null;
 
-  const toolDocs = useMemo<Doc[]>(() => {
-    return TOOLS.filter((tool) => CORE_TOOL_SLUGS.has(tool.slug)).map((tool) => {
-      const loc = localizeTool(tool, lang);
-      const koText = [tool.name, tool.tagline, tool.desc, ...tool.steps, ...(tool.tips ?? [])].join(" ");
-      const locText = [loc.name, loc.tagline, loc.desc, ...loc.steps, ...(loc.tips ?? [])].join(" ");
-      const summary = [loc.desc, ...loc.steps.slice(0, 3).map((s, idx) => `${idx + 1}. ${s}`)].join("\n");
-      const url = siteAssetUrl(currentGuidePath(tool.slug, target));
-      return {
-        id: `tool-${tool.slug}`,
-        kind: "tool",
-        slug: `tool:${tool.slug}`,
-        toolSlug: tool.slug,
-        title: `${loc.name} — ${loc.tagline}`,
-        summary,
-        translated: target === "ko" || (target === "en" && Boolean(tool.translations?.en)),
-        text: `${locText} ${koText}`,
-        docUrl: url,
-      };
-    });
-  }, [lang, target]);
+  // 툴사용법은 화면 언어로 적힌 글(stepGuides.ts)을 읽고 답합니다.
+  const toolDocs = useMemo<Doc[]>(
+    () => stepGuideDocs(target),
+    [target],
+  );
 
   const index = useMemo(() => {
     const m = trMap ?? new Map();
@@ -1270,7 +1258,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
           key={s}
           type="button"
           onClick={() => sendFromChip(s, source)}
-          className="rounded-full border border-[#3a3a42] px-2.5 py-[3px] text-xs leading-snug text-[#EDEDEF] transition hover:border-[#FDCB1D] hover:text-white"
+          className="rounded-full border border-chat-line px-2.5 py-[3px] text-xs leading-snug text-chat-text transition hover:border-hub-logo-yellow hover:text-white"
         >
           <span className="break-words">{s}</span>
         </button>
@@ -1285,19 +1273,19 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
     const primaryKoOnlyOnEn = target === "en" && !primary.translated;
     return (
       <div data-testid="chat-sources">
-        <p className="mb-1.5 text-[11px] font-semibold tracking-tight text-[#B8B8BC]">{t("chat.sources")}</p>
+        <p className="mb-1.5 text-caption font-semibold tracking-tight text-chat-muted">{t("chat.sources")}</p>
         <button
           type="button"
           data-testid="chat-source-link"
           data-source-slug={primary.slug}
           onClick={() => openSource(primary)}
-          className="group flex w-full items-center gap-2.5 rounded-[8px] border border-[#3a3a42] bg-[#222228] px-3 py-2.5 text-left transition hover:border-[#FDCB1D] active:scale-[0.99]"
+          className="group flex w-full items-center gap-2.5 rounded-chip border border-chat-line bg-chat-surface px-3 py-2.5 text-left transition hover:border-hub-logo-yellow active:scale-[0.99]"
         >
-          <span className="grid size-7 shrink-0 place-items-center rounded-[8px] bg-[#FDCB1D] text-[#0C0C0C]" aria-hidden>
+          <span className="grid size-7 shrink-0 place-items-center rounded-chip bg-hub-logo-yellow text-hub-logo-ink" aria-hidden>
             <BookOpen className="size-3.5" />
           </span>
           <span className="min-w-0 flex-1">
-            <span className="block text-[10.5px] font-semibold text-[#B8B8BC]">{t("chat.guideOpen")}</span>
+            <span className="block text-fine font-semibold text-chat-muted">{t("chat.guideOpen")}</span>
             <span
               className={`mt-0.5 block truncate text-xs font-semibold text-white${primary.translated && target !== "ko" ? " notranslate" : ""}`}
               lang={primary.translated && target !== "ko" ? target : undefined}
@@ -1308,12 +1296,12 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
           {primaryKoOnlyOnEn && (
             <span
               data-testid="chat-source-lang-badge"
-              className="shrink-0 rounded bg-[#2E2E2E] px-1.5 py-0.5 text-[9px] font-semibold text-[#EDEDEF]"
+              className="shrink-0 rounded bg-chat-raised px-1.5 py-0.5 text-micro font-semibold text-chat-text"
             >
               {t("chat.koOnlyBadge")}
             </span>
           )}
-          <ArrowUpRight className="size-4 shrink-0 text-[#B8B8BC] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" aria-hidden />
+          <ArrowUpRight className="size-4 shrink-0 text-chat-muted transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" aria-hidden />
         </button>
         {rest.length > 0 && (
           <div className="mt-2 flex flex-wrap gap-1.5">
@@ -1326,9 +1314,9 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                   data-testid="chat-source-link"
                   data-source-slug={src.slug}
                   onClick={() => openSource(src)}
-                  className="group inline-flex max-w-full items-center gap-1.5 rounded-full border border-[#3a3a42] bg-[#222228] px-2.5 py-1 text-left text-[11px] font-medium text-[#EDEDEF] transition hover:border-[#FDCB1D] hover:text-white"
+                  className="group inline-flex max-w-full items-center gap-1.5 rounded-full border border-chat-line bg-chat-surface px-2.5 py-1 text-left text-caption font-medium text-chat-text transition hover:border-hub-logo-yellow hover:text-white"
                 >
-                  <span className="grid size-4 shrink-0 place-items-center rounded-full bg-[#2E2E2E] text-[10px] font-bold text-[#EDEDEF] group-hover:bg-[#FDCB1D] group-hover:text-[#0C0C0C]">
+                  <span className="grid size-4 shrink-0 place-items-center rounded-full bg-chat-raised text-badge font-bold text-chat-text group-hover:bg-hub-logo-yellow group-hover:text-hub-logo-ink">
                     {idx + 2}
                   </span>
                   <span
@@ -1340,12 +1328,12 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                   {koOnlyOnEn && (
                     <span
                       data-testid="chat-source-lang-badge"
-                      className="shrink-0 rounded bg-[#2E2E2E] px-1 py-0.5 text-[9px] font-semibold text-[#EDEDEF]"
+                      className="shrink-0 rounded bg-chat-raised px-1 py-0.5 text-micro font-semibold text-chat-text"
                     >
                       {t("chat.koOnlyBadge")}
                     </span>
                   )}
-                  <ArrowUpRight className="size-3 shrink-0 text-[#B8B8BC] group-hover:text-white" aria-hidden />
+                  <ArrowUpRight className="size-3 shrink-0 text-chat-muted group-hover:text-white" aria-hidden />
                 </button>
               );
             })}
@@ -1358,9 +1346,9 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
   /** 보조 참고 카드 — 시안 다크 테마(`.cmsg` #222228) */
   const FaqCard = ({ doc }: { doc: Doc }) => (
     <div>
-      <article data-testid="chat-answer" className="rounded-[8px] border border-[#3a3a42] bg-[#222228] px-3 py-2">
+      <article data-testid="chat-answer" className="rounded-chip border border-chat-line bg-chat-surface px-3 py-2">
         <div className="flex items-center justify-between gap-2">
-          <span className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#B8B8BC]">
+          <span className="inline-flex items-center gap-1 text-caption font-semibold text-chat-muted">
             <BookOpen className="size-3" aria-hidden />
             {kindLabel[doc.kind]}
           </span>
@@ -1378,14 +1366,14 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                 entry: doc.entry,
               })
             }
-            className="inline-flex items-center gap-1 text-[11px] font-semibold text-[#EDEDEF] transition-colors hover:text-white"
+            className="inline-flex items-center gap-1 text-caption font-semibold text-chat-text transition-colors hover:text-white"
           >
             {t("chat.full")} <IconArrow className="h-3 w-3" />
           </button>
         </div>
         <div className={doc.translated && target !== "ko" ? "notranslate" : undefined} lang={doc.translated && target !== "ko" ? target : undefined}>
-          <h3 className="mt-1 text-[12.5px] font-semibold leading-snug text-white">{doc.title}</h3>
-          <p className="mt-0.5 line-clamp-2 whitespace-pre-line text-pretty text-xs leading-relaxed text-[#B8B8BC]">
+          <h3 className="mt-1 text-label font-semibold leading-snug text-white">{doc.title}</h3>
+          <p className="mt-0.5 line-clamp-2 whitespace-pre-line text-pretty text-xs leading-relaxed text-chat-muted">
             <RichText value={doc.summary} />
           </p>
         </div>
@@ -1393,11 +1381,13 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
     </div>
   );
 
+  const launcherLabel = launcherVariant === 6 ? "hub.floatingAsk" : "chat.open";
   const launcher = (
     <ChatLauncher
       variant={launcherVariant}
-      label={t(launcherVariant === 6 ? "hub.floatingAsk" : "chat.open")}
-      hint={t("chat.launcherHint")}
+      label={fixedLabel(launcherLabel, target) ?? t(launcherLabel)}
+      hint={fixedLabel("chat.launcherHint", target) ?? t("chat.launcherHint")}
+      fixed={Boolean(fixedLabel(launcherLabel, target))}
       onClick={(e) => openPanel({ entryPoint: "floating_button", opener: e.currentTarget })}
       buttonRef={openBtnRef}
       panelId={panelId}
@@ -1420,17 +1410,17 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
           data-chat-lang={trMap && trMap.size ? target : "ko"}
           /* 데스크톱은 오른쪽 가장자리에 도킹되는 전체 높이 사이드패널 — 본문을 밀어내고 허브 글 옆에 놓입니다.
              모바일(< 640px)은 전체 화면입니다. 위치·높이·너비는 .chat-panel (index.css) 이 담당합니다. */
-          className="chat-panel ai-panel-in fixed z-[70] flex flex-col overflow-hidden bg-[#17171b] text-[#F8F8FA] outline-none sm:border-l sm:border-[#3a3a42]"
+          className="chat-panel ai-panel-in fixed z-[70] flex flex-col overflow-hidden bg-chat-panel text-hub-logo-paper outline-none sm:border-l sm:border-chat-line"
         >
           {/* 시안 검토용 미리보기(?chat=preview) — 너비 360/380/420 · 상태(대화 중/빈 상태/오류 상태) 전환 */}
           {preview && (
             <div
               lang="ko"
               translate="no"
-              className="notranslate flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1.5 border-b border-[#2E2E2E] bg-[#0C0C0C] px-3 py-2 text-[11px] text-[#B8B8BC]"
+              className="notranslate flex shrink-0 flex-wrap items-center gap-x-4 gap-y-1.5 border-b border-chat-raised bg-hub-logo-ink px-3 py-2 text-caption text-chat-muted"
             >
               <div role="group" aria-label="패널 너비" className="flex items-center gap-1">
-                <span className="mr-0.5 font-semibold text-[#8E8E93]">너비</span>
+                <span className="mr-0.5 font-semibold text-chat-faint">너비</span>
                 {PANEL_WIDTHS.map((w) => (
                   <button
                     key={w}
@@ -1438,7 +1428,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                     aria-pressed={panelWidth === w}
                     onClick={() => changePanelWidth(w)}
                     className={`rounded-full px-2 py-0.5 font-semibold transition ${
-                      panelWidth === w ? "bg-[#FDCB1D] text-[#0C0C0C]" : "bg-[#222228] text-[#EDEDEF] hover:bg-[#2E2E2E]"
+                      panelWidth === w ? "bg-hub-logo-yellow text-hub-logo-ink" : "bg-chat-surface text-chat-text hover:bg-chat-raised"
                     }`}
                   >
                     {w}
@@ -1446,7 +1436,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                 ))}
               </div>
               <div role="group" aria-label="패널 상태" className="flex items-center gap-1">
-                <span className="mr-0.5 font-semibold text-[#8E8E93]">상태</span>
+                <span className="mr-0.5 font-semibold text-chat-faint">상태</span>
                 {PREVIEW_STATES.map((s) => (
                   <button
                     key={s.id}
@@ -1454,7 +1444,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                     aria-pressed={previewState === s.id}
                     onClick={() => applyPreviewState(s.id)}
                     className={`rounded-full px-2 py-0.5 font-semibold transition ${
-                      previewState === s.id ? "bg-[#FDCB1D] text-[#0C0C0C]" : "bg-[#222228] text-[#EDEDEF] hover:bg-[#2E2E2E]"
+                      previewState === s.id ? "bg-hub-logo-yellow text-hub-logo-ink" : "bg-chat-surface text-chat-text hover:bg-chat-raised"
                     }`}
                   >
                     {s.label}
@@ -1470,12 +1460,12 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
           </div>
 
           {/* 시안 `.chh` 헤더 — 제목 + "허브 글을 읽고 답해요" 부제 + 닫기. 허브 부제는 chat.sub 를 씁니다. */}
-          <header className="relative flex shrink-0 items-center justify-between gap-2 border-b border-[#2E2E2E] bg-[#17171b] px-3 py-2.5">
+          <header className="relative flex shrink-0 items-center justify-between gap-2 border-b border-chat-raised bg-chat-panel px-3 py-2.5">
             <div className="flex min-w-0 items-center gap-2.5">
               <XcondaAiAvatar size="sm" animated={false} />
               <div className="min-w-0">
-                <p className="truncate text-[13.5px] font-bold tracking-[-0.02em] text-white">{t("chat.title")}</p>
-                <p className="truncate text-[11px] leading-tight text-[#B8B8BC]">{t("chat.sub")}</p>
+                <p className="truncate text-copy font-bold tracking-hub text-white">{t("chat.title")}</p>
+                <p className="truncate text-caption leading-tight text-chat-muted">{t("chat.sub")}</p>
               </div>
             </div>
             <div className="flex shrink-0 items-center gap-1.5">
@@ -1483,10 +1473,10 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                 type="button"
                 onClick={() => showGuideStep(0, undefined, "beginner_guide")}
                 data-testid="chat-header-guide"
-                className={`inline-flex items-center gap-1 rounded-full border border-[#3a3a42] bg-[#222228] px-2.5 py-1 text-[11px] font-semibold text-[#EDEDEF] transition hover:border-[#FDCB1D] hover:text-white${target === "ko" ? "" : " notranslate"}`}
+                className={`inline-flex items-center gap-1 rounded-full border border-chat-line bg-chat-surface px-2.5 py-1 text-caption font-semibold text-chat-text transition hover:border-hub-logo-yellow hover:text-white${target === "ko" ? "" : " notranslate"}`}
                 lang={target === "ko" ? undefined : target}
               >
-                <BookOpen className="size-3 text-[#B8B8BC]" aria-hidden />
+                <BookOpen className="size-3 text-chat-muted" aria-hidden />
                 {beginnerGuide.ui.headerBtn}
               </button>
               <button
@@ -1494,14 +1484,14 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                 onClick={closePanel}
                 aria-label={t("chat.close")}
                 data-testid="chat-close"
-                className="grid size-8 shrink-0 place-items-center rounded-full text-[#B8B8BC] transition hover:bg-[#222228] hover:text-white"
+                className="grid size-8 shrink-0 place-items-center rounded-full text-chat-muted transition hover:bg-chat-surface hover:text-white"
               >
                 <IconClose className="size-4" />
               </button>
             </div>
           </header>
 
-          <div ref={logRef} className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden overscroll-y-contain bg-[#17171b]">
+          <div ref={logRef} className="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden overscroll-y-contain bg-chat-panel">
             <div className="flex grow flex-col gap-4 px-3 py-3">
               {msgs.map((m, idx) =>
                 m.who === "user" ? (
@@ -1509,23 +1499,23 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                     key={m.id}
                     data-msg={m.id}
                     data-testid="chat-user-msg"
-                    className="ai-msg-in max-w-[90%] self-end break-words whitespace-pre-line rounded-[8px] bg-[#FDCB1D] px-[11px] py-2 text-[13px] font-medium leading-relaxed text-[#0C0C0C]"
+                    className="ai-msg-in max-w-[90%] self-end break-words whitespace-pre-line rounded-chip bg-hub-logo-yellow px-chip-x py-2 text-ui font-medium leading-relaxed text-hub-logo-ink"
                   >
                     {m.text}
                   </p>
                 ) : m.who === "bot" ? (
                   msgs.length === 1 && idx === 0 && !m.clarify && !m.options?.length ? (
                     /* 초기 웰컴 인사 — 시안 `.cmsg`("사용법을 물어보세요.")와 같은 다크 말풍선 */
-                    <div key={m.id} data-msg={m.id} className="ai-msg-in max-w-[90%] rounded-[8px] bg-[#222228] px-[11px] py-2">
-                      <p className="whitespace-pre-line text-pretty text-[13px] leading-[1.7] text-[#EDEDEF]">
+                    <div key={m.id} data-msg={m.id} className="ai-msg-in max-w-[90%] rounded-chip bg-chat-surface px-chip-x py-2">
+                      <p className="whitespace-pre-line text-pretty text-ui leading-[1.7] text-chat-text">
                         {m.text}
                       </p>
                     </div>
                   ) : (
-                    <div key={m.id} data-msg={m.id} className="ai-msg-in flex max-w-[90%] flex-col gap-2 rounded-[8px] bg-[#222228] px-[11px] py-2">
+                    <div key={m.id} data-msg={m.id} className="ai-msg-in flex max-w-[90%] flex-col gap-2 rounded-chip bg-chat-surface px-chip-x py-2">
                       <div
                         data-testid={m.clarify ? "chat-clarify" : undefined}
-                        className="min-w-0 text-[13px] leading-[1.7] text-[#EDEDEF]"
+                        className="min-w-0 text-ui leading-[1.7] text-chat-text"
                       >
                         <p className="whitespace-pre-line">
                           {m.text}
@@ -1544,10 +1534,10 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                                 type="button"
                                 disabled={isGenerating}
                                 onClick={() => ask(opt, "follow_up_chip")}
-                                className="group flex w-full items-center justify-between gap-2 rounded-[8px] border border-[#3a3a42] bg-[#17171b] px-3 py-2 text-left text-xs font-medium text-[#EDEDEF] transition hover:border-[#FDCB1D] hover:text-white disabled:opacity-50"
+                                className="group flex w-full items-center justify-between gap-2 rounded-chip border border-chat-line bg-chat-panel px-3 py-2 text-left text-xs font-medium text-chat-text transition hover:border-hub-logo-yellow hover:text-white disabled:opacity-50"
                               >
                                 <span className="min-w-0 flex-1 break-words">{opt}</span>
-                                <ArrowRight className="size-3.5 shrink-0 text-[#B8B8BC] transition-transform group-hover:translate-x-0.5 group-hover:text-white" aria-hidden />
+                                <ArrowRight className="size-3.5 shrink-0 text-chat-muted transition-transform group-hover:translate-x-0.5 group-hover:text-white" aria-hidden />
                               </button>
                             ))}
                           </div>
@@ -1555,7 +1545,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                       </div>
                       {!m.clarify && m.options && m.options.length > 0 && (
                         <div>
-                          <p className="mb-1.5 text-[11px] font-semibold text-[#B8B8BC]">{t("chat.maybe")}</p>
+                          <p className="mb-1.5 text-caption font-semibold text-chat-muted">{t("chat.maybe")}</p>
                           <FillChips items={m.options} source="follow_up_chip" />
                         </div>
                       )}
@@ -1579,13 +1569,13 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                             data-notice-highlight={isNoticePrimary ? "true" : undefined}
                             className={
                               isNoticePrimary
-                                ? "rounded-[8px] border border-[#6b5a14] bg-[#2b2610] px-[11px] py-2.5"
-                                : "rounded-[8px] bg-[#222228] px-[11px] py-2.5"
+                                ? "rounded-chip border border-chat-warning-line bg-chat-warning-bg px-chip-x py-2.5"
+                                : "rounded-chip bg-chat-surface px-chip-x py-2.5"
                             }
                           >
                             {isNoticePrimary && (
-                              <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-[#FDCB1D] px-2.5 py-0.5 text-[10.5px] font-semibold text-[#0C0C0C]">
-                                <span className="size-1.5 rounded-full bg-[#0C0C0C]" aria-hidden />
+                              <span className="mb-2 inline-flex items-center gap-1.5 rounded-full bg-hub-logo-yellow px-2.5 py-0.5 text-fine font-semibold text-hub-logo-ink">
+                                <span className="size-1.5 rounded-full bg-hub-logo-ink" aria-hidden />
                                 {t("chat.noticeBadge")}
                               </span>
                             )}
@@ -1594,13 +1584,13 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                               stepsLabel={t("chat.stepsLabel")}
                               notranslate={target !== "ko"}
                             />
-                            <p className="mt-2.5 text-[11px] text-[#B8B8BC]">{t("chat.aiNote")}</p>
+                            <p className="mt-2.5 text-caption text-chat-muted">{t("chat.aiNote")}</p>
                           </div>
                           <SourcesList sources={m.sources} />
                           {m.faqDoc && <FaqCard doc={m.faqDoc} />}
                           {m.followUps.length > 0 && (
                             <div data-testid="chat-followups">
-                              <p className="mb-1 text-[11px] font-semibold text-[#B8B8BC]">{t("chat.followUp")}</p>
+                              <p className="mb-1 text-caption font-semibold text-chat-muted">{t("chat.followUp")}</p>
                               <FillChips items={m.followUps} source="follow_up_chip" />
                             </div>
                           )}
@@ -1614,7 +1604,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                         <SourcesList sources={m.sources} />
                         {m.followUps.length > 0 && (
                           <div data-testid="chat-followups">
-                            <p className="mb-1 text-[11px] font-semibold text-[#B8B8BC]">{t("chat.followUp")}</p>
+                            <p className="mb-1 text-caption font-semibold text-chat-muted">{t("chat.followUp")}</p>
                             <FillChips items={m.followUps} source="follow_up_chip" />
                           </div>
                         )}
@@ -1623,15 +1613,15 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
 
                     {m.status === "error" && (
                       <>
-                        <div data-testid="chat-error" className="rounded-[8px] border border-[#7f1d1d] bg-[#2a1215] px-[11px] py-2.5">
-                          <p className="text-[13px] font-medium leading-relaxed text-[#fecdd3]">{t("chat.aiError")}</p>
+                        <div data-testid="chat-error" className="rounded-chip border border-chat-error-line bg-chat-error-bg px-chip-x py-2.5">
+                          <p className="text-ui font-medium leading-relaxed text-chat-error-text">{t("chat.aiError")}</p>
                           <div className="mt-2.5 flex flex-wrap gap-2">
                             <button
                               type="button"
                               data-testid="chat-retry"
                               disabled={isGenerating}
                               onClick={() => retryTurn(m.id)}
-                              className="inline-flex items-center gap-1.5 rounded-full bg-[#FDCB1D] px-3.5 py-1.5 text-xs font-semibold text-[#0C0C0C] transition hover:bg-[#FFD546] disabled:opacity-50"
+                              className="inline-flex items-center gap-1.5 rounded-full bg-hub-logo-yellow px-3.5 py-1.5 text-xs font-semibold text-hub-logo-ink transition hover:bg-chat-accent-hover disabled:opacity-50"
                             >
                               <RefreshCw className="size-3.5" aria-hidden />
                               {t("chat.retry")}
@@ -1641,7 +1631,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                                 type="button"
                                 data-testid="chat-view-guides"
                                 onClick={() => revealGuidesForTurn(m.id)}
-                                className="inline-flex items-center gap-1.5 rounded-full border border-[#7f1d1d] bg-[#222228] px-3.5 py-1.5 text-xs font-semibold text-[#EDEDEF] transition hover:bg-[#2a2a30]"
+                                className="inline-flex items-center gap-1.5 rounded-full border border-chat-error-line bg-chat-surface px-3.5 py-1.5 text-xs font-semibold text-chat-text transition hover:bg-chat-hover"
                               >
                                 <BookOpen className="size-3.5" aria-hidden />
                                 {t("chat.viewGuides")}
@@ -1671,11 +1661,11 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                       <article
                         data-testid="chat-guide"
                         data-step={step.number}
-                        className="rounded-[8px] border border-[#3a3a42] bg-[#222228] px-4 py-3.5"
+                        className="rounded-chip border border-chat-line bg-chat-surface px-4 py-3.5"
                       >
                         <div className="flex flex-wrap items-center justify-between gap-2">
                           <Pill tone="amber">{beginnerGuide.ui.badge}</Pill>
-                          <span className="text-xs font-semibold text-[#B8B8BC]">
+                          <span className="text-xs font-semibold text-chat-muted">
                             {beginnerGuide.ui.stepLabel(step.number, BEGINNER_STEP_COUNT)}
                           </span>
                         </div>
@@ -1693,10 +1683,10 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                                 type="button"
                                 aria-current={activeStep ? "step" : undefined}
                                 onClick={() => !activeStep && showGuideStep(idx, undefined, "beginner_guide", guideTarget)}
-                                className={`rounded-full px-2.5 py-1 text-[11px] font-medium transition ${
+                                className={`rounded-full px-2.5 py-1 text-caption font-medium transition ${
                                   activeStep
-                                    ? "bg-[#FDCB1D] text-[#0C0C0C]"
-                                    : "bg-[#2E2E2E] text-[#EDEDEF] hover:bg-[#3a3a42]"
+                                    ? "bg-hub-logo-yellow text-hub-logo-ink"
+                                    : "bg-chat-raised text-chat-text hover:bg-chat-line"
                                 }`}
                               >
                                 {s.number}. {s.shortTitle}
@@ -1705,17 +1695,17 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                           })}
                         </div>
 
-                        <h3 className="mt-3 text-[15px] font-semibold leading-snug text-white">
+                        <h3 className="mt-3 text-body font-semibold leading-snug text-white">
                           {step.title}
                         </h3>
-                        <p className="mt-1.5 text-pretty text-sm leading-relaxed text-[#B8B8BC]">
+                        <p className="mt-1.5 text-pretty text-sm leading-relaxed text-chat-muted">
                           {step.intro}
                         </p>
 
-                        <ol className="mt-3 space-y-2 text-sm leading-relaxed text-[#EDEDEF]">
+                        <ol className="mt-3 space-y-2 text-sm leading-relaxed text-chat-text">
                           {step.actions.map((action, idx) => (
                             <li key={idx} className="flex gap-2">
-                              <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-[#2E2E2E] text-[11px] font-semibold text-white">
+                              <span className="mt-0.5 grid size-5 shrink-0 place-items-center rounded-full bg-chat-raised text-caption font-semibold text-white">
                                 {idx + 1}
                               </span>
                               <span className="min-w-0 flex-1 text-pretty">{action}</span>
@@ -1723,118 +1713,105 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                           ))}
                         </ol>
 
-                        <p className="mt-3 rounded-[8px] border border-[#6b5a14] bg-[#2b2610] px-3 py-2 text-xs leading-relaxed text-[#FDE68A]">
+                        <p className="mt-3 rounded-chip border border-chat-warning-line bg-chat-warning-bg px-3 py-2 text-xs leading-relaxed text-chat-warning-text">
                           <strong className="font-semibold">{beginnerGuide.ui.tipLabel}: </strong>
                           {step.tip}
                         </p>
 
                         <div className="mt-3 flex flex-wrap gap-1.5">
                           {step.toolSlug && step.toolName && (
-                            <button
-                              type="button"
+                            <ChatChipButton
                               onClick={() => {
                                 trackChatSourceClick({ sourceKind: "tool", sourceSlug: step.toolSlug!, sourceLang: target, lang: target });
                                 openTool(step.toolSlug!);
                               }}
-                              className="inline-flex items-center gap-1 rounded-[8px] border border-[#3a3a42] bg-[#17171b] px-2.5 py-1.5 text-xs font-medium text-[#EDEDEF] transition hover:border-[#FDCB1D] hover:text-white"
                             >
                               <BookOpen className="size-3.5" aria-hidden />
                               {beginnerGuide.ui.openToolGuide(step.toolName)}
-                            </button>
+                            </ChatChipButton>
                           )}
                           {step.secondaryToolSlug && step.secondaryToolName && (
-                            <button
-                              type="button"
+                            <ChatChipButton
                               onClick={() => {
                                 trackChatSourceClick({ sourceKind: "tool", sourceSlug: step.secondaryToolSlug!, sourceLang: target, lang: target });
                                 openTool(step.secondaryToolSlug!);
                               }}
-                              className="inline-flex items-center gap-1 rounded-[8px] border border-[#3a3a42] bg-[#17171b] px-2.5 py-1.5 text-xs font-medium text-[#EDEDEF] transition hover:border-[#FDCB1D] hover:text-white"
                             >
                               <BookOpen className="size-3.5" aria-hidden />
                               {beginnerGuide.ui.openToolGuide(step.secondaryToolName)}
-                            </button>
+                            </ChatChipButton>
                           )}
                           {step.guideDocSlug && step.guideDocName && (
-                            <a
+                            <ChatChipLink
                               href={siteAssetUrl(currentGuidePath(step.guideDocSlug, target))}
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={() =>
                                 trackChatSourceClick({ sourceKind: "manual", sourceSlug: step.guideDocSlug!, sourceLang: target, lang: target })
                               }
-                              className="inline-flex items-center gap-1 rounded-[8px] border border-[#3a3a42] bg-[#17171b] px-2.5 py-1.5 text-xs font-medium text-[#EDEDEF] transition hover:border-[#FDCB1D] hover:text-white"
                             >
                               <BookOpen className="size-3.5" aria-hidden />
                               {beginnerGuide.ui.openDocGuide(step.guideDocName)}
-                            </a>
+                            </ChatChipLink>
                           )}
                           {step.secondaryGuideDocSlug && step.secondaryGuideDocName && (
-                            <a
+                            <ChatChipLink
                               href={siteAssetUrl(currentGuidePath(step.secondaryGuideDocSlug, target))}
                               target="_blank"
                               rel="noopener noreferrer"
                               onClick={() =>
                                 trackChatSourceClick({ sourceKind: "manual", sourceSlug: step.secondaryGuideDocSlug!, sourceLang: target, lang: target })
                               }
-                              className="inline-flex items-center gap-1 rounded-[8px] border border-[#3a3a42] bg-[#17171b] px-2.5 py-1.5 text-xs font-medium text-[#EDEDEF] transition hover:border-[#FDCB1D] hover:text-white"
                             >
                               <BookOpen className="size-3.5" aria-hidden />
                               {beginnerGuide.ui.openDocGuide(step.secondaryGuideDocName)}
-                            </a>
+                            </ChatChipLink>
                           )}
-                          <a
+                          <ChatChipLink
                             href={wwwUrl(step.studioPath, "bottom")}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="inline-flex items-center gap-1 rounded-[8px] border border-[#3a3a42] bg-[#17171b] px-2.5 py-1.5 text-xs font-medium text-[#EDEDEF] transition hover:border-[#FDCB1D] hover:text-white"
                           >
                             {beginnerGuide.ui.tryStudio(step.studioLabel)}
                             <ArrowUpRight className="size-3.5" aria-hidden />
-                          </a>
+                          </ChatChipLink>
                         </div>
 
-                        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-[#2E2E2E] pt-3">
+                        <div className="mt-3.5 flex flex-wrap items-center justify-between gap-2 border-t border-chat-raised pt-3">
                           {m.stepIndex > 0 ? (
-                            <button
-                              type="button"
+                            <ChatChipButton wide
                               onClick={() => showGuideStep(m.stepIndex - 1, undefined, "beginner_guide", guideTarget)}
                               data-testid="chat-guide-prev"
-                              className="inline-flex items-center gap-1 rounded-[8px] border border-[#3a3a42] bg-[#17171b] px-3 py-1.5 text-xs font-medium text-[#EDEDEF] transition hover:border-[#FDCB1D] hover:text-white"
                             >
                               <ArrowLeft className="size-3.5" aria-hidden />
                               {beginnerGuide.ui.prev}
-                            </button>
+                            </ChatChipButton>
                           ) : (
                             <span />
                           )}
                           {nextStep ? (
-                            <button
-                              type="button"
+                            <ChatPrimaryButton
                               onClick={() => showGuideStep(m.stepIndex + 1, undefined, "beginner_guide", guideTarget)}
                               data-testid="chat-guide-next"
-                              className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#FDCB1D] px-3 py-1.5 text-xs font-semibold text-[#0C0C0C] transition hover:bg-[#FFD546]"
                             >
                               {beginnerGuide.ui.next(nextStep.shortTitle)}
                               <ArrowRight className="size-3.5" aria-hidden />
-                            </button>
+                            </ChatPrimaryButton>
                           ) : (
-                            <button
-                              type="button"
+                            <ChatPrimaryButton
                               onClick={() => showGuideStep(0, undefined, "beginner_guide", guideTarget)}
                               data-testid="chat-guide-restart"
-                              className="inline-flex items-center gap-1.5 rounded-[8px] bg-[#FDCB1D] px-3 py-1.5 text-xs font-semibold text-[#0C0C0C] transition hover:bg-[#FFD546]"
                             >
                               <RotateCcw className="size-3.5" aria-hidden />
                               {beginnerGuide.ui.restart}
-                            </button>
+                            </ChatPrimaryButton>
                           )}
                         </div>
                       </article>
 
                       {!nextStep && (
                         <>
-                          <p className="text-xs font-medium text-[#B8B8BC]">{beginnerGuide.ui.followUpTitle}</p>
+                          <p className="text-xs font-medium text-chat-muted">{beginnerGuide.ui.followUpTitle}</p>
                           <FillChips items={beginnerGuide.ui.followUps} source="follow_up_chip" />
                         </>
                       )}
@@ -1855,19 +1832,19 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                         key={key}
                         type="button"
                         onClick={() => sendFromChip(text, "example_chip")}
-                        className="group flex flex-col justify-between gap-2.5 rounded-[8px] border border-[#3a3a42] bg-[#222228] p-3 text-left transition hover:border-[#FDCB1D]"
+                        className="group flex flex-col justify-between gap-2.5 rounded-chip border border-chat-line bg-chat-surface p-3 text-left transition hover:border-hub-logo-yellow"
                       >
                         <span className="flex w-full items-center justify-between" aria-hidden>
                           <span
-                            className={`grid size-6 place-items-center rounded-[8px] transition-colors group-hover:bg-[#FDCB1D] group-hover:text-[#0C0C0C] ${
-                              isMake ? "bg-[#FDCB1D] text-[#0C0C0C]" : "bg-[#2E2E2E] text-[#EDEDEF]"
+                            className={`grid size-6 place-items-center rounded-chip transition-colors group-hover:bg-hub-logo-yellow group-hover:text-hub-logo-ink ${
+                              isMake ? "bg-hub-logo-yellow text-hub-logo-ink" : "bg-chat-raised text-chat-text"
                             }`}
                           >
                             <Icon className="size-3.5" />
                           </span>
-                          <ArrowUpRight className="size-3.5 text-[#8E8E93] transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
+                          <ArrowUpRight className="size-3.5 text-chat-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
                         </span>
-                        <span className="text-[12px] font-medium leading-[1.45] text-[#EDEDEF] group-hover:text-white">
+                        <span className="text-meta font-medium leading-[1.45] text-chat-text group-hover:text-white">
                           {text}
                         </span>
                       </button>
@@ -1878,26 +1855,26 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                   type="button"
                   onClick={() => showGuideStep(0, undefined, "beginner_guide")}
                   data-testid="chat-beginner-start"
-                  className={`group flex w-full items-center justify-between gap-2 rounded-[8px] border border-[#FDCB1D] bg-[#222228] px-3.5 py-2.5 text-left text-xs font-semibold text-white transition hover:bg-[#2a2a30]${target === "ko" ? "" : " notranslate"}`}
+                  className={`group flex w-full items-center justify-between gap-2 rounded-chip border border-hub-logo-yellow bg-chat-surface px-3.5 py-2.5 text-left text-xs font-semibold text-white transition hover:bg-chat-hover${target === "ko" ? "" : " notranslate"}`}
                   lang={target === "ko" ? undefined : target}
                 >
                   <span className="inline-flex min-w-0 items-center gap-2">
-                    <span className="grid size-6 shrink-0 place-items-center rounded-[8px] bg-[#FDCB1D] text-[#0C0C0C]" aria-hidden>
+                    <span className="grid size-6 shrink-0 place-items-center rounded-chip bg-hub-logo-yellow text-hub-logo-ink" aria-hidden>
                       <BookOpen className="size-3.5" />
                     </span>
                     <span className="truncate">{beginnerGuide.ui.chip}</span>
                   </span>
-                  <ArrowRight className="size-3.5 shrink-0 text-[#B8B8BC] transition-transform group-hover:translate-x-0.5 group-hover:text-white" aria-hidden />
+                  <ArrowRight className="size-3.5 shrink-0 text-chat-muted transition-transform group-hover:translate-x-0.5 group-hover:text-white" aria-hidden />
                 </button>
               </div>
             )}
           </div>
 
           {/* 시안 `.chi` 컴포저 — 상단 테두리(#2E2E2E) + 다크 입력 + 노랑 전송(.btn.y) */}
-          <div className="chat-composer flex shrink-0 flex-col gap-1.5 border-t border-[#2E2E2E] bg-[#17171b] px-3 pt-2.5 pb-[calc(12px+env(safe-area-inset-bottom,0px))] sm:pb-3">
+          <div className="chat-composer flex shrink-0 flex-col gap-1.5 border-t border-chat-raised bg-chat-panel px-3 pt-2.5 pb-[calc(12px+env(safe-area-inset-bottom,0px))] sm:pb-3">
             <form
               onSubmit={submit}
-              className="flex items-end gap-2 rounded-[8px] border border-[#3a3a42] bg-[#222228] py-1.5 pl-3 pr-1.5 transition focus-within:border-[#FDCB1D]"
+              className="flex items-end gap-2 rounded-chip border border-chat-line bg-chat-surface py-1.5 pl-3 pr-1.5 transition focus-within:border-hub-logo-yellow"
             >
               <textarea
                 ref={inputRef}
@@ -1917,14 +1894,14 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                 aria-label={t("chat.input")}
                 placeholder={t("chat.placeholder")}
                 data-testid="chat-input"
-                className="max-h-24 min-w-0 flex-1 resize-none bg-transparent py-1.5 text-[16px] leading-snug text-white outline-none placeholder:text-[#8E8E93] focus-visible:outline-none sm:pointer-fine:text-sm"
+                className="max-h-24 min-w-0 flex-1 resize-none bg-transparent py-1.5 text-[16px] leading-snug text-white outline-none placeholder:text-chat-faint focus-visible:outline-none sm:pointer-fine:text-sm"
               />
               <button
                 type="submit"
                 disabled={isGenerating || !q.trim()}
                 aria-label={t("chat.send")}
                 data-testid="chat-send"
-                className="grid size-8 shrink-0 place-items-center rounded-full bg-[#FDCB1D] text-[#0C0C0C] transition hover:bg-[#FFD546] disabled:cursor-not-allowed disabled:bg-[#2E2E2E] disabled:text-[#8E8E93]"
+                className="grid size-8 shrink-0 place-items-center rounded-full bg-hub-logo-yellow text-hub-logo-ink transition hover:bg-chat-accent-hover disabled:cursor-not-allowed disabled:bg-chat-raised disabled:text-chat-faint"
               >
                 {isGenerating ? (
                   <Loader2 className="size-4 animate-spin" aria-hidden />
@@ -1933,7 +1910,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                 )}
               </button>
             </form>
-            <p className="px-1 text-center text-[10.5px] leading-snug text-[#8E8E93]">{t("chat.disclaimer")}</p>
+            <p className="px-1 text-center text-fine leading-snug text-chat-faint">{t("chat.disclaimer")}</p>
           </div>
         </section>
       )}
