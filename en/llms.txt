@@ -2,7 +2,7 @@
 
 > Xconda is an AI video and image production platform developed by Cubeberry. English answers about pricing and refunds, privacy and payments, and FLEXBOARD, Turn and Blocking Board.
 
-Reference date: 2026-12-31 · Source: https://www.xconda.ai/hub/sitemap.xml
+Reference date: 2027-01-01 · Source: https://www.xconda.ai/hub/sitemap.xml
 The list below is the build as of the reference date. A post not listed here may still be in the sitemap, and values that change — numbers, prices, credits — follow each article and the pricing page. Treat anything you cannot confirm as "not available", not 0.
 
 ## Pricing, credits and refunds — key terms
@@ -31,7 +31,6 @@ The list below is the build as of the reference date. A post not listed here may
 ## Notices
 
 - [Xconda at the 2026 National AI Festival: Try Making an AI Web Drama at DDP](https://www.xconda.ai/hub/notice/ai-festival-2026-ddp-booth/): Visit the Cubeberry booth (C-02) at DDP, Dec 11-13, and make an AI web drama scene with Xconda in 5 minutes. Free entry, 500 welcome credits on sign-up.
-- [Getting started with Blocking Board (3D): from a prompt straight through to Seedance](https://www.xconda.ai/hub/notice/blocking-board-beta-free-open/): Paste a scene prompt and a 3D space with characters is built, then send the mannequin video straight to Seedance to generate the video.
 - [FlexBoard 3.0 Update — Direct First, Then Generate](https://www.xconda.ai/hub/notice/flexboard-3-0-update/): FlexBoard 3.0 is live. Add a script, register characters and locations, review cuts, fix only the cuts you need, then press Make video.
 - [The Hub Chatbot Is Open: Ask Anything with the Ask a Question Widget](https://www.xconda.ai/hub/notice/hub-chatbot/): The Xconda Hub now has a Q&A chatbot. Ask about how-to guides, credits and features anytime with the question widget and get an answer right away.
 - [Kling 4.0 Launches: Generate Videos Up to 30 Seconds on Xconda](https://www.xconda.ai/hub/notice/kling-40-xconda/): Kling 4.0 is now available on Xconda. Generate videos up to 30 seconds long, with a 21:9 cinematic ratio and image and video references.
