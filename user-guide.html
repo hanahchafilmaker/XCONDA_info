@@ -57,8 +57,8 @@ button,input{font:inherit}
 .header{position:sticky;top:0;z-index:var(--layer-topbar);background:var(--token-bg);border-bottom:1px solid var(--token-line)}
 .header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:8px 0}
 .logo{display:flex;align-items:center;gap:9px;font-weight:var(--token-heading-weight);letter-spacing:-.02em;white-space:nowrap;min-width:0}
-.logo-mark{width:34px;height:34px;display:grid;place-items:center;flex:none;background:var(--token-hero);border-radius:var(--token-radius-sm);padding:4px}
-.logo-mark svg{width:100%;height:100%}
+.logo-chip{display:flex;align-items:center;flex:none;background:var(--token-hero);border-radius:var(--token-radius-sm);padding:7px 11px}
+.logo-chip img{height:22px;width:auto;display:block}
 .header-actions{display:flex;align-items:center;gap:8px;min-width:0}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:var(--token-control-height);
   padding:0 16px;border-radius:var(--token-radius-pill);white-space:nowrap;font-size:var(--token-body);
@@ -182,6 +182,8 @@ th,td{padding:7px 8px;border-bottom:1px solid var(--token-line);text-align:left;
   .hero-stats{gap:18px}
 }
 @media(max-width:430px){
+  .logo-chip{padding:6px 9px}
+  .logo-chip img{height:18px}
   :root{--token-page-pad:14px;--token-section-title:17px;--token-body:13px;--token-small:11px;--token-card-pad:13px}
   .btn{padding:0 12px}
   .logo .mono{display:none}
@@ -204,18 +206,7 @@ th,td{padding:7px 8px;border-bottom:1px solid var(--token-line);text-align:left;
 <header class="header">
   <div class="container">
     <div class="header-inner">
-      <div class="logo"><div class="logo-mark"><svg viewBox="0 0 48 48" width="32" height="32" fill="none" aria-hidden="true" style="display:block">
-  <defs>
-    <linearGradient id="xcondaUser-g" x1="6" y1="3" x2="42" y2="45" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFF8D0"/><stop offset=".16" stop-color="#FFE45C"/><stop offset=".42" stop-color="#FFD60A"/><stop offset=".7" stop-color="#E7AF06"/><stop offset="1" stop-color="#A67800"/>
-    </linearGradient>
-    <linearGradient id="xcondaUser-s" x1="42" y1="3" x2="6" y2="45" gradientUnits="userSpaceOnUse">
-      <stop offset="0" stop-color="#FFFFFF"/><stop offset=".3" stop-color="#F2F5F9"/><stop offset=".62" stop-color="#C9D3DF"/><stop offset="1" stop-color="#8A97A8"/>
-    </linearGradient>
-  </defs>
-  <path d="M38.9 4.9 35.3 1.3 9.1 43.1l3.6 3.6z" fill="url(#xcondaUser-s)"/>
-  <path d="M9.1 9.1 12.7 5.6 38.9 38.9l-3.6 3.5z" fill="url(#xcondaUser-g)" stroke="#08080C" stroke-width="1.1" stroke-opacity=".5" stroke-linejoin="round"/>
-</svg></div> Xconda <span class="mono" style="font-weight:400;color:var(--token-muted);font-size:13px;margin-left:6px">GUIDE v2026</span></div>
+      <div class="logo"><span class="logo-chip"><img src="assets/img/logo/xconda-logo-primary.svg" alt="Xconda" width="1487" height="315" /></span> <span class="mono" style="font-weight:400;color:var(--token-muted);font-size:13px;margin-left:6px">GUIDE v2026</span></div>
       <div class="header-actions">
         <div class="search-box" id="searchBox">
           <span style="margin-right:8px">🔍</span>
