@@ -45,6 +45,26 @@
   --color-hub-logo-paper: #f8f8fa;
   --color-hub-logo-ink: #0c0c0c;
 
+  /* 챗봇 다크 패널 토큰 (2027-01-01 UI 토큰화 1차).
+     ChatBot.tsx 에 하드코딩돼 있던 값과 동일합니다 — 색을 바꾸는 게 아니라
+     단일 소스로 옮기는 것입니다. 포인트 옐로는 hub-logo-yellow(#fdcb1d)를
+     그대로 쓰고, hover 옐로만 여기서 정의합니다. */
+  --color-chat-panel: #17171b;
+  --color-chat-surface: #222228;
+  --color-chat-raised: #2e2e2e;
+  --color-chat-line: #3a3a42;
+  --color-chat-text: #ededef;
+  --color-chat-muted: #b8b8bc;
+  --color-chat-faint: #8e8e93;
+  --color-chat-accent-hover: #ffd546;
+
+  /* 칩·작은 버튼 공통 치수. rounded-[8px]·text-[11px]·text-[13px]·px-[11px]
+     하드코딩과 동일 값입니다. */
+  --radius-chip: 8px;
+  --text-caption: 11px;
+  --text-ui: 13px;
+  --spacing-chip-x: 11px;
+
   --animate-marquee: marquee 42s linear infinite;
   --animate-marquee-slow: marquee 70s linear infinite;
   --animate-drift: drift 24s ease-in-out infinite;

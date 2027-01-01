@@ -42,7 +42,7 @@ function QnaItem({ f, onOpen }: { f: Entry; onOpen: () => void }) {
             <EntryText entry={f} field="title" />
           </span>
           {isNew(f.date) && (
-            <span className="shrink-0 text-[11px] font-extrabold tracking-wide text-hub-muted">
+            <span className="shrink-0 text-caption font-extrabold tracking-wide text-hub-muted">
               <span aria-hidden className="mr-1 inline-block size-[7px] rounded-full bg-hub-accent align-middle" />
               NEW
             </span>
