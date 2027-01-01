@@ -92,6 +92,7 @@ async function openPage(urlPath, language = "ko-KR", headHtml = "") {
     disconnect() {}
   }
   window.IntersectionObserver = IO;
+  window.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
   window.matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
   window.scrollTo = () => {};
   Object.defineProperty(window.HTMLElement.prototype, "scrollIntoView", { value() {}, writable: true });

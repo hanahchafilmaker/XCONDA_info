@@ -38,6 +38,7 @@ async function openApp(url, snapshot) {
       Object.defineProperty(window.navigator, "clipboard", { value: { writeText: async (text) => copies.push(text) }, configurable: true });
       window.open = (...args) => { popups.push(args); return null; };
       window.IntersectionObserver = class { constructor(cb) { this.cb = cb; } observe(el) { this.cb([{ isIntersecting: true, target: el }], this); } unobserve() {} disconnect() {} };
+      window.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
       window.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
       window.scrollTo = () => {};
       Object.defineProperty(window.HTMLElement.prototype, "scrollIntoView", { value() {}, writable: true });
