@@ -90,6 +90,7 @@ function browser({ language, languages, url = PAGES_URL, storage = {}, cookies =
           unobserve() {}
           disconnect() {}
         };
+        w.ResizeObserver = class { observe() {} unobserve() {} disconnect() {} };
         w.matchMedia = () => ({ matches: false, addEventListener() {}, removeEventListener() {} });
         // country: "KR" 등 = 국가 응답, "FAIL" = 요청 실패, "SLOW" = 응답 없음
         if (country) w.fetch = async (input) => {
