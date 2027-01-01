@@ -26,7 +26,7 @@ export default function Closing() {
           <div className="grid gap-10 sm:grid-cols-[2fr_1fr_1fr]">
             <div>
               <Logo />
-              <p className="mt-4 max-w-sm text-[13.5px] leading-relaxed text-neutral-500"><UiLabel k="v.footer.desc" /></p>
+              <p className="mt-4 max-w-sm text-copy leading-relaxed text-neutral-500"><UiLabel k="v.footer.desc" /></p>
               <div className="mt-5 flex items-center gap-2.5">
                 <svg aria-hidden="true" width="0" height="0" className="absolute">
                   <defs>
@@ -58,7 +58,7 @@ export default function Closing() {
             </div>
 
             <div>
-              <p className="text-[13px] font-medium text-neutral-700"><UiLabel k="v.footer.guide" /></p>
+              <p className="text-ui font-medium text-neutral-700"><UiLabel k="v.footer.guide" /></p>
               <ul className="mt-3 space-y-2">
                 {[
                   { l: <UiLabel k="nav.notices" />, h: "#notices" },
@@ -68,7 +68,7 @@ export default function Closing() {
                   { l: <UiLabel k="nav.qna" />, h: "#faq" },
                 ].map((x) => (
                   <li key={x.h}>
-                    <a href={x.h} className="text-[13.5px] text-neutral-500 transition-colors hover:text-black">
+                    <a href={x.h} className="text-copy text-neutral-500 transition-colors hover:text-black">
                       {x.l}
                     </a>
                   </li>
@@ -77,7 +77,7 @@ export default function Closing() {
             </div>
 
             <div>
-              <p className="text-[13px] font-medium text-neutral-700"><UiLabel k="v.footer.tools" /></p>
+              <p className="text-ui font-medium text-neutral-700"><UiLabel k="v.footer.tools" /></p>
               <ul className="mt-3 space-y-2">
                 {footerTools.map((tool) => (
                   <li key={tool.slug}>
@@ -85,7 +85,7 @@ export default function Closing() {
                       href={tool.href}
                       target="_blank"
                       rel="noreferrer"
-                      className="text-[13.5px] text-neutral-500 transition-colors hover:text-black"
+                      className="text-copy text-neutral-500 transition-colors hover:text-black"
                     >
                       {tool.name}
                     </a>
@@ -95,7 +95,7 @@ export default function Closing() {
             </div>
           </div>
 
-          <div className="mt-12 flex flex-col gap-3 border-t border-black/[0.06] pt-6 text-[12.5px] text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-12 flex flex-col gap-3 border-t border-black/[0.06] pt-6 text-label text-neutral-500 sm:flex-row sm:items-center sm:justify-between">
             <p><UiLabel k="v.footer.rights" /></p>
             {/* 두 법인의 역할 — 개발·운영(한국)과 Stripe 결제 판매·청구(미국)를 구분해 표기합니다. */}
             <p className="sm:order-3 sm:basis-full sm:pt-1">{t("v.footer.entities")}</p>

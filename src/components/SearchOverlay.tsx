@@ -111,9 +111,9 @@ export default function SearchOverlay({ open, onClose, initialQuery = "" }: { op
                 onSelect={() => { pendingEntry.current = h.entry; onClose(); }}>
                 <span className="mt-0.5 shrink-0"><Pill tone={KIND_TONE[h.kind]}>{kindLabel[h.kind]}</Pill></span>
                 <span className="min-w-0 flex-1">
-                  <span data-search-title className="block text-[14px] font-medium leading-snug"><EntryText entry={h.entry} field="title" /></span>
+                  <span data-search-title className="block text-read font-medium leading-snug"><EntryText entry={h.entry} field="title" /></span>
                   <span className="mt-1 line-clamp-1 text-xs text-neutral-600"><EntryText entry={h.entry} field="summary" /></span>
-                  <span className="mt-1 block text-[11px] text-neutral-600">{h.meta}</span>
+                  <span className="mt-1 block text-caption text-neutral-600">{h.meta}</span>
                 </span>
                 <IconArrow className="mt-1 size-4 shrink-0 text-neutral-600" />
               </CommandItem>

@@ -3,7 +3,7 @@ import type { Entry } from "../content/types";
 import { useContent } from "../content/ContentContext";
 import { formatDate, isNew } from "../notion";
 import { categoryLabel, UiLabel, useLang } from "../i18n";
-import { Byline, EntryLink, EntryText, HubSectionHead, SmartImage } from "./common";
+import { Byline, EntryLink, EntryText, HubSection, SmartImage } from "./common";
 import EntryListDialog from "./EntryListDialog";
 import { hubBase } from "../seo";
 
@@ -34,16 +34,16 @@ function BlogCard({ item, onOpen }: { item: Entry; onOpen: () => void }) {
           )}
         </span>
         <span className="flex min-w-0 flex-col">
-          <span className="mb-1.5 line-clamp-2 text-base font-extrabold leading-[1.38] tracking-[-0.02em] text-hub-text">
+          <span className="mb-1.5 line-clamp-2 text-base font-extrabold leading-[1.38] tracking-hub text-hub-text">
             <EntryText entry={item} field="title" />
           </span>
           {item.summary ? (
-            <span className="mb-2.5 line-clamp-2 text-[13.5px] leading-relaxed text-[#6b6860]"><EntryText entry={item} field="summary" /></span>
+            <span className="mb-2.5 line-clamp-2 text-copy leading-relaxed text-hub-sub"><EntryText entry={item} field="summary" /></span>
           ) : null}
           <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#5f5b54]">
             {item.category && <span className="font-bold text-[#3f3d38]">{categoryLabel(item.category, lang)}</span>}
             {isNew(item.date) && (
-              <span className="rounded-full bg-hub-text px-1.5 py-px text-[10px] font-extrabold text-white">
+              <span className="rounded-full bg-hub-text px-1.5 py-px text-badge font-extrabold text-white">
                 NEW
               </span>
             )}
@@ -63,27 +63,24 @@ export default function Blog() {
   const visible = blogs.slice(0, PAGE);
 
   return (
-    <section id="blog" className="hub-shell">
-      <div className="border-b border-hub-line pb-[38px] pt-[30px]">
-        <HubSectionHead
-          title={<UiLabel k="hub.tabBlog" />}
-          count={<UiLabel k="hub.blogCount" />}
-          sub={<UiLabel k="hub.blogSub" />}
-          viewAllHref={`${hubBase()}post/`}
-          viewAllLabel={<UiLabel k="hub.viewAll" />}
-          onViewAll={() => setListOpen(true)}
-        />
-        {!visible.length ? (
-          <p className="text-sm text-neutral-500">{t("hub.blogEmpty")}</p>
-        ) : (
-          <div className="grid grid-cols-1 gap-x-7 gap-y-[22px] min-[761px]:grid-cols-2 min-[761px]:gap-y-7">
-            {visible.map((item) => (
-              <BlogCard key={item.id} item={item} onOpen={() => openEntry(item)} />
-            ))}
-          </div>
-        )}
-        <EntryListDialog title={<UiLabel k="hub.tabBlog" />} entries={blogs} open={listOpen} onClose={() => setListOpen(false)} />
-      </div>
-    </section>
+    <HubSection id="blog"
+        title={<UiLabel k="hub.tabBlog" />}
+        count={<UiLabel k="hub.blogCount" />}
+        sub={<UiLabel k="hub.blogSub" />}
+        viewAllHref={`${hubBase()}post/`}
+        viewAllLabel={<UiLabel k="hub.viewAll" />}
+        onViewAll={() => setListOpen(true)}
+    >
+      {!visible.length ? (
+        <p className="text-sm text-neutral-500">{t("hub.blogEmpty")}</p>
+      ) : (
+        <div className="grid grid-cols-1 gap-x-7 gap-y-[22px] min-[761px]:grid-cols-2 min-[761px]:gap-y-7">
+          {visible.map((item) => (
+            <BlogCard key={item.id} item={item} onOpen={() => openEntry(item)} />
+          ))}
+        </div>
+      )}
+      <EntryListDialog title={<UiLabel k="hub.tabBlog" />} entries={blogs} open={listOpen} onClose={() => setListOpen(false)} />
+    </HubSection>
   );
 }

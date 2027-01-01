@@ -48,9 +48,9 @@ test("여섯 변형 모두 스킨과 아바타 색이 정의돼 있다", () => {
     assert.match(SRC, new RegExp(`^\\s{2}${n}: "`, "m"), `${n}번 스킨 없음`);
   }
   // 브랜드 채움·노랑 강조는 로고색(#FDCB1D), 아이콘 전용·외곽선은 황토
-  assert.match(SRC, /bg-\[#806000\]/, "브랜드 황토색이 없음");
-  assert.match(SRC, /bg-\[#FDCB1D\]/, "로고 노랑이 없음");
-  assert.match(SRC, /border-2 border-\[#806000\]/, "외곽선 변형이 없음");
+  assert.match(SRC, /bg-volt-400/, "브랜드 황토색 토큰이 없음");
+  assert.match(SRC, /bg-hub-logo-yellow/, "로고 노랑 토큰이 없음");
+  assert.match(SRC, /border-2 border-volt-400/, "외곽선 변형이 없음");
 });
 
 /* ── 3) 기존 UI 테스트 계약 ── */
@@ -176,7 +176,7 @@ test("런처와 마크의 노랑은 공식 워드마크 색(#FDCB1D)이다", () 
   assert.match(VOLT, /variant === "brand" \? "#FDCB1D"/, "brand 마크가 로고 노랑이 아닙니다");
   const skin = SRC.slice(SRC.indexOf("const LAUNCHER_SKIN"), SRC.indexOf("const LAUNCHER_PLATE"));
   assert.ok(skin.length > 0, "LAUNCHER_SKIN 을 찾지 못했습니다");
-  assert.match(skin, /bg-\[#FDCB1D\]/, "런처가 로고 노랑을 쓰지 않습니다");
+  assert.match(skin, /bg-hub-logo-yellow/, "런처가 로고 노랑 토큰을 쓰지 않습니다");
   assert.doesNotMatch(skin, /bg-\[#FFD60A\]/, "런처에 이전 노랑(#FFD60A)이 남아 있습니다");
 });
 
@@ -186,8 +186,8 @@ test("런처와 마크의 노랑은 공식 워드마크 색(#FDCB1D)이다", () 
 test("패널 안의 노랑도 로고 노랑(#FDCB1D)이다", () => {
   assert.doesNotMatch(SRC, /#FFD60A/, "챗봇에 이전 노랑(#FFD60A)이 남아 있습니다");
   const send = SRC.slice(SRC.indexOf('data-testid="chat-send"'));
-  assert.match(send, /bg-\[#FDCB1D\]/, "전송 버튼이 로고 노랑을 쓰지 않습니다");
-  assert.match(send, /hover:bg-\[#FFD546\]/, "전송 버튼 hover 색이 런처와 다릅니다");
+  assert.match(send, /bg-hub-logo-yellow/, "전송 버튼이 로고 노랑 토큰을 쓰지 않습니다");
+  assert.match(send, /hover:bg-chat-accent-hover/, "전송 버튼 hover 토큰이 런처와 다릅니다");
 });
 
 /* -- 9) studio prototype dark theme (2026-12-04)
@@ -211,13 +211,35 @@ test("launcher 4 is the prototype white pill (.chb)", () => {
 
 test("panel is the prototype dark (.chp) - #17171b + #3a3a42 left edge", () => {
   const panel = SRC.slice(SRC.indexOf('data-testid="chat-panel"'));
-  assert.match(panel, /bg-\[#17171b\]/, "panel bg is not #17171b");
-  assert.match(panel, /sm:border-l sm:border-\[#3a3a42\]/, "panel border is not the #3a3a42 left edge");
+  assert.match(panel, /bg-chat-panel/, "panel bg is not chat-panel token");
+  assert.match(panel, /sm:border-l sm:border-chat-line/, "panel border is not the chat-line left edge");
   assert.doesNotMatch(panel, /sm:shadow-/, "docked panel must not cast an overlay shadow onto the page");
   assert.doesNotMatch(panel, /sm:rounded-\[8px\]/, "docked sidebar must not keep the floating card radius");
   assert.doesNotMatch(panel, /sm:border sm:border-/, "docked sidebar must not draw a border on all four sides");
-  assert.match(panel, /border-\[#2E2E2E\]/, "header/composer border is not #2E2E2E");
+  assert.match(panel, /border-chat-raised/, "header/composer border is not chat-raised token");
   assert.match(panel, /\{t\("chat\.sub"\)\}/, "header subtitle is not chat.sub");
+});
+
+test("UI 토큰 값은 기존 하드코딩과 동일하다 (2027-01-01 토큰화)", () => {
+  // 토큰 이름만 바꾸고 값이 달라지면 시각이 바뀝니다 — 값을 여기서 고정합니다.
+  for (const [name, value] of [
+    ["--color-chat-panel", "#17171b"],
+    ["--color-chat-surface", "#222228"],
+    ["--color-chat-raised", "#2e2e2e"],
+    ["--color-chat-line", "#3a3a42"],
+    ["--color-chat-text", "#ededef"],
+    ["--color-chat-muted", "#b8b8bc"],
+    ["--color-chat-faint", "#8e8e93"],
+    ["--color-chat-accent-hover", "#ffd546"],
+    ["--color-hub-logo-yellow", "#fdcb1d"],
+    ["--color-hub-logo-ink", "#0c0c0c"],
+    ["--radius-chip", "8px"],
+    ["--text-caption", "11px"],
+    ["--text-ui", "13px"],
+    ["--spacing-chip-x", "11px"],
+  ]) {
+    assert.match(CSS, new RegExp(`${name}: ${value};`), `${name} 값이 ${value} 가 아닙니다`);
+  }
 });
 
 /* -- 10) 오른쪽 도킹 사이드패널 (2026-12-04)
@@ -298,17 +320,17 @@ test("question chips send immediately so the answer arrives with sources", () =>
 });
 
 test("bubbles are the prototype (.cmsg) - bot #222228, user yellow #FDCB1D", () => {
-  assert.match(SRC, /bg-\[#222228\]/, "bot bubble is not #222228");
+  assert.match(SRC, /bg-chat-surface/, "bot bubble is not chat-surface token");
   const user = SRC.slice(SRC.indexOf('data-testid="chat-user-msg"'));
-  assert.match(user, /bg-\[#FDCB1D\]/, "user bubble is not yellow");
-  assert.match(user, /text-\[#0C0C0C\]/, "user bubble text is not #0C0C0C");
-  assert.match(user, /rounded-\[8px\]/, "user bubble radius is not 8px");
+  assert.match(user, /bg-hub-logo-yellow/, "user bubble is not logo yellow token");
+  assert.match(user, /text-hub-logo-ink/, "user bubble text is not hub-logo-ink token");
+  assert.match(user, /rounded-chip/, "user bubble radius is not chip token");
 });
 
 test("follow-up chips are the prototype (.cqs) - pill + #3a3a42 border", () => {
   const chips = SRC.slice(SRC.indexOf("const FillChips"), SRC.indexOf("const SourcesList"));
   assert.ok(chips.length > 0, "FillChips not found");
-  assert.match(chips, /rounded-full border border-\[#3a3a42\]/, "chips are not prototype pills");
+  assert.match(chips, /rounded-full border border-chat-line/, "chips are not prototype pills");
   assert.match(chips, /px-2\.5 py-\[3px\] text-xs/, "chip padding/font is not prototype 3px 10px / 12px");
   assert.doesNotMatch(chips, /divide-y/, "chips reverted to hairline list");
 });

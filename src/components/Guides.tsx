@@ -4,7 +4,7 @@ import { cardTitle, stepGuideEntry, stepGuidesFor, stepThumb } from "../content/
 import { UiLabel, useLang } from "../i18n";
 import { useContent } from "../content/ContentContext";
 import { sectionPageFromPathname } from "../content/seo";
-import { EntryLink, HubSectionHead, MoreToggle } from "./common";
+import { EntryLink, HubSection, MoreToggle } from "./common";
 
 /**
  * 홈 「툴사용법」 — 실제 화면이 움직이는 글 25개(src/content/stepGuides.ts). 카드를 누르면 글 창이 열립니다.
@@ -28,13 +28,11 @@ export default function Guides() {
     if (expanded && page && moved) page.scrollTo?.({ top: page.scrollTop + moved, behavior: "instant" });
   };
   return (
-    <section id="guides" className="hub-shell">
-      <div className="border-b border-hub-line pb-[38px] pt-[30px]">
-        <HubSectionHead
-          title={<UiLabel k="hub.tabGuides" />}
-          count={<UiLabel k="hub.guideCount" />}
-          sub={<UiLabel k="hub.guideSub" />}
-        />
+    <HubSection id="guides"
+        title={<UiLabel k="hub.tabGuides" />}
+        count={<UiLabel k="hub.guideCount" />}
+        sub={<UiLabel k="hub.guideSub" />}
+    >
 
         <div id="guide-cards" className="grid grid-cols-1 gap-x-4 gap-y-6 min-[561px]:grid-cols-2 min-[761px]:grid-cols-4">
           {(expanded ? guides : guides.slice(0, FOLDED)).map((guide) => {
@@ -53,7 +51,7 @@ export default function Guides() {
                 <span className="hub-guide-cover has-pic">
                   <img src={stepThumb(guide)} alt="" loading="lazy" />
                 </span>
-                <span className="mb-1.5 line-clamp-2 text-[14.5px] font-bold leading-[1.42] tracking-[-0.015em] text-hub-text">
+                <span className="mb-1.5 line-clamp-2 text-card font-bold leading-[1.42] tracking-[-0.015em] text-hub-text">
                   {cardTitle(guide)}
                 </span>
                 <span className="text-xs text-[#5f5b54]">{guide.group}</span>
@@ -74,7 +72,6 @@ export default function Guides() {
             <UiLabel k="hub.fullGuide" />
           </a>
         </div>
-      </div>
-    </section>
+    </HubSection>
   );
 }

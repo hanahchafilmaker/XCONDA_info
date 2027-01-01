@@ -45,6 +45,70 @@
   --color-hub-logo-paper: #f8f8fa;
   --color-hub-logo-ink: #0c0c0c;
 
+  /* 허브 라이트 보조 색 (2027-01-01 UI 토큰화 3차).
+     common.tsx 등 여러 컴포넌트에 하드코딩돼 있던 값과 동일합니다.
+     sub는 hub-muted(#66635e)보다 옅은 보조 글자, soft는 개수 pill·하단 공지
+     글자, pill/pill-line은 개수·카테고리 pill 배경과 테두리,
+     line-strong은 hub-line의 hover 강조 테두리입니다. */
+  --color-hub-sub: #6b6860;
+  --color-hub-soft: #524f49;
+  --color-hub-pill: #eceae4;
+  --color-hub-pill-line: #dfdcd4;
+  --color-hub-line-strong: #cfc9bd;
+
+  /* 챗봇 다크 패널 토큰 (2027-01-01 UI 토큰화 1차).
+     ChatBot.tsx 에 하드코딩돼 있던 값과 동일합니다 — 색을 바꾸는 게 아니라
+     단일 소스로 옮기는 것입니다. 포인트 옐로는 hub-logo-yellow(#fdcb1d)를
+     그대로 쓰고, hover 옐로만 여기서 정의합니다. */
+  --color-chat-panel: #17171b;
+  --color-chat-surface: #222228;
+  --color-chat-raised: #2e2e2e;
+  --color-chat-line: #3a3a42;
+  --color-chat-text: #ededef;
+  --color-chat-muted: #b8b8bc;
+  --color-chat-faint: #8e8e93;
+  --color-chat-accent-hover: #ffd546;
+
+  /* 챗봇 잔여 색 (2027-01-01 UI 토큰화 4차).
+     런처 잉크·hover 면·경고/오류 상태색이 ChatBot.tsx 에 하드코딩돼
+     있던 값과 동일합니다. 런처 변형별 일회성 hover 색(#6b5000 등)은
+     변형 시안 값이라 토큰화하지 않고 남겼습니다. */
+  --color-chat-ink: #1c1c1a;
+  --color-chat-hover: #2a2a30;
+  --color-chat-warning-line: #6b5a14;
+  --color-chat-warning-bg: #2b2610;
+  --color-chat-warning-text: #fde68a;
+  --color-chat-error-line: #7f1d1d;
+  --color-chat-error-bg: #2a1215;
+  --color-chat-error-text: #fecdd3;
+
+  /* 칩·작은 버튼 공통 치수. rounded-[8px]·text-[11px]·text-[13px]·px-[11px]
+     하드코딩과 동일 값입니다. */
+  --radius-chip: 8px;
+  --text-caption: 11px;
+  --text-ui: 13px;
+  --spacing-chip-x: 11px;
+
+  /* 반복 임의 폰트 크기·자간 (2027-01-01 UI 토큰화 3차).
+     text-[9px]·[12px]·[13.5px]·[15px]·[20px]·tracking-[-0.02em]
+     하드코딩과 동일 값입니다. 근사 치환이 아니라 값을 그대로 옮겼습니다. */
+  --text-micro: 9px;
+  --text-meta: 12px;
+  --text-copy: 13.5px;
+  --text-body: 15px;
+  --text-title: 20px;
+  --tracking-hub: -0.02em;
+
+  /* common 밖 반복 임의 폰트 크기 (2027-01-01 UI 토큰화 4차).
+     text-[10px] 배지·[10.5px] 작은 라벨·[12.5px] 라벨·[14px] 본문·
+     [14.5px] 카드 제목 하드코딩과 동일 값입니다. 13px는 text-ui가
+     이미 있고 남은 사용처가 Hero·volt(열린 PR)라 제외했습니다. */
+  --text-badge: 10px;
+  --text-fine: 10.5px;
+  --text-label: 12.5px;
+  --text-read: 14px;
+  --text-card: 14.5px;
+
   --animate-marquee: marquee 42s linear infinite;
   --animate-marquee-slow: marquee 70s linear infinite;
   --animate-drift: drift 24s ease-in-out infinite;
