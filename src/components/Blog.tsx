@@ -43,7 +43,7 @@ function BlogCard({ item, onOpen }: { item: Entry; onOpen: () => void }) {
           <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#5f5b54]">
             {item.category && <span className="font-bold text-[#3f3d38]">{categoryLabel(item.category, lang)}</span>}
             {isNew(item.date) && (
-              <span className="rounded-full bg-hub-text px-1.5 py-px text-[10px] font-extrabold text-white">
+              <span className="rounded-full bg-hub-text px-1.5 py-px text-badge font-extrabold text-white">
                 NEW
               </span>
             )}

@@ -37,7 +37,7 @@ function LangToggle() {
           aria-pressed={target === item.target}
           title={t(item.ariaKey)}
           className={cn(
-            "h-7 min-w-6 whitespace-nowrap rounded-full px-1 text-[10.5px] font-bold transition-colors min-[400px]:px-1.5 min-[400px]:text-caption min-[561px]:min-w-[30px] min-[561px]:px-2 min-[561px]:text-[12.5px]",
+            "h-7 min-w-6 whitespace-nowrap rounded-full px-1 text-fine font-bold transition-colors min-[400px]:px-1.5 min-[400px]:text-caption min-[561px]:min-w-[30px] min-[561px]:px-2 min-[561px]:text-label",
             target === item.target
               ? "bg-hub-text text-hub-accent shadow-[0_2px_6px_rgb(20_20_19/0.14)]"
               : "text-[#5c5952] hover:text-hub-text",

@@ -60,14 +60,14 @@ function QnaItem({ f, onOpen }: { f: Entry; onOpen: () => void }) {
         style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
       >
         <div className="overflow-hidden">
-          <div className="px-2 pb-[18px] text-[14px] leading-[1.68] text-hub-sub">
+          <div className="px-2 pb-[18px] text-read leading-[1.68] text-hub-sub">
             <p className="whitespace-pre-line">
               <EntryText entry={f} field="summary" />
             </p>
             <EntryLink
               entry={f}
               onOpen={onOpen}
-              className="mt-3 inline-flex items-center gap-1.5 text-[14px] font-medium text-neutral-500 transition-colors hover:text-hub-text"
+              className="mt-3 inline-flex items-center gap-1.5 text-read font-medium text-neutral-500 transition-colors hover:text-hub-text"
             >
               <UiLabel k="hub.qnaFull" /> <IconArrow className="h-4 w-4" />
             </EntryLink>
