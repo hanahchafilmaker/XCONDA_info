@@ -503,7 +503,7 @@
     "num": "04",
     "title": "장면 만들기",
     "where": "Script 칸 아래 노란 버튼",
-    "desc": "Create scene을 누르고 기다려요. (이 예시는 30초, 무료) 길면 몇 분 걸릴 수 있어요.",
+    "desc": "Create scene을 누르고 기다려요. (이 예시는 30초쯤 걸리고, 크레딧이 들어요) 길면 몇 분 걸릴 수 있어요.",
     "clip": "b1_3",
     "pack": "blocking-board"
    },
@@ -768,7 +768,7 @@
     "num": "02",
     "title": "확인하고 보내기",
     "where": "창의 맨 아래 Send",
-    "desc": "프롬프트에 인물과 일어나는 일이 맞게 적혔는지 읽어 보고 Send를 눌러요. 보내는 건 무료예요.\n영상 생성기에서 쓰던 내용은 새 내용으로 바뀌니, 필요한 글은 먼저 복사해 둬요.",
+    "desc": "프롬프트에 인물과 일어나는 일이 맞게 적혔는지 읽어 보고 Send를 눌러요. 보낼 때 크레딧이 들어요.\n영상 생성기에서 쓰던 내용은 새 내용으로 바뀌니, 필요한 글은 먼저 복사해 둬요.",
     "clip": "b4_2",
     "pack": "blocking-board-video"
    },
@@ -1450,7 +1450,7 @@
   "title": "옷을 칠하면 그 부분만 새 옷으로 교체 [ClothSwap]",
   "name": "ClothSwap",
   "group": "이미지 편집",
-  "aliases": "Cloth Swap 클로스스왑 의상 옷 교체",
+  "aliases": "Cloth Swap 클로스스왑 의상 옷 교체 옷 바꾸기 옷 갈아입히기",
   "lead": "옷을 칠하고 새 옷 사진을 올리면 의상을 바꿔 주는 툴이에요.",
   "url": "https://www.xconda.ai/studio/cloth-swap",
   "steps": [
@@ -1584,7 +1584,7 @@
   "title": "자세와 배경은 그대로, 얼굴만 교체 [Face Swap]",
   "name": "Face Swap",
   "group": "이미지 편집",
-  "aliases": "페이스스왑 얼굴 교체",
+  "aliases": "페이스스왑 얼굴 교체 얼굴 바꾸기",
   "lead": "자세와 옷, 배경은 그대로 두고 얼굴만 바꾸는 툴이에요.",
   "url": "https://www.xconda.ai/studio/face-swap",
   "steps": [
