@@ -343,7 +343,7 @@
    {
     "title": "Build the scene",
     "where": "The yellow button below the Script box",
-    "desc": "Click Create scene and wait. (About 30 seconds in this example. It uses credits.) It can sometimes take a few minutes."
+    "desc": "Click Create scene and wait. (About 30 seconds in this example.) It can sometimes take a few minutes."
    },
    {
     "title": "Check the result and open it",
@@ -521,7 +521,7 @@
    {
     "title": "Check it and send",
     "where": "Send at the very bottom of the window",
-    "desc": "Read the prompt and check that the people and events are right, then click Send. Sending uses credits.\nAnything you had written in the Video Generator is replaced, so copy any text you need first."
+    "desc": "Read the prompt and check that the people and events are right, then click Send.\nAnything you had written in the Video Generator is replaced, so copy any text you need first."
    },
    {
     "title": "Make the video",
