@@ -248,6 +248,19 @@ export function MoreToggle({ children, className, ...props }: ComponentProps<"bu
   );
 }
 
+/** 섹션 머리(제목·개수·부제·전체 보기) 속성 — HubSectionHead와 HubSection이 함께 씁니다. */
+export type HubSectionHeadProps = {
+  title: ReactNode;
+  count?: ReactNode;
+  sub?: ReactNode;
+  viewAllHref?: string;
+  viewAllLabel?: ReactNode;
+  /** 있으면 페이지를 옮기지 않고 홈에서 전체 목록을 엽니다(새 탭 열기·크롤러는 href 그대로). */
+  onViewAll?: () => void;
+  /** 제자리에서 펼치는 섹션만 — 펼침 상태 */
+  viewAllExpanded?: boolean;
+};
+
 /**
  * 시안 .sec-head — 제목 + 개수 pill + 부제(왼쪽) · 전체 보기(오른쪽).
  * 섹션마다 제목·부제·링크만 다르고 모양은 같습니다.
@@ -260,17 +273,7 @@ export function HubSectionHead({
   viewAllLabel,
   onViewAll,
   viewAllExpanded,
-}: {
-  title: ReactNode;
-  count?: ReactNode;
-  sub?: ReactNode;
-  viewAllHref?: string;
-  viewAllLabel?: ReactNode;
-  /** 있으면 페이지를 옮기지 않고 홈에서 전체 목록을 엽니다(새 탭 열기·크롤러는 href 그대로). */
-  onViewAll?: () => void;
-  /** 제자리에서 펼치는 섹션만 — 펼침 상태 */
-  viewAllExpanded?: boolean;
-}) {
+}: HubSectionHeadProps) {
   const headId = useId();
   return (
     <div className="mb-4 flex min-w-0 items-end justify-between gap-3">
@@ -310,6 +313,33 @@ export function HubSectionHead({
         </a>
       ) : null}
     </div>
+  );
+}
+
+/**
+ * 허브 본문 섹션 래퍼 — hub-shell 폭(980px) + 아래 경계선·위아래 패딩 + 섹션 머리.
+ * 공지·뉴스·블로그·툴사용법·Q&A·Start here가 같은 껍데기를 복제하고 있어 하나로 묶었습니다.
+ * 섹션마다 다른 것은 id와 머리 속성(title·count·sub·전체 보기)뿐입니다.
+ * data-* 같은 섹션 자체 속성이 필요하면 sectionProps로 넘깁니다.
+ */
+export function HubSection({
+  id,
+  children,
+  sectionProps,
+  ...head
+}: HubSectionHeadProps & {
+  id: string;
+  children: ReactNode;
+  sectionProps?: Omit<ComponentProps<"section">, "id" | "className" | "children"> &
+    Record<`data-${string}`, string | boolean | undefined>;
+}) {
+  return (
+    <section id={id} className="hub-shell" {...sectionProps}>
+      <div className="border-b border-hub-line pb-[38px] pt-[30px]">
+        <HubSectionHead {...head} />
+        {children}
+      </div>
+    </section>
   );
 }
 
