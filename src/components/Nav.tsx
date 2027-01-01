@@ -24,7 +24,7 @@ function LangToggle() {
   const { t, target, setTarget } = useLang();
   return (
     <div
-      className="inline-flex h-9 items-center rounded-full border border-[#e0dcd3] bg-[#eae7e0] p-[3px]"
+      className="inline-flex h-9 items-center rounded-full border border-[#e0dcd3] bg-hub-track p-[3px]"
       role="group"
       aria-label={t("v.lang.toggleAria")}
     >

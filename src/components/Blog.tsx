@@ -19,7 +19,7 @@ function BlogCard({ item, onOpen }: { item: Entry; onOpen: () => void }) {
         onOpen={onOpen}
         className="group grid w-full grid-cols-[120px_minmax(0,1fr)] items-start gap-4 text-left transition duration-200 hover:-translate-y-0.5 sm:grid-cols-[196px_minmax(0,1fr)]"
       >
-        <span className="relative block aspect-[16/10] shrink-0 overflow-hidden rounded-xl bg-[#eae7e0]">
+        <span className="relative block aspect-[16/10] shrink-0 overflow-hidden rounded-xl bg-hub-track">
           {item.cover ? (
             <SmartImage
               src={item.cover}
@@ -34,13 +34,13 @@ function BlogCard({ item, onOpen }: { item: Entry; onOpen: () => void }) {
           )}
         </span>
         <span className="flex min-w-0 flex-col">
-          <span className="mb-1.5 line-clamp-2 text-base font-extrabold leading-[1.38] tracking-hub text-hub-text">
+          <span className="mb-1.5 line-clamp-2 text-base font-extrabold leading-card tracking-hub text-hub-text">
             <EntryText entry={item} field="title" />
           </span>
           {item.summary ? (
             <span className="mb-2.5 line-clamp-2 text-copy leading-relaxed text-hub-sub"><EntryText entry={item} field="summary" /></span>
           ) : null}
-          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-[#5f5b54]">
+          <span className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs text-hub-caption">
             {item.category && <span className="font-bold text-[#3f3d38]">{categoryLabel(item.category, lang)}</span>}
             {isNew(item.date) && (
               <span className="rounded-full bg-hub-text px-1.5 py-px text-badge font-extrabold text-white">
@@ -48,7 +48,7 @@ function BlogCard({ item, onOpen }: { item: Entry; onOpen: () => void }) {
               </span>
             )}
             <time dateTime={item.date}>{formatDate(item.date)}</time>
-            {item.author && <Byline author={item.author} className="text-xs text-[#5f5b54]" />}
+            {item.author && <Byline author={item.author} className="text-xs text-hub-caption" />}
           </span>
         </span>
       </EntryLink>

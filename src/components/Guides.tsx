@@ -54,7 +54,7 @@ export default function Guides() {
               <span className="mb-1.5 line-clamp-2 text-card font-bold leading-[1.42] tracking-[-0.015em] text-hub-text">
                 {cardTitle(guide)}
               </span>
-              <span className="text-xs text-[#5f5b54]">{guide.group}</span>
+              <span className="text-xs text-hub-caption">{guide.group}</span>
             </EntryLink>
           );
         })}

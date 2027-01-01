@@ -48,7 +48,7 @@ function NewsThumb({ item, onOpen }: { item: Entry; onOpen: () => void }) {
       <EntryLink
         entry={item}
         onOpen={onOpen}
-        className="group relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-black/[0.08] bg-[#1b1916] text-left transition duration-200 hover:shadow-[0_10px_24px_-12px_rgb(20_20_19/0.35)]"
+        className="group relative block aspect-[16/10] w-full overflow-hidden rounded-xl border border-black/[0.08] bg-[#1b1916] text-left transition duration-200 hover:shadow-hub-card"
       >
         {thumbSrc ? (
           <SmartImage
@@ -75,7 +75,7 @@ function NewsThumb({ item, onOpen }: { item: Entry; onOpen: () => void }) {
         <span className="sr-only">{t("v.news.play")}</span>
       </EntryLink>
       <EntryLink entry={item} onOpen={onOpen} className="group min-w-0 text-left">
-        <span className="line-clamp-2 text-sm font-bold leading-[1.38] text-hub-text underline-offset-2 group-hover:underline">
+        <span className="line-clamp-2 text-sm font-bold leading-card text-hub-text underline-offset-2 group-hover:underline">
           <EntryText entry={item} field="title" />
         </span>
       </EntryLink>

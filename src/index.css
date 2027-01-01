@@ -56,6 +56,19 @@
   --color-hub-pill-line: #dfdcd4;
   --color-hub-line-strong: #cfc9bd;
 
+  /* 허브 라이트 반복 색·그림자·행간 (2027-01-01 UI 토큰화 5차).
+     Blog·Guides·Nav·News·StartHere에 하드코딩돼 있던 값과 동일합니다.
+     caption은 날짜·작성자·그룹 같은 메타 글자, track은 썸네일 자리와
+     언어 토글 트랙처럼 한 단계 눌린 배경, shadow-hub-card는 카드
+     hover 그림자, leading-card는 카드 제목 행간입니다.
+     일회성 값(Blog 카테고리 #3f3d38, Nav 테두리·hover 색, News
+     썸네일 배경 #1b1916)과 외부 브랜드 색(Closing 유튜브·인스타·
+     페이스북)은 토큰화하지 않고 남겼습니다. */
+  --color-hub-caption: #5f5b54;
+  --color-hub-track: #eae7e0;
+  --shadow-hub-card: 0 10px 24px -12px rgb(20 20 19 / 0.35);
+  --leading-card: 1.38;
+
   /* 챗봇 다크 패널 토큰 (2027-01-01 UI 토큰화 1차).
      ChatBot.tsx 에 하드코딩돼 있던 값과 동일합니다 — 색을 바꾸는 게 아니라
      단일 소스로 옮기는 것입니다. 포인트 옐로는 hub-logo-yellow(#fdcb1d)를
