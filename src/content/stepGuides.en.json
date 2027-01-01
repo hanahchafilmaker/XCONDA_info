@@ -317,7 +317,7 @@
     "num": "Intro",
     "title": "What is Blocking Board?",
     "where": "Before you start",
-    "desc": "You decide in 3D where people walk, where the camera films from, and when the cut changes.\nWhen you make a video from text alone, people often end up in the wrong place or move in ways you didn't want. Send the scene you set up here to the Video Generator, and it makes a video that follows the same movement and camera.\nThe order is: build the scene (Part 1) → paths and motions (Part 2) → camera and cuts (Part 3) → turn it into a video (Part 4). You only use credits when you make the video."
+    "desc": "You decide in 3D where people walk, where the camera films from, and when the cut changes.\nWhen you make a video from text alone, people often end up in the wrong place or move in ways you didn't want. Send the scene you set up here to the Video Generator, and it makes a video that follows the same movement and camera.\nThe order is: build the scene (Part 1) → paths and motions (Part 2) → camera and cuts (Part 3) → turn it into a video (Part 4). Through January 30, you only use credits when you make the video. From January 31, Blocking Board's AI features also use credits."
    },
    {
     "num": "Start",
