@@ -120,7 +120,7 @@ const BASE_SAMPLE_ENTRIES: Entry[] = [
     tags: ["FlexBoard", "Instagram"],
     changes: [
       { kind: "New", text: "컷별 프롬프트 수정 및 횟수 제한 없는 개별 재생성" },
-      { kind: "New", text: "Claude 프롬프트 스킬(xconda-new-prompt) 및 Seedance 2.5 연동 지원" },
+      { kind: "New", text: "Claude 프롬프트 스킬(xconda-new-prompt) 및 Seedance 2.6 연동 지원" },
       { kind: "Fixed", text: "9컷 생성 시 순서 및 감정선 맥락 유지 강화" },
     ],
     blocks: [
@@ -201,8 +201,8 @@ const BASE_SAMPLE_ENTRIES: Entry[] = [
       { type: "h2", text: "2. FlexBoard에서 9컷 스토리보드 생성" },
       { type: "ol", items: ["시나리오 작성", "감독 연출 및 아트 스타일 선택", "Generate로 9컷 일괄 생성", "필요한 컷만 개별 재생성(Selective Regeneration)"] },
       { type: "h2", text: "3. 영상화 렌더링" },
-      { type: "p", text: "완성된 9컷 보드를 Seedance 2.5 또는 Kling 영상 모델로 전달해 최종 비디오를 제작합니다." },
-      { type: "callout", icon: "💡", text: "Turn → FlexBoard → Blocking Board → Seedance 2.5가 Xconda의 정식 프로덕션 파이프라인입니다." },
+      { type: "p", text: "완성된 9컷 보드를 Seedance 2.6 또는 Kling 영상 모델로 전달해 최종 비디오를 제작합니다." },
+      { type: "callout", icon: "💡", text: "Turn → FlexBoard → Blocking Board → Seedance 2.6가 Xconda의 정식 프로덕션 파이프라인입니다." },
     ],
   },
   {
@@ -247,7 +247,7 @@ const BASE_SAMPLE_ENTRIES: Entry[] = [
   {
     id: "blog-pipeline",
     type: "blog",
-    title: "Turn → FlexBoard → Blocking Board → Seedance 2.5, 9컷 영상 만드는 순서",
+    title: "Turn → FlexBoard → Blocking Board → Seedance 2.6, 9컷 영상 만드는 순서",
     summary: "공간을 먼저 고정하고 컷을 만든 뒤 영상으로 넘기는 Xconda 정식 프로덕션 파이프라인을 순서대로 정리했습니다.",
     category: "워크플로우",
     date: daysAgo(4),
@@ -262,7 +262,7 @@ const BASE_SAMPLE_ENTRIES: Entry[] = [
       { type: "ol", items: ["시나리오 작성", "감독 연출 · 아트 스타일 선택", "Generate로 9컷 일괄 생성", "마음에 안 드는 컷만 선택 재생성"] },
       { type: "h2", text: "3. 동선 연출 (Blocking Board)" },
       { type: "p", text: "인물의 위치와 카메라 동선을 배치해 컷 간의 연결을 설계합니다." },
-      { type: "h2", text: "4. 영상화 (Seedance 2.5 · Kling)" },
+      { type: "h2", text: "4. 영상화 (Seedance 2.6 · Kling)" },
       { type: "p", text: "완성된 보드를 영상 모델로 넘겨 최종 컷을 렌더링합니다." },
       { type: "callout", icon: "💡", text: "순서를 지키면 재생성 횟수가 줄어 크레딧도 아낄 수 있습니다." },
     ],

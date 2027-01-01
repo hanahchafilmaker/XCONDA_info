@@ -103,7 +103,7 @@ export const SAMPLE_ENTRY_EN: Record<string, EntryTranslation> = {
   },
 
   "blog-pipeline": {
-    title: "Turn → FlexBoard → Blocking Board → Seedance 2.5: the order that produces nine cuts",
+    title: "Turn → FlexBoard → Blocking Board → Seedance 2.6: the order that produces nine cuts",
     summary: "The official Xconda production pipeline, step by step: lock space, build cuts, then render video.",
     category: "Workflow",
     author: "Xconda Production Team",
@@ -114,7 +114,7 @@ export const SAMPLE_ENTRY_EN: Record<string, EntryTranslation> = {
       { type: "ol", items: ["Write the scenario", "Pick director and art styles", "Generate all nine cuts", "Regenerate only the cuts you dislike"] },
       { type: "h2", text: "3. Block the movement (Blocking Board)" },
       { type: "p", text: "Place characters and camera moves to design how each cut connects." },
-      { type: "h2", text: "4. Render video (Seedance 2.5 · Kling)" },
+      { type: "h2", text: "4. Render video (Seedance 2.6 · Kling)" },
       { type: "p", text: "Pass the finished board to a video model for the final cuts." },
       { type: "callout", icon: "💡", text: "Following the order reduces regenerations — and saves credits." },
     ],
@@ -154,8 +154,8 @@ export const SAMPLE_ENTRY_EN: Record<string, EntryTranslation> = {
       { type: "h2", text: "2. Generate 9-cut storyboard in FlexBoard" },
       { type: "ol", items: ["Write scenario", "Choose director and art styles", "Generate 9 cuts", "Selectively regenerate frames"] },
       { type: "h2", text: "3. Video rendering" },
-      { type: "p", text: "Pass completed frames into Seedance 2.5 or Kling video models." },
-      { type: "callout", icon: "💡", text: "Turn → FlexBoard → Blocking Board → Seedance 2.5 is Xconda's production pipeline." },
+      { type: "p", text: "Pass completed frames into Seedance 2.6 or Kling video models." },
+      { type: "callout", icon: "💡", text: "Turn → FlexBoard → Blocking Board → Seedance 2.6 is Xconda's production pipeline." },
     ],
   },
   "guide-prompt": {

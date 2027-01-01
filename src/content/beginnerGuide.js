@@ -87,7 +87,7 @@ const GUIDE_DATA = {
         title: "3단계. 만든 이미지로 첫 영상 클립 만들기",
         intro: "이제 방금 만들고 저장한 이미지를 레퍼런스로 넣어 첫 번째 AI 영상 클립을 생성해 봅니다.",
         actions: [
-          "상단 메뉴의 Video(또는 왼쪽 사이드바 2번째 필름 아이콘)에서 Video Generator를 열고 Seedance 2.5 등 원하는 영상 모델을 선택합니다.",
+          "상단 메뉴의 Video(또는 왼쪽 사이드바 2번째 필름 아이콘)에서 Video Generator를 열고 Seedance 2.6 등 원하는 영상 모델을 선택합니다.",
           "Input Assets(Reference)에 방금 만든 이미지를 불러온 뒤, 프롬프트 안에서 @Image 태그와 함께 원하는 움직임·카메라 무브를 적습니다.",
           "비율·길이·해상도를 고르고, 처음 테스트할 때는 Draft 모드로 움직임을 가볍게 확인한 뒤 OK 팝업에서 크레딧을 보고 Generate를 실행합니다.",
         ],
@@ -207,7 +207,7 @@ const GUIDE_DATA = {
         title: "Step 3. Turn your image into your first video clip",
         intro: "Bring your saved image to life in Video Generator using reference tags and fast motion previews.",
         actions: [
-          "Click Video in the top bar (or the 2nd film icon on the left sidebar) and pick a model such as Seedance 2.5.",
+          "Click Video in the top bar (or the 2nd film icon on the left sidebar) and pick a model such as Seedance 2.6.",
           "Attach your saved image under Input Assets / Reference (or load it from Asset Library), then reference it in your prompt with @Image and describe the motion and camera move.",
           "Select aspect ratio, duration, and resolution — try Draft mode first to preview motion cheaply — confirm the credit popup, and click Generate.",
         ],
@@ -327,7 +327,7 @@ const GUIDE_DATA = {
         title: "ステップ 3. 作った画像から最初の動画クリップを作る",
         intro: "保存した画像を参照素材として読み込み、Video Generator で動きを付けてみましょう。",
         actions: [
-          "上部メニューの Video（または左サイドバー 2 番目のフィルムアイコン）から Video Generator を開き、Seedance 2.5 などのモデルを選びます。",
+          "上部メニューの Video（または左サイドバー 2 番目のフィルムアイコン）から Video Generator を開き、Seedance 2.6 などのモデルを選びます。",
           "Input Assets（Reference）に画像を追加し、プロンプト内で @Image タグと一緒に動きやカメラワークを指示します。",
           "比率・長さ・解像度を設定し、最初は Draft モードで動きを軽く確認したあと、クレジット確認ポップアップで OK を押します。",
         ],
@@ -447,7 +447,7 @@ const GUIDE_DATA = {
         title: "第 3 步：用图片生成第一个视频片段",
         intro: "将刚才保存好的图片作为参考输入 Video Generator，让静态画面动起来。",
         actions: [
-          "点击顶部菜单 Video（或左侧栏第 2 个胶片图标）进入 Video Generator，选择 Seedance 2.5 等视频模型。",
+          "点击顶部菜单 Video（或左侧栏第 2 个胶片图标）进入 Video Generator，选择 Seedance 2.6 等视频模型。",
           "在 Input Assets（Reference）中添加刚保存的图片，并在提示词里用 @Image 标签搭配动作与运镜描述。",
           "设置比例、时长与分辨率，初次测试可先开启 Draft 模式预览动态，在弹窗确认点数后点击 Generate。",
         ],
