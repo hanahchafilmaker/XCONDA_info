@@ -62,9 +62,18 @@ export default function Guides() {
           })}
         </div>
 
-        <MoreToggle ref={more} data-guides-more aria-expanded={expanded} aria-controls="guide-cards" onClick={toggle} className="mt-6">
-          <UiLabel k={expanded ? "hub.guideCollapse" : "hub.guideMore"} />
-        </MoreToggle>
+        <div className="mt-6 flex flex-wrap items-center gap-2">
+          <MoreToggle ref={more} data-guides-more aria-expanded={expanded} aria-controls="guide-cards" onClick={toggle}>
+            <UiLabel k={expanded ? "hub.guideCollapse" : "hub.guideMore"} />
+          </MoreToggle>
+          <a
+            href="/user-guide.html"
+            data-full-guide-link
+            className="inline-flex min-h-9 items-center rounded-full border border-hub-line bg-white px-4 text-sm font-semibold text-hub-text transition-colors hover:bg-hub-accent-soft"
+          >
+            <UiLabel k="hub.fullGuide" />
+          </a>
+        </div>
       </div>
     </section>
   );
