@@ -4,7 +4,8 @@
  * 섹션 래퍼(hub-shell + 경계선/패딩 div + HubSectionHead)가 섹션마다 복제돼 있던 것을
  * common.tsx의 HubSection 하나로 묶었습니다. 래퍼 클래스 문자열은 common.tsx에만 있어야 하고,
  * 각 섹션은 HubSection을 써야 합니다.
- * 예외: Notices는 열린 PR #289(공지 캐러셀)와 겹쳐 이번 슬라이스에서 제외 — 머지 후 교체.
+ * Notices는 열린 PR #289(공지 캐러셀)와 겹쳐 제외했었으나, 그 PR이 멈춰 있어
+ * 2027-01-01 후속 슬라이스에서 래퍼 껍데기만 HubSection으로 교체했습니다.
  */
 import test from "node:test";
 import assert from "node:assert/strict";
@@ -22,9 +23,10 @@ const SECTIONS = [
   ["src/components/News.tsx", "news"],
   ["src/components/Qna.tsx", "faq"],
   ["src/components/StartHere.tsx", "start-here"],
+  ["src/components/Notices.tsx", "notices"],
 ];
 
-test("섹션 래퍼 클래스 문자열은 common.tsx HubSection에만 있다 (Notices 제외)", () => {
+test("섹션 래퍼 클래스 문자열은 common.tsx HubSection에만 있다", () => {
   const common = read("src/components/common.tsx");
   assert.equal(common.split(WRAPPER).length - 1, 1, "common.tsx에 래퍼가 정확히 1곳");
   for (const [file] of SECTIONS) {

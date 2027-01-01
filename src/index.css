@@ -45,6 +45,13 @@
   --color-hub-logo-paper: #f8f8fa;
   --color-hub-logo-ink: #0c0c0c;
 
+  /* 로고 타일·배지 판 색 (2027-01-01 UI 토큰화 후속).
+     Hero 로고 타일, volt brand-ink 마크, .xconda-ai-badge 배경에
+     하드코딩돼 있던 #0b0b0b와 동일 값입니다. hub-copy는 Hero 부제와
+     공지 배너 문구가 함께 쓰는 본문 폭(560px)입니다. */
+  --color-hub-logo-tile: #0b0b0b;
+  --container-hub-copy: 560px;
+
   /* 허브 라이트 보조 색 (2027-01-01 UI 토큰화 3차).
      common.tsx 등 여러 컴포넌트에 하드코딩돼 있던 값과 동일합니다.
      sub는 hub-muted(#66635e)보다 옅은 보조 글자, soft는 개수 pill·하단 공지
@@ -301,7 +308,7 @@
 .ai-dot:nth-child(2) { animation-delay: 0.16s; }
 .ai-dot:nth-child(3) { animation-delay: 0.32s; }
 .xconda-ai-badge {
-  background: #0b0b0b;
+  background: var(--color-hub-logo-tile);
   box-shadow:
     inset 0 1px 0 rgba(255, 255, 255, 0.16),
     0 2px 8px -2px rgba(11, 11, 11, 0.34),

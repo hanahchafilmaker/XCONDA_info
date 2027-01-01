@@ -3,7 +3,7 @@ import type { Entry } from "../content/types";
 import { useContent } from "../content/ContentContext";
 import { formatDate, isNew } from "../notion";
 import { categoryLabel, UiLabel, useLang } from "../i18n";
-import { EntryLink, EntryText, HubSectionHead } from "./common";
+import { EntryLink, EntryText, HubSection } from "./common";
 import { bannerCopy } from "../content/bannerCopy";
 import { siteAssetUrl } from "../content/siteAssets";
 import { isStepEntry, stepHtmlLang, stepLang } from "../content/stepGuides";
@@ -107,25 +107,21 @@ export default function Notices() {
 
   if (!notices.length) {
     return (
-      <section id="notices" className="hub-shell">
-        <div className="border-b border-hub-line pb-[38px] pt-[30px]">
-          <HubSectionHead title={<UiLabel k="hub.tabNotices" />} />
-          <p className="text-sm text-neutral-500">{t("hub.noticeEmpty")}</p>
-        </div>
-      </section>
+      <HubSection id="notices" title={<UiLabel k="hub.tabNotices" />}>
+        <p className="text-sm text-neutral-500">{t("hub.noticeEmpty")}</p>
+      </HubSection>
     );
   }
 
   return (
-    <section id="notices" className="hub-shell">
-      <div className="border-b border-hub-line pb-[38px] pt-[30px]">
-        <HubSectionHead
-          title={<UiLabel k="hub.tabNotices" />}
-          count={<UiLabel k="hub.noticeCount" n={notices.length} />}
-          viewAllHref={`${hubBase()}notice/`}
-          viewAllLabel={<UiLabel k="hub.viewAll" />}
-          onViewAll={() => setListOpen(true)}
-        />
+    <HubSection
+      id="notices"
+      title={<UiLabel k="hub.tabNotices" />}
+      count={<UiLabel k="hub.noticeCount" n={notices.length} />}
+      viewAllHref={`${hubBase()}notice/`}
+      viewAllLabel={<UiLabel k="hub.viewAll" />}
+      onViewAll={() => setListOpen(true)}
+    >
 
         {slides.length > 0 && (
           <div
@@ -160,7 +156,7 @@ export default function Notices() {
                     className={`hub-banner-slide s${(i % 3) + 1}`}
                   >
                     <BannerArt entry={n} />
-                    <span className="hub-banner-copy relative z-[2] flex min-w-0 max-w-[560px] flex-1 flex-col gap-2 text-left">
+                    <span className="hub-banner-copy relative z-[2] flex min-w-0 max-w-hub-copy flex-1 flex-col gap-2 text-left">
                       <span className="hub-banner-label">
                         {promoCopy ? promoCopy.label : <>{n.pinned ? <UiLabel k="hub.noticePinned" /> : categoryLabel(n.category, lang)}{isNew(n.date) ? " · NEW" : ""} · {formatDate(n.date)}</>}
                       </span>
@@ -219,7 +215,6 @@ export default function Notices() {
         )}
 
         <EntryListDialog title={<UiLabel k="hub.bottomNotice" />} entries={notices} open={listOpen} onClose={() => setListOpen(false)} />
-      </div>
-    </section>
+    </HubSection>
   );
 }
