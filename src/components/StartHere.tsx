@@ -55,10 +55,10 @@ export default function StartHere() {
                 {index + 1}
               </span>
               <span className="min-w-0">
-                <span className="block text-[15px] font-extrabold leading-snug text-hub-text underline-offset-2 group-hover:underline">
+                <span className="block text-body font-extrabold leading-snug text-hub-text underline-offset-2 group-hover:underline">
                   {step.title}
                 </span>
-                <span className="mt-1 block text-[13.5px] leading-relaxed text-[#6b6860]">{step.text}</span>
+                <span className="mt-1 block text-copy leading-relaxed text-hub-sub">{step.text}</span>
               </span>
             </EntryLink>
           </li>
@@ -71,8 +71,8 @@ export default function StartHere() {
           data-start-example
           className="group mt-3.5 flex w-full min-w-0 flex-wrap items-center gap-x-5 gap-y-2 rounded-xl bg-hub-text p-4 text-left text-white"
         >
-          <span className="text-[20px] font-extrabold tracking-[-0.02em] text-hub-accent">6–7 → 3–4</span>
-          <span className="min-w-0 flex-1 basis-60 text-[13.5px] leading-relaxed">
+          <span className="text-title font-extrabold tracking-hub text-hub-accent">6–7 → 3–4</span>
+          <span className="min-w-0 flex-1 basis-60 text-copy leading-relaxed">
             Regenerations dropped from 6–7 to 3–4 in Cubeberry’s own production, <i>Cold Sight</i>.{" "}
             <span className="font-bold underline underline-offset-2">See how</span>
           </span>

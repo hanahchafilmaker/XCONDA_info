@@ -38,7 +38,7 @@ function QnaItem({ f, onOpen }: { f: Entry; onOpen: () => void }) {
         className="group grid w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center gap-x-3 gap-y-1 px-2 py-4 text-left transition-colors hover:bg-black/[0.02] min-[720px]:grid-cols-[minmax(0,1fr)_auto_auto_auto] min-[720px]:gap-x-[18px]"
       >
         <span className="flex min-w-0 items-center gap-2.5">
-          <span className="min-w-0 break-words text-[15px] font-bold leading-relaxed text-hub-text group-hover:text-neutral-600">
+          <span className="min-w-0 break-words text-body font-bold leading-relaxed text-hub-text group-hover:text-neutral-600">
             <EntryText entry={f} field="title" />
           </span>
           {isNew(f.date) && (
@@ -60,7 +60,7 @@ function QnaItem({ f, onOpen }: { f: Entry; onOpen: () => void }) {
         style={{ gridTemplateRows: open ? "1fr" : "0fr" }}
       >
         <div className="overflow-hidden">
-          <div className="px-2 pb-[18px] text-[14px] leading-[1.68] text-[#6b6860]">
+          <div className="px-2 pb-[18px] text-[14px] leading-[1.68] text-hub-sub">
             <p className="whitespace-pre-line">
               <EntryText entry={f} field="summary" />
             </p>

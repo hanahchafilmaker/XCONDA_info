@@ -570,7 +570,7 @@ function ChatLauncher({
       ) : (
         <span className="flex flex-col">
           {/* 시안 `.chb` 는 font-weight 800 — 허브도 4번(기본값)은 800, 그 밖은 기존 600을 유지합니다. */}
-          <span className={`text-[13.5px] leading-tight tracking-[-0.015em] ${variant === 4 ? "font-extrabold" : "font-semibold"}`}>{label}</span>
+          <span className={`text-copy leading-tight tracking-[-0.015em] ${variant === 4 ? "font-extrabold" : "font-semibold"}`}>{label}</span>
           <span
             className={`mt-0.5 text-caption font-medium leading-tight ${
               // 11px 작은 글씨는 AA 4.5:1 이 필요합니다. white/75 는 3.20:1 이라 미달 →
@@ -1296,7 +1296,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
           {primaryKoOnlyOnEn && (
             <span
               data-testid="chat-source-lang-badge"
-              className="shrink-0 rounded bg-chat-raised px-1.5 py-0.5 text-[9px] font-semibold text-chat-text"
+              className="shrink-0 rounded bg-chat-raised px-1.5 py-0.5 text-micro font-semibold text-chat-text"
             >
               {t("chat.koOnlyBadge")}
             </span>
@@ -1328,7 +1328,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                   {koOnlyOnEn && (
                     <span
                       data-testid="chat-source-lang-badge"
-                      className="shrink-0 rounded bg-chat-raised px-1 py-0.5 text-[9px] font-semibold text-chat-text"
+                      className="shrink-0 rounded bg-chat-raised px-1 py-0.5 text-micro font-semibold text-chat-text"
                     >
                       {t("chat.koOnlyBadge")}
                     </span>
@@ -1464,7 +1464,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
             <div className="flex min-w-0 items-center gap-2.5">
               <XcondaAiAvatar size="sm" animated={false} />
               <div className="min-w-0">
-                <p className="truncate text-[13.5px] font-bold tracking-[-0.02em] text-white">{t("chat.title")}</p>
+                <p className="truncate text-copy font-bold tracking-hub text-white">{t("chat.title")}</p>
                 <p className="truncate text-caption leading-tight text-chat-muted">{t("chat.sub")}</p>
               </div>
             </div>
@@ -1695,7 +1695,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                           })}
                         </div>
 
-                        <h3 className="mt-3 text-[15px] font-semibold leading-snug text-white">
+                        <h3 className="mt-3 text-body font-semibold leading-snug text-white">
                           {step.title}
                         </h3>
                         <p className="mt-1.5 text-pretty text-sm leading-relaxed text-chat-muted">
@@ -1844,7 +1844,7 @@ export default function ChatBot({ openRequest }: { openRequest?: ChatOpenRequest
                           </span>
                           <ArrowUpRight className="size-3.5 text-chat-faint transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white" />
                         </span>
-                        <span className="text-[12px] font-medium leading-[1.45] text-chat-text group-hover:text-white">
+                        <span className="text-meta font-medium leading-[1.45] text-chat-text group-hover:text-white">
                           {text}
                         </span>
                       </button>
