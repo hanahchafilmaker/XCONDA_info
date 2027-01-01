@@ -70,7 +70,7 @@ export default function Hero({
       <div className="hub-hero-inner">
         <span
           aria-hidden
-          className="mx-auto mb-4 grid size-[68px] place-items-center overflow-hidden rounded-[20px] border-2 border-white bg-[#0b0b0b] shadow-[0_10px_26px_rgb(20_20_25/0.16),0_0_0_3px_rgb(247_209_23/0.28)]"
+          className="mx-auto mb-4 grid size-[68px] place-items-center overflow-hidden rounded-[20px] border-2 border-white bg-hub-logo-tile shadow-[0_10px_26px_rgb(20_20_25/0.16),0_0_0_3px_rgb(247_209_23/0.28)]"
         >
           <HeroLogo />
         </span>
@@ -78,7 +78,7 @@ export default function Hero({
           <UiLabel k="hub.heroFirst" />{target === "ja" || target === "zh-CN" ? "" : " "}<span className="text-hub-accent"><UiLabel k="hub.heroAccent" /></span>
         </h1>
         {t("hub.heroSub") && (
-          <p data-hero-sub className="mx-auto mb-3.5 max-w-[560px] text-center text-[15px] leading-relaxed text-white/75">
+          <p data-hero-sub className="mx-auto mb-3.5 max-w-hub-copy text-center text-body leading-relaxed text-white/75">
             {t("hub.heroSub")}
           </p>
         )}
@@ -152,7 +152,7 @@ export default function Hero({
                 translate={fixedLabel("hub.chip1Label", target) ? "no" : undefined}
                 data-testid={i === 0 ? "hero-ai-example" : undefined}
                 onClick={() => fillPrompt(chip)}
-                className="max-w-full rounded-full border border-white/[0.16] bg-white/[0.07] px-3.5 py-[7px] text-[13px] font-medium text-[#e6e2d8] transition hover:border-hub-accent/55 hover:bg-hub-accent/[0.14] hover:text-white active:scale-[0.97]"
+                className="max-w-full rounded-full border border-white/[0.16] bg-white/[0.07] px-3.5 py-[7px] text-ui font-medium text-[#e6e2d8] transition hover:border-hub-accent/55 hover:bg-hub-accent/[0.14] hover:text-white active:scale-[0.97]"
               >
                 {chip}
               </button>

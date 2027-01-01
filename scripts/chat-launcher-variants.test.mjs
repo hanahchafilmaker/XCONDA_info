@@ -153,7 +153,8 @@ test("런처 마크는 다크 판 위 흰+노랑 두 획이다", () => {
   // 아바타 자체가 다크 배지(#0b0b0b) 위의 brand 마크(흰+노랑)입니다.
   assert.match(VOLT, /"xconda-ai-badge relative grid shrink-0 place-items-center overflow-hidden"/, "아바타가 다크 배지가 아닙니다");
   assert.match(VOLT, /<LogoMark variant="brand" className=\{s\.mark\} \/>/, "아바타의 정적 대체 마크가 brand 가 아닙니다");
-  assert.match(CSS, /\.xconda-ai-badge \{\s*background: #0b0b0b;/, "배지 배경이 #0b0b0b 가 아닙니다");
+  assert.match(CSS, /\.xconda-ai-badge \{\s*background: var\(--color-hub-logo-tile\);/, "배지 배경이 로고 타일 토큰이 아닙니다");
+  assert.match(CSS, /--color-hub-logo-tile: #0b0b0b;/, "로고 타일 토큰 값이 #0b0b0b 가 아닙니다");
 });
 
 /* ── 7) 움직이는 로고 (2026-12-03) ──
@@ -173,7 +174,7 @@ test("1~5번 런처 로고는 공식 webm 애니메이션으로 움직인다", (
  * "챗봇 버튼 색 = 로고 노랑색" 요청. 공식 워드마크(xconda-wordmark-official.png · -ink.png)의
  * 마크 색은 #FDCB1D 이고, 런처·brand 마크가 모두 그 색을 써야 합니다. */
 test("런처와 마크의 노랑은 공식 워드마크 색(#FDCB1D)이다", () => {
-  assert.match(VOLT, /variant === "brand" \? "#FDCB1D"/, "brand 마크가 로고 노랑이 아닙니다");
+  assert.match(VOLT, /variant === "brand" \? "var\(--color-hub-logo-yellow\)"/, "brand 마크가 로고 노랑 토큰이 아닙니다");
   const skin = SRC.slice(SRC.indexOf("const LAUNCHER_SKIN"), SRC.indexOf("const LAUNCHER_PLATE"));
   assert.ok(skin.length > 0, "LAUNCHER_SKIN 을 찾지 못했습니다");
   assert.match(skin, /bg-hub-logo-yellow/, "런처가 로고 노랑 토큰을 쓰지 않습니다");
