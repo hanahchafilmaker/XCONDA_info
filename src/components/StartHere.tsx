@@ -53,7 +53,7 @@ export default function StartHere() {
                 data-start-step={step.slug}
                 className="group flex h-full min-w-0 items-start gap-3 rounded-xl border border-hub-line bg-white p-4 text-left transition duration-200 hover:shadow-[0_10px_24px_-12px_rgb(20_20_19/0.35)]"
               >
-                <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-hub-text text-[13px] font-extrabold text-hub-accent">
+                <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-hub-text text-ui font-extrabold text-hub-accent">
                   {index + 1}
                 </span>
                 <span className="min-w-0">

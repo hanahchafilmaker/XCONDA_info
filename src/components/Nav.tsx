@@ -37,7 +37,7 @@ function LangToggle() {
           aria-pressed={target === item.target}
           title={t(item.ariaKey)}
           className={cn(
-            "h-7 min-w-6 whitespace-nowrap rounded-full px-1 text-[10.5px] font-bold transition-colors min-[400px]:px-1.5 min-[400px]:text-[11px] min-[561px]:min-w-[30px] min-[561px]:px-2 min-[561px]:text-[12.5px]",
+            "h-7 min-w-6 whitespace-nowrap rounded-full px-1 text-[10.5px] font-bold transition-colors min-[400px]:px-1.5 min-[400px]:text-caption min-[561px]:min-w-[30px] min-[561px]:px-2 min-[561px]:text-[12.5px]",
             target === item.target
               ? "bg-hub-text text-hub-accent shadow-[0_2px_6px_rgb(20_20_19/0.14)]"
               : "text-[#5c5952] hover:text-hub-text",
@@ -66,7 +66,7 @@ export default function Nav({ onSearch }: { onSearch: () => void }) {
           onClick={onSearch}
           aria-label={t("hub.searchLabel")}
           aria-haspopup="dialog"
-          className="flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full border border-[#dedad0] bg-white text-[13px] font-semibold text-hub-text shadow-[0_1px_2px_rgb(20_20_19/0.04)] transition hover:border-hub-text hover:bg-[#fffdf5] active:scale-[0.97] min-[761px]:px-[13px]"
+          className="flex h-9 min-w-9 items-center justify-center gap-1.5 rounded-full border border-[#dedad0] bg-white text-ui font-semibold text-hub-text shadow-[0_1px_2px_rgb(20_20_19/0.04)] transition hover:border-hub-text hover:bg-[#fffdf5] active:scale-[0.97] min-[761px]:px-[13px]"
         >
           <IconSearch className="h-[15px] w-[15px]" />
           <span className="hidden min-[761px]:inline"><UiLabel k="hub.searchLabel" /></span>

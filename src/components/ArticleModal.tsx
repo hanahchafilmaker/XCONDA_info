@@ -294,7 +294,7 @@ export default function ArticleModal() {
               <ul className="mt-6 space-y-2 rounded-none bg-black/[0.03] p-4 border border-black/[0.07]">
                 {active.changes.map((c, i) => (
                   <li key={i} className="flex items-start gap-3 text-sm text-neutral-800">
-                    <span className={cn("mt-0.5 w-[68px] shrink-0 rounded-md border py-0.5 text-center text-[11px] font-medium", KIND_TONE[c.kind])}>{changeLabel(c.kind, lang)}</span>
+                    <span className={cn("mt-0.5 w-[68px] shrink-0 rounded-md border py-0.5 text-center text-caption font-medium", KIND_TONE[c.kind])}>{changeLabel(c.kind, lang)}</span>
                     {c.text}
                   </li>
                 ))}

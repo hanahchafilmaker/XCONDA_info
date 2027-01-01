@@ -58,7 +58,7 @@ export default function Closing() {
             </div>
 
             <div>
-              <p className="text-[13px] font-medium text-neutral-700"><UiLabel k="v.footer.guide" /></p>
+              <p className="text-ui font-medium text-neutral-700"><UiLabel k="v.footer.guide" /></p>
               <ul className="mt-3 space-y-2">
                 {[
                   { l: <UiLabel k="nav.notices" />, h: "#notices" },
@@ -77,7 +77,7 @@ export default function Closing() {
             </div>
 
             <div>
-              <p className="text-[13px] font-medium text-neutral-700"><UiLabel k="v.footer.tools" /></p>
+              <p className="text-ui font-medium text-neutral-700"><UiLabel k="v.footer.tools" /></p>
               <ul className="mt-3 space-y-2">
                 {footerTools.map((tool) => (
                   <li key={tool.slug}>

@@ -135,7 +135,7 @@ export function SyncStatus({ className }: { className?: string }) {
             : t("sync.sample");
   return (
     <div
-      className={cn("inline-flex items-center gap-2 text-[13px] text-neutral-500", className)}
+      className={cn("inline-flex items-center gap-2 text-ui text-neutral-500", className)}
       title={
         failed
           ? pick(
@@ -239,7 +239,7 @@ export function MoreToggle({ children, className, ...props }: ComponentProps<"bu
       type="button"
       {...props}
       className={cn(
-        "flex w-full items-center justify-center gap-2 rounded-xl border border-hub-line py-3 text-[13px] font-semibold text-hub-muted transition hover:border-[#cfc9bd] hover:bg-white hover:text-hub-text",
+        "flex w-full items-center justify-center gap-2 rounded-xl border border-hub-line py-3 text-ui font-semibold text-hub-muted transition hover:border-[#cfc9bd] hover:bg-white hover:text-hub-text",
         className,
       )}
     >
@@ -304,7 +304,7 @@ export function HubSectionHead({
             event.preventDefault();
             onViewAll();
           }}
-          className="shrink-0 whitespace-nowrap text-[13px] font-semibold text-hub-muted transition-colors hover:text-hub-text"
+          className="shrink-0 whitespace-nowrap text-ui font-semibold text-hub-muted transition-colors hover:text-hub-text"
         >
           {viewAllLabel}
         </a>
@@ -425,13 +425,13 @@ function CodeBlock({ text, language }: { text: string; language?: string }) {
   };
   return (
     <div className="relative overflow-hidden rounded-lg bg-ink-880 ring-1 ring-black/[0.08]">
-      <div className="flex items-center justify-between border-b border-black/5 px-4 py-2 text-[11px] text-neutral-500">
+      <div className="flex items-center justify-between border-b border-black/5 px-4 py-2 text-caption text-neutral-500">
         <span className="font-mono">{language ?? "code"}</span>
         <Button variant="ghost" size="sm" data-code-copy onClick={copy} disabled={copying}>
           <Copy className="h-3 w-3" aria-hidden /> {t("common.copy")}
         </Button>
       </div>
-      <pre tabIndex={0} role="region" aria-label={t("common.codeBlock")} className="overflow-x-auto p-4 font-mono text-[13px] leading-relaxed text-neutral-700">
+      <pre tabIndex={0} role="region" aria-label={t("common.codeBlock")} className="overflow-x-auto p-4 font-mono text-ui leading-relaxed text-neutral-700">
         <code>{text}</code>
       </pre>
     </div>
